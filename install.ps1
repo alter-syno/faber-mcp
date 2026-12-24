@@ -467,12 +467,16 @@ if ($Database) {
 
 $remove = ($Action -eq 'uninstall')
 
-if ($Plugin) {
+if ($Plugin -or ($targets -contains 'antigravity')) {
     Update-AntigravityPlugin -SourceDir $InstallDir -EntryJs $entryJs -EnvVars $envVars -Remove $remove
 }
 
 foreach ($target in $targets) {
-    if ($Plugin -and $target -eq 'antigravity') {
+    if ($target -eq 'antigravity') {
+        $info = Get-AgentConfigInfo -Name 'antigravity'
+        if (Test-Path $info.Path) {
+            Update-JsonConfig -FilePath $info.Path -Format $info.Format -EntryJs $entryJs -EnvVars $envVars -Remove $true
+        }
         continue
     }
     $info = Get-AgentConfigInfo -Name $target

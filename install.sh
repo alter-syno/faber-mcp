@@ -390,12 +390,23 @@ if [[ "$AGENT" == "all" ]]; then
   TARGETS=("${ALL_AGENTS[@]}")
 fi
 
-if [[ "$INSTALL_PLUGIN" == true ]]; then
+HAS_ANTIGRAVITY=false
+for target in "${TARGETS[@]}"; do
+  [[ "$target" == "antigravity" ]] && HAS_ANTIGRAVITY=true
+done
+
+if [[ "$INSTALL_PLUGIN" == true || "$HAS_ANTIGRAVITY" == true ]]; then
   update_antigravity_plugin "$INSTALL_DIR" "$ENTRY_JS" "$REMOVE_FLAG"
 fi
 
 for target in "${TARGETS[@]}"; do
-  if [[ "$INSTALL_PLUGIN" == true && "$target" == "antigravity" ]]; then
+  if [[ "$target" == "antigravity" ]]; then
+    info="$(agent_config_info "antigravity")"
+    cfg_path="${info%%|*}"
+    cfg_fmt="${info##*|}"
+    if [[ -f "$cfg_path" ]]; then
+      update_json_config "$cfg_path" "$cfg_fmt" "$ENTRY_JS" "true"
+    fi
     continue
   fi
   info="$(agent_config_info "$target")"

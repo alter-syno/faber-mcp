@@ -89,7 +89,7 @@ Faber SQL also ships as an **all-in-one plugin** bundling the MCP config, a shar
 
 | Agent | Manifest | Install |
 | :--- | :--- | :--- |
-| **Antigravity** | [`plugin.json`](./plugin.json), [`mcp_config.json`](./mcp_config.json) | `.\install.ps1 -Action install -Agent antigravity -Plugin -Yes` (Win) or `./install.sh --install --agent antigravity --plugin --yes` (macOS/Linux) |
+| **Antigravity** | [`plugin.json`](./plugin.json), [`mcp_config.json`](./mcp_config.json) | Default when selecting Antigravity in `install.ps1` / `install.sh` (installs to `~/.gemini/config/plugins/faber-sql` and removes any duplicate standalone entry) |
 | **Claude Code** | [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json), [`.mcp.json`](./.mcp.json) | Point Claude Code plugin loader to this repo after running `npm run build` |
 | **Cursor** | [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json), [`.mcp.json`](./.mcp.json) | Load this repo as a Cursor plugin after running `npm run build` |
 | **Gemini CLI** | [`gemini-extension.json`](./gemini-extension.json) | `gemini extensions install https://github.com/alter-syno/faber-sql` (after building `dist/`) |
