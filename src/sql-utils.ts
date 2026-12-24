@@ -7,6 +7,10 @@ export function escapeId(identifier: string): string {
 export function escapeValue(value: unknown): string {
   if (value === null || value === undefined) return "NULL";
   if (typeof value === "boolean") return value ? "1" : "0";
+  if (typeof value === "bigint") return value.toString();
+  if (typeof value === "number" || typeof value === "string") {
+    return mysql.escape(value);
+  }
   if (value instanceof Date) return mysql.escape(value);
   if (Buffer.isBuffer(value)) {
     return `X'${value.toString("hex")}'`;
@@ -14,7 +18,7 @@ export function escapeValue(value: unknown): string {
   if (typeof value === "object") {
     return mysql.escape(JSON.stringify(value));
   }
-  return mysql.escape(value);
+  return mysql.escape(String(value));
 }
 
 export function qualifyTable(table: string, database?: string): string {

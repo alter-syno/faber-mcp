@@ -132,7 +132,13 @@ function Build-Server {
         } else {
             npm install
         }
+        if ($LASTEXITCODE -ne 0) {
+            throw "Dependency installation failed (exit code $LASTEXITCODE)."
+        }
         node node_modules/typescript/bin/tsc
+        if ($LASTEXITCODE -ne 0) {
+            throw "TypeScript build failed (exit code $LASTEXITCODE)."
+        }
     } finally {
         Pop-Location
     }
