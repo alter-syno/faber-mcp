@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.4.1 — 2026-12-25
+
+- **Installer & UX upgrades (`install.ps1`, `install.sh`)**:
+  - `b94c2ba` — Option **`3) Update ALL currently installed MCP servers & skills`** now auto-detects and updates **all AI agents** that already have Faber MCP/skills installed (no extra prompt); added gray **`(Installed)` / `(Not Installed)`** agent labels and **`I)`** auto-select shortcut.
+  - `43c69a3` — Added **`U)` Update ALL installed** option, **`-Servers installed` / `--servers installed`** flags, gray status labels (**`(Installed)`**, **`(Not Installed)`**, **`(Updated)`**, **`(Not Updated)`**), and `0) Exit` menus in `install.sh`.
+  - `eabf54f` — Base64-encoded JSON payload for PowerShell 5.1 when invoking `node.exe` (fixes quote-stripping `SyntaxError` on OpenCode and JSON targets) and auto-pulled the managed `~/.faber-mcp` clone during Install.
+  - `0a32ae0` — Updated Antigravity plugin files **in-place** so updates succeed while Antigravity is running.
+  - `bb9d879` — Switched JSON config updates from PowerShell 5.1 `ConvertFrom-Json` to case-sensitive Node.js `JSON.parse()` (fixes `DuplicateKeysInJsonString` on `~/.claude.json`), fixed `a`/`A` server selection, added `0) Exit` to all menus, and bundled matching skills inside each MCP package.
+  - `5c9569a` — Replaced UTF-8 em-dashes with ASCII `-` for Windows PowerShell 5.1 compatibility and switched builds to workspace-safe `bun run build` / `npm run build`.
+- **Skills, Rules & Docs**:
+  - `39f4bcf` — Synced 10 updated `SKILL.md` files from `FaberSkills (1)` (`faber-brevo`, `faber-clean-code`, `faber-cloudinary`, `faber-migrate`, `faber-mvc`, `faber-phase`, `faber-qa-database`, `faber-qa-design`, `faber-qa-server`, `faber-wind`) and expanded `rules/AGENTS.md` to cover all **26 MCP servers & 39 skills**.
+  - `7e4a18a` — Wired all 13 bundled workflow/builder skills (`agent-optimizer`, `anti-slop`, `git-astra`, `cicd-master`, `seo-master`, and the 8 web builders) directly to their companion MCP server tools.
+  - `6473554` — Expanded `rules/AGENTS.md` runtime rules and skill routing guide.
+  - `43244e5` — Added logos for all 22 skills in `README.md`.
+
 ## 3.4.0 — 2026-12-25
 
 - **3 new MCP servers, plugins & linked skills (26 MCP servers, 39 skills total)**:
