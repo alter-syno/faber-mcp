@@ -1,0 +1,11 @@
+{
+  "name": "faber-qa-server",
+  "displayName": "Faber QA Server",
+  "version": "1.0.0",
+  "description": "Strict backend QA auditor for fast fetch, traffic bottlenecks, pagination, caching, error handling, structure, and optional OOP check.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-qa-server#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Run /faber-qa-server on my backend and check for traffic jams, slow fetches, and missing safeguards"]
+}

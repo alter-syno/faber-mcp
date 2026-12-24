@@ -64,6 +64,21 @@
         "typescript": "^5.8.2",
       },
     },
+    "mcp/faber-cloudinary": {
+      "name": "faber-cloudinary",
+      "version": "1.0.0",
+      "bin": {
+        "faber-cloudinary": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
     "mcp/faber-docker": {
       "name": "faber-docker",
       "version": "1.0.0",
@@ -139,6 +154,36 @@
         "typescript": "^5.8.2",
       },
     },
+    "mcp/faber-migrate": {
+      "name": "faber-migrate",
+      "version": "1.0.0",
+      "bin": {
+        "faber-migrate": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
+    "mcp/faber-mvc": {
+      "name": "faber-mvc",
+      "version": "1.0.0",
+      "bin": {
+        "faber-mvc": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
     "mcp/faber-nosql": {
       "name": "faber-nosql",
       "version": "2.0.0",
@@ -200,11 +245,41 @@
         "typescript": "^5.8.2",
       },
     },
+    "mcp/faber-qa-database": {
+      "name": "faber-qa-database",
+      "version": "1.0.0",
+      "bin": {
+        "faber-qa-database": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
     "mcp/faber-qa-design": {
       "name": "faber-qa-design",
       "version": "1.0.0",
       "bin": {
         "faber-qa-design": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
+    "mcp/faber-qa-server": {
+      "name": "faber-qa-server",
+      "version": "1.0.0",
+      "bin": {
+        "faber-qa-server": "dist/index.js",
       },
       "dependencies": {
         "@modelcontextprotocol/sdk": "^1.12.0",
@@ -360,6 +435,8 @@
 
     "faber-auth": ["faber-auth@workspace:mcp/faber-auth"],
 
+    "faber-cloudinary": ["faber-cloudinary@workspace:mcp/faber-cloudinary"],
+
     "faber-docker": ["faber-docker@workspace:mcp/faber-docker"],
 
     "faber-documentation": ["faber-documentation@workspace:mcp/faber-documentation"],
@@ -370,6 +447,10 @@
 
     "faber-mail": ["faber-mail@workspace:mcp/faber-mail"],
 
+    "faber-migrate": ["faber-migrate@workspace:mcp/faber-migrate"],
+
+    "faber-mvc": ["faber-mvc@workspace:mcp/faber-mvc"],
+
     "faber-nosql": ["faber-nosql@workspace:mcp/faber-nosql"],
 
     "faber-optimizer": ["faber-optimizer@workspace:mcp/faber-optimizer"],
@@ -378,7 +459,11 @@
 
     "faber-ports": ["faber-ports@workspace:mcp/faber-ports"],
 
+    "faber-qa-database": ["faber-qa-database@workspace:mcp/faber-qa-database"],
+
     "faber-qa-design": ["faber-qa-design@workspace:mcp/faber-qa-design"],
+
+    "faber-qa-server": ["faber-qa-server@workspace:mcp/faber-qa-server"],
 
     "faber-seed": ["faber-seed@workspace:mcp/faber-seed"],
 

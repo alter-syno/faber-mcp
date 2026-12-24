@@ -1,0 +1,11 @@
+{
+  "name": "faber-migrate",
+  "displayName": "Faber Migrate",
+  "version": "1.0.0",
+  "description": "Unified SQL & NoSQL migration manager — detects local/hosted connections first (masked), lists, adds, updates, and deletes migrations.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-migrate#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Detect all database connections in this project and list existing migrations", "Add a new timestamped SQL or NoSQL migration file"]
+}

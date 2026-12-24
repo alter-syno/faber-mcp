@@ -95,6 +95,11 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-documentation/icons/logo.svg" alt="Faber Documentation" width="36" height="36" /> | **[`faber-documentation`](./mcp/faber-documentation)** | Ready (v1, 4 tools) | Plan-first, anti-slop README/docs generator (`documentation_plan.md` → approve → write → auto-delete plan). |
 | <img src="./mcp/faber-qa-design/icons/logo.svg" alt="Faber QA Design" width="36" height="36" /> | **[`faber-qa-design`](./mcp/faber-qa-design)** | Ready (v1, 3 tools) | Strict UI/UX QA auditor (layout, margins, responsiveness, overlap, no-emoji icons, tooltips, headings, dividers, loading & animations). |
 | <img src="./mcp/faber-phase/icons/logo.svg" alt="Faber Phase" width="36" height="36" /> | **[`faber-phase`](./mcp/faber-phase)** | Ready (v1, 4 tools) | Token-aware phased planner with budget checks, auto-splitting, state persistence & stop-and-ask gates. |
+| <img src="./mcp/faber-qa-server/icons/logo.svg" alt="Faber QA Server" width="36" height="36" /> | **[`faber-qa-server`](./mcp/faber-qa-server)** | Ready (v1, 2 tools) | Strict backend QA (fast fetch, blocking I/O, N+1 loops, CORS, optional OOP check). |
+| <img src="./mcp/faber-qa-database/icons/logo.svg" alt="Faber QA Database" width="36" height="36" /> | **[`faber-qa-database`](./mcp/faber-qa-database)** | Ready (v1, 2 tools) | Strict SQL/NoSQL QA (relations, FKs, RLS, SQLi, indexes, migrations, optional backup check). |
+| <img src="./mcp/faber-migrate/icons/logo.svg" alt="Faber Migrate" width="36" height="36" /> | **[`faber-migrate`](./mcp/faber-migrate)** | Ready (v1, 5 tools) | Unified SQL & NoSQL migration manager (local/hosted connection detect, list/add/update/delete). |
+| <img src="./mcp/faber-mvc/icons/logo.svg" alt="Faber MVC" width="36" height="36" /> | **[`faber-mvc`](./mcp/faber-mvc)** | Ready (v1, 3 tools) | PascalCase MVC auditor, refactor planner & confirm-first folder scaffolder. |
+| <img src="./mcp/faber-cloudinary/icons/logo.svg" alt="Faber Cloudinary" width="36" height="36" /> | **[`faber-cloudinary`](./mcp/faber-cloudinary)** | Ready (v1, 3 tools) | Cloudinary storage policy enforcer (all images → Cloudinary, non-image assets → ask user first). |
 
 ---
 

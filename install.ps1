@@ -69,6 +69,11 @@ $ServerCatalog = @(
     @{ Name = 'faber-documentation'; Alias = 'documentation'; Desc = 'Plan-first README/docs writer with auto-delete plan' }
     @{ Name = 'faber-qa-design';     Alias = 'qa-design';     Desc = 'Strict UI/UX QA layout, responsiveness & polish auditor' }
     @{ Name = 'faber-phase';         Alias = 'phase';         Desc = 'Token-aware phased planner with stop-and-ask gates' }
+    @{ Name = 'faber-qa-server';     Alias = 'qa-server';     Desc = 'Backend QA: fast fetch, traffic, security & optional OOP' }
+    @{ Name = 'faber-qa-database';   Alias = 'qa-database';   Desc = 'DB QA: relations, FKs, RLS, indexes & optional backup' }
+    @{ Name = 'faber-migrate';       Alias = 'migrate';       Desc = 'SQL & NoSQL migration manager (local/hosted detect)' }
+    @{ Name = 'faber-mvc';           Alias = 'mvc';           Desc = 'PascalCase MVC auditor, planner & confirm-first scaffold' }
+    @{ Name = 'faber-cloudinary';    Alias = 'cloudinary';    Desc = 'Cloudinary image-storage policy & local media scanner' }
 )
 
 $AllAgents = @(

@@ -1,0 +1,11 @@
+{
+  "name": "faber-cloudinary",
+  "displayName": "Faber Cloudinary",
+  "version": "1.0.0",
+  "description": "Enforce Cloudinary storage for all images, inspect masked env config, scan local media assets, and ask the user first before storing non-image assets.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-cloudinary#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Check my Cloudinary env config and scan for local images that should move to Cloudinary"]
+}

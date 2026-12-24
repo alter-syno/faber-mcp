@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.3.0 — 2026-12-25
+
+- **5 new MCP servers, plugins & skills (23 MCP servers, 36 skills total)**:
+  - **`faber-qa-server` (`/faber-qa-server`, 2 tools)**: `qa_server_scan`, `qa_server_checklist` — fast fetch, blocking I/O, N+1 loops, empty catches, wildcard CORS, and **optional** OOP check (ask user first).
+  - **`faber-qa-database` (`/faber-qa-database`, 2 tools)**: `qa_db_scan`, `qa_db_checklist` — SQL & NoSQL relations/FKs, RLS security (Supabase/Postgres), SQLi safety, indexes, migrations, and **optional** backup check (ask user first).
+  - **`faber-migrate` (`/faber-migrate`, 5 tools)**: `migrate_detect_connections` (local/hosted, masked), `migrate_list`, `migrate_add`, `migrate_update` (`confirm: true`), `migrate_delete` (`confirm: true`).
+  - **`faber-mvc` (`/faber-mvc`, 3 tools)**: `mvc_audit`, `mvc_plan_refactor`, `mvc_scaffold` (`confirm: true`) — PascalCase MVC structure.
+  - **`faber-cloudinary` (`/faber-cloudinary`, 3 tools)**: `cloudinary_check_config`, `cloudinary_scan_local_images`, `cloudinary_upload_policy` — forces all image uploads to Cloudinary, asks user first for non-image assets.
+- Fixed `faber-qa-database` RLS check to inspect both file path and SQL content.
+- Updated `install.ps1`, `install.sh`, `README.md`, `plugin.json`, and `rules/AGENTS.md`.
+
 ## 3.2.0 — 2026-12-25
 
 - **2 new MCP servers, plugins & skills (18 MCP servers, 31 skills total)**:

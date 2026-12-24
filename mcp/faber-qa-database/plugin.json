@@ -1,0 +1,11 @@
+{
+  "name": "faber-qa-database",
+  "displayName": "Faber QA Database",
+  "version": "1.0.0",
+  "description": "Strict SQL & NoSQL QA auditor for relations/foreign keys, indexes, RLS policies, SQL injection safety, migrations, and optional backup checks.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-qa-database#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Run /faber-qa-database to audit SQL/NoSQL relations, foreign keys, RLS, indexes, and migrations"]
+}

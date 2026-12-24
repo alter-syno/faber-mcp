@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -131,6 +131,11 @@ server_desc() {
     faber-documentation) echo "Plan-first README/docs writer with auto-delete plan" ;;
     faber-qa-design)     echo "Strict UI/UX QA layout, responsiveness & polish auditor" ;;
     faber-phase)         echo "Token-aware phased planner with stop-and-ask gates" ;;
+    faber-qa-server)     echo "Backend QA: fast fetch, traffic, security & optional OOP" ;;
+    faber-qa-database)   echo "DB QA: relations, FKs, RLS, indexes & optional backup" ;;
+    faber-migrate)       echo "SQL & NoSQL migration manager (local/hosted detect)" ;;
+    faber-mvc)           echo "PascalCase MVC auditor, planner & confirm-first scaffold" ;;
+    faber-cloudinary)    echo "Cloudinary image-storage policy & local media scanner" ;;
   esac
 }
 
@@ -162,6 +167,11 @@ resolve_servers() {
       16|docs|documentation|faber-documentation) out+=(faber-documentation) ;;
       17|qa|qa-design|faber-qa-design)         out+=(faber-qa-design) ;;
       18|phase|faber-phase)                     out+=(faber-phase) ;;
+      19|qa-server|faber-qa-server)             out+=(faber-qa-server) ;;
+      20|qa-db|qa-database|faber-qa-database)   out+=(faber-qa-database) ;;
+      21|migrate|faber-migrate)                 out+=(faber-migrate) ;;
+      22|mvc|faber-mvc)                         out+=(faber-mvc) ;;
+      23|cloudinary|faber-cloudinary)           out+=(faber-cloudinary) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")

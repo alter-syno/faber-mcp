@@ -63,6 +63,11 @@ These rules are loaded automatically by the **Faber MCP** plugin and apply whene
 - **`faber-documentation` (4 tools)**: `doc_scan_project`, `doc_create_plan`, `doc_apply_plan` (**`approved: true`**, auto-deletes `documentation_plan.md`), `doc_delete_plan`. **Always create `documentation_plan.md` first and wait for approval before writing `README.md`.**
 - **`faber-qa-design` (3 tools)**: `qa_scan_design`, `qa_audit_file`, `qa_checklist` — act as a strict UI/UX QA assistant reporting layout, spacing, responsiveness, overlap, non-emoji icons, placeholders, `"i"` tooltips, headings, dividers, loading/error states, and animation glitches; ask before fixing.
 - **`faber-phase` (4 tools)**: `phase_plan`, `phase_check_budget`, `phase_get_state`, `phase_advance` (**`userConfirmed: true`**) — check usage/token budget before each phase, split oversized phases so they fit, execute only ONE phase per turn, and STOP to ask the user before advancing.
+- **`faber-qa-server` (2 tools)**: `qa_server_scan`, `qa_server_checklist` — fast fetch, blocking I/O, N+1 loops, CORS, reliability. **Ask user before checking OOP** (`checkOop: true`).
+- **`faber-qa-database` (2 tools)**: `qa_db_scan`, `qa_db_checklist` — SQL/NoSQL relations, foreign keys, RLS (Supabase/Postgres), SQLi, indexes, migrations. **Ask user before checking backups** (`checkBackup: true`).
+- **`faber-migrate` (5 tools)**: `migrate_detect_connections` (always scan first — masked!), `migrate_list`, `migrate_add`, `migrate_update` (**`confirm: true`**), `migrate_delete` (**`confirm: true`**).
+- **`faber-mvc` (3 tools)**: `mvc_audit`, `mvc_plan_refactor`, `mvc_scaffold` (**`confirm: true`**) — PascalCase MVC architecture; always plan and ask before refactoring existing servers.
+- **`faber-cloudinary` (3 tools)**: `cloudinary_check_config`, `cloudinary_scan_local_images`, `cloudinary_upload_policy` — **force ALL image uploads to Cloudinary**; **ask user first** for non-image assets (video, audio, PDF, zip, docs).
 - **`faber-seed` (10 tools)**: includes `seed_generate_logs` and `seed_generate_test_fixtures` — **always ask the user first** if they want to save a seed file (`saveToFile` + `confirmWrite: true`).
 
 ---

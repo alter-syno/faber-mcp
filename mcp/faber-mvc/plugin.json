@@ -1,0 +1,11 @@
+{
+  "name": "faber-mvc",
+  "displayName": "Faber MVC",
+  "version": "1.0.0",
+  "description": "Audit, plan, and scaffold PascalCase MVC folder/file architecture with confirmation before refactoring existing servers.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-mvc#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Audit my server folder for PascalCase MVC structure", "Plan an MVC refactor for my existing server before changing any files"]
+}
