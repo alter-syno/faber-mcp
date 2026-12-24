@@ -337,7 +337,7 @@ if (format === 'mcpServers' || format === 'cline') {
   data.mcp = data.mcp || {};
   for (const s of servers) {
     if (remove) delete data.mcp[s];
-    else data.mcp[s] = { type: 'local', command: ['node', entryFor(s)], enabled: true, environment: envFor(s) };
+    else data.mcp[s] = { type: 'local', command: ['node', entryFor(s)], enabled: true, timeout: 30000, environment: envFor(s) };
   }
 } else if (format === 'zed') {
   data.context_servers = data.context_servers || {};
