@@ -501,14 +501,16 @@ if (-not $Action) {
         Write-Host "  -------------------------------------------"
         Write-Host "  1) Install & register selected MCP server(s)"
         Write-Host "  2) Update repository & rebuild selected server(s)"
-        Write-Host "  3) Uninstall selected MCP server(s)"
+        Write-Host "  3) Update ALL currently installed MCP servers & skills"
+        Write-Host "  4) Uninstall selected MCP server(s)"
         Write-Host "  0) Exit"
         $c = Read-Choice "  Select action [1]" "1"
         if (Test-IsExitChoice $c) { Write-Host "  Cancelled." -ForegroundColor Yellow; exit 0 }
         switch ($c) {
             '2'         { $Action = 'update' }
             'update'    { $Action = 'update' }
-            '3'         { $Action = 'uninstall' }
+            '3'         { $Action = 'update'; $Servers = @('installed') }
+            '4'         { $Action = 'uninstall' }
             'uninstall' { $Action = 'uninstall' }
             default     { $Action = 'install' }
         }
@@ -522,7 +524,32 @@ if (-not $remove) {
     Ensure-RepoSource -TargetDir $InstallDir -IsUpdate ($Action -eq 'update')
 }
 
+function Get-InstalledFaberServers {
+    $found = New-Object 'System.Collections.Generic.HashSet[string]'
+    $agPluginCfg = Join-Path $HOME '.gemini\config\plugins\faber-mcp\mcp_config.json'
+    $paths = @($agPluginCfg)
+    foreach ($a in $AllAgents) {
+        try {
+            $info = Get-AgentConfigInfo -Name $a
+            if ($info.Path) { $paths += $info.Path }
+            if ($info.ContainsKey('ExtraPaths') -and $info.ExtraPaths) { $paths += $info.ExtraPaths }
+        } catch {}
+    }
+    foreach ($fp in ($paths | Select-Object -Unique)) {
+        if (-not (Test-Path $fp)) { continue }
+        $raw = Get-Content $fp -Raw -ErrorAction SilentlyContinue
+        if ([string]::IsNullOrWhiteSpace($raw)) { continue }
+        foreach ($srv in $ServerCatalog) {
+            if ($raw -match ('"' + [regex]::Escape($srv.Name) + '"') -or $raw -match ('\[mcp_servers\.' + [regex]::Escape($srv.Name) + '\]')) {
+                [void]$found.Add($srv.Name)
+            }
+        }
+    }
+    return @($found)
+}
+
 # --- 3. Select Server(s) ---
+$installedServers = @(Get-InstalledFaberServers)
 if (-not $Servers -or $Servers.Count -eq 0) {
     if ($Yes) {
         $selectedServers = @($ServerCatalog | Where-Object { Test-ServerReady $_.Name } | ForEach-Object { $_.Name })
@@ -532,22 +559,40 @@ if (-not $Servers -or $Servers.Count -eq 0) {
         Write-Host "  Select Faber MCP server(s) (comma-separated, e.g. 1,4 or all):" -ForegroundColor Cyan
         for ($i = 0; $i -lt $ServerCatalog.Count; $i++) {
             $srv = $ServerCatalog[$i]
-            $ready = Test-ServerReady $srv.Name
-            $badge = if ($ready) { '[ready]  ' } else { '[planned]' }
-            Write-Host ("   {0}) {1,-12} {2} - {3}" -f ($i + 1), $srv.Name, $badge, $srv.Desc)
+            $isInstalled = $installedServers -contains $srv.Name
+            $isBuilt = Test-Path (Join-Path (Get-ServerPackageDir $srv.Name) 'dist\index.js')
+            if ($Action -eq 'update') {
+                $statusLabel = if (-not $isInstalled) { '(Not Installed)' } elseif ($isBuilt) { '(Updated)' } else { '(Not Updated)' }
+            } else {
+                $statusLabel = if ($isInstalled) { '(Installed)' } else { '(Not Installed)' }
+            }
+            Write-Host ("   {0,2}) {1,-20}" -f ($i + 1), $srv.Name) -NoNewline
+            Write-Host ("{0,-16}" -f $statusLabel) -ForegroundColor DarkGray -NoNewline
+            Write-Host (" - {0}" -f $srv.Desc)
         }
-        Write-Host "   A) All ready servers"
-        Write-Host "   0) Exit"
+        Write-Host "    A) All ready servers"
+        if ($Action -eq 'update') {
+            Write-Host "    U) Update ALL currently installed MCP servers & skills"
+        }
+        Write-Host "    0) Exit"
         $sc = Read-Choice "  Choice [1]" "1"
         if (Test-IsExitChoice $sc) { Write-Host "  Cancelled." -ForegroundColor Yellow; exit 0 }
-        if ($sc.Trim().ToLower() -eq 'a') {
+        $scLow = $sc.Trim().ToLower()
+        if ($scLow -eq 'a') {
             $selectedServers = @($ServerCatalog | Where-Object { Test-ServerReady $_.Name } | ForEach-Object { $_.Name })
+        } elseif ($scLow -eq 'u' -or $scLow -eq 'installed') {
+            $selectedServers = @($installedServers)
         } else {
             $selectedServers = @(Resolve-ServerSelection -Raw $sc)
         }
     }
 } else {
-    $selectedServers = @(Resolve-ServerSelection -Raw ($Servers -join ','))
+    $joined = ($Servers -join ',').Trim().ToLower()
+    if ($joined -eq 'installed' -or $joined -eq 'u') {
+        $selectedServers = @($installedServers)
+    } else {
+        $selectedServers = @(Resolve-ServerSelection -Raw ($Servers -join ','))
+    }
 }
 
 if ($selectedServers.Count -eq 0) {

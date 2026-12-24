@@ -423,12 +423,16 @@ if [[ -z "$ACTION" ]]; then
     echo "  -------------------------------------------"
     echo "  1) Install & register selected MCP server(s)"
     echo "  2) Update repository & rebuild selected server(s)"
-    echo "  3) Uninstall selected MCP server(s)"
+    echo "  3) Update ALL currently installed MCP servers & skills"
+    echo "  4) Uninstall selected MCP server(s)"
+    echo "  0) Exit"
     c="$(prompt_read "  Select action [1]: " "1")"
     case "$c" in
-      2|update)    ACTION="update" ;;
-      3|uninstall) ACTION="uninstall" ;;
-      *)           ACTION="install" ;;
+      0|q|quit|exit) echo "  Cancelled."; exit 0 ;;
+      2|update)      ACTION="update" ;;
+      3)             ACTION="update"; SERVERS="installed" ;;
+      4|uninstall)   ACTION="uninstall" ;;
+      *)             ACTION="install" ;;
     esac
   fi
 fi
@@ -440,6 +444,38 @@ if [[ "$REMOVE" == false ]]; then
   ensure_repo_source "$([[ "$ACTION" == "update" ]] && echo true || echo false)"
 fi
 
+detect_installed_servers() {
+  local files=("$HOME/.gemini/config/plugins/faber-mcp/mcp_config.json")
+  local a info cfg
+  for a in "${ALL_AGENTS[@]}"; do
+    info="$(agent_config_info "$a")"
+    cfg="${info%%|*}"
+    [[ -n "$cfg" ]] && files+=("$cfg")
+  done
+  for s in "${ALL_SERVERS[@]}"; do
+    for f in "${files[@]}"; do
+      if [[ -f "$f" ]] && grep -qE "(\"$s\"|\[mcp_servers\.$s\])" "$f" 2>/dev/null; then
+        echo "$s"
+        break
+      fi
+    done
+  done
+}
+
+is_server_installed() {
+  local target="$1"
+  for inst in "${INSTALLED_SERVERS[@]+"${INSTALLED_SERVERS[@]}"}"; do
+    [[ "$inst" == "$target" ]] && return 0
+  done
+  return 1
+}
+
+INSTALLED_SERVERS=()
+while IFS= read -r line; do [[ -n "$line" ]] && INSTALLED_SERVERS+=("$line"); done < <(detect_installed_servers)
+
+GRAY=$'\033[90m'
+RESET=$'\033[0m'
+
 if [[ -z "$SERVERS" ]]; then
   if [[ "$YES" == true ]]; then
     SERVERS="a"
@@ -448,18 +484,41 @@ if [[ -z "$SERVERS" ]]; then
     echo "  Select Faber MCP server(s) (comma-separated, e.g. 1,4 or all):"
     i=1
     for s in "${ALL_SERVERS[@]}"; do
-      badge="[planned]"
-      server_ready "$s" && badge="[ready]  "
-      printf "   %d) %-12s %s - %s\n" "$i" "$s" "$badge" "$(server_desc "$s")"
+      if [[ "$ACTION" == "update" ]]; then
+        if ! is_server_installed "$s"; then
+          label="(Not Installed)"
+        elif [[ -f "$INSTALL_DIR/mcp/$s/dist/index.js" ]]; then
+          label="(Updated)"
+        else
+          label="(Not Updated)"
+        fi
+      else
+        if is_server_installed "$s"; then
+          label="(Installed)"
+        else
+          label="(Not Installed)"
+        fi
+      fi
+      printf "   %2d) %-20s %s%-16s%s - %s\n" "$i" "$s" "$GRAY" "$label" "$RESET" "$(server_desc "$s")"
       i=$((i + 1))
     done
-    echo "   A) All ready servers"
+    echo "    A) All ready servers"
+    [[ "$ACTION" == "update" ]] && echo "    U) Update ALL currently installed MCP servers & skills"
+    echo "    0) Exit"
     SERVERS="$(prompt_read "  Choice [1]: " "1")"
+    case "$(echo "$SERVERS" | tr '[:upper:]' '[:lower:]')" in
+      0|q|quit|exit) echo "  Cancelled."; exit 0 ;;
+    esac
   fi
 fi
 
 SELECTED_SERVERS=()
-while IFS= read -r line; do [[ -n "$line" ]] && SELECTED_SERVERS+=("$line"); done < <(resolve_servers "$SERVERS")
+SERVERS_LOW="$(echo "$SERVERS" | tr '[:upper:]' '[:lower:]')"
+if [[ "$SERVERS_LOW" == "installed" || "$SERVERS_LOW" == "u" ]]; then
+  SELECTED_SERVERS=("${INSTALLED_SERVERS[@]+"${INSTALLED_SERVERS[@]}"}")
+else
+  while IFS= read -r line; do [[ -n "$line" ]] && SELECTED_SERVERS+=("$line"); done < <(resolve_servers "$SERVERS")
+fi
 
 if [[ "$REMOVE" == false ]]; then
   READY_SERVERS=()
