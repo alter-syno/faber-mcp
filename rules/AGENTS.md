@@ -75,16 +75,33 @@ These rules are loaded automatically by the **Faber MCP** plugin and apply whene
 
 ---
 
-## 3. Skill Routing Guide (29 Bundled Skills)
+## 3. Skill Routing Guide (39 Bundled Skills)
 
 When a user's request matches a skill below, read its `SKILL.md` first and follow its workflow.
 
-### MCP Server Skills (5)
-- `faber-sql` — Local SQL inspection, queries, migrations, CRUD, and backups.
-- `faber-nosql` — Local MongoDB, Redis/Valkey, KV, and document stores.
+### Dedicated MCP Server Skills (22)
+- `faber-sql` — Local SQL inspection, queries, migrations, CRUD, and backups (MySQL, MariaDB, PostgreSQL, SQLite).
+- `faber-nosql` — Local MongoDB Compass/`mongosh`, Redis/Valkey, KV, and document stores.
 - `faber-api` — Local HTTP/REST/GraphQL testing, route discovery, and schema diffs.
 - `faber-env` — Safe `.env` auditing, diffing, syncing, and secret protection.
-- `faber-seed` — Deterministic fake data seeding, snapshots, diffs, and anonymization.
+- `faber-seed` — Deterministic DB, log, and test-fixture seeding (ask before writing files), snapshots, diffs, and anonymization.
+- `faber-ports` — Listening ports, PIDs, dev-service status, and confirm-first process kill.
+- `faber-docker` — Docker daemon/container/image inspection, capped logs, and confirm-first restart/prune.
+- `faber-mail` — Local Mailpit/MailHog email & webhook catcher with OTP/link extraction.
+- `faber-logs` — Log discovery, tailing, filtering, error grouping, and confirm-first truncation.
+- `faber-auth` — JWT decode/expiry, `Set-Cookie` flag audit, and local CORS preflight checks.
+- `faber-assets` — Media/SVG scanner, SVG minifier, `alt`-text audit, and favicon checklist.
+- `faber-documentation` — Plan-first, anti-slop README/docs generator (`documentation_plan.md` → approve → write → auto-delete plan).
+- `faber-qa-design` — Strict UI/UX QA (margins, spacing, responsiveness, overlap, no-emoji icons, placeholders, `"i"` tooltips, headings, dividers, loading & animations).
+- `faber-qa-server` — Strict backend QA (fast fetch, blocking I/O, N+1 loops, CORS, reliability, optional OOP check).
+- `faber-qa-database` — Strict SQL/NoSQL QA (relations/FKs, RLS, SQLi, indexes, migrations, optional backup check).
+- `faber-phase` — Token-aware phased execution with budget checks, auto-splitting, state persistence, and stop-and-ask gates.
+- `faber-migrate` — Unified SQL & NoSQL migrations (scan local/hosted connections first, list/add/update/delete).
+- `faber-mvc` — PascalCase MVC architecture audit, refactor plan, and confirm-first folder scaffold.
+- `faber-cloudinary` — Forces all image uploads to Cloudinary; asks user first for non-image assets.
+- `faber-brevo` — Forces Brevo for all email services + non-generic HTML templates & strict Email QA.
+- `faber-wind` — On non-framework projects asks before using `https://cdn.tailwindcss.com` (never jsdelivr) and preserves complex animations/media queries in CSS.
+- `faber-clean-code` — Low-token Prettier-style formatter (indent, blanks, dedupe imports, optional redundant comment removal).
 
 ### Workflow, Engineering & Hygiene Skills (10)
 - `agent-optimizer` — Split large tasks into sequential phases to conserve tokens/context; ask before moving to the next phase.
@@ -111,10 +128,10 @@ When a user's request matches a skill below, read its `SKILL.md` first and follo
 
 ## 4. Plugin & Installation Behavior
 
-- **Centralized suite plugin**: Installing via `install.ps1` / `install.sh` bundles all selected MCP servers, `rules/AGENTS.md`, `PROMPTS.md`, icons, and all **22 skills** cleanly:
+- **Centralized suite plugin**: Installing via `install.ps1` / `install.sh` bundles all selected MCP servers, `rules/AGENTS.md`, `PROMPTS.md`, icons, and all **39 skills** cleanly:
   - **Antigravity**: `~/.gemini/config/plugins/faber-mcp/` (automatically removes duplicate standalone `faber-*` entries from `~/.gemini/config/mcp_config.json`).
-  - **Claude Code**: registers MCP servers in `~/.claude.json` and syncs all 22 skills to `~/.claude/skills/`.
-  - **Codex CLI**: registers MCP servers in `~/.codex/config.toml` and syncs all 22 skills to `~/.agents/skills/`.
+  - **Claude Code**: registers MCP servers in `~/.claude.json` and syncs all 39 skills to `~/.claude/skills/`.
+  - **Codex CLI**: registers MCP servers in `~/.codex/config.toml` and syncs all 39 skills to `~/.agents/skills/`.
   - **Cursor / Gemini CLI / Windsurf / Copilot / Cline / Roo Code / Devin / OpenCode / Continue / Zed**: merges selected `faber-*` entries cleanly without disturbing other MCP servers.
 - **Individual package plugins**: Every server under `mcp/<server>/` also includes its own `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, and `gemini-extension.json`.
 
