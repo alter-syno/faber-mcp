@@ -170,11 +170,41 @@
         "typescript": "^5.8.2",
       },
     },
+    "mcp/faber-phase": {
+      "name": "faber-phase",
+      "version": "1.0.0",
+      "bin": {
+        "faber-phase": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
     "mcp/faber-ports": {
       "name": "faber-ports",
       "version": "1.0.0",
       "bin": {
         "faber-ports": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
+    "mcp/faber-qa-design": {
+      "name": "faber-qa-design",
+      "version": "1.0.0",
+      "bin": {
+        "faber-qa-design": "dist/index.js",
       },
       "dependencies": {
         "@modelcontextprotocol/sdk": "^1.12.0",
@@ -344,7 +374,11 @@
 
     "faber-optimizer": ["faber-optimizer@workspace:mcp/faber-optimizer"],
 
+    "faber-phase": ["faber-phase@workspace:mcp/faber-phase"],
+
     "faber-ports": ["faber-ports@workspace:mcp/faber-ports"],
+
+    "faber-qa-design": ["faber-qa-design@workspace:mcp/faber-qa-design"],
 
     "faber-seed": ["faber-seed@workspace:mcp/faber-seed"],
 

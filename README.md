@@ -93,6 +93,8 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-auth/icons/logo.svg" alt="Faber Auth" width="36" height="36" /> | **[`faber-auth`](./mcp/faber-auth)** | Ready (v1, 3 tools) | JWT decoder, expiry checker, `Set-Cookie` security audit & CORS checker. |
 | <img src="./mcp/faber-assets/icons/logo.svg" alt="Faber Assets" width="36" height="36" /> | **[`faber-assets`](./mcp/faber-assets)** | Ready (v1, 4 tools) | Media/SVG asset scanner, SVG minifier, `alt`-text audit & favicon checklist. |
 | <img src="./mcp/faber-documentation/icons/logo.svg" alt="Faber Documentation" width="36" height="36" /> | **[`faber-documentation`](./mcp/faber-documentation)** | Ready (v1, 4 tools) | Plan-first, anti-slop README/docs generator (`documentation_plan.md` → approve → write → auto-delete plan). |
+| <img src="./mcp/faber-qa-design/icons/logo.svg" alt="Faber QA Design" width="36" height="36" /> | **[`faber-qa-design`](./mcp/faber-qa-design)** | Ready (v1, 3 tools) | Strict UI/UX QA auditor (layout, margins, responsiveness, overlap, no-emoji icons, tooltips, headings, dividers, loading & animations). |
+| <img src="./mcp/faber-phase/icons/logo.svg" alt="Faber Phase" width="36" height="36" /> | **[`faber-phase`](./mcp/faber-phase)** | Ready (v1, 4 tools) | Token-aware phased planner with budget checks, auto-splitting, state persistence & stop-and-ask gates. |
 
 ---
 

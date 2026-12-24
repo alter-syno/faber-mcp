@@ -1,0 +1,14 @@
+{
+  "name": "faber-qa-design",
+  "displayName": "Faber QA Design",
+  "version": "1.0.0",
+  "description": "Strict UI/UX Quality Assurance auditor for layout, spacing, responsiveness, overlap, animation, icons (no emoji), tooltips/info buttons, placeholders, headings, dividers, and loading states.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-qa-design#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": [
+    "Run /faber-qa-design on my frontend folder and report all layout, spacing, and responsiveness issues",
+    "Audit this component for emoji icons, missing placeholders, tooltips, loading states, and animation glitches"
+  ]
+}

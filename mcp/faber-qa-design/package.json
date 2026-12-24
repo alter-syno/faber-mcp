@@ -1,0 +1,14 @@
+{
+  "name": "faber-qa-design",
+  "version": "1.0.0",
+  "description": "Strict UI/UX Quality Assurance MCP server — checks layout margins, spacing, mobile/desktop responsiveness, overlapping risks, animation glitches, non-emoji icons, tooltips/info buttons, placeholders, headings, dividers, and loading states.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": { "faber-qa-design": "dist/index.js" },
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git", "directory": "mcp/faber-qa-design" },
+  "scripts": { "build": "tsc", "start": "node dist/index.js", "smoke": "node dist/test/smoke.js" },
+  "license": "MIT",
+  "engines": { "node": ">=18.0.0" },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.12.0", "zod": "^3.24.2" },
+  "devDependencies": { "@types/node": "^22.13.0", "typescript": "^5.8.2" }
+}

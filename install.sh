@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -129,6 +129,8 @@ server_desc() {
     faber-auth)      echo "JWT decoder, Set-Cookie audit & CORS checker" ;;
     faber-assets)        echo "Media/SVG scanner, minifier & alt-text auditor" ;;
     faber-documentation) echo "Plan-first README/docs writer with auto-delete plan" ;;
+    faber-qa-design)     echo "Strict UI/UX QA layout, responsiveness & polish auditor" ;;
+    faber-phase)         echo "Token-aware phased planner with stop-and-ask gates" ;;
   esac
 }
 
@@ -158,6 +160,8 @@ resolve_servers() {
       14|auth|faber-auth)          out+=(faber-auth) ;;
       15|assets|faber-assets)      out+=(faber-assets) ;;
       16|docs|documentation|faber-documentation) out+=(faber-documentation) ;;
+      17|qa|qa-design|faber-qa-design)         out+=(faber-qa-design) ;;
+      18|phase|faber-phase)                     out+=(faber-phase) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")

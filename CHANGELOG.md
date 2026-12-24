@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.2.0 — 2026-12-25
+
+- **2 new MCP servers, plugins & skills (18 MCP servers, 31 skills total)**:
+  - **`faber-qa-design` (`/faber-qa-design`, 3 tools)**: `qa_scan_design`, `qa_audit_file`, `qa_checklist` — strict UI/UX QA checks for margins/edges/corners, mobile & desktop responsiveness, fixed-width overflow, z-index/negative-margin overlap, non-emoji icons, informative placeholders, `"i"` help/tooltips, headings, dividers, loading/empty/error states, and animation glitches.
+  - **`faber-phase` (`/faber-phase`, 4 tools)**: `phase_plan`, `phase_check_budget`, `phase_get_state`, `phase_advance` (`userConfirmed: true`) — token-aware phased planning with safety headroom, auto-splitting when usage is tight, `.faber-phase.json` state persistence, and mandatory stop-and-ask gates between phases.
+- Added detailed `skills/faber-qa-design/SKILL.md` and `skills/faber-phase/SKILL.md` (mirrored in `mcp/<pkg>/skills/`).
+- Updated `install.ps1`, `install.sh`, `README.md`, `plugin.json`, and `rules/AGENTS.md`.
+
 ## 3.1.0 — 2026-12-25
 
 - **New MCP server & plugin: `faber-documentation` (16 MCP servers, 29 skills total)**:

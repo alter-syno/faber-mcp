@@ -67,6 +67,8 @@ $ServerCatalog = @(
     @{ Name = 'faber-auth';      Alias = 'auth';      Desc = 'JWT decoder, Set-Cookie audit & CORS checker' }
     @{ Name = 'faber-assets';        Alias = 'assets';        Desc = 'Media/SVG scanner, minifier & alt-text auditor' }
     @{ Name = 'faber-documentation'; Alias = 'documentation'; Desc = 'Plan-first README/docs writer with auto-delete plan' }
+    @{ Name = 'faber-qa-design';     Alias = 'qa-design';     Desc = 'Strict UI/UX QA layout, responsiveness & polish auditor' }
+    @{ Name = 'faber-phase';         Alias = 'phase';         Desc = 'Token-aware phased planner with stop-and-ask gates' }
 )
 
 $AllAgents = @(

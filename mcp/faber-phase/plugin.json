@@ -1,0 +1,14 @@
+{
+  "name": "faber-phase",
+  "displayName": "Faber Phase",
+  "version": "1.0.0",
+  "description": "Token-aware phased execution planner: checks usage/token budget, splits oversized work to fit, pauses after every phase to ask the user before continuing.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-phase#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": [
+    "Use /faber-phase to split this implementation into token-safe phases and execute only Phase 1",
+    "Check my remaining token budget and split the next phase so it fits safely"
+  ]
+}

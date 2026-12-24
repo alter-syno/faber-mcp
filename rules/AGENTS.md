@@ -61,6 +61,8 @@ These rules are loaded automatically by the **Faber MCP** plugin and apply whene
 - **`faber-auth` (3 tools)**: `jwt_decode`, `cookie_audit`, `cors_check`.
 - **`faber-assets` (4 tools)**: `assets_scan`, `svg_minify`, `alt_text_audit`, `favicon_checklist`.
 - **`faber-documentation` (4 tools)**: `doc_scan_project`, `doc_create_plan`, `doc_apply_plan` (**`approved: true`**, auto-deletes `documentation_plan.md`), `doc_delete_plan`. **Always create `documentation_plan.md` first and wait for approval before writing `README.md`.**
+- **`faber-qa-design` (3 tools)**: `qa_scan_design`, `qa_audit_file`, `qa_checklist` — act as a strict UI/UX QA assistant reporting layout, spacing, responsiveness, overlap, non-emoji icons, placeholders, `"i"` tooltips, headings, dividers, loading/error states, and animation glitches; ask before fixing.
+- **`faber-phase` (4 tools)**: `phase_plan`, `phase_check_budget`, `phase_get_state`, `phase_advance` (**`userConfirmed: true`**) — check usage/token budget before each phase, split oversized phases so they fit, execute only ONE phase per turn, and STOP to ask the user before advancing.
 - **`faber-seed` (10 tools)**: includes `seed_generate_logs` and `seed_generate_test_fixtures` — **always ask the user first** if they want to save a seed file (`saveToFile` + `confirmWrite: true`).
 
 ---
