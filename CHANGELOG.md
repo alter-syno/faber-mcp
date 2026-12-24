@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.0 — 2026-12-24
+
+- **Enhanced MCP skills**: Updated all 5 MCP server skills (`faber-sql`, `faber-nosql`, `faber-api`, `faber-env`, `faber-seed`) from `faber-skills-enhanced`.
+- **17 new bundled agent skills**: Added `agent-optimizer`, `anti-slop`, `astro-web`, `cicd-master`, `code-basic`, `create-web`, `faber-graphics`, `faber-plan`, `faber-web`, `git-astra`, `machiato-web`, `masterize-command`, `nexus-web`, `secret-injector`, `seo-master`, `solace-web`, and `velled-web` under `skills/` (22 skills total).
+- **All-in-one plugin & cross-agent skill sync**: Updated `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`, `install.ps1`, and `install.sh` to bundle/sync all 22 skills for Antigravity (`~/.gemini/config/plugins/faber-mcp/skills/`), Claude Code (`~/.claude/skills/`), and Codex (`~/.agents/skills/`).
+- **Full v1 servers implemented**: Built and smoke-tested `faber-env` (9 tools), `faber-api` (5 tools), `faber-nosql` (14 tools), and `faber-seed` (8 tools) alongside `faber-sql` (39 tools) — 75 MCP tools total.
+- **Confirm-first risky tool guards**: Included destructive/risky operations (`env_read_raw`, `env_delete_key`, external API calls, Redis `KEYS`/`FLUSHDB`/`FLUSHALL`/`CONFIG`/`SHUTDOWN`, `kv_store_delete`, `kv_store_clear`, `doc_delete`, `doc_drop_collection`, `snapshot_restore`, `snapshot_delete`) gated behind explicit `confirm: true` / `confirmExternal: true` flags and updated `rules/AGENTS.md`.
+- **Per-package plugin manifests**: Added `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, and `gemini-extension.json` to each package inside `mcp/`.
+- **Centralized selectable installer**: Moved `install.ps1`, `install.sh`, and `configs/` to repo root with multi-server & multi-agent selection.
+
 ## 2.0.0 — 2026-12-24
 
 - Converted repository into the **Faber MCP** monorepo (`alter-syno/faber-mcp`).

@@ -1,8 +1,8 @@
 {
   "name": "faber-mcp",
   "displayName": "Faber MCP",
-  "version": "2.0.0",
-  "description": "Centralized suite of zero-config local MCP servers: faber-sql, faber-nosql, faber-api, faber-env, and faber-seed — with detailed skills, safety rules, and ready-to-use prompts.",
+  "version": "2.1.0",
+  "description": "All-in-one suite of 5 zero-config local MCP servers (SQL, NoSQL, API, Env, Seed) with confirm-first risky tool guards and 22 bundled AI agent skills.",
   "logo": "icons/logo.svg",
   "author": {
     "name": "alter-syno",
@@ -14,9 +14,9 @@
     "url": "https://github.com/alter-syno/faber-mcp.git"
   },
   "suggestedPrompts": [
-    "Detect which local SQL databases are installed and running on my machine",
-    "List databases and tables, then describe the schema for my active project",
-    "Take a .sql backup of my local database before running migrations",
-    "Audit my .env files against .env.example without printing raw secret values"
+    "Detect which local SQL and NoSQL servers are installed and running on my machine",
+    "Audit my .env files against .env.example without printing raw secret values",
+    "Use /faber-plan to plan my next feature before writing code",
+    "Run /anti-slop on this project and report issues before fixing anything"
   ]
 }

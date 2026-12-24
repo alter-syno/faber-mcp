@@ -85,19 +85,33 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 
 ---
 
-## Skills, Rules & Prompts
+## Skills, Rules & Prompts (22 Skills)
 
-Everything an AI agent (or human developer) needs lives centrally at the repo root:
+Everything an AI agent (or human developer) needs lives centrally at the repo root and is automatically bundled into the **Antigravity plugin** (`~/.gemini/config/plugins/faber-mcp/skills/`) and synced to **Claude Code** (`~/.claude/skills/`) and **Codex** (`~/.agents/skills/`) by `install.ps1` / `install.sh`:
 
 - **[`PROMPTS.md`](./PROMPTS.md)** — Ready-to-use copy-paste prompts for every Faber MCP server.
 - **[`AGENTS.md`](./AGENTS.md)** — Clear repository guide for AI coding agents editing this monorepo.
-- **[`rules/AGENTS.md`](./rules/AGENTS.md)** — Runtime safety and usage rules bundled with plugin installs.
-- **[`skills/`](./skills/)** — Detailed step-by-step skill guides:
-  - [`skills/faber-sql/SKILL.md`](./skills/faber-sql/SKILL.md)
-  - [`skills/faber-nosql/SKILL.md`](./skills/faber-nosql/SKILL.md)
-  - [`skills/faber-api/SKILL.md`](./skills/faber-api/SKILL.md)
-  - [`skills/faber-env/SKILL.md`](./skills/faber-env/SKILL.md)
-  - [`skills/faber-seed/SKILL.md`](./skills/faber-seed/SKILL.md)
+- **[`rules/AGENTS.md`](./rules/AGENTS.md)** — Runtime safety & confirm-first rules bundled with plugin installs.
+
+### MCP Server Skills (5)
+[`faber-sql`](./skills/faber-sql/SKILL.md) • [`faber-nosql`](./skills/faber-nosql/SKILL.md) • [`faber-api`](./skills/faber-api/SKILL.md) • [`faber-env`](./skills/faber-env/SKILL.md) • [`faber-seed`](./skills/faber-seed/SKILL.md)
+
+### Workflow, Engineering & Hygiene Skills (10)
+| Skill | Purpose |
+| :--- | :--- |
+| [`agent-optimizer`](./skills/agent-optimizer/SKILL.md) | Chop large tasks into phased steps to save tokens & context |
+| [`anti-slop`](./skills/anti-slop/SKILL.md) | Audit code/UI for AI slop and report before fixing |
+| [`cicd-master`](./skills/cicd-master/SKILL.md) | Build GitHub Actions & `CiCd/` pipelines, tests, scans, deploy & rollback |
+| [`faber-graphics`](./skills/faber-graphics/SKILL.md) | Plan & create tailored SVGs, logos, icons, diagrams & visuals |
+| [`faber-plan`](./skills/faber-plan/SKILL.md) | Create verified Pyramid Prompt Plan & `implementation_plan.md` before coding |
+| [`git-astra`](./skills/git-astra/SKILL.md) | Professionalize Git & GitHub repos (branches, README, AGENTS.md, CI/CD) |
+| [`masterize-command`](./skills/masterize-command/SKILL.md) | Enforce official, up-to-date CLI commands instead of hand-writing boilerplate |
+| [`secret-injector`](./skills/secret-injector/SKILL.md) | Safely write API keys/env vars into `.env` files via self-deleting script |
+| [`seo-master`](./skills/seo-master/SKILL.md) | Add complete technical & on-page SEO (metadata, JSON-LD, OG, sitemap, robots) |
+| [`code-basic`](./skills/code-basic/SKILL.md) | Lightweight web apps with HTML, Vanilla JS, CSS/Tailwind/Bootstrap & PHP |
+
+### Full-Stack Project Builder Skills (7)
+[`create-web`](./skills/create-web/SKILL.md) • [`faber-web`](./skills/faber-web/SKILL.md) (Django) • [`astro-web`](./skills/astro-web/SKILL.md) (Rust/Axum) • [`nexus-web`](./skills/nexus-web/SKILL.md) (Express/TS) • [`velled-web`](./skills/velled-web/SKILL.md) (Laravel) • [`solace-web`](./skills/solace-web/SKILL.md) (ASP.NET Core) • [`machiato-web`](./skills/machiato-web/SKILL.md) (Spring Boot)
 
 ---
 

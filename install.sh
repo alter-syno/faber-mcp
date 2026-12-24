@@ -339,7 +339,37 @@ update_antigravity_plugin() {
     [[ -e "$INSTALL_DIR/$item" ]] && cp -R "$INSTALL_DIR/$item" "$plugin_dir/$item"
   done
   update_json_config "$plugin_dir/mcp_config.json" "mcpServers" "false" "$servers_csv"
-  echo "  Installed Antigravity plugin to $plugin_dir"
+  echo "  Installed Antigravity plugin (with all skills) to $plugin_dir"
+}
+
+sync_agent_skills() {
+  local remove_flag="$1"
+  local src_skills="$INSTALL_DIR/skills"
+  [[ -d "$src_skills" ]] || return 0
+  local dest_roots=()
+  for t in "${TARGETS[@]}"; do
+    [[ "$t" == "claude-code" ]] && dest_roots+=("$HOME/.claude/skills")
+    [[ "$t" == "codex" ]] && dest_roots+=("$HOME/.agents/skills")
+  done
+  for root in "${dest_roots[@]+"${dest_roots[@]}"}"; do
+    if [[ "$DRY_RUN" == true ]]; then
+      echo "  [dry-run] Sync skills in $root (remove=$remove_flag)"
+      continue
+    fi
+    [[ "$remove_flag" == true ]] || mkdir -p "$root"
+    for d in "$src_skills"/*/; do
+      [[ -f "$d/SKILL.md" ]] || continue
+      local name
+      name="$(basename "$d")"
+      if [[ "$remove_flag" == true ]]; then
+        rm -rf "$root/$name"
+      else
+        rm -rf "$root/$name"
+        cp -R "$d" "$root/$name"
+      fi
+    done
+    echo "  Synced skills in $root"
+  done
 }
 
 if [[ -z "$ACTION" ]]; then
@@ -440,6 +470,8 @@ for t in "${TARGETS[@]}"; do
     break
   fi
 done
+
+sync_agent_skills "$REMOVE"
 
 for t in "${TARGETS[@]}"; do
   if [[ "$t" == "antigravity" ]]; then

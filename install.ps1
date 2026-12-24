@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Faber MCP - Centralized, selectable installer, updater, and uninstaller for Windows (PowerShell 5.1+ / 7+).
 .DESCRIPTION
@@ -480,7 +480,36 @@ function Update-AntigravityPlugin {
     }
     $mcpJson = ([ordered]@{ mcpServers = $mcpServers }) | ConvertTo-Json -Depth 12
     [System.IO.File]::WriteAllText((Join-Path $pluginDir 'mcp_config.json'), $mcpJson + "`n", (New-Object System.Text.UTF8Encoding($false)))
-    Write-Host "  Installed Antigravity plugin to $pluginDir" -ForegroundColor Green
+    Write-Host "  Installed Antigravity plugin (with all skills) to $pluginDir" -ForegroundColor Green
+}
+
+function Sync-AgentSkills {
+    param([string[]]$AgentTargets, [bool]$Remove)
+    $srcSkills = Join-Path $InstallDir 'skills'
+    if (-not (Test-Path $srcSkills)) { return }
+    $skillDirs = Get-ChildItem -Path $srcSkills -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'SKILL.md') }
+    $destRoots = @()
+    if ($AgentTargets -contains 'claude-code') { $destRoots += (Join-Path $HOME '.claude\skills') }
+    if ($AgentTargets -contains 'codex')       { $destRoots += (Join-Path $HOME '.agents\skills') }
+    foreach ($root in $destRoots) {
+        if ($DryRun) {
+            $verb = if ($Remove) { 'Remove' } else { 'Copy' }
+            Write-Host "  [dry-run] $verb $($skillDirs.Count) skill(s) in $root"
+            continue
+        }
+        if (-not $Remove) { New-Item -ItemType Directory -Force -Path $root | Out-Null }
+        foreach ($sd in $skillDirs) {
+            $target = Join-Path $root $sd.Name
+            if ($Remove) {
+                if (Test-Path $target) { Remove-Item -Path $target -Recurse -Force }
+            } else {
+                if (Test-Path $target) { Remove-Item -Path $target -Recurse -Force }
+                Copy-Item -Path $sd.FullName -Destination $target -Recurse -Force
+            }
+        }
+        $verb = if ($Remove) { 'Removed' } else { 'Synced' }
+        Write-Host "  $verb $($skillDirs.Count) skill(s) in $root" -ForegroundColor Green
+    }
 }
 
 # --- 1. Action ---
@@ -606,6 +635,8 @@ if (-not $remove) {
 if ($Plugin -or ($targets -contains 'antigravity')) {
     Update-AntigravityPlugin -ServerNames $selectedServers -Remove $remove
 }
+
+Sync-AgentSkills -AgentTargets $targets -Remove $remove
 
 foreach ($target in $targets) {
     if ($target -eq 'antigravity') {

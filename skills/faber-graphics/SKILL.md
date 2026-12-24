@@ -1,0 +1,31 @@
+---
+name: faber-graphics
+description: Plans and creates specific, non-generic visual assets (logos, icons, SVGs, illustrations, diagrams, social images) with an approval step before creation. Use when the user types /faber-graphics or asks to design or generate any image or visual asset.
+---
+
+<img src="./logo.svg" alt="faber-graphics logo" width="36" height="36" />
+
+# Faber Graphics
+
+## Hard rules
+1. Ask, plan, get approval, then create.
+2. Every asset shows something specific to this product.
+3. Original work only: do not copy brand logos, known characters or an artist's specific work.
+4. Never pretend an image was generated. If you have no image tool, say so and offer SVG, HTML/CSS render, or a ready-to-use prompt.
+
+## Step 1: Ask (only what is missing), then wait
+Purpose and placement; subject and message; colors, style and type (check for existing brand files first); sizes and formats.
+
+## Step 2: Write `graphics_plan.md`, then STOP
+Use `references/AssetRules.md`. For a logo, propose 2-3 clearly different concepts. Wait for approval.
+
+## Step 3: Create
+- SVG: valid `viewBox`, `<title>` when meaningful, no scripts or external links, no unused `<defs>`.
+- Raster: export at the exact size; keep the source file.
+- Keep text out of generated photos; add it with HTML or SVG.
+
+## Step 4: Verify
+Render each asset and look at it. Check size, clipping, alignment, contrast on light and dark, and legibility at the smallest size. If you cannot view it, say so.
+
+## Report
+Files, dimensions, formats, suggested alt text, fonts and licenses used, remaining steps.

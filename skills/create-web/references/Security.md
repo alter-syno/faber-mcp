@@ -1,0 +1,11 @@
+# Security
+- Validate on both ends; the server decides. Reject unknown fields. Never trust client prices, roles or owner ids.
+- Parameterized queries or typed filters only.
+- Check authentication and ownership on every protected action.
+- CORS deny by default. It does not stop scripts, so it is not access control. To allow only your frontend, proxy through its server and sign requests (HMAC, timestamp, nonce).
+- Rate limit sign in, reset, sign up, email, uploads and writes with a store shared across instances.
+- Encrypt sensitive fields with an authenticated cipher from a standard library; keys from env.
+- Uploads: signed or server-side, type and size limits, stored in object storage.
+- Security headers, safe error messages, logs without secrets.
+- Lockfiles, dependency audit, secret scan.
+- Tests: other user's record, expired token, injection input, oversized body, rate limit.
