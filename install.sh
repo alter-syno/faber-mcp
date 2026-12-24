@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -113,11 +113,15 @@ server_ready() {
 
 server_desc() {
   case "$1" in
-    faber-sql)   echo "Local SQL databases (MySQL, MariaDB; Postgres & SQLite planned)" ;;
-    faber-nosql) echo "Local NoSQL stores (MongoDB, Redis/Valkey, KV)" ;;
-    faber-api)   echo "Local HTTP / REST / GraphQL endpoint tester" ;;
-    faber-env)   echo "Safe local .env & secrets manager (masked reads)" ;;
-    faber-seed)  echo "Local DB backup, snapshot, diff & fake data seeder" ;;
+    faber-sql)       echo "Local SQL (MySQL, MariaDB, PostgreSQL & SQLite)" ;;
+    faber-nosql)     echo "Local NoSQL (MongoDB Compass/Shell, Redis/Valkey, KV)" ;;
+    faber-api)       echo "Local HTTP / REST / GraphQL endpoint tester" ;;
+    faber-env)       echo "Safe local .env & secrets manager (masked reads)" ;;
+    faber-seed)      echo "Local DB backup, snapshot, diff & fake data seeder" ;;
+    faber-optimizer) echo "Agent token estimator, context audit & phase planner" ;;
+    faber-anti-slop) echo "Codebase scanner for AI slop, leftovers & placeholders" ;;
+    faber-web)       echo "Unified web stack detector & hygiene auditor" ;;
+    faber-utility)   echo "Git readiness, CI/CD workflow & SEO auditing tools" ;;
   esac
 }
 
@@ -131,11 +135,15 @@ resolve_servers() {
     low="$(echo "$t" | tr '[:upper:]' '[:lower:]')"
     case "$low" in
       all) printf '%s\n' "${ALL_SERVERS[@]}"; return ;;
-      1|sql|faber-sql)     out+=(faber-sql) ;;
-      2|nosql|faber-nosql) out+=(faber-nosql) ;;
-      3|api|faber-api)     out+=(faber-api) ;;
-      4|env|faber-env)     out+=(faber-env) ;;
-      5|seed|faber-seed)   out+=(faber-seed) ;;
+      1|sql|faber-sql)             out+=(faber-sql) ;;
+      2|nosql|faber-nosql)         out+=(faber-nosql) ;;
+      3|api|faber-api)             out+=(faber-api) ;;
+      4|env|faber-env)             out+=(faber-env) ;;
+      5|seed|faber-seed)           out+=(faber-seed) ;;
+      6|optimizer|faber-optimizer) out+=(faber-optimizer) ;;
+      7|anti-slop|faber-anti-slop) out+=(faber-anti-slop) ;;
+      8|web|faber-web)             out+=(faber-web) ;;
+      9|utility|faber-utility)     out+=(faber-utility) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")

@@ -51,11 +51,15 @@ if (-not $InstallDir) {
 }
 
 $ServerCatalog = @(
-    @{ Name = 'faber-sql';   Alias = 'sql';   Desc = 'Local SQL databases (MySQL, MariaDB; Postgres & SQLite planned)' }
-    @{ Name = 'faber-nosql'; Alias = 'nosql'; Desc = 'Local NoSQL stores (MongoDB, Redis/Valkey, KV)' }
-    @{ Name = 'faber-api';   Alias = 'api';   Desc = 'Local HTTP / REST / GraphQL endpoint tester' }
-    @{ Name = 'faber-env';   Alias = 'env';   Desc = 'Safe local .env & secrets manager (masked reads)' }
-    @{ Name = 'faber-seed';  Alias = 'seed';  Desc = 'Local DB backup, snapshot, diff & fake data seeder' }
+    @{ Name = 'faber-sql';       Alias = 'sql';       Desc = 'Local SQL (MySQL, MariaDB, PostgreSQL & SQLite)' }
+    @{ Name = 'faber-nosql';     Alias = 'nosql';     Desc = 'Local NoSQL (MongoDB Compass/Shell, Redis/Valkey, KV)' }
+    @{ Name = 'faber-api';       Alias = 'api';       Desc = 'Local HTTP / REST / GraphQL endpoint tester' }
+    @{ Name = 'faber-env';       Alias = 'env';       Desc = 'Safe local .env & secrets manager (masked reads)' }
+    @{ Name = 'faber-seed';      Alias = 'seed';      Desc = 'Local DB backup, snapshot, diff & fake data seeder' }
+    @{ Name = 'faber-optimizer'; Alias = 'optimizer'; Desc = 'Agent token estimator, context audit & phase planner' }
+    @{ Name = 'faber-anti-slop'; Alias = 'anti-slop'; Desc = 'Codebase scanner for AI slop, leftovers & placeholders' }
+    @{ Name = 'faber-web';       Alias = 'web';       Desc = 'Unified web stack detector & hygiene auditor' }
+    @{ Name = 'faber-utility';   Alias = 'utility';   Desc = 'Git readiness, CI/CD workflow & SEO auditing tools' }
 )
 
 $AllAgents = @(

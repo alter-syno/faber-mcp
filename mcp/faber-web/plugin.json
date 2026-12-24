@@ -1,0 +1,14 @@
+{
+  "name": "faber-web",
+  "displayName": "Faber Web",
+  "version": "1.0.0",
+  "description": "Unified MCP server and plugin for all Faber web stacks (create-web, faber-web, astro-web, nexus-web, velled-web, solace-web, machiato-web, code-basic).",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-web#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": [
+    "Detect which web framework stack this repository uses and recommend the matching Faber skill",
+    "Check web security hygiene (headers, .env.example, CORS, Dockerfile, auth files)"
+  ]
+}

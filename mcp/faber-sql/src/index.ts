@@ -10,6 +10,7 @@ import { registerSchemaTools } from "./tools/schema.js";
 import { registerQueryTools } from "./tools/query.js";
 import { registerFileTools } from "./tools/files.js";
 import { registerTransferTools } from "./tools/transfer.js";
+import { registerMultiSqlTools } from "./tools/multi-sql.js";
 
 const LOGO_URL = "https://raw.githubusercontent.com/alter-syno/faber-mcp/main/mcp/faber-sql/icons/logo.svg";
 
@@ -32,8 +33,8 @@ const db = new DatabaseManager(config);
 const server = new McpServer({
   name: "faber-sql",
   title: "Faber SQL",
-  version: "1.1.0",
-  description: "Universal local MySQL/MariaDB MCP server (XAMPP, Laragon, WAMP, MAMP, Homebrew, standalone).",
+  version: "2.0.0",
+  description: "Universal local SQL MCP server (MySQL, MariaDB, PostgreSQL & SQLite).",
   websiteUrl: "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-sql",
   icons: loadServerIcons(),
 });
@@ -44,6 +45,7 @@ registerSchemaTools(server, db);
 registerQueryTools(server, db);
 registerFileTools(server, db);
 registerTransferTools(server, db);
+registerMultiSqlTools(server, config);
 
 const transport = new StdioServerTransport();
 

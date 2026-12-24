@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3.0 — 2026-12-24
+
+- **`faber-sql` v2.0.0 (47 tools)**: Added **PostgreSQL** (`pg`: `pg_connect`, `pg_list_databases`, `pg_list_tables`, `pg_describe_table`, `pg_query`), **SQLite** (Node 22 built-in `node:sqlite`: `sqlite_discover`, `sqlite_query`), and `detect_all_sql_engines` (MySQL/MariaDB/PostgreSQL/MSSQL/SQLite).
+- **4 new organized MCP server plugins**:
+  - `faber-optimizer` — `estimate_tokens`, `plan_phases`, `audit_context_budget`
+  - `faber-anti-slop` — `scan_slop` (`TODO`/`FIXME`, `console.log`, empty catches, placeholders, `: any`, `@ts-ignore`, oversized files)
+  - `faber-web` — `web_detect_stack`, `web_list_stacks`, `web_audit_hygiene`
+  - `faber-utility` — `git_audit_repo`, `cicd_list_workflows`, `seo_audit_project`
+- Registered all 9 MCP servers in `install.ps1`, `install.sh`, and `README.md`.
+
 ## 2.2.0 — 2026-12-24
 
 - **`faber-nosql` v2.0.0 (45 tools)**:

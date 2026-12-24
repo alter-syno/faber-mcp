@@ -1,0 +1,14 @@
+{
+  "name": "faber-anti-slop",
+  "displayName": "Faber Anti-Slop",
+  "version": "1.0.0",
+  "description": "MCP server and plugin to audit codebases for AI-generated slop, debug leftovers, empty catches, placeholders, and oversized files.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-anti-slop#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": [
+    "Scan this project for AI-generated slop and present a report before fixing anything",
+    "Find leftover console.log statements, empty catch blocks, and placeholder copy"
+  ]
+}

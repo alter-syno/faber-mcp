@@ -77,11 +77,15 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 
 | Logo | Server | Status | Description |
 | :---: | :--- | :---: | :--- |
-| <img src="./mcp/faber-sql/icons/logo.svg" alt="Faber SQL" width="36" height="36" /> | **[`faber-sql`](./mcp/faber-sql/README.md)** | Ready (MySQL/MariaDB)<br />Planned: Postgres, SQLite | Universal local SQL MCP server (XAMPP, Laragon, WAMP, MAMP, Homebrew, standalone). Expanding to PostgreSQL & SQLite. |
-| <img src="./mcp/faber-nosql/icons/logo.svg" alt="Faber NoSQL" width="36" height="36" /> | **[`faber-nosql`](./mcp/faber-nosql/README.md)** | Ready (v1) | Local NoSQL MCP server — MongoDB/Redis/Valkey auto-detection, pure-JS Redis RESP client, and local JSON document/KV store with schema inference. |
-| <img src="./mcp/faber-api/icons/logo.svg" alt="Faber API" width="36" height="36" /> | **[`faber-api`](./mcp/faber-api/README.md)** | Ready (v1) | Local HTTP / REST / GraphQL endpoint tester, route discovery, latency checks, and JSON schema diff. |
-| <img src="./mcp/faber-env/icons/logo.svg" alt="Faber Env" width="36" height="36" /> | **[`faber-env`](./mcp/faber-env/README.md)** | Ready (v1) | Safe local `.env` & secrets manager — masked reads, diff, sync, code audit, and `.gitignore` checks. |
-| <img src="./mcp/faber-seed/icons/logo.svg" alt="Faber Seed" width="36" height="36" /> | **[`faber-seed`](./mcp/faber-seed/README.md)** | Ready (v1) | Local DB backup, snapshot/restore, schema diff, PII anonymization, and deterministic fake data generator. |
+| <img src="./mcp/faber-sql/icons/logo.svg" alt="Faber SQL" width="36" height="36" /> | **[`faber-sql`](./mcp/faber-sql/README.md)** | Ready (v2, 47 tools) | Universal local SQL MCP server — MySQL, MariaDB, **PostgreSQL** (`pg`), and **SQLite** (`node:sqlite`). |
+| <img src="./mcp/faber-nosql/icons/logo.svg" alt="Faber NoSQL" width="36" height="36" /> | **[`faber-nosql`](./mcp/faber-nosql/README.md)** | Ready (v2, 45 tools) | Local NoSQL MCP server — **MongoDB Compass & `mongosh`** (29 tools), Redis/Valkey RESP client, and local JSON KV/doc store. |
+| <img src="./mcp/faber-api/icons/logo.svg" alt="Faber API" width="36" height="36" /> | **[`faber-api`](./mcp/faber-api/README.md)** | Ready (v1, 5 tools) | Local HTTP / REST / GraphQL endpoint tester, route discovery, latency checks, and JSON schema diff. |
+| <img src="./mcp/faber-env/icons/logo.svg" alt="Faber Env" width="36" height="36" /> | **[`faber-env`](./mcp/faber-env/README.md)** | Ready (v1, 9 tools) | Safe local `.env` & secrets manager — masked reads, diff, sync, code audit, and `.gitignore` checks. |
+| <img src="./mcp/faber-seed/icons/logo.svg" alt="Faber Seed" width="36" height="36" /> | **[`faber-seed`](./mcp/faber-seed/README.md)** | Ready (v1, 8 tools) | Local DB backup, snapshot/restore, schema diff, PII anonymization, and deterministic fake data generator. |
+| <img src="./mcp/faber-optimizer/icons/logo.svg" alt="Faber Optimizer" width="36" height="36" /> | **[`faber-optimizer`](./mcp/faber-optimizer)** | Ready (v1, 3 tools) | Agent token estimator, context-budget file audit, and sequential task phase planner. |
+| <img src="./mcp/faber-anti-slop/icons/logo.svg" alt="Faber Anti-Slop" width="36" height="36" /> | **[`faber-anti-slop`](./mcp/faber-anti-slop)** | Ready (v1, 1 tool) | Codebase scanner for AI slop (`TODO`/`FIXME`, `console.log`, empty catches, placeholders, `: any`, `@ts-ignore`). |
+| <img src="./mcp/faber-web/icons/logo.svg" alt="Faber Web" width="36" height="36" /> | **[`faber-web`](./mcp/faber-web)** | Ready (v1, 3 tools) | Unified web stack detector, skill router, and project hygiene auditor across all 8 Faber web stacks. |
+| <img src="./mcp/faber-utility/icons/logo.svg" alt="Faber Utility" width="36" height="36" /> | **[`faber-utility`](./mcp/faber-utility)** | Ready (v1, 3 tools) | Unified Git/GitHub readiness (`git-astra`), CI/CD workflow (`cicd-master`), and SEO auditor (`seo-master`). |
 
 ---
 

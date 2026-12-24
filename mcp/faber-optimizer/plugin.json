@@ -1,0 +1,14 @@
+{
+  "name": "faber-optimizer",
+  "displayName": "Faber Optimizer",
+  "version": "1.0.0",
+  "description": "MCP server and plugin for token/context estimation, sequential task phasing, and agent rate-limit optimization.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-optimizer#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": [
+    "Split this large feature into sequential phases to conserve context and tokens",
+    "Estimate the token footprint of the files in src/ before editing"
+  ]
+}
