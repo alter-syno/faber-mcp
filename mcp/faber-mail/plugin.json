@@ -1,0 +1,11 @@
+{
+  "name": "faber-mail",
+  "displayName": "Faber Mail",
+  "version": "1.0.0",
+  "description": "Local Mailpit/MailHog email & webhook catcher MCP server with OTP/link extraction.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-mail#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Detect if Mailpit or MailHog is running locally", "Extract OTP codes and verification links from an email body"]
+}

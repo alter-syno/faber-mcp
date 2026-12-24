@@ -86,6 +86,12 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-anti-slop/icons/logo.svg" alt="Faber Anti-Slop" width="36" height="36" /> | **[`faber-anti-slop`](./mcp/faber-anti-slop)** | Ready (v1, 1 tool) | Codebase scanner for AI slop (`TODO`/`FIXME`, `console.log`, empty catches, placeholders, `: any`, `@ts-ignore`). |
 | <img src="./mcp/faber-web/icons/logo.svg" alt="Faber Web" width="36" height="36" /> | **[`faber-web`](./mcp/faber-web)** | Ready (v1, 3 tools) | Unified web stack detector, skill router, and project hygiene auditor across all 8 Faber web stacks. |
 | <img src="./mcp/faber-utility/icons/logo.svg" alt="Faber Utility" width="36" height="36" /> | **[`faber-utility`](./mcp/faber-utility)** | Ready (v1, 3 tools) | Unified Git/GitHub readiness (`git-astra`), CI/CD workflow (`cicd-master`), and SEO auditor (`seo-master`). |
+| <img src="./mcp/faber-ports/icons/logo.svg" alt="Faber Ports" width="36" height="36" /> | **[`faber-ports`](./mcp/faber-ports)** | Ready (v1, 4 tools) | Local ports, PIDs & dev-service inspector with confirm-first process kill. |
+| <img src="./mcp/faber-docker/icons/logo.svg" alt="Faber Docker" width="36" height="36" /> | **[`faber-docker`](./mcp/faber-docker)** | Ready (v1, 6 tools) | Docker & Compose companion with capped logs and confirm-first restart/prune. |
+| <img src="./mcp/faber-mail/icons/logo.svg" alt="Faber Mail" width="36" height="36" /> | **[`faber-mail`](./mcp/faber-mail)** | Ready (v1, 6 tools) | Local Mailpit/MailHog email & webhook catcher with OTP/link extraction. |
+| <img src="./mcp/faber-logs/icons/logo.svg" alt="Faber Logs" width="36" height="36" /> | **[`faber-logs`](./mcp/faber-logs)** | Ready (v1, 5 tools) | Local log viewer, severity filter, error grouper & confirm-first truncate. |
+| <img src="./mcp/faber-auth/icons/logo.svg" alt="Faber Auth" width="36" height="36" /> | **[`faber-auth`](./mcp/faber-auth)** | Ready (v1, 3 tools) | JWT decoder, expiry checker, `Set-Cookie` security audit & CORS checker. |
+| <img src="./mcp/faber-assets/icons/logo.svg" alt="Faber Assets" width="36" height="36" /> | **[`faber-assets`](./mcp/faber-assets)** | Ready (v1, 4 tools) | Media/SVG asset scanner, SVG minifier, `alt`-text audit & favicon checklist. |
 
 ---
 

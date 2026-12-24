@@ -1,0 +1,11 @@
+{
+  "name": "faber-ports",
+  "displayName": "Faber Ports",
+  "version": "1.0.0",
+  "description": "Local ports, PIDs, and dev-service inspector MCP server with confirm-first process kill.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-ports#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Check which common dev ports (3000, 3306, 5432, 6379, 27017) are currently busy", "Find what process is occupying port 3000"]
+}

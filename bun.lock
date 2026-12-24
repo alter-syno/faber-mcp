@@ -34,11 +34,86 @@
         "typescript": "^5.8.2",
       },
     },
+    "mcp/faber-assets": {
+      "name": "faber-assets",
+      "version": "1.0.0",
+      "bin": {
+        "faber-assets": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
+    "mcp/faber-auth": {
+      "name": "faber-auth",
+      "version": "1.0.0",
+      "bin": {
+        "faber-auth": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
+    "mcp/faber-docker": {
+      "name": "faber-docker",
+      "version": "1.0.0",
+      "bin": {
+        "faber-docker": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
     "mcp/faber-env": {
       "name": "faber-env",
       "version": "1.0.0",
       "bin": {
         "faber-env": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
+    "mcp/faber-logs": {
+      "name": "faber-logs",
+      "version": "1.0.0",
+      "bin": {
+        "faber-logs": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
+    "mcp/faber-mail": {
+      "name": "faber-mail",
+      "version": "1.0.0",
+      "bin": {
+        "faber-mail": "dist/index.js",
       },
       "dependencies": {
         "@modelcontextprotocol/sdk": "^1.12.0",
@@ -70,6 +145,21 @@
       "version": "1.0.0",
       "bin": {
         "faber-optimizer": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
+    "mcp/faber-ports": {
+      "name": "faber-ports",
+      "version": "1.0.0",
+      "bin": {
+        "faber-ports": "dist/index.js",
       },
       "dependencies": {
         "@modelcontextprotocol/sdk": "^1.12.0",
@@ -221,11 +311,23 @@
 
     "faber-api": ["faber-api@workspace:mcp/faber-api"],
 
+    "faber-assets": ["faber-assets@workspace:mcp/faber-assets"],
+
+    "faber-auth": ["faber-auth@workspace:mcp/faber-auth"],
+
+    "faber-docker": ["faber-docker@workspace:mcp/faber-docker"],
+
     "faber-env": ["faber-env@workspace:mcp/faber-env"],
+
+    "faber-logs": ["faber-logs@workspace:mcp/faber-logs"],
+
+    "faber-mail": ["faber-mail@workspace:mcp/faber-mail"],
 
     "faber-nosql": ["faber-nosql@workspace:mcp/faber-nosql"],
 
     "faber-optimizer": ["faber-optimizer@workspace:mcp/faber-optimizer"],
+
+    "faber-ports": ["faber-ports@workspace:mcp/faber-ports"],
 
     "faber-seed": ["faber-seed@workspace:mcp/faber-seed"],
 

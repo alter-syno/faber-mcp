@@ -1,0 +1,11 @@
+{
+  "name": "faber-assets",
+  "displayName": "Faber Assets",
+  "version": "1.0.0",
+  "description": "Local media & SVG asset inspector, minifier, alt-text auditor, and favicon checklist MCP server.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-assets#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Scan public/ for oversized images and SVGs", "Audit HTML/JSX files for missing img alt attributes"]
+}

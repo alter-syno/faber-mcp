@@ -55,11 +55,17 @@ $ServerCatalog = @(
     @{ Name = 'faber-nosql';     Alias = 'nosql';     Desc = 'Local NoSQL (MongoDB Compass/Shell, Redis/Valkey, KV)' }
     @{ Name = 'faber-api';       Alias = 'api';       Desc = 'Local HTTP / REST / GraphQL endpoint tester' }
     @{ Name = 'faber-env';       Alias = 'env';       Desc = 'Safe local .env & secrets manager (masked reads)' }
-    @{ Name = 'faber-seed';      Alias = 'seed';      Desc = 'Local DB backup, snapshot, diff & fake data seeder' }
+    @{ Name = 'faber-seed';      Alias = 'seed';      Desc = 'DB, log & test-fixture seeder, snapshots & anonymizer' }
     @{ Name = 'faber-optimizer'; Alias = 'optimizer'; Desc = 'Agent token estimator, context audit & phase planner' }
     @{ Name = 'faber-anti-slop'; Alias = 'anti-slop'; Desc = 'Codebase scanner for AI slop, leftovers & placeholders' }
     @{ Name = 'faber-web';       Alias = 'web';       Desc = 'Unified web stack detector & hygiene auditor' }
     @{ Name = 'faber-utility';   Alias = 'utility';   Desc = 'Git readiness, CI/CD workflow & SEO auditing tools' }
+    @{ Name = 'faber-ports';     Alias = 'ports';     Desc = 'Local ports, PIDs & dev-service inspector' }
+    @{ Name = 'faber-docker';    Alias = 'docker';    Desc = 'Docker & Compose companion with capped logs' }
+    @{ Name = 'faber-mail';      Alias = 'mail';      Desc = 'Local Mailpit/MailHog & webhook catcher' }
+    @{ Name = 'faber-logs';      Alias = 'logs';      Desc = 'Local log viewer, filter & error grouper' }
+    @{ Name = 'faber-auth';      Alias = 'auth';      Desc = 'JWT decoder, Set-Cookie audit & CORS checker' }
+    @{ Name = 'faber-assets';    Alias = 'assets';    Desc = 'Media/SVG scanner, minifier & alt-text auditor' }
 )
 
 $AllAgents = @(

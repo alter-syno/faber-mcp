@@ -161,4 +161,96 @@ export function registerSeedTools(server: McpServer, config: SeedConfig): void {
       return jsonResult({ deleted: true, snapshotFile });
     },
   );
+
+  server.tool(
+    "seed_generate_logs",
+    "Generate deterministic, realistic application logs (JSONL or plain text) for testing log parsers, dashboards, and faber-logs. Ask the user first if they want to write the output to a seed file.",
+    {
+      service: z.string().default("api"),
+      count: z.number().int().min(1).max(500).default(20),
+      format: z.enum(["jsonl", "text"]).default("jsonl"),
+      saveToFile: z.string().optional().describe("Optional filename under FABER_SEED_DIR (only pass after asking the user)"),
+      confirmWrite: z.boolean().default(false),
+    },
+    async ({ service, count, format, saveToFile, confirmWrite }) => {
+      const levels = ["INFO", "INFO", "INFO", "WARN", "ERROR"];
+      const messages = [
+        "Request completed",
+        "Cache miss — querying database",
+        "Rate limit threshold approaching",
+        "Connection timeout retrying",
+        "Authentication token expired",
+      ];
+      const lines = Array.from({ length: count }, (_, i) => {
+        const level = levels[i % levels.length];
+        const msg = messages[i % messages.length];
+        const ts = new Date(Date.UTC(2026, 11, 24, 12, i % 60, (i * 7) % 60)).toISOString();
+        return format === "jsonl"
+          ? JSON.stringify({ ts, level, service, requestId: `req_${i + 1}`, msg })
+          : `${ts} [${level}] ${service} req_${i + 1} - ${msg}`;
+      });
+      const content = lines.join("\n") + "\n";
+      if (saveToFile) {
+        if (!confirmWrite) {
+          return jsonResult({
+            confirmationRequired: true,
+            risk: `Will write generated logs to '${saveToFile}' under FABER_SEED_DIR.`,
+            message: "Ask the user if they want to save this log seed file, then retry with confirmWrite: true.",
+            preview: lines.slice(0, 5),
+          });
+        }
+        const target = resolveSafeFile(config.outDir, saveToFile);
+        mkdirSync(path.dirname(target), { recursive: true });
+        writeFileSync(target, content, "utf8");
+        return jsonResult({ saved: true, file: target, count, format });
+      }
+      return jsonResult({
+        askUser: "Ask the user if they would like to save these generated logs to a seed file (via saveToFile + confirmWrite: true).",
+        count,
+        format,
+        content,
+      });
+    },
+  );
+
+  server.tool(
+    "seed_generate_test_fixtures",
+    "Generate deterministic test fixtures (JSON or TypeScript export) for unit/integration tests. Ask the user first if they want to write the output to a seed file.",
+    {
+      name: z.string().default("usersFixture"),
+      fields: z.record(fieldKindEnum),
+      count: z.number().int().min(1).max(200).default(10),
+      seed: z.number().int().default(42),
+      format: z.enum(["json", "ts"]).default("ts"),
+      saveToFile: z.string().optional().describe("Optional filename under FABER_SEED_DIR (only pass after asking the user)"),
+      confirmWrite: z.boolean().default(false),
+    },
+    async ({ name, fields, count, seed, format, saveToFile, confirmWrite }) => {
+      const rows = generateRows(fields as Record<string, FieldKind>, count, seed);
+      const safeName = name.replace(/[^a-zA-Z0-9_]/g, "");
+      const content = format === "ts"
+        ? `export const ${safeName} = ${JSON.stringify(rows, null, 2)} as const;\n`
+        : JSON.stringify(rows, null, 2) + "\n";
+      if (saveToFile) {
+        if (!confirmWrite) {
+          return jsonResult({
+            confirmationRequired: true,
+            risk: `Will write test fixtures to '${saveToFile}' under FABER_SEED_DIR.`,
+            message: "Ask the user if they want to save this test fixture file, then retry with confirmWrite: true.",
+            preview: rows.slice(0, 3),
+          });
+        }
+        const target = resolveSafeFile(config.outDir, saveToFile);
+        mkdirSync(path.dirname(target), { recursive: true });
+        writeFileSync(target, content, "utf8");
+        return jsonResult({ saved: true, file: target, count, format });
+      }
+      return jsonResult({
+        askUser: "Ask the user if they would like to save these test fixtures to a seed file (via saveToFile + confirmWrite: true).",
+        count,
+        format,
+        content,
+      });
+    },
+  );
 }

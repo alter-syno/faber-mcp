@@ -1,0 +1,11 @@
+{
+  "name": "faber-logs",
+  "displayName": "Faber Logs",
+  "version": "1.0.0",
+  "description": "Local log viewer and error triage MCP server with confirm-first truncation.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-logs#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Find all .log files in this project and tail the latest errors", "Group repeated ERROR lines in app.log"]
+}

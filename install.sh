@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -117,11 +117,17 @@ server_desc() {
     faber-nosql)     echo "Local NoSQL (MongoDB Compass/Shell, Redis/Valkey, KV)" ;;
     faber-api)       echo "Local HTTP / REST / GraphQL endpoint tester" ;;
     faber-env)       echo "Safe local .env & secrets manager (masked reads)" ;;
-    faber-seed)      echo "Local DB backup, snapshot, diff & fake data seeder" ;;
+    faber-seed)      echo "DB, log & test-fixture seeder, snapshots & anonymizer" ;;
     faber-optimizer) echo "Agent token estimator, context audit & phase planner" ;;
     faber-anti-slop) echo "Codebase scanner for AI slop, leftovers & placeholders" ;;
     faber-web)       echo "Unified web stack detector & hygiene auditor" ;;
     faber-utility)   echo "Git readiness, CI/CD workflow & SEO auditing tools" ;;
+    faber-ports)     echo "Local ports, PIDs & dev-service inspector" ;;
+    faber-docker)    echo "Docker & Compose companion with capped logs" ;;
+    faber-mail)      echo "Local Mailpit/MailHog & webhook catcher" ;;
+    faber-logs)      echo "Local log viewer, filter & error grouper" ;;
+    faber-auth)      echo "JWT decoder, Set-Cookie audit & CORS checker" ;;
+    faber-assets)    echo "Media/SVG scanner, minifier & alt-text auditor" ;;
   esac
 }
 
@@ -144,6 +150,12 @@ resolve_servers() {
       7|anti-slop|faber-anti-slop) out+=(faber-anti-slop) ;;
       8|web|faber-web)             out+=(faber-web) ;;
       9|utility|faber-utility)     out+=(faber-utility) ;;
+      10|ports|faber-ports)        out+=(faber-ports) ;;
+      11|docker|faber-docker)      out+=(faber-docker) ;;
+      12|mail|faber-mail)          out+=(faber-mail) ;;
+      13|logs|faber-logs)          out+=(faber-logs) ;;
+      14|auth|faber-auth)          out+=(faber-auth) ;;
+      15|assets|faber-assets)      out+=(faber-assets) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")

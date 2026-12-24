@@ -1,0 +1,11 @@
+{
+  "name": "faber-auth",
+  "displayName": "Faber Auth",
+  "version": "1.0.0",
+  "description": "Local JWT, Set-Cookie, and CORS debugging MCP server.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-auth#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Decode this JWT header and payload and check if it is expired", "Audit this Set-Cookie header for HttpOnly, Secure, and SameSite flags"]
+}

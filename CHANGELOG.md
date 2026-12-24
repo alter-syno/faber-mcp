@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.0.0 — 2026-12-24
+
+- **6 new MCP server plugins (15 MCP servers total, all built & smoke-tested)**:
+  - `faber-ports` — `dev_ports_summary`, `port_check`, `port_owner`, `process_kill` (`confirm: true`)
+  - `faber-docker` — `docker_detect`, `docker_ps`, `docker_images`, `docker_logs`, `docker_restart` (`confirm: true`), `docker_prune` (`confirm: true`)
+  - `faber-mail` — `mail_detect_sink`, `mail_list_messages`, `mail_extract_otp_links`, `mail_webhook_save`, `mail_webhook_list`, `mail_webhook_clear` (`confirm: true`)
+  - `faber-logs` — `logs_discover`, `logs_tail`, `logs_filter`, `logs_group_errors`, `logs_truncate` (`confirm: true`)
+  - `faber-auth` — `jwt_decode`, `cookie_audit`, `cors_check`
+  - `faber-assets` — `assets_scan`, `svg_minify`, `alt_text_audit`, `favicon_checklist`
+- **`faber-seed` enhanced**: Added `seed_generate_logs` (JSONL/text logs) and `seed_generate_test_fixtures` (JSON/TS fixtures), both enforcing **ask-the-user-before-saving** (`saveToFile` + `confirmWrite: true`).
+- **28 detailed, agent-readable skills**: Added full `SKILL.md` guides for all 6 new servers and updated `faber-seed/SKILL.md` (mirrored inside each `mcp/<pkg>/skills/`).
+- Registered all 15 MCP servers in `install.ps1`, `install.sh`, `README.md`, and `plugin.json`.
+
 ## 2.3.0 — 2026-12-24
 
 - **`faber-sql` v2.0.0 (47 tools)**: Added **PostgreSQL** (`pg`: `pg_connect`, `pg_list_databases`, `pg_list_tables`, `pg_describe_table`, `pg_query`), **SQLite** (Node 22 built-in `node:sqlite`: `sqlite_discover`, `sqlite_query`), and `detect_all_sql_engines` (MySQL/MariaDB/PostgreSQL/MSSQL/SQLite).
