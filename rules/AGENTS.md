@@ -26,11 +26,12 @@ These rules are loaded automatically by the **Faber MCP** plugin and apply whene
 - Back up with `export_database` or `export_table` (pure JS, no `mysqldump` needed) before risky schema changes.
 - **Confirm first**: `drop_database`, `drop_table`, `truncate_table`, `sql_file_delete`, or broad `crud_update` / `crud_delete` without a strict filter.
 
-### `faber-nosql` — Local NoSQL Stores (14 tools)
+### `faber-nosql` — Local NoSQL Stores (45 tools)
+- Full **MongoDB Compass & `mongosh`** support (29 tools via `mongodb` driver): `mongo_detect_tools`, `mongo_connect`, `mongo_server_status`, `mongo_list_databases`, `mongo_db_stats`, `mongo_list_collections`, `mongo_create_collection`, `mongo_collection_stats`, `mongo_rename_collection`, `mongo_find`, `mongo_find_one`, `mongo_count`, `mongo_distinct`, `mongo_insert_one`, `mongo_insert_many`, `mongo_update_one`, `mongo_update_many`, `mongo_aggregate`, `mongo_infer_schema`, `mongo_list_indexes`, `mongo_create_index`, `mongo_export_json`, `mongo_import_json`, `mongo_run_command`, plus confirm-first deletes/drops.
 - Auto-detects MongoDB (`27017`), Redis/Valkey (`6379`), CouchDB (`5984`), and Meilisearch (`7700`) via `detect_nosql_servers`.
-- Includes a pure-JS Redis/Valkey RESP client plus a local file-backed JSON KV & document store with schema inference.
-- Always use paginated `redis_scan` instead of `KEYS *`, and sample small batches with `doc_infer_schema` instead of loading entire collections.
-- **Confirm first (`confirm: true`)**: `redis_command` with `KEYS`, `FLUSHDB`, `FLUSHALL`, `CONFIG`, or `SHUTDOWN`; `kv_store_delete`, `kv_store_clear`, `doc_delete`, `doc_drop_collection`.
+- Includes a pure-JS Redis/Valkey RESP client (`redis_command`, `redis_scan`, `redis_info`, `redis_ttl`) plus a local file-backed JSON KV & document store with schema inference.
+- Always use paginated `redis_scan` instead of `KEYS *`, and sample small batches with `mongo_infer_schema` / `doc_infer_schema` instead of loading entire collections.
+- **Confirm first (`confirm: true`)**: `mongo_drop_database`, `mongo_drop_collection`, `mongo_delete_one`, `mongo_delete_many`, `mongo_drop_index`, risky `mongo_run_command`, `redis_command` with `KEYS`/`FLUSHDB`/`FLUSHALL`/`CONFIG`/`SHUTDOWN`, `kv_store_delete`, `kv_store_clear`, `doc_delete`, `doc_drop_collection`.
 
 ### `faber-api` — Local HTTP / REST / GraphQL Tester (5 tools)
 - Covers `http_request`, `graphql_request`, `http_batch_latency`, `discover_routes`, and `schema_diff`.

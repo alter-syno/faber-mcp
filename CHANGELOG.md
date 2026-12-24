@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 — 2026-12-24
+
+- **`faber-nosql` v2.0.0 (45 tools)**:
+  - Added the official `mongodb@8.0.0` driver (pure JS/TS, no external `mongosh` required).
+  - Added **29 MongoDB Compass & `mongosh` tools**: `mongo_detect_tools`, `mongo_connect`, `mongo_server_status`, `mongo_list_databases`, `mongo_db_stats`, `mongo_drop_database`, `mongo_list_collections`, `mongo_create_collection`, `mongo_collection_stats`, `mongo_rename_collection`, `mongo_drop_collection`, `mongo_find`, `mongo_find_one`, `mongo_count`, `mongo_distinct`, `mongo_insert_one`, `mongo_insert_many`, `mongo_update_one`, `mongo_update_many`, `mongo_delete_one`, `mongo_delete_many`, `mongo_aggregate`, `mongo_infer_schema`, `mongo_list_indexes`, `mongo_create_index`, `mongo_drop_index`, `mongo_export_json`, `mongo_import_json`, and `mongo_run_command`.
+  - Added `redis_info` and `redis_ttl` alongside `redis_command` and `redis_scan`.
+  - All destructive/admin MongoDB and Redis operations require explicit `confirm: true`.
+
 ## 2.1.0 — 2026-12-24
 
 - **Enhanced MCP skills**: Updated all 5 MCP server skills (`faber-sql`, `faber-nosql`, `faber-api`, `faber-env`, `faber-seed`) from `faber-skills-enhanced`.

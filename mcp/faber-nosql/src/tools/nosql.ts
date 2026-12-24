@@ -89,6 +89,40 @@ export function registerNoSqlTools(server: McpServer, config: NoSqlConfig): void
   );
 
   server.tool(
+    "redis_info",
+    "Inspect Redis/Valkey server INFO stats (memory, clients, version, keyspace).",
+    {
+      section: z.string().optional().describe("Optional section: server, memory, stats, keyspace"),
+      host: z.string().optional(),
+      port: z.number().int().optional(),
+    },
+    async ({ section, host, port }) => {
+      const args = section ? ["INFO", section] : ["INFO"];
+      const raw = await sendRedisCommand(host || config.redisHost, port || config.redisPort, args);
+      return jsonResult({ section: section || "all", rawResponse: raw });
+    },
+  );
+
+  server.tool(
+    "redis_ttl",
+    "Check the remaining TTL (seconds) and type of a Redis/Valkey key.",
+    {
+      key: z.string(),
+      host: z.string().optional(),
+      port: z.number().int().optional(),
+    },
+    async ({ key, host, port }) => {
+      const h = host || config.redisHost;
+      const p = port || config.redisPort;
+      const [ttl, type] = await Promise.all([
+        sendRedisCommand(h, p, ["TTL", key]),
+        sendRedisCommand(h, p, ["TYPE", key]),
+      ]);
+      return jsonResult({ key, type, ttl });
+    },
+  );
+
+  server.tool(
     "kv_store_set",
     "Store a key-value entry in the local file-backed JSON KV store.",
     { key: z.string(), value: z.unknown() },
