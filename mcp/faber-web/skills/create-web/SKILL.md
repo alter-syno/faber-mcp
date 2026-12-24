@@ -1,4 +1,4 @@
----
+﻿---
 name: create-web
 description: Production-grade full-stack builder where the user chooses the frontend, backend, database and services. Writes implementation.plan.md and waits for approval before coding. Use when the user types /create-web or wants a web app with a custom stack.
 ---
@@ -50,3 +50,8 @@ Use official scaffold commands. Read:
 - [ ] Works at 360 / 768 / 1440px
 - [ ] Format, lint, types, tests and build pass
 - [ ] Report says what was not verified
+## Companion MCP Tools (`faber-web`)
+When the `faber-web` MCP server is available, use it to confirm stack & project readiness first:
+- `web_detect_stack` — detect the repository's frontend/backend stack and matching Faber skill
+- `web_list_stacks` — list all supported Faber web stacks
+- `web_audit_hygiene` — check `.env.example`, `.gitignore`, `README.md`, `Dockerfile`/`compose`, `.github/workflows`, and `AGENTS.md`

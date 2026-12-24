@@ -1,4 +1,4 @@
----
+﻿---
 name: agent-optimizer
 description: Optimizes AI agent token, context, and rate-limit usage by chopping large tasks into sequential phases, executing one phase at a time, and asking the user before proceeding to the next phase. Use when the user types /agent-optimizer or wants to prevent hitting agent limits on large tasks.
 ---
@@ -16,10 +16,10 @@ Before writing code on any multi-step or large request:
 
 ## 2. Execute Strictly One Phase at a Time
 For each phase:
-1. **Focus only on the current phase** — do not touch files or pre-explore unrelated future phases.
-2. **Read economically** — search for exact symbols/lines first (`rg` / batch search), then read only the needed line ranges (`<=150` lines) instead of entire files.
-3. **Batch tool calls** — run independent reads, searches, or edits in parallel within the same turn to minimize round-trips and context growth.
-4. **Verify the phase** — run only the targeted check/test for that phase (defer full-suite runs to the final phase unless needed).
+1. **Focus only on the current phase** â€” do not touch files or pre-explore unrelated future phases.
+2. **Read economically** â€” search for exact symbols/lines first (`rg` / batch search), then read only the needed line ranges (`<=150` lines) instead of entire files.
+3. **Batch tool calls** â€” run independent reads, searches, or edits in parallel within the same turn to minimize round-trips and context growth.
+4. **Verify the phase** â€” run only the targeted check/test for that phase (defer full-suite runs to the final phase unless needed).
 
 ## 3. Checkpoint & Ask Before Next Phase
 When the current phase is complete:
@@ -37,3 +37,8 @@ When the current phase is complete:
 - Suggest `/compact` (or a fresh session with a brief handoff summary) if a conversation grows past ~15 turns or heavy file/log output.
 - Never paste huge command logs or full file contents into chat; report only relevant lines and exit status.
 - See `references/PhaseProtocol.md` for handoff templates and phase-sizing guidelines.
+## Companion MCP Tools (`faber-optimizer`)
+When the `faber-optimizer` MCP server is available, use its tools directly:
+- `estimate_tokens` — estimate token footprint for text/prompts before sending large payloads
+- `plan_phases` — split a list of tasks into sequential phases (default 3 tasks/phase)
+- `audit_context_budget` — scan a directory and rank the largest files by estimated token usage

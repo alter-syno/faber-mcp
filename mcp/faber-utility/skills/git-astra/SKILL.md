@@ -1,4 +1,4 @@
----
+﻿---
 name: git-astra
 description: Creates a professional, documented and secure Git and GitHub repository (branches, CI/CD, README, AGENTS.md, changelog, gitignore). Use when the user types /git-astra or asks to set up, publish or professionalize a repository.
 ---
@@ -42,3 +42,6 @@ If the `cicd-master` skill is available, follow it. Otherwise add `.github/workf
 
 ## 7. Verify and report
 Check links and commands in the docs, run the workflows' commands locally, confirm no secret is tracked (`git ls-files`). Report the URL, visibility, branches, files and manual steps.
+## Companion MCP Tools (`faber-utility`)
+When the `faber-utility` MCP server is available, start with:
+- `git_audit_repo` — audit `.git`, `README.md`, `LICENSE`, `.gitignore`, `AGENTS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `.github/`.

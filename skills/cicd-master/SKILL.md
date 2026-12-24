@@ -1,4 +1,4 @@
----
+﻿---
 name: cicd-master
 description: Builds a complete, professional CI/CD setup with GitHub Actions and a dedicated CiCd folder (checks, tests, security scans, Docker, migrations, deploy, release, rollback). Use when the user types /cicd-master or asks about pipelines, automation or deployment.
 ---
@@ -33,3 +33,6 @@ Then follow `references/Pipeline.md`.
 
 ## 4. Verify and report
 Lint workflows with `actionlint`, run the scripts locally, then check the real run if pushed. Say plainly what has not run.
+## Companion MCP Tools (`faber-utility`)
+When the `faber-utility` MCP server is available, inspect existing pipelines first with:
+- `cicd_list_workflows` — list `.github/workflows/` and `CiCd/` files before scaffolding or modifying CI/CD.

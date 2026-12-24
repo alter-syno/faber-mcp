@@ -1,4 +1,4 @@
----
+﻿---
 name: nexus-web
 description: Production-grade full-stack builder for the NexusWeb project (Next.js + Bun frontend, Express (TypeScript) backend, Supabase auth, MongoDB). Use when the user types /nexus-web or asks to build, change, test, secure or deploy anything in NexusWeb.
 ---
@@ -49,3 +49,8 @@ Read the files in `references/` that apply to the task. Always read `Rules.md`.
 - [ ] Format, lint, types, tests and build pass
 
 Never claim something is unhackable. Report real remaining risks.
+## Companion MCP Tools (`faber-web`)
+When the `faber-web` MCP server is available, use it to confirm stack & project readiness first:
+- `web_detect_stack` — detect the repository's frontend/backend stack and matching Faber skill
+- `web_list_stacks` — list all supported Faber web stacks
+- `web_audit_hygiene` — check `.env.example`, `.gitignore`, `README.md`, `Dockerfile`/`compose`, `.github/workflows`, and `AGENTS.md`

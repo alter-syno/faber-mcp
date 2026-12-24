@@ -1,4 +1,4 @@
----
+﻿---
 name: seo-master
 description: Adds complete technical and on-page SEO to a web project (metadata, Google Search Console, JSON-LD, Open Graph images, sitemap, robots.txt, alt text). Use when the user types /seo-master or asks about SEO, ranking, social previews or discoverability.
 ---
@@ -25,3 +25,6 @@ List every route and mark it public (index) or private (noindex). Then follow `r
 
 ## 4. Verify
 Build, then inspect the rendered HTML of each public route. Run Lighthouse if possible. Give the user the manual steps: verify in Search Console, submit the sitemap, test with Rich Results Test and a social preview debugger. Report only what you actually ran.
+## Companion MCP Tools (`faber-utility`)
+When the `faber-utility` MCP server is available, audit the project first with:
+- `seo_audit_project` — check `robots.txt`, `sitemap.xml`, and core HTML SEO tags (`<title>`, meta description, `og:title`, canonical).

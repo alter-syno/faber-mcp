@@ -1,4 +1,4 @@
----
+﻿---
 name: anti-slop
 description: Scans a codebase for AI-generated slop across code, functions, UI/design, and production hygiene, presents a structured audit report, and asks the user before fixing anything. Use when the user types /anti-slop or wants to clean up AI-generated code or UI.
 ---
@@ -7,7 +7,7 @@ description: Scans a codebase for AI-generated slop across code, functions, UI/d
 
 # Anti-Slop
 
-Audit the workspace for **AI-generated slop** in code, functions, and UI design—then **report findings first and ask before fixing**.
+Audit the workspace for **AI-generated slop** in code, functions, and UI designâ€”then **report findings first and ask before fixing**.
 
 ## 1. Scan Scope (Read-Only First)
 Inspect the codebase (see `references/SlopChecklist.md`) across three categories:
@@ -42,3 +42,6 @@ Present a concise, grouped audit report:
 - Or **stop** here with the report only?
 
 Wait for the user's explicit decision before making any changes. After fixing approved items, run format, lint, type-check, and build/tests to verify.
+## Companion MCP Tools (`faber-anti-slop`)
+When the `faber-anti-slop` MCP server is available, run it first instead of manually grepping:
+- `scan_slop` — scan a directory for `TODO`/`FIXME`, `console.log`, empty catch blocks, placeholder copy, `: any`, `@ts-ignore`, and oversized files (>500 lines). Present findings and ask before editing.
