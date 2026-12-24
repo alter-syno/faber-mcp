@@ -1,0 +1,7 @@
+{
+  "name": "faber-api",
+  "version": "0.1.0",
+  "description": "Local HTTP / REST / GraphQL MCP server plugin.",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "repository": "https://github.com/alter-syno/faber-mcp"
+}

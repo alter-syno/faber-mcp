@@ -1,0 +1,7 @@
+{
+  "name": "faber-env",
+  "version": "0.1.0",
+  "description": "Safe local .env & secrets manager MCP server plugin (masked reads by default).",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "repository": "https://github.com/alter-syno/faber-mcp"
+}

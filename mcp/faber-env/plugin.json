@@ -1,0 +1,15 @@
+{
+  "name": "faber-env",
+  "displayName": "Faber Env",
+  "version": "0.1.0",
+  "description": "Safe local .env & secrets manager MCP server and plugin — masked reads, diff, sync, code audit, and .gitignore checks.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-env#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": [
+    "Compare .env against .env.example without printing raw secret values",
+    "Scan my code for process.env references missing from .env.example",
+    "Check if .gitignore properly ignores all .env files"
+  ]
+}

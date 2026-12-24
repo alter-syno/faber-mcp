@@ -11,7 +11,7 @@ import { registerQueryTools } from "./tools/query.js";
 import { registerFileTools } from "./tools/files.js";
 import { registerTransferTools } from "./tools/transfer.js";
 
-const LOGO_URL = "https://raw.githubusercontent.com/alter-syno/faber-sql/main/icons/logo.svg";
+const LOGO_URL = "https://raw.githubusercontent.com/alter-syno/faber-mcp/main/mcp/faber-sql/icons/logo.svg";
 
 function loadServerIcons() {
   try {
@@ -34,7 +34,7 @@ const server = new McpServer({
   title: "Faber SQL",
   version: "1.1.0",
   description: "Universal local MySQL/MariaDB MCP server (XAMPP, Laragon, WAMP, MAMP, Homebrew, standalone).",
-  websiteUrl: "https://github.com/alter-syno/faber-sql",
+  websiteUrl: "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-sql",
   icons: loadServerIcons(),
 });
 

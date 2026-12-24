@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0 — 2026-12-24
+
+- Converted repository into the **Faber MCP** monorepo (`alter-syno/faber-mcp`).
+- Moved repository metadata (`.github/`, `LICENSE`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, `AGENTS.md`, `.gitignore`, `.gitattributes`, `.editorconfig`) to the repository root.
+- Moved `faber-sql` into `mcp/faber-sql/` (expanding scope to local MySQL, MariaDB, PostgreSQL, and SQLite).
+- Added package folders and cohesive brand logos for `faber-mcp`, `faber-nosql`, `faber-api`, `faber-env`, and `faber-seed`.
+
 ## 1.1.0 — 2026-12-24
 
 - Added official MCP `serverInfo` metadata (`title`, `description`, `websiteUrl`, and `icons` with both offline `data:image/svg+xml;base64,...` and GitHub raw SVG URL) in `src/index.ts`, and synced server version to `1.1.0`.

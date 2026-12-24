@@ -1,0 +1,15 @@
+{
+  "name": "faber-seed",
+  "displayName": "Faber Seed",
+  "version": "0.1.0",
+  "description": "Local DB backup, snapshot, schema diff, anonymization & realistic fake data seeder MCP server and plugin.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-seed#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": [
+    "Take a snapshot of my local database before running migrations",
+    "Generate 25 deterministic fake orders matching the orders table schema",
+    "Diff the schemas of app_dev and app_staging"
+  ]
+}

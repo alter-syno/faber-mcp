@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_SLUG="${FABER_SQL_REPO:-alter-syno/faber-sql}"
-BRANCH="${FABER_SQL_BRANCH:-main}"
+REPO_SLUG="${FABER_MCP_REPO:-alter-syno/faber-mcp}"
+BRANCH="${FABER_MCP_BRANCH:-main}"
 ACTION=""
+SERVERS=""
 AGENT=""
 INSTALL_DIR=""
 CONFIG_PATH=""
@@ -16,6 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -24,28 +26,32 @@ ALL_AGENTS=(
 
 usage() {
   cat <<'EOF'
-Faber SQL — Universal MySQL / MariaDB MCP Installer (macOS / Linux)
+Faber MCP — Centralized, Selectable Installer (macOS / Linux)
 
 Usage:
   ./install.sh [options]
-  curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-sql/main/install.sh | bash -s -- [options]
+  curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.sh | bash -s -- [options]
 
 Options:
-  --install              Install & register Faber SQL (default)
-  --update               Update Faber SQL & refresh agent configs
-  --uninstall            Remove Faber SQL from selected agent config(s)
-  --agent <name>         Target agent: antigravity, claude-code, claude-desktop,
-                         cursor, windsurf, gemini, codex, copilot, cline,
-                         roo-code, devin, opencode, continue, zed, custom, all
-  --dir <path>           Install directory (default: script dir or ~/.faber-sql)
+  --install              Install & register selected server(s) (default)
+  --update               Update repo & rebuild selected server(s)
+  --uninstall            Remove selected server(s) from agent config(s)
+  --servers <list>       Comma-separated servers: faber-sql, faber-nosql,
+                         faber-api, faber-env, faber-seed, or all
+                         (short aliases: sql, nosql, api, env, seed)
+  --agent <list>         Comma-separated agent(s): antigravity, claude-code,
+                         claude-desktop, cursor, windsurf, gemini, codex,
+                         copilot, cline, roo-code, devin, opencode, continue,
+                         zed, custom, all
+  --dir <path>           Install directory (default: script dir or ~/.faber-mcp)
   --config <path>        Custom MCP config path (implies --agent custom)
-  --host <host>          MySQL/MariaDB host (default: 127.0.0.1)
-  --port <port>          MySQL/MariaDB port (default: 3306)
-  --user <user>          MySQL/MariaDB user (default: root)
-  --password <pass>      MySQL/MariaDB password (default: empty)
-  --database <db>        Optional default database
-  --plugin               Install/remove as an Antigravity all-in-one plugin
-                         (~/.gemini/config/plugins/faber-sql)
+  --host <host>          faber-sql host (default: 127.0.0.1)
+  --port <port>          faber-sql port (default: 3306)
+  --user <user>          faber-sql user (default: root)
+  --password <pass>      faber-sql password (default: empty)
+  --database <db>        Optional default database for faber-sql
+  --plugin               Install/remove as Antigravity all-in-one plugin
+                         (~/.gemini/config/plugins/faber-mcp)
   --dry-run              Preview changes without writing files
   -y, --yes              Skip interactive prompts
   -h, --help             Show this help
@@ -57,6 +63,7 @@ while [[ $# -gt 0 ]]; do
     --install)   ACTION="install"; shift ;;
     --update)    ACTION="update"; shift ;;
     --uninstall) ACTION="uninstall"; shift ;;
+    --servers)   SERVERS="${2:-}"; shift 2 ;;
     --agent)     AGENT="${2:-}"; shift 2 ;;
     --dir)       INSTALL_DIR="${2:-}"; shift 2 ;;
     --config)    CONFIG_PATH="${2:-}"; AGENT="custom"; shift 2 ;;
@@ -75,10 +82,10 @@ done
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || true)"
 if [[ -z "$INSTALL_DIR" ]]; then
-  if [[ -n "$SCRIPT_DIR" && -f "$SCRIPT_DIR/package.json" ]]; then
+  if [[ -n "$SCRIPT_DIR" && -d "$SCRIPT_DIR/mcp" ]]; then
     INSTALL_DIR="$SCRIPT_DIR"
   else
-    INSTALL_DIR="$HOME/.faber-sql"
+    INSTALL_DIR="$HOME/.faber-mcp"
   fi
 fi
 
@@ -100,18 +107,87 @@ prompt_read() {
   echo "${reply:-$def}"
 }
 
+server_ready() {
+  [[ -f "$INSTALL_DIR/mcp/$1/package.json" ]]
+}
+
+server_desc() {
+  case "$1" in
+    faber-sql)   echo "Local SQL databases (MySQL, MariaDB; Postgres & SQLite planned)" ;;
+    faber-nosql) echo "Local NoSQL stores (MongoDB, Redis/Valkey, KV)" ;;
+    faber-api)   echo "Local HTTP / REST / GraphQL endpoint tester" ;;
+    faber-env)   echo "Safe local .env & secrets manager (masked reads)" ;;
+    faber-seed)  echo "Local DB backup, snapshot, diff & fake data seeder" ;;
+  esac
+}
+
+resolve_servers() {
+  local raw="$1"
+  local out=()
+  IFS=', ' read -r -a tokens <<< "$raw"
+  for t in "${tokens[@]}"; do
+    [[ -z "$t" ]] && continue
+    local low
+    low="$(echo "$t" | tr '[:upper:]' '[:lower:]')"
+    case "$low" in
+      all) printf '%s\n' "${ALL_SERVERS[@]}"; return ;;
+      1|sql|faber-sql)     out+=(faber-sql) ;;
+      2|nosql|faber-nosql) out+=(faber-nosql) ;;
+      3|api|faber-api)     out+=(faber-api) ;;
+      4|env|faber-env)     out+=(faber-env) ;;
+      5|seed|faber-seed)   out+=(faber-seed) ;;
+      a)
+        for s in "${ALL_SERVERS[@]}"; do
+          server_ready "$s" && out+=("$s")
+        done
+        ;;
+      *) echo "Warning: unknown server '$t' — skipping." >&2 ;;
+    esac
+  done
+  printf '%s\n' "${out[@]}" | awk '!seen[$0]++'
+}
+
+resolve_agents() {
+  local raw="$1"
+  local out=()
+  IFS=', ' read -r -a tokens <<< "$raw"
+  for t in "${tokens[@]}"; do
+    [[ -z "$t" ]] && continue
+    local low
+    low="$(echo "$t" | tr '[:upper:]' '[:lower:]')"
+    case "$low" in
+      15|all) printf '%s\n' "${ALL_AGENTS[@]}"; return ;;
+      1|antigravity)     out+=(antigravity) ;;
+      2|claude-code)     out+=(claude-code) ;;
+      3|claude-desktop)  out+=(claude-desktop) ;;
+      4|cursor)          out+=(cursor) ;;
+      5|windsurf)        out+=(windsurf) ;;
+      6|gemini)          out+=(gemini) ;;
+      7|codex)           out+=(codex) ;;
+      8|copilot)         out+=(copilot) ;;
+      9|cline)           out+=(cline) ;;
+      10|roo-code)       out+=(roo-code) ;;
+      11|devin)          out+=(devin) ;;
+      12|opencode)       out+=(opencode) ;;
+      13|continue)       out+=(continue) ;;
+      14|zed)            out+=(zed) ;;
+      custom)            out+=(custom) ;;
+      *) echo "Warning: unknown agent '$t' — skipping." >&2 ;;
+    esac
+  done
+  printf '%s\n' "${out[@]}" | awk '!seen[$0]++'
+}
+
 agent_config_info() {
   local name="$1"
-  local os
+  local os vscode_user claude_desktop
   os="$(uname -s)"
-  local vscode_user="$HOME/.config/Code/User"
-  local claude_desktop="$HOME/.config/Claude/claude_desktop_config.json"
-  local zed_cfg="$HOME/.config/zed/settings.json"
+  vscode_user="$HOME/.config/Code/User"
+  claude_desktop="$HOME/.config/Claude/claude_desktop_config.json"
   if [[ "$os" == "Darwin" ]]; then
     vscode_user="$HOME/Library/Application Support/Code/User"
     claude_desktop="$HOME/Library/Application Support/Claude/claude_desktop_config.json"
   fi
-
   case "$name" in
     antigravity)    echo "$HOME/.gemini/config/mcp_config.json|mcpServers" ;;
     claude-code)    echo "$HOME/.claude.json|mcpServers" ;;
@@ -126,189 +202,143 @@ agent_config_info() {
     devin)          echo "$HOME/.config/devin/mcp_config.json|mcpServers" ;;
     opencode)       echo "$HOME/.config/opencode/opencode.json|opencode" ;;
     continue)       echo "$HOME/.continue/config.json|continue" ;;
-    zed)            echo "$zed_cfg|zed" ;;
+    zed)            echo "$HOME/.config/zed/settings.json|zed" ;;
     custom)         echo "$CONFIG_PATH|mcpServers" ;;
-    *)              echo "|" ;;
   esac
 }
 
-ensure_source() {
+ensure_repo_source() {
   local is_update="$1"
-  if [[ -f "$INSTALL_DIR/package.json" ]]; then
-    if [[ "$is_update" == "true" && -d "$INSTALL_DIR/.git" ]] && command -v git >/dev/null 2>&1; then
+  if [[ -d "$INSTALL_DIR/mcp" ]]; then
+    if [[ "$is_update" == true && -d "$INSTALL_DIR/.git" ]] && command -v git >/dev/null 2>&1; then
       echo "  Updating repository in $INSTALL_DIR ..."
-      [[ "$DRY_RUN" == true ]] || git -C "$INSTALL_DIR" pull --ff-only
+      [[ "$DRY_RUN" == true ]] || (cd "$INSTALL_DIR" && git pull --ff-only)
     fi
     return
   fi
-
-  echo "  Downloading Faber SQL to $INSTALL_DIR ..."
+  echo "  Downloading Faber MCP to $INSTALL_DIR ..."
   [[ "$DRY_RUN" == true ]] && return
-  git clone --depth 1 --branch "$BRANCH" "https://github.com/$REPO_SLUG.git" "$INSTALL_DIR"
+  if command -v git >/dev/null 2>&1; then
+    git clone --depth 1 --branch "$BRANCH" "https://github.com/$REPO_SLUG.git" "$INSTALL_DIR"
+  else
+    local tmp
+    tmp="$(mktemp -d)"
+    curl -fsSL "https://github.com/$REPO_SLUG/archive/refs/heads/$BRANCH.tar.gz" | tar -xz -C "$tmp"
+    mkdir -p "$(dirname "$INSTALL_DIR")"
+    mv "$tmp"/* "$INSTALL_DIR"
+    rm -rf "$tmp"
+  fi
 }
 
 build_server() {
-  echo "  Installing dependencies and building..."
+  local srv="$1"
+  local pkg="$INSTALL_DIR/mcp/$srv"
+  echo "  [$srv] Installing dependencies and building..."
   [[ "$DRY_RUN" == true ]] && return
-  if command -v bun >/dev/null 2>&1; then
-    (cd "$INSTALL_DIR" && bun install && node node_modules/typescript/bin/tsc)
-  else
-    (cd "$INSTALL_DIR" && npm install && node node_modules/typescript/bin/tsc)
-  fi
+  (
+    cd "$pkg"
+    if command -v bun >/dev/null 2>&1; then bun install; else npm install; fi
+    node node_modules/typescript/bin/tsc
+  )
 }
 
 update_json_config() {
   local file_path="$1"
   local format="$2"
-  local entry_js="$3"
-  local remove_flag="$4"
-
+  local remove_flag="$3"
+  local servers_csv="$4"
   if [[ "$DRY_RUN" == true ]]; then
-    echo "  [dry-run] $([[ "$remove_flag" == "true" ]] && echo Remove || echo Write) faber-sql in $file_path ($format)"
+    local verb="Write"
+    [[ "$remove_flag" == true ]] && verb="Remove"
+    echo "  [dry-run] $verb [$servers_csv] in $file_path ($format)"
     return
   fi
-
   mkdir -p "$(dirname "$file_path")"
-  node - "$file_path" "$format" "$entry_js" "$remove_flag" "$DB_HOST" "$DB_PORT" "$DB_USER" "$DB_PASSWORD" "$DATABASE" <<'EOF'
-const fs = require("node:fs");
-const [filePath, format, entryJs, removeFlag, host, port, user, password, database] = process.argv.slice(2);
-const remove = removeFlag === "true";
+  node - "$file_path" "$format" "$remove_flag" "$servers_csv" "$INSTALL_DIR" "$DB_HOST" "$DB_PORT" "$DB_USER" "$DB_PASSWORD" "$DATABASE" <<'NODE'
+const fs = require('fs');
+const path = require('path');
+const [filePath, format, removeFlag, serversCsv, installDir, dbHost, dbPort, dbUser, dbPass, dbName] = process.argv.slice(2);
+const remove = removeFlag === 'true';
+const servers = serversCsv.split(',').filter(Boolean);
 
 let data = {};
 if (fs.existsSync(filePath)) {
-  const raw = fs.readFileSync(filePath, "utf8").trim();
+  const raw = fs.readFileSync(filePath, 'utf8').trim();
   if (raw) data = JSON.parse(raw);
 }
 
-const env = {
-  FABER_SQL_HOST: host,
-  FABER_SQL_PORT: port,
-  FABER_SQL_USER: user,
-  FABER_SQL_PASSWORD: password,
+const envFor = (srv) => {
+  if (srv !== 'faber-sql') return {};
+  const e = { FABER_SQL_HOST: dbHost, FABER_SQL_PORT: dbPort, FABER_SQL_USER: dbUser, FABER_SQL_PASSWORD: dbPass };
+  if (dbName) e.FABER_SQL_DATABASE = dbName;
+  return e;
 };
-if (database) env.FABER_SQL_DATABASE = database;
+const entryFor = (srv) => path.join(installDir, 'mcp', srv, 'dist', 'index.js').replace(/\\/g, '/');
 
-if (format === "mcpServers") {
+if (format === 'mcpServers' || format === 'cline') {
   data.mcpServers = data.mcpServers || {};
-  if (remove) delete data.mcpServers["faber-sql"];
-  else data.mcpServers["faber-sql"] = { command: "node", args: [entryJs], env };
-} else if (format === "cline") {
-  data.mcpServers = data.mcpServers || {};
-  if (remove) delete data.mcpServers["faber-sql"];
-  else data.mcpServers["faber-sql"] = { command: "node", args: [entryJs], env, disabled: false, autoApprove: [] };
-} else if (format === "vscodeServers") {
+  for (const s of servers) {
+    if (remove) delete data.mcpServers[s];
+    else {
+      data.mcpServers[s] = format === 'cline'
+        ? { command: 'node', args: [entryFor(s)], env: envFor(s), disabled: false, autoApprove: [] }
+        : { command: 'node', args: [entryFor(s)], env: envFor(s) };
+    }
+  }
+} else if (format === 'vscodeServers') {
   data.servers = data.servers || {};
-  if (remove) delete data.servers["faber-sql"];
-  else data.servers["faber-sql"] = { type: "stdio", command: "node", args: [entryJs], env };
-} else if (format === "opencode") {
+  for (const s of servers) {
+    if (remove) delete data.servers[s];
+    else data.servers[s] = { type: 'stdio', command: 'node', args: [entryFor(s)], env: envFor(s) };
+  }
+} else if (format === 'opencode') {
   data.mcp = data.mcp || {};
-  if (remove) delete data.mcp["faber-sql"];
-  else data.mcp["faber-sql"] = { type: "local", command: ["node", entryJs], enabled: true, environment: env };
-} else if (format === "zed") {
+  for (const s of servers) {
+    if (remove) delete data.mcp[s];
+    else data.mcp[s] = { type: 'local', command: ['node', entryFor(s)], enabled: true, environment: envFor(s) };
+  }
+} else if (format === 'zed') {
   data.context_servers = data.context_servers || {};
-  if (remove) delete data.context_servers["faber-sql"];
-  else data.context_servers["faber-sql"] = { command: { path: "node", args: [entryJs], env } };
-} else if (format === "continue") {
-  const list = Array.isArray(data.mcpServers) ? data.mcpServers.filter((x) => x && x.name !== "faber-sql") : [];
-  if (!remove) list.push({ name: "faber-sql", command: "node", args: [entryJs], env });
+  for (const s of servers) {
+    if (remove) delete data.context_servers[s];
+    else data.context_servers[s] = { command: { path: 'node', args: [entryFor(s)], env: envFor(s) } };
+  }
+} else if (format === 'continue') {
+  const list = Array.isArray(data.mcpServers) ? data.mcpServers.filter((x) => !servers.includes(x.name)) : [];
+  if (!remove) {
+    for (const s of servers) list.push({ name: s, command: 'node', args: [entryFor(s)], env: envFor(s) });
+  }
   data.mcpServers = list;
 }
 
-fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n", "utf8");
-console.log("  Updated " + filePath);
-EOF
-}
-
-update_toml_config() {
-  local file_path="$1"
-  local entry_js="$2"
-  local remove_flag="$3"
-
-  if [[ "$DRY_RUN" == true ]]; then
-    echo "  [dry-run] $([[ "$remove_flag" == "true" ]] && echo Remove || echo Write) faber-sql in $file_path (toml)"
-    return
-  fi
-
-  mkdir -p "$(dirname "$file_path")"
-  node - "$file_path" "$entry_js" "$remove_flag" "$DB_HOST" "$DB_PORT" "$DB_USER" "$DB_PASSWORD" "$DATABASE" <<'EOF'
-const fs = require("node:fs");
-const [filePath, entryJs, removeFlag, host, port, user, password, database] = process.argv.slice(2);
-const remove = removeFlag === "true";
-
-let content = fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : "";
-content = content.replace(/\r?\n?\[mcp_servers\.faber-sql\][\s\S]*?(?=\r?\n\[(?!mcp_servers\.faber-sql\.env)|$)/g, "");
-content = content.replace(/\r?\n?\[mcp_servers\.faber-sql\.env\][\s\S]*?(?=\r?\n\[|$)/g, "");
-
-if (!remove) {
-  const lines = [
-    "",
-    "[mcp_servers.faber-sql]",
-    'command = "node"',
-    `args = ["${entryJs}"]`,
-    "",
-    "[mcp_servers.faber-sql.env]",
-    `FABER_SQL_HOST = "${host}"`,
-    `FABER_SQL_PORT = "${port}"`,
-    `FABER_SQL_USER = "${user}"`,
-    `FABER_SQL_PASSWORD = "${password}"`,
-  ];
-  if (database) lines.push(`FABER_SQL_DATABASE = "${database}"`);
-  content = content.trimEnd() + "\n" + lines.join("\n").trimStart() + "\n";
-}
-
-fs.writeFileSync(filePath, content.trimStart(), "utf8");
-console.log("  Updated " + filePath);
-EOF
+fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n', 'utf8');
+console.log(`  Updated ${filePath}`);
+NODE
 }
 
 update_antigravity_plugin() {
-  local src_dir="$1"
-  local entry_js="$2"
-  local remove_flag="$3"
-  local plugin_dir="$HOME/.gemini/config/plugins/faber-sql"
-
-  if [[ "$remove_flag" == "true" ]]; then
+  local remove_flag="$1"
+  local servers_csv="$2"
+  local plugin_dir="$HOME/.gemini/config/plugins/faber-mcp"
+  if [[ "$remove_flag" == true ]]; then
     if [[ "$DRY_RUN" == true ]]; then
       echo "  [dry-run] Remove Antigravity plugin $plugin_dir"
       return
     fi
-    if [[ -d "$plugin_dir" ]]; then
-      rm -rf "$plugin_dir"
-      echo "  Removed Antigravity plugin $plugin_dir"
-    fi
+    rm -rf "$plugin_dir" "$HOME/.gemini/config/plugins/faber-sql"
+    echo "  Removed Antigravity plugin $plugin_dir"
     return
   fi
-
   if [[ "$DRY_RUN" == true ]]; then
-    echo "  [dry-run] Install Antigravity plugin to $plugin_dir"
+    echo "  [dry-run] Install Antigravity plugin [$servers_csv] to $plugin_dir"
     return
   fi
-
-  rm -rf "$plugin_dir"
+  rm -rf "$plugin_dir" "$HOME/.gemini/config/plugins/faber-sql"
   mkdir -p "$plugin_dir"
-  for item in plugin.json README.md skills rules icons; do
-    if [[ -e "$src_dir/$item" ]]; then
-      cp -R "$src_dir/$item" "$plugin_dir/$item"
-    fi
+  for item in plugin.json README.md PROMPTS.md skills rules icons; do
+    [[ -e "$INSTALL_DIR/$item" ]] && cp -R "$INSTALL_DIR/$item" "$plugin_dir/$item"
   done
-
-  node - "$plugin_dir/mcp_config.json" "$entry_js" "$DB_HOST" "$DB_PORT" "$DB_USER" "$DB_PASSWORD" "$DATABASE" <<'EOF'
-const fs = require("node:fs");
-const [filePath, entryJs, host, port, user, password, database] = process.argv.slice(2);
-const env = {
-  FABER_SQL_HOST: host,
-  FABER_SQL_PORT: port,
-  FABER_SQL_USER: user,
-  FABER_SQL_PASSWORD: password,
-};
-if (database) env.FABER_SQL_DATABASE = database;
-const data = {
-  mcpServers: {
-    "faber-sql": { command: "node", args: [entryJs], env },
-  },
-};
-fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n", "utf8");
-EOF
+  update_json_config "$plugin_dir/mcp_config.json" "mcpServers" "false" "$servers_csv"
   echo "  Installed Antigravity plugin to $plugin_dir"
 }
 
@@ -317,11 +347,11 @@ if [[ -z "$ACTION" ]]; then
     ACTION="install"
   else
     echo ""
-    echo "  Faber SQL — Universal MySQL / MariaDB MCP"
-    echo "  -----------------------------------------"
-    echo "  1) Install & register with AI agent(s)"
-    echo "  2) Update Faber SQL"
-    echo "  3) Uninstall from AI agent(s)"
+    echo "  Faber MCP — Centralized Local MCP Installer"
+    echo "  -------------------------------------------"
+    echo "  1) Install & register selected MCP server(s)"
+    echo "  2) Update repository & rebuild selected server(s)"
+    echo "  3) Uninstall selected MCP server(s)"
     c="$(prompt_read "  Select action [1]: " "1")"
     case "$c" in
       2|update)    ACTION="update" ;;
@@ -331,6 +361,51 @@ if [[ -z "$ACTION" ]]; then
   fi
 fi
 
+REMOVE=false
+[[ "$ACTION" == "uninstall" ]] && REMOVE=true
+
+if [[ "$REMOVE" == false ]]; then
+  ensure_repo_source "$([[ "$ACTION" == "update" ]] && echo true || echo false)"
+fi
+
+if [[ -z "$SERVERS" ]]; then
+  if [[ "$YES" == true ]]; then
+    SERVERS="a"
+  else
+    echo ""
+    echo "  Select Faber MCP server(s) (comma-separated, e.g. 1,4 or all):"
+    i=1
+    for s in "${ALL_SERVERS[@]}"; do
+      badge="[planned]"
+      server_ready "$s" && badge="[ready]  "
+      printf "   %d) %-12s %s - %s\n" "$i" "$s" "$badge" "$(server_desc "$s")"
+      i=$((i + 1))
+    done
+    echo "   A) All ready servers"
+    SERVERS="$(prompt_read "  Choice [1]: " "1")"
+  fi
+fi
+
+SELECTED_SERVERS=()
+while IFS= read -r line; do [[ -n "$line" ]] && SELECTED_SERVERS+=("$line"); done < <(resolve_servers "$SERVERS")
+
+if [[ "$REMOVE" == false ]]; then
+  READY_SERVERS=()
+  for s in "${SELECTED_SERVERS[@]}"; do
+    if server_ready "$s"; then
+      READY_SERVERS+=("$s")
+    else
+      echo "  Warning: skipping '$s' (scaffolded/planned — no package.json yet)." >&2
+    fi
+  done
+  SELECTED_SERVERS=("${READY_SERVERS[@]+"${READY_SERVERS[@]}"}")
+fi
+
+if [[ ${#SELECTED_SERVERS[@]} -eq 0 ]]; then
+  echo "  No ready MCP servers selected." >&2
+  exit 0
+fi
+
 if [[ -z "$AGENT" ]]; then
   if [[ -n "$CONFIG_PATH" ]]; then
     AGENT="custom"
@@ -338,98 +413,59 @@ if [[ -z "$AGENT" ]]; then
     AGENT="antigravity"
   else
     echo ""
-    echo "  Select target AI agent:"
-    echo "   1) Antigravity"
-    echo "   2) Claude Code"
-    echo "   3) Claude Desktop"
-    echo "   4) Cursor"
-    echo "   5) Windsurf"
-    echo "   6) Gemini CLI"
-    echo "   7) Codex CLI"
-    echo "   8) GitHub Copilot (VS Code)"
-    echo "   9) Cline"
-    echo "  10) Roo Code"
-    echo "  11) Devin"
-    echo "  12) OpenCode"
-    echo "  13) Continue"
-    echo "  14) Zed"
-    echo "  15) All agents"
-    ac="$(prompt_read "  Choice [1]: " "1")"
-    case "$ac" in
-      1) AGENT="antigravity" ;;
-      2) AGENT="claude-code" ;;
-      3) AGENT="claude-desktop" ;;
-      4) AGENT="cursor" ;;
-      5) AGENT="windsurf" ;;
-      6) AGENT="gemini" ;;
-      7) AGENT="codex" ;;
-      8) AGENT="copilot" ;;
-      9) AGENT="cline" ;;
-      10) AGENT="roo-code" ;;
-      11) AGENT="devin" ;;
-      12) AGENT="opencode" ;;
-      13) AGENT="continue" ;;
-      14) AGENT="zed" ;;
-      15) AGENT="all" ;;
-      *) AGENT="antigravity" ;;
-    esac
+    echo "  Select target AI agent(s) (comma-separated, e.g. 1,4 or 15 for all):"
+    echo "   1) Antigravity       6) Gemini CLI       11) Devin"
+    echo "   2) Claude Code       7) Codex CLI        12) OpenCode"
+    echo "   3) Claude Desktop    8) Copilot (VSCode) 13) Continue"
+    echo "   4) Cursor            9) Cline            14) Zed"
+    echo "   5) Windsurf         10) Roo Code         15) All agents"
+    AGENT="$(prompt_read "  Choice [1]: " "1")"
   fi
 fi
 
-ENTRY_JS="$INSTALL_DIR/dist/index.js"
-REMOVE_FLAG="false"
-[[ "$ACTION" == "uninstall" ]] && REMOVE_FLAG="true"
+TARGETS=()
+while IFS= read -r line; do [[ -n "$line" ]] && TARGETS+=("$line"); done < <(resolve_agents "$AGENT")
 
-if [[ "$ACTION" != "uninstall" ]]; then
-  ensure_source "$([[ "$ACTION" == "update" ]] && echo true || echo false)"
-  build_server
+if [[ "$REMOVE" == false ]]; then
+  for s in "${SELECTED_SERVERS[@]}"; do
+    build_server "$s"
+  done
 fi
 
-TARGETS=("$AGENT")
-if [[ "$AGENT" == "all" ]]; then
-  TARGETS=("${ALL_AGENTS[@]}")
-fi
+SERVERS_CSV="$(IFS=,; echo "${SELECTED_SERVERS[*]}")"
 
-HAS_ANTIGRAVITY=false
-for target in "${TARGETS[@]}"; do
-  [[ "$target" == "antigravity" ]] && HAS_ANTIGRAVITY=true
+for t in "${TARGETS[@]}"; do
+  if [[ "$t" == "antigravity" || "$INSTALL_PLUGIN" == true ]]; then
+    update_antigravity_plugin "$REMOVE" "$SERVERS_CSV"
+    break
+  fi
 done
 
-if [[ "$INSTALL_PLUGIN" == true || "$HAS_ANTIGRAVITY" == true ]]; then
-  update_antigravity_plugin "$INSTALL_DIR" "$ENTRY_JS" "$REMOVE_FLAG"
-fi
-
-for target in "${TARGETS[@]}"; do
-  if [[ "$target" == "antigravity" ]]; then
-    info="$(agent_config_info "antigravity")"
-    cfg_path="${info%%|*}"
-    cfg_fmt="${info##*|}"
-    if [[ -f "$cfg_path" ]]; then
-      update_json_config "$cfg_path" "$cfg_fmt" "$ENTRY_JS" "true"
-    fi
+for t in "${TARGETS[@]}"; do
+  if [[ "$t" == "antigravity" ]]; then
+    info="$(agent_config_info antigravity)"
+    cfg="${info%%|*}"
+    [[ -f "$cfg" ]] && update_json_config "$cfg" "mcpServers" "true" "$SERVERS_CSV"
     continue
   fi
-  info="$(agent_config_info "$target")"
-  cfg_path="${info%%|*}"
-  cfg_fmt="${info##*|}"
-  if [[ -z "$cfg_path" ]]; then
-    echo "  Skipping $target (no config path specified)."
-    continue
-  fi
-  if [[ "$cfg_fmt" == "toml" ]]; then
-    update_toml_config "$cfg_path" "$ENTRY_JS" "$REMOVE_FLAG"
+  info="$(agent_config_info "$t")"
+  cfg="${info%%|*}"
+  fmt="${info##*|}"
+  [[ -z "$cfg" ]] && continue
+  if [[ "$fmt" == "toml" ]]; then
+    echo "  Note: update Codex TOML manually from configs/codex.toml for [$SERVERS_CSV]."
   else
-    update_json_config "$cfg_path" "$cfg_fmt" "$ENTRY_JS" "$REMOVE_FLAG"
-    if [[ "$target" == "devin" ]]; then
-      update_json_config "$HOME/.codeium/windsurf/mcp_config.json" "mcpServers" "$ENTRY_JS" "$REMOVE_FLAG"
+    update_json_config "$cfg" "$fmt" "$REMOVE" "$SERVERS_CSV"
+    if [[ "$t" == "devin" ]]; then
+      update_json_config "$HOME/.codeium/windsurf/mcp_config.json" "mcpServers" "$REMOVE" "$SERVERS_CSV"
     fi
   fi
 done
 
 echo ""
-if [[ "$REMOVE_FLAG" == "true" ]]; then
-  echo "  Faber SQL removed from selected agent config(s)."
+if [[ "$REMOVE" == true ]]; then
+  echo "  Removed [$SERVERS_CSV] from selected agent config(s)."
 else
-  echo "  Faber SQL is ready! Restart your AI agent to load the 39 SQL tools."
+  echo "  Installed [$SERVERS_CSV]! Restart your AI agent to load the tools."
 fi
 echo ""

@@ -1,0 +1,15 @@
+{
+  "name": "faber-nosql",
+  "displayName": "Faber NoSQL",
+  "version": "0.1.0",
+  "description": "Local NoSQL MCP server and plugin for MongoDB, Redis/Valkey, and document/key-value stores.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-nosql#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": [
+    "Detect local MongoDB and Redis instances running on my machine",
+    "List collections and infer the document schema from 20 sample documents",
+    "Scan Redis keys matching session:* with their TTLs"
+  ]
+}

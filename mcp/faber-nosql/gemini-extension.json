@@ -1,0 +1,6 @@
+{
+  "name": "faber-nosql",
+  "version": "0.1.0",
+  "description": "Local NoSQL MCP server plugin (MongoDB, Redis/Valkey, KV).",
+  "contextFileName": "../../AGENTS.md"
+}

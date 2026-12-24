@@ -1,18 +1,6 @@
 {
-  "name": "faber-sql",
-  "version": "1.1.0",
-  "description": "Universal local MySQL/MariaDB MCP server and plugin (XAMPP, Laragon, WAMP, MAMP, Homebrew, standalone) with 39 tools for SQL, DDL, CRUD, .sql file management, and pure-JS import/export.",
-  "contextFileName": "rules/AGENTS.md",
-  "mcpServers": {
-    "faber-sql": {
-      "command": "node",
-      "args": ["${extensionPath}/dist/index.js"],
-      "env": {
-        "FABER_SQL_HOST": "127.0.0.1",
-        "FABER_SQL_PORT": "3306",
-        "FABER_SQL_USER": "root",
-        "FABER_SQL_PASSWORD": ""
-      }
-    }
-  }
+  "name": "faber-mcp",
+  "version": "2.0.0",
+  "description": "Centralized suite of zero-config local MCP servers (SQL, NoSQL, API, Env, Seed).",
+  "contextFileName": "AGENTS.md"
 }

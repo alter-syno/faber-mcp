@@ -1,0 +1,6 @@
+{
+  "name": "faber-api",
+  "version": "0.1.0",
+  "description": "Local HTTP / REST / GraphQL MCP server plugin.",
+  "contextFileName": "../../AGENTS.md"
+}

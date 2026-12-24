@@ -1,0 +1,6 @@
+{
+  "name": "faber-seed",
+  "version": "0.1.0",
+  "description": "Local DB backup, snapshot, diff & realistic fake data seeder MCP server plugin.",
+  "contextFileName": "../../AGENTS.md"
+}

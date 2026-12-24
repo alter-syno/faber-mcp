@@ -1,0 +1,6 @@
+{
+  "name": "faber-env",
+  "version": "0.1.0",
+  "description": "Safe local .env & secrets manager MCP server plugin (masked reads by default).",
+  "contextFileName": "../../AGENTS.md"
+}

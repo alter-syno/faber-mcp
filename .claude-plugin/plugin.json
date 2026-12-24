@@ -1,25 +1,10 @@
 {
-  "name": "faber-sql",
-  "version": "1.1.0",
-  "description": "Universal local MySQL/MariaDB MCP server and plugin (XAMPP, Laragon, WAMP, MAMP, Homebrew, standalone) with 39 tools for SQL, DDL, CRUD, .sql file management, and pure-JS import/export.",
+  "name": "faber-mcp",
+  "version": "2.0.0",
+  "description": "Centralized suite of zero-config local MCP servers (SQL, NoSQL, API, Env, Seed).",
   "author": {
     "name": "alter-syno",
     "url": "https://github.com/alter-syno"
   },
-  "homepage": "https://github.com/alter-syno/faber-sql#readme",
-  "repository": "https://github.com/alter-syno/faber-sql",
-  "license": "MIT",
-  "keywords": [
-    "mcp",
-    "mysql",
-    "mariadb",
-    "xampp",
-    "laragon",
-    "wamp",
-    "mamp",
-    "sql",
-    "database"
-  ],
-  "mcpServers": "./.mcp.json",
-  "skills": "./skills/"
+  "repository": "https://github.com/alter-syno/faber-mcp"
 }

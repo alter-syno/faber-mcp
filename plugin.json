@@ -1,21 +1,22 @@
 {
-  "name": "faber-sql",
-  "displayName": "Faber SQL",
-  "version": "1.1.0",
-  "description": "Universal local MySQL/MariaDB MCP server and plugin (XAMPP, Laragon, WAMP, MAMP, Homebrew, standalone) with 39 tools for SQL, DDL, CRUD, .sql file management, and pure-JS import/export.",
+  "name": "faber-mcp",
+  "displayName": "Faber MCP",
+  "version": "2.0.0",
+  "description": "Centralized suite of zero-config local MCP servers: faber-sql, faber-nosql, faber-api, faber-env, and faber-seed — with detailed skills, safety rules, and ready-to-use prompts.",
   "logo": "icons/logo.svg",
   "author": {
     "name": "alter-syno",
     "url": "https://github.com/alter-syno"
   },
-  "homepage": "https://github.com/alter-syno/faber-sql#readme",
+  "homepage": "https://github.com/alter-syno/faber-mcp#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/alter-syno/faber-sql.git"
+    "url": "https://github.com/alter-syno/faber-mcp.git"
   },
   "suggestedPrompts": [
-    "Detect which local MySQL/MariaDB servers are installed and running",
+    "Detect which local SQL databases are installed and running on my machine",
     "List databases and tables, then describe the schema for my active project",
-    "Export a database as a .sql backup or export a table to .csv / .json"
+    "Take a .sql backup of my local database before running migrations",
+    "Audit my .env files against .env.example without printing raw secret values"
   ]
 }

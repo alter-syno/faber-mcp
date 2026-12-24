@@ -1,51 +1,23 @@
 {
-  "name": "faber-sql",
-  "version": "1.1.0",
-  "description": "Open-source universal MCP server and plugin for local MySQL/MariaDB (XAMPP, Laragon, WAMP, MAMP, standalone) — full SQL, DDL, CRUD, file management, and import/export.",
-  "type": "module",
-  "main": "dist/index.js",
-  "bin": {
-    "faber-sql": "dist/index.js"
-  },
+  "name": "faber-mcp",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Open-source monorepo of zero-config local MCP servers: faber-sql, faber-nosql, faber-api, faber-env, and faber-seed.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/alter-syno/faber-sql.git"
+    "url": "https://github.com/alter-syno/faber-mcp.git"
   },
-  "homepage": "https://github.com/alter-syno/faber-sql#readme",
+  "homepage": "https://github.com/alter-syno/faber-mcp#readme",
   "bugs": {
-    "url": "https://github.com/alter-syno/faber-sql/issues"
+    "url": "https://github.com/alter-syno/faber-mcp/issues"
   },
-  "scripts": {
-    "build": "tsc",
-    "start": "node dist/index.js",
-    "dev": "tsc --watch",
-    "smoke": "node dist/test/smoke.js"
-  },
-  "keywords": [
-    "mcp",
-    "model-context-protocol",
-    "mysql",
-    "mariadb",
-    "xampp",
-    "laragon",
-    "wamp",
-    "mamp",
-    "sql",
-    "database",
-    "ai-agent",
-    "faber-sql"
+  "workspaces": [
+    "mcp/*"
   ],
-  "license": "MIT",
-  "engines": {
-    "node": ">=18.0.0"
+  "scripts": {
+    "build:sql": "npm --prefix mcp/faber-sql run build",
+    "smoke:sql": "npm --prefix mcp/faber-sql run smoke",
+    "build:all": "npm --workspaces --if-present run build"
   },
-  "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.12.0",
-    "mysql2": "^3.14.0",
-    "zod": "^3.24.2"
-  },
-  "devDependencies": {
-    "@types/node": "^22.13.0",
-    "typescript": "^5.8.2"
-  }
+  "license": "MIT"
 }
