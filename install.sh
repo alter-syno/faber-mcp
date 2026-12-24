@@ -109,7 +109,7 @@ agent_config_info() {
   fi
 
   case "$name" in
-    antigravity)    echo "$HOME/.gemini/antigravity/mcp_config.json|mcpServers" ;;
+    antigravity)    echo "$HOME/.gemini/config/mcp_config.json|mcpServers" ;;
     claude-code)    echo "$HOME/.claude.json|mcpServers" ;;
     claude-desktop) echo "$claude_desktop|mcpServers" ;;
     cursor)         echo "$HOME/.cursor/mcp.json|mcpServers" ;;

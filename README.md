@@ -86,7 +86,7 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-sql/main/install.s
 
 | Agent / IDE / CLI | Flag | Default Config File | Template |
 | :--- | :--- | :--- | :--- |
-| **Antigravity** | `antigravity` | `~/.gemini/antigravity/mcp_config.json` | [antigravity.json](./configs/antigravity.json) |
+| **Antigravity** | `antigravity` | `~/.gemini/config/mcp_config.json` | [antigravity.json](./configs/antigravity.json) |
 | **Claude Code** | `claude-code` | `~/.claude.json` | [claude-code.json](./configs/claude-code.json) |
 | **Claude Desktop** | `claude-desktop` | `%APPDATA%/Claude/claude_desktop_config.json` | [claude-desktop.json](./configs/claude-desktop.json) |
 | **Cursor** | `cursor` | `~/.cursor/mcp.json` | [cursor.json](./configs/cursor.json) |

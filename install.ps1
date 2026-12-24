@@ -65,7 +65,7 @@ function Get-AgentConfigInfo {
     param([string]$Name)
     $appData = $env:APPDATA
     switch ($Name) {
-        'antigravity'    { return @{ Path = (Join-Path $HOME '.gemini\antigravity\mcp_config.json'); Format = 'mcpServers' } }
+        'antigravity'    { return @{ Path = (Join-Path $HOME '.gemini\config\mcp_config.json'); Format = 'mcpServers' } }
         'claude-code'    { return @{ Path = (Join-Path $HOME '.claude.json'); Format = 'mcpServers' } }
         'claude-desktop' { return @{ Path = (Join-Path $appData 'Claude\claude_desktop_config.json'); Format = 'mcpServers' } }
         'cursor'         { return @{ Path = (Join-Path $HOME '.cursor\mcp.json'); Format = 'mcpServers' } }
@@ -291,7 +291,7 @@ function Update-JsonConfig {
     }
 
     $json = $data | ConvertTo-Json -Depth 12
-    Set-Content -Path $FilePath -Value $json -Encoding UTF8
+    [System.IO.File]::WriteAllText($FilePath, $json + "`n", (New-Object System.Text.UTF8Encoding($false)))
     Write-Host "  Updated $FilePath" -ForegroundColor Green
 }
 
@@ -334,7 +334,7 @@ $envLines
         $cleaned = $cleaned.TrimEnd() + "`n" + $block.TrimStart() + "`n"
     }
 
-    Set-Content -Path $FilePath -Value $cleaned.TrimStart() -Encoding UTF8
+    [System.IO.File]::WriteAllText($FilePath, $cleaned.TrimStart(), (New-Object System.Text.UTF8Encoding($false)))
     Write-Host "  Updated $FilePath" -ForegroundColor Green
 }
 
