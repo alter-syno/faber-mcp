@@ -1,0 +1,16 @@
+﻿{
+  "context_servers": {
+    "faber-sql": {
+      "command": {
+        "path": "node",
+        "args": ["/path/to/faber-sql/dist/index.js"],
+        "env": {
+          "FABER_SQL_HOST": "127.0.0.1",
+          "FABER_SQL_PORT": "3306",
+          "FABER_SQL_USER": "root",
+          "FABER_SQL_PASSWORD": ""
+        }
+      }
+    }
+  }
+}
