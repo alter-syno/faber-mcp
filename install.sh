@@ -430,7 +430,7 @@ if [[ -z "$ACTION" ]]; then
     case "$c" in
       0|q|quit|exit) echo "  Cancelled."; exit 0 ;;
       2|update)      ACTION="update" ;;
-      3)             ACTION="update"; SERVERS="installed" ;;
+      3)             ACTION="update"; SERVERS="installed"; AGENT="installed" ;;
       4|uninstall)   ACTION="uninstall" ;;
       *)             ACTION="install" ;;
     esac
@@ -537,6 +537,38 @@ if [[ ${#SELECTED_SERVERS[@]} -eq 0 ]]; then
   exit 0
 fi
 
+detect_installed_agents() {
+  local a info cfg
+  for a in "${ALL_AGENTS[@]}"; do
+    local found=false
+    if [[ "$a" == "antigravity" && -f "$HOME/.gemini/config/plugins/faber-mcp/mcp_config.json" ]]; then
+      found=true
+    elif [[ "$a" == "claude-code" && -d "$HOME/.claude/skills" ]] && compgen -G "$HOME/.claude/skills/faber-*" >/dev/null 2>&1; then
+      found=true
+    elif [[ "$a" == "codex" && -d "$HOME/.agents/skills" ]] && compgen -G "$HOME/.agents/skills/faber-*" >/dev/null 2>&1; then
+      found=true
+    else
+      info="$(agent_config_info "$a")"
+      cfg="${info%%|*}"
+      if [[ -n "$cfg" && -f "$cfg" ]] && grep -qE '(\"faber-[a-z0-9-]+\"|\[mcp_servers\.faber-)' "$cfg" 2>/dev/null; then
+        found=true
+      fi
+    fi
+    [[ "$found" == true ]] && echo "$a"
+  done
+}
+
+INSTALLED_AGENTS=()
+while IFS= read -r line; do [[ -n "$line" ]] && INSTALLED_AGENTS+=("$line"); done < <(detect_installed_agents)
+
+is_agent_installed() {
+  local target="$1"
+  for inst in "${INSTALLED_AGENTS[@]+"${INSTALLED_AGENTS[@]}"}"; do
+    [[ "$inst" == "$target" ]] && return 0
+  done
+  return 1
+}
+
 if [[ -z "$AGENT" ]]; then
   if [[ -n "$CONFIG_PATH" ]]; then
     AGENT="custom"
@@ -544,18 +576,36 @@ if [[ -z "$AGENT" ]]; then
     AGENT="antigravity"
   else
     echo ""
-    echo "  Select target AI agent(s) (comma-separated, e.g. 1,4 or 15 for all):"
-    echo "   1) Antigravity       6) Gemini CLI       11) Devin"
-    echo "   2) Claude Code       7) Codex CLI        12) OpenCode"
-    echo "   3) Claude Desktop    8) Copilot (VSCode) 13) Continue"
-    echo "   4) Cursor            9) Cline            14) Zed"
-    echo "   5) Windsurf         10) Roo Code         15) All agents"
+    echo "  Select target AI agent(s) (comma-separated, e.g. 1,4 or I/15):"
+    i=1
+    for a in "${ALL_AGENTS[@]}"; do
+      if is_agent_installed "$a"; then alabel="(Installed)"; else alabel="(Not Installed)"; fi
+      printf "   %2d) %-16s %s%s%s\n" "$i" "$a" "$GRAY" "$alabel" "$RESET"
+      i=$((i + 1))
+    done
+    echo "   15) All agents"
+    echo "    I) Auto-update ALL agents that already have Faber MCP/skills installed"
+    echo "    0) Exit"
     AGENT="$(prompt_read "  Choice [1]: " "1")"
+    case "$(echo "$AGENT" | tr '[:upper:]' '[:lower:]')" in
+      0|q|quit|exit) echo "  Cancelled."; exit 0 ;;
+    esac
   fi
 fi
 
 TARGETS=()
-while IFS= read -r line; do [[ -n "$line" ]] && TARGETS+=("$line"); done < <(resolve_agents "$AGENT")
+AGENT_LOW="$(echo "$AGENT" | tr '[:upper:]' '[:lower:]')"
+if [[ "$AGENT_LOW" == "i" || "$AGENT_LOW" == "installed" ]]; then
+  TARGETS=("${INSTALLED_AGENTS[@]+"${INSTALLED_AGENTS[@]}"}")
+else
+  while IFS= read -r line; do [[ -n "$line" ]] && TARGETS+=("$line"); done < <(resolve_agents "$AGENT")
+fi
+
+if [[ ${#TARGETS[@]} -eq 0 ]]; then
+  echo "  No valid AI agents selected (or no existing Faber MCP/skills installations found)." >&2
+  exit 0
+fi
+echo "  Target AI agent(s): ${TARGETS[*]}"
 
 if [[ "$REMOVE" == false ]]; then
   for s in "${SELECTED_SERVERS[@]}"; do

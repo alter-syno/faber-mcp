@@ -509,7 +509,7 @@ if (-not $Action) {
         switch ($c) {
             '2'         { $Action = 'update' }
             'update'    { $Action = 'update' }
-            '3'         { $Action = 'update'; $Servers = @('installed') }
+            '3'         { $Action = 'update'; $Servers = @('installed'); $Agent = @('installed') }
             '4'         { $Action = 'uninstall' }
             'uninstall' { $Action = 'uninstall' }
             default     { $Action = 'install' }
@@ -617,7 +617,42 @@ if (-not $remove) {
     $selectedServers = $readyServers
 }
 
+function Get-InstalledFaberAgents {
+    $found = @()
+    foreach ($a in $AllAgents) {
+        $hasIt = $false
+        if ($a -eq 'antigravity') {
+            $agPluginCfg = Join-Path $HOME '.gemini\config\plugins\faber-mcp\mcp_config.json'
+            if (Test-Path $agPluginCfg) { $hasIt = $true }
+        }
+        if ($a -eq 'claude-code' -and (Test-Path (Join-Path $HOME '.claude\skills'))) {
+            if (Get-ChildItem (Join-Path $HOME '.claude\skills') -Directory -Filter 'faber-*' -ErrorAction SilentlyContinue) { $hasIt = $true }
+        }
+        if ($a -eq 'codex' -and (Test-Path (Join-Path $HOME '.agents\skills'))) {
+            if (Get-ChildItem (Join-Path $HOME '.agents\skills') -Directory -Filter 'faber-*' -ErrorAction SilentlyContinue) { $hasIt = $true }
+        }
+        if (-not $hasIt) {
+            try {
+                $info = Get-AgentConfigInfo -Name $a
+                $paths = @()
+                if ($info.Path) { $paths += $info.Path }
+                if ($info.ContainsKey('ExtraPaths') -and $info.ExtraPaths) { $paths += $info.ExtraPaths }
+                foreach ($fp in $paths) {
+                    if (-not (Test-Path $fp)) { continue }
+                    $raw = Get-Content $fp -Raw -ErrorAction SilentlyContinue
+                    if ($raw -and ($raw -match '"faber-[a-z0-9-]+"' -or $raw -match '\[mcp_servers\.faber-')) {
+                        $hasIt = $true; break
+                    }
+                }
+            } catch {}
+        }
+        if ($hasIt) { $found += $a }
+    }
+    return @($found)
+}
+
 # --- 4. Select Agent(s) ---
+$installedAgents = @(Get-InstalledFaberAgents)
 if (-not $Agent -or $Agent.Count -eq 0) {
     if ($ConfigPath) {
         $targets = @('custom')
@@ -625,34 +660,38 @@ if (-not $Agent -or $Agent.Count -eq 0) {
         $targets = @('antigravity')
     } else {
         Write-Host ""
-        Write-Host "  Select target AI agent(s) (comma-separated, e.g. 1,4 or 15 for all):" -ForegroundColor Cyan
-        Write-Host "   1) Antigravity"
-        Write-Host "   2) Claude Code"
-        Write-Host "   3) Claude Desktop"
-        Write-Host "   4) Cursor"
-        Write-Host "   5) Windsurf"
-        Write-Host "   6) Gemini CLI"
-        Write-Host "   7) Codex CLI"
-        Write-Host "   8) GitHub Copilot (VS Code)"
-        Write-Host "   9) Cline"
-        Write-Host "  10) Roo Code"
-        Write-Host "  11) Devin"
-        Write-Host "  12) OpenCode"
-        Write-Host "  13) Continue"
-        Write-Host "  14) Zed"
-        Write-Host "  15) All agents"
-        Write-Host "   0) Exit"
+        Write-Host "  Select target AI agent(s) (comma-separated, e.g. 1,4 or I/15):" -ForegroundColor Cyan
+        for ($i = 0; $i -lt $AllAgents.Count; $i++) {
+            $agName = $AllAgents[$i]
+            $agLabel = if ($installedAgents -contains $agName) { '(Installed)' } else { '(Not Installed)' }
+            Write-Host ("   {0,2}) {1,-16}" -f ($i + 1), $agName) -NoNewline
+            Write-Host ("{0}" -f $agLabel) -ForegroundColor DarkGray
+        }
+        Write-Host "   15) All agents"
+        Write-Host "    I) Auto-update ALL agents that already have Faber MCP/skills installed"
+        Write-Host "    0) Exit"
         $ac = Read-Choice "  Choice [1]" "1"
         if (Test-IsExitChoice $ac) { Write-Host "  Cancelled." -ForegroundColor Yellow; exit 0 }
-        $targets = @(Resolve-AgentSelection -Raw $ac)
+        $acLow = $ac.Trim().ToLower()
+        if ($acLow -eq 'i' -or $acLow -eq 'installed') {
+            $targets = @($installedAgents)
+        } else {
+            $targets = @(Resolve-AgentSelection -Raw $ac)
+        }
     }
 } else {
-    $targets = @(Resolve-AgentSelection -Raw ($Agent -join ','))
+    $agJoined = ($Agent -join ',').Trim().ToLower()
+    if ($agJoined -eq 'i' -or $agJoined -eq 'installed') {
+        $targets = @($installedAgents)
+    } else {
+        $targets = @(Resolve-AgentSelection -Raw ($Agent -join ','))
+    }
 }
 
 if ($targets.Count -eq 0) {
-    throw "No valid AI agents selected."
+    throw "No valid AI agents selected (or no existing Faber MCP/skills installations found)."
 }
+Write-Host "  Target AI agent(s): $($targets -join ', ')" -ForegroundColor Cyan
 
 # --- 5. Build selected servers ---
 if (-not $remove) {
