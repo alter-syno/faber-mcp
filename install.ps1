@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
   Faber MCP - Centralized, selectable installer, updater, and uninstaller for Windows (PowerShell 5.1+ / 7+).
 .DESCRIPTION
@@ -107,7 +107,7 @@ function Resolve-ServerSelection {
         if ($match) {
             if ($resolved -notcontains $match.Name) { $resolved += $match.Name }
         } else {
-            Write-Warning "Unknown server '$t' — skipping."
+            Write-Warning "Unknown server '$t' - skipping."
         }
     }
     return $resolved
@@ -130,7 +130,7 @@ function Resolve-AgentSelection {
         if (($AllAgents -contains $low) -or ($low -eq 'custom')) {
             if ($resolved -notcontains $low) { $resolved += $low }
         } else {
-            Write-Warning "Unknown agent '$t' — skipping."
+            Write-Warning "Unknown agent '$t' - skipping."
         }
     }
     return $resolved
@@ -215,13 +215,17 @@ function Build-Server {
     try {
         if (Get-Command bun -ErrorAction SilentlyContinue) {
             bun install
+            if ($LASTEXITCODE -ne 0) {
+                throw "[$ServerName] Dependency installation failed (exit code $LASTEXITCODE)."
+            }
+            bun run build
         } else {
             npm install
+            if ($LASTEXITCODE -ne 0) {
+                throw "[$ServerName] Dependency installation failed (exit code $LASTEXITCODE)."
+            }
+            npm run build
         }
-        if ($LASTEXITCODE -ne 0) {
-            throw "[$ServerName] Dependency installation failed (exit code $LASTEXITCODE)."
-        }
-        node node_modules/typescript/bin/tsc
         if ($LASTEXITCODE -ne 0) {
             throw "[$ServerName] TypeScript build failed (exit code $LASTEXITCODE)."
         }
@@ -578,7 +582,7 @@ if (-not $remove) {
         if (Test-ServerReady $srv) {
             $readyServers += $srv
         } else {
-            Write-Warning "Skipping '$srv' (scaffolded/planned — no package.json yet)."
+            Write-Warning "Skipping '$srv' (scaffolded/planned - no package.json yet)."
         }
     }
     if ($readyServers.Count -eq 0) {
