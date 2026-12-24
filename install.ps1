@@ -416,17 +416,16 @@ function Update-AntigravityPlugin {
     }
 
     if (Test-Path $legacyDir) {
-        Remove-Item -Path $legacyDir -Recurse -Force
-    }
-    if (Test-Path $pluginDir) {
-        Remove-Item -Path $pluginDir -Recurse -Force
+        Remove-Item -Path $legacyDir -Recurse -Force -ErrorAction SilentlyContinue
     }
     New-Item -ItemType Directory -Force -Path $pluginDir | Out-Null
 
     foreach ($item in @('plugin.json', 'README.md', 'PROMPTS.md', 'skills', 'rules', 'icons')) {
         $src = Join-Path $InstallDir $item
         if (Test-Path $src) {
-            Copy-Item -Path $src -Destination (Join-Path $pluginDir $item) -Recurse -Force
+            $dst = Join-Path $pluginDir $item
+            if (Test-Path $dst) { Remove-Item -Path $dst -Recurse -Force -ErrorAction SilentlyContinue }
+            Copy-Item -Path $src -Destination $dst -Recurse -Force
         }
     }
 
