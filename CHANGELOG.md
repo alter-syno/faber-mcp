@@ -2,6 +2,7 @@
 
 ## 1.1.0 — 2026-12-24
 
+- Added official MCP `serverInfo` metadata (`title`, `description`, `websiteUrl`, and `icons` with both offline `data:image/svg+xml;base64,...` and GitHub raw SVG URL) in `src/index.ts`, and synced server version to `1.1.0`.
 - Fixed `devin` installer target in `install.ps1` and `install.sh` to also write `~/.codeium/windsurf/mcp_config.json` (used by Devin IDE / Cascade) alongside the Devin CLI config (`%APPDATA%/devin/mcp_config.json` on Windows, `~/.config/devin/mcp_config.json` on macOS/Linux).
 - Added **all-in-one plugin support** so Faber SQL works both as a standalone MCP server and as a bundled plugin (MCP + skill + rules + metadata) across agents:
   - Antigravity plugin manifest (`plugin.json`) and `mcp_config.json`.
