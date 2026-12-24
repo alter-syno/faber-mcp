@@ -188,7 +188,8 @@ function Get-AgentConfigInfo {
 function Ensure-RepoSource {
     param([string]$TargetDir, [bool]$IsUpdate)
     if (Test-Path (Join-Path $TargetDir 'mcp')) {
-        if ($IsUpdate -and (Test-Path (Join-Path $TargetDir '.git')) -and (Get-Command git -ErrorAction SilentlyContinue)) {
+        $isManagedClone = ($TargetDir -eq (Join-Path $HOME '.faber-mcp'))
+        if (($IsUpdate -or $isManagedClone) -and (Test-Path (Join-Path $TargetDir '.git')) -and (Get-Command git -ErrorAction SilentlyContinue)) {
             Write-Host "  Updating repository in $TargetDir ..." -ForegroundColor Cyan
             if (-not $DryRun) {
                 Push-Location $TargetDir
@@ -280,8 +281,8 @@ function Update-JsonConfig {
         New-Item -ItemType Directory -Force -Path $parent | Out-Null
     }
 
-    # Use Node.js JSON.parse (case-sensitive) so PowerShell 5.1 ConvertFrom-Json never fails
-    # on files like ~/.claude.json containing both 'c:/...' and 'C:/...' keys.
+    # Pass payload as UTF-8 Base64 so PowerShell 5.1 never strips double quotes
+    # from JSON command-line arguments when invoking node.exe.
     $payloadObj = [ordered]@{
         filePath    = $FilePath
         format      = $Format
@@ -291,10 +292,11 @@ function Update-JsonConfig {
         sqlEnv      = (Get-ServerEnvVars 'faber-sql')
     }
     $payloadJson = $payloadObj | ConvertTo-Json -Depth 10 -Compress
+    $payloadB64  = [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes($payloadJson))
     $nodeScript = @'
 const fs = require('fs');
 const path = require('path');
-const payload = JSON.parse(process.argv[1]);
+const payload = JSON.parse(Buffer.from(process.argv[1], 'base64').toString('utf8'));
 const { filePath, format, remove, servers, installDir, sqlEnv } = payload;
 
 let data = {};
@@ -344,7 +346,7 @@ if (format === 'mcpServers' || format === 'cline') {
 
 fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n', 'utf8');
 '@
-    node -e $nodeScript $payloadJson
+    node -e $nodeScript $payloadB64
     if ($LASTEXITCODE -ne 0) {
         throw "Failed to update JSON config: $FilePath"
     }
