@@ -97,8 +97,8 @@ function Resolve-ServerSelection {
     $tokens = $Raw -split '[,\s]+' | Where-Object { $_ -ne '' }
     $resolved = @()
     foreach ($t in $tokens) {
-        $low = $t.ToLower()
-        if ($low -eq 'all') {
+        $low = $t.Trim().ToLower()
+        if ($low -eq 'all' -or $low -eq 'a') {
             return @($ServerCatalog | ForEach-Object { $_.Name })
         }
         $idx = 0
@@ -250,6 +250,11 @@ function Ensure-OrderedHashtable {
     return $ht
 }
 
+function Test-IsExitChoice {
+    param([string]$Val)
+    return @('0', 'q', 'quit', 'exit') -contains ($Val.Trim().ToLower())
+}
+
 function Update-JsonConfig {
     param(
         [string]$FilePath,
@@ -268,126 +273,74 @@ function Update-JsonConfig {
         New-Item -ItemType Directory -Force -Path $parent | Out-Null
     }
 
-    $data = [ordered]@{}
-    if (Test-Path $FilePath) {
-        $raw = Get-Content $FilePath -Raw -ErrorAction SilentlyContinue
-        if (-not [string]::IsNullOrWhiteSpace($raw)) {
-            $parsed = $raw | ConvertFrom-Json
-            foreach ($prop in $parsed.PSObject.Properties) {
-                $data[$prop.Name] = $prop.Value
-            }
-        }
+    # Use Node.js JSON.parse (case-sensitive) so PowerShell 5.1 ConvertFrom-Json never fails
+    # on files like ~/.claude.json containing both 'c:/...' and 'C:/...' keys.
+    $payloadObj = [ordered]@{
+        filePath    = $FilePath
+        format      = $Format
+        remove      = $Remove
+        servers     = $ServerNames
+        installDir  = $InstallDir
+        sqlEnv      = (Get-ServerEnvVars 'faber-sql')
     }
+    $payloadJson = $payloadObj | ConvertTo-Json -Depth 10 -Compress
+    $nodeScript = @'
+const fs = require('fs');
+const path = require('path');
+const payload = JSON.parse(process.argv[1]);
+const { filePath, format, remove, servers, installDir, sqlEnv } = payload;
 
-    switch ($Format) {
-        'mcpServers' {
-            $section = Ensure-OrderedHashtable $data['mcpServers']
-            foreach ($srv in $ServerNames) {
-                if ($Remove) {
-                    $section.Remove($srv)
-                } else {
-                    $entryForward = ConvertTo-ForwardPath (Join-Path (Get-ServerPackageDir $srv) 'dist\index.js')
-                    $section[$srv] = [ordered]@{
-                        command = 'node'
-                        args    = @($entryForward)
-                        env     = (Get-ServerEnvVars $srv)
-                    }
-                }
-            }
-            $data['mcpServers'] = $section
-        }
-        'cline' {
-            $section = Ensure-OrderedHashtable $data['mcpServers']
-            foreach ($srv in $ServerNames) {
-                if ($Remove) {
-                    $section.Remove($srv)
-                } else {
-                    $entryForward = ConvertTo-ForwardPath (Join-Path (Get-ServerPackageDir $srv) 'dist\index.js')
-                    $section[$srv] = [ordered]@{
-                        command     = 'node'
-                        args        = @($entryForward)
-                        env         = (Get-ServerEnvVars $srv)
-                        disabled    = $false
-                        autoApprove = @()
-                    }
-                }
-            }
-            $data['mcpServers'] = $section
-        }
-        'vscodeServers' {
-            $section = Ensure-OrderedHashtable $data['servers']
-            foreach ($srv in $ServerNames) {
-                if ($Remove) {
-                    $section.Remove($srv)
-                } else {
-                    $entryForward = ConvertTo-ForwardPath (Join-Path (Get-ServerPackageDir $srv) 'dist\index.js')
-                    $section[$srv] = [ordered]@{
-                        type    = 'stdio'
-                        command = 'node'
-                        args    = @($entryForward)
-                        env     = (Get-ServerEnvVars $srv)
-                    }
-                }
-            }
-            $data['servers'] = $section
-        }
-        'opencode' {
-            $section = Ensure-OrderedHashtable $data['mcp']
-            foreach ($srv in $ServerNames) {
-                if ($Remove) {
-                    $section.Remove($srv)
-                } else {
-                    $entryForward = ConvertTo-ForwardPath (Join-Path (Get-ServerPackageDir $srv) 'dist\index.js')
-                    $section[$srv] = [ordered]@{
-                        type        = 'local'
-                        command     = @('node', $entryForward)
-                        enabled     = $true
-                        environment = (Get-ServerEnvVars $srv)
-                    }
-                }
-            }
-            $data['mcp'] = $section
-        }
-        'zed' {
-            $section = Ensure-OrderedHashtable $data['context_servers']
-            foreach ($srv in $ServerNames) {
-                if ($Remove) {
-                    $section.Remove($srv)
-                } else {
-                    $entryForward = ConvertTo-ForwardPath (Join-Path (Get-ServerPackageDir $srv) 'dist\index.js')
-                    $section[$srv] = [ordered]@{
-                        command = [ordered]@{
-                            path = 'node'
-                            args = @($entryForward)
-                            env  = (Get-ServerEnvVars $srv)
-                        }
-                    }
-                }
-            }
-            $data['context_servers'] = $section
-        }
-        'continue' {
-            $list = @()
-            if ($data.Contains('mcpServers') -and $null -ne $data['mcpServers']) {
-                $list = @($data['mcpServers'] | Where-Object { $ServerNames -notcontains $_.name })
-            }
-            if (-not $Remove) {
-                foreach ($srv in $ServerNames) {
-                    $entryForward = ConvertTo-ForwardPath (Join-Path (Get-ServerPackageDir $srv) 'dist\index.js')
-                    $list += [ordered]@{
-                        name    = $srv
-                        command = 'node'
-                        args    = @($entryForward)
-                        env     = (Get-ServerEnvVars $srv)
-                    }
-                }
-            }
-            $data['mcpServers'] = $list
-        }
+let data = {};
+if (fs.existsSync(filePath)) {
+  const raw = fs.readFileSync(filePath, 'utf8').trim();
+  if (raw) data = JSON.parse(raw);
+}
+
+const envFor = (s) => (s === 'faber-sql' ? sqlEnv : {});
+const entryFor = (s) => path.join(installDir, 'mcp', s, 'dist', 'index.js').replace(/\\/g, '/');
+
+if (format === 'mcpServers' || format === 'cline') {
+  data.mcpServers = data.mcpServers || {};
+  for (const s of servers) {
+    if (remove) delete data.mcpServers[s];
+    else {
+      data.mcpServers[s] = format === 'cline'
+        ? { command: 'node', args: [entryFor(s)], env: envFor(s), disabled: false, autoApprove: [] }
+        : { command: 'node', args: [entryFor(s)], env: envFor(s) };
     }
+  }
+} else if (format === 'vscodeServers') {
+  data.servers = data.servers || {};
+  for (const s of servers) {
+    if (remove) delete data.servers[s];
+    else data.servers[s] = { type: 'stdio', command: 'node', args: [entryFor(s)], env: envFor(s) };
+  }
+} else if (format === 'opencode') {
+  data.mcp = data.mcp || {};
+  for (const s of servers) {
+    if (remove) delete data.mcp[s];
+    else data.mcp[s] = { type: 'local', command: ['node', entryFor(s)], enabled: true, environment: envFor(s) };
+  }
+} else if (format === 'zed') {
+  data.context_servers = data.context_servers || {};
+  for (const s of servers) {
+    if (remove) delete data.context_servers[s];
+    else data.context_servers[s] = { command: { path: 'node', args: [entryFor(s)], env: envFor(s) } };
+  }
+} else if (format === 'continue') {
+  const list = Array.isArray(data.mcpServers) ? data.mcpServers.filter((x) => !servers.includes(x.name)) : [];
+  if (!remove) {
+    for (const s of servers) list.push({ name: s, command: 'node', args: [entryFor(s)], env: envFor(s) });
+  }
+  data.mcpServers = list;
+}
 
-    $json = $data | ConvertTo-Json -Depth 12
-    [System.IO.File]::WriteAllText($FilePath, $json + "`n", (New-Object System.Text.UTF8Encoding($false)))
+fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n', 'utf8');
+'@
+    node -e $nodeScript $payloadJson
+    if ($LASTEXITCODE -ne 0) {
+        throw "Failed to update JSON config: $FilePath"
+    }
     Write-Host "  Updated $FilePath" -ForegroundColor Green
 }
 
@@ -531,7 +484,9 @@ if (-not $Action) {
         Write-Host "  1) Install & register selected MCP server(s)"
         Write-Host "  2) Update repository & rebuild selected server(s)"
         Write-Host "  3) Uninstall selected MCP server(s)"
+        Write-Host "  0) Exit"
         $c = Read-Choice "  Select action [1]" "1"
+        if (Test-IsExitChoice $c) { Write-Host "  Cancelled." -ForegroundColor Yellow; exit 0 }
         switch ($c) {
             '2'         { $Action = 'update' }
             'update'    { $Action = 'update' }
@@ -564,8 +519,10 @@ if (-not $Servers -or $Servers.Count -eq 0) {
             Write-Host ("   {0}) {1,-12} {2} - {3}" -f ($i + 1), $srv.Name, $badge, $srv.Desc)
         }
         Write-Host "   A) All ready servers"
+        Write-Host "   0) Exit"
         $sc = Read-Choice "  Choice [1]" "1"
-        if ($sc.ToLower() -eq 'a') {
+        if (Test-IsExitChoice $sc) { Write-Host "  Cancelled." -ForegroundColor Yellow; exit 0 }
+        if ($sc.Trim().ToLower() -eq 'a') {
             $selectedServers = @($ServerCatalog | Where-Object { Test-ServerReady $_.Name } | ForEach-Object { $_.Name })
         } else {
             $selectedServers = @(Resolve-ServerSelection -Raw $sc)
@@ -621,7 +578,9 @@ if (-not $Agent -or $Agent.Count -eq 0) {
         Write-Host "  13) Continue"
         Write-Host "  14) Zed"
         Write-Host "  15) All agents"
+        Write-Host "   0) Exit"
         $ac = Read-Choice "  Choice [1]" "1"
+        if (Test-IsExitChoice $ac) { Write-Host "  Cancelled." -ForegroundColor Yellow; exit 0 }
         $targets = @(Resolve-AgentSelection -Raw $ac)
     }
 } else {
