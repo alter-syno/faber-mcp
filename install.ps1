@@ -76,7 +76,7 @@ function Get-AgentConfigInfo {
         'copilot'        { return @{ Path = (Join-Path $appData 'Code\User\mcp.json'); Format = 'vscodeServers' } }
         'cline'          { return @{ Path = (Join-Path $appData 'Code\User\globalStorage\saoudrizwan.claude-dev\settings\cline_mcp_settings.json'); Format = 'cline' } }
         'roo-code'       { return @{ Path = (Join-Path $appData 'Code\User\globalStorage\rooveterinaryinc.roo-cline\settings\mcp_settings.json'); Format = 'cline' } }
-        'devin'          { return @{ Path = (Join-Path $appData 'devin\mcp_config.json'); Format = 'mcpServers' } }
+        'devin'          { return @{ Path = (Join-Path $appData 'devin\mcp_config.json'); Format = 'mcpServers'; ExtraPaths = @((Join-Path $HOME '.codeium\windsurf\mcp_config.json')) } }
         'opencode'       { return @{ Path = (Join-Path $HOME '.config\opencode\opencode.json'); Format = 'opencode' } }
         'continue'       { return @{ Path = (Join-Path $HOME '.continue\config.json'); Format = 'continue' } }
         'zed'            { return @{ Path = (Join-Path $appData 'Zed\settings.json'); Format = 'zed' } }
@@ -480,10 +480,16 @@ foreach ($target in $targets) {
         Write-Warning "Skipping $target (no config path specified)."
         continue
     }
-    if ($info.Format -eq 'toml') {
-        Update-TomlConfig -FilePath $info.Path -EntryJs $entryJs -EnvVars $envVars -Remove $remove
-    } else {
-        Update-JsonConfig -FilePath $info.Path -Format $info.Format -EntryJs $entryJs -EnvVars $envVars -Remove $remove
+    $pathsToUpdate = @($info.Path)
+    if ($info.ContainsKey('ExtraPaths') -and $info.ExtraPaths) {
+        $pathsToUpdate += $info.ExtraPaths
+    }
+    foreach ($cfgFile in $pathsToUpdate) {
+        if ($info.Format -eq 'toml') {
+            Update-TomlConfig -FilePath $cfgFile -EntryJs $entryJs -EnvVars $envVars -Remove $remove
+        } else {
+            Update-JsonConfig -FilePath $cfgFile -Format $info.Format -EntryJs $entryJs -EnvVars $envVars -Remove $remove
+        }
     }
 }
 

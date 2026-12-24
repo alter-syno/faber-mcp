@@ -110,7 +110,7 @@ Faber SQL also ships as an **all-in-one plugin** bundling the MCP config, a shar
 | **GitHub Copilot (VS Code)** | `copilot` | `Code/User/mcp.json` (or `.vscode/mcp.json`) | [copilot-vscode.json](./configs/copilot-vscode.json) |
 | **Cline** | `cline` | `saoudrizwan.claude-dev/settings/cline_mcp_settings.json` | [cline.json](./configs/cline.json) |
 | **Roo Code** | `roo-code` | `rooveterinaryinc.roo-cline/settings/mcp_settings.json` | [roo-code.json](./configs/roo-code.json) |
-| **Devin (Local / CLI)** | `devin` | `%APPDATA%/devin/mcp_config.json` (Win) / `~/.config/devin/mcp_config.json` (macOS/Linux) | [devin.json](./configs/devin.json) |
+| **Devin (IDE / CLI)** | `devin` | `~/.codeium/windsurf/mcp_config.json` (IDE/Cascade) & `%APPDATA%/devin/mcp_config.json` or `~/.config/devin/mcp_config.json` (CLI) | [devin.json](./configs/devin.json) |
 | **OpenCode** | `opencode` | `~/.config/opencode/opencode.json` | [opencode.json](./configs/opencode.json) |
 | **Continue** | `continue` | `~/.continue/config.json` | [continue.json](./configs/continue.json) |
 | **Zed** | `zed` | `~/.config/zed/settings.json` | [zed.json](./configs/zed.json) |

@@ -409,6 +409,9 @@ for target in "${TARGETS[@]}"; do
     update_toml_config "$cfg_path" "$ENTRY_JS" "$REMOVE_FLAG"
   else
     update_json_config "$cfg_path" "$cfg_fmt" "$ENTRY_JS" "$REMOVE_FLAG"
+    if [[ "$target" == "devin" ]]; then
+      update_json_config "$HOME/.codeium/windsurf/mcp_config.json" "mcpServers" "$ENTRY_JS" "$REMOVE_FLAG"
+    fi
   fi
 done
 
