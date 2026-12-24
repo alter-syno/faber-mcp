@@ -78,10 +78,10 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | Logo | Server | Status | Description |
 | :---: | :--- | :---: | :--- |
 | <img src="./mcp/faber-sql/icons/logo.svg" alt="Faber SQL" width="36" height="36" /> | **[`faber-sql`](./mcp/faber-sql/README.md)** | Ready (MySQL/MariaDB)<br />Planned: Postgres, SQLite | Universal local SQL MCP server (XAMPP, Laragon, WAMP, MAMP, Homebrew, standalone). Expanding to PostgreSQL & SQLite. |
-| <img src="./mcp/faber-nosql/icons/logo.svg" alt="Faber NoSQL" width="36" height="36" /> | **[`faber-nosql`](./mcp/faber-nosql/README.md)** | Planned | Local NoSQL MCP server for MongoDB, Redis/Valkey, and local document/KV stores. |
-| <img src="./mcp/faber-api/icons/logo.svg" alt="Faber API" width="36" height="36" /> | **[`faber-api`](./mcp/faber-api/README.md)** | Planned | Local HTTP / REST / GraphQL endpoint tester, route inspector, and saved collections. |
-| <img src="./mcp/faber-env/icons/logo.svg" alt="Faber Env" width="36" height="36" /> | **[`faber-env`](./mcp/faber-env/README.md)** | Planned | Safe local `.env` & secrets manager — diff, sync, validate, masked reads, and git safety checks. |
-| <img src="./mcp/faber-seed/icons/logo.svg" alt="Faber Seed" width="36" height="36" /> | **[`faber-seed`](./mcp/faber-seed/README.md)** | Planned | Local database backup, snapshot/restore, schema diff, and realistic fake data generator. |
+| <img src="./mcp/faber-nosql/icons/logo.svg" alt="Faber NoSQL" width="36" height="36" /> | **[`faber-nosql`](./mcp/faber-nosql/README.md)** | Ready (v1) | Local NoSQL MCP server — MongoDB/Redis/Valkey auto-detection, pure-JS Redis RESP client, and local JSON document/KV store with schema inference. |
+| <img src="./mcp/faber-api/icons/logo.svg" alt="Faber API" width="36" height="36" /> | **[`faber-api`](./mcp/faber-api/README.md)** | Ready (v1) | Local HTTP / REST / GraphQL endpoint tester, route discovery, latency checks, and JSON schema diff. |
+| <img src="./mcp/faber-env/icons/logo.svg" alt="Faber Env" width="36" height="36" /> | **[`faber-env`](./mcp/faber-env/README.md)** | Ready (v1) | Safe local `.env` & secrets manager — masked reads, diff, sync, code audit, and `.gitignore` checks. |
+| <img src="./mcp/faber-seed/icons/logo.svg" alt="Faber Seed" width="36" height="36" /> | **[`faber-seed`](./mcp/faber-seed/README.md)** | Ready (v1) | Local DB backup, snapshot/restore, schema diff, PII anonymization, and deterministic fake data generator. |
 
 ---
 

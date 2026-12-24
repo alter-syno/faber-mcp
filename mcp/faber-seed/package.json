@@ -1,0 +1,32 @@
+{
+  "name": "faber-seed",
+  "version": "1.0.0",
+  "description": "Local DB backup, snapshot, diff, anonymization & deterministic fake data seeder MCP server.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": { "faber-seed": "dist/index.js" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git",
+    "directory": "mcp/faber-seed"
+  },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-seed#readme",
+  "bugs": { "url": "https://github.com/alter-syno/faber-mcp/issues" },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "smoke": "node dist/test/smoke.js"
+  },
+  "keywords": ["mcp", "seed", "fake-data", "snapshot", "backup", "anonymize", "faber-seed", "faber-mcp"],
+  "license": "MIT",
+  "engines": { "node": ">=18.0.0" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.2"
+  }
+}
