@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.4.0 — 2026-12-25
+
+- **3 new MCP servers, plugins & linked skills (26 MCP servers, 39 skills total)**:
+  - **`faber-clean-code` (`/faber-clean-code`, 3 tools)**: `clean_scan_file`, `clean_format_file` (`confirm: true`), `clean_checklist` — low-token Prettier-style formatter (2-space indent, trailing spaces, blank lines, duplicate imports, optional safe comment stripping).
+  - **`faber-brevo` (`/faber-brevo`, 4 tools)**: `brevo_check_config` (masked), `brevo_generate_template`, `brevo_qa_email_template`, `brevo_policy` — enforces Brevo for all project emails and audits HTML templates against AI slop & raw emojis.
+  - **`faber-wind` (`/faber-wind`, 3 tools)**: `wind_detect_project`, `wind_generate_cdn_snippet` (`userConfirmed: true`, uses `https://cdn.tailwindcss.com` — never jsdelivr), `wind_analyze_css` (preserves complex animations & media queries).
+- Updated `install.ps1`, `install.sh`, `README.md`, `plugin.json`, and `rules/AGENTS.md`.
+
 ## 3.3.0 — 2026-12-25
 
 - **5 new MCP servers, plugins & skills (23 MCP servers, 36 skills total)**:

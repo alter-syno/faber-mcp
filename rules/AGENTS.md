@@ -68,6 +68,9 @@ These rules are loaded automatically by the **Faber MCP** plugin and apply whene
 - **`faber-migrate` (5 tools)**: `migrate_detect_connections` (always scan first — masked!), `migrate_list`, `migrate_add`, `migrate_update` (**`confirm: true`**), `migrate_delete` (**`confirm: true`**).
 - **`faber-mvc` (3 tools)**: `mvc_audit`, `mvc_plan_refactor`, `mvc_scaffold` (**`confirm: true`**) — PascalCase MVC architecture; always plan and ask before refactoring existing servers.
 - **`faber-cloudinary` (3 tools)**: `cloudinary_check_config`, `cloudinary_scan_local_images`, `cloudinary_upload_policy` — **force ALL image uploads to Cloudinary**; **ask user first** for non-image assets (video, audio, PDF, zip, docs).
+- **`faber-clean-code` (3 tools)**: `clean_scan_file`, `clean_format_file` (**`confirm: true`**), `clean_checklist` — low-token Prettier-style formatting, dedupe imports, remove redundant comments.
+- **`faber-brevo` (4 tools)**: `brevo_check_config`, `brevo_generate_template`, `brevo_qa_email_template`, `brevo_policy` — **force ALL email services to use Brevo**; strictly QA HTML templates against AI slop and raw emojis.
+- **`faber-wind` (3 tools)**: `wind_detect_project`, `wind_generate_cdn_snippet` (**`userConfirmed: true`**), `wind_analyze_css` — on non-framework projects ask user before using `https://cdn.tailwindcss.com` (**never** jsdelivr), and preserve complex animations & media queries in CSS.
 - **`faber-seed` (10 tools)**: includes `seed_generate_logs` and `seed_generate_test_fixtures` — **always ask the user first** if they want to save a seed file (`saveToFile` + `confirmWrite: true`).
 
 ---

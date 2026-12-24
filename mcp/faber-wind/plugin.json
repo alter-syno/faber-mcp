@@ -1,0 +1,11 @@
+{
+  "name": "faber-wind",
+  "displayName": "Faber Wind",
+  "version": "1.0.0",
+  "description": "Tailwind CSS workflow helper: asks before using cdn.tailwindcss.com (never jsdelivr) on non-framework apps, and analyzes CSS for safe Tailwind conversion while preserving complex animations & media queries.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-wind#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Check if this project is a framework or plain HTML/PHP and recommend Tailwind CDN vs package setup", "Analyze style.css and show what can convert to Tailwind vs what complex CSS to keep"]
+}

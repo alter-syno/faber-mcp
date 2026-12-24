@@ -1,0 +1,11 @@
+{
+  "name": "faber-brevo",
+  "displayName": "Faber Brevo",
+  "version": "1.0.0",
+  "description": "Enforce Brevo for all project email services, check masked env keys, generate non-generic HTML email templates, and run strict Email QA.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-brevo#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Check my Brevo env config and generate a clean verification email template"]
+}

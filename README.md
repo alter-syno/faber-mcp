@@ -100,6 +100,9 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-migrate/icons/logo.svg" alt="Faber Migrate" width="36" height="36" /> | **[`faber-migrate`](./mcp/faber-migrate)** | Ready (v1, 5 tools) | Unified SQL & NoSQL migration manager (local/hosted connection detect, list/add/update/delete). |
 | <img src="./mcp/faber-mvc/icons/logo.svg" alt="Faber MVC" width="36" height="36" /> | **[`faber-mvc`](./mcp/faber-mvc)** | Ready (v1, 3 tools) | PascalCase MVC auditor, refactor planner & confirm-first folder scaffolder. |
 | <img src="./mcp/faber-cloudinary/icons/logo.svg" alt="Faber Cloudinary" width="36" height="36" /> | **[`faber-cloudinary`](./mcp/faber-cloudinary)** | Ready (v1, 3 tools) | Cloudinary storage policy enforcer (all images → Cloudinary, non-image assets → ask user first). |
+| <img src="./mcp/faber-clean-code/icons/logo.svg" alt="Faber Clean Code" width="36" height="36" /> | **[`faber-clean-code`](./mcp/faber-clean-code)** | Ready (v1, 3 tools) | Low-token clean-code scanner & Prettier-style formatter (indent, blanks, dedupe imports, comments). |
+| <img src="./mcp/faber-brevo/icons/logo.svg" alt="Faber Brevo" width="36" height="36" /> | **[`faber-brevo`](./mcp/faber-brevo)** | Ready (v1, 4 tools) | Enforces Brevo for all emails, masked config check, non-generic HTML templates & Email QA. |
+| <img src="./mcp/faber-wind/icons/logo.svg" alt="Faber Wind" width="36" height="36" /> | **[`faber-wind`](./mcp/faber-wind)** | Ready (v1, 3 tools) | Tailwind CDN (`cdn.tailwindcss.com`, never jsdelivr) helper & CSS-to-Tailwind analyzer. |
 
 ---
 

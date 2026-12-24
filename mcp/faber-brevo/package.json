@@ -1,0 +1,14 @@
+{
+  "name": "faber-brevo",
+  "version": "1.0.0",
+  "description": "Brevo email service MCP server — enforces Brevo for all project emails, checks masked env config, generates non-generic HTML templates, and runs strict Email QA.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": { "faber-brevo": "dist/index.js" },
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git", "directory": "mcp/faber-brevo" },
+  "scripts": { "build": "tsc", "start": "node dist/index.js", "smoke": "node dist/test/smoke.js" },
+  "license": "MIT",
+  "engines": { "node": ">=18.0.0" },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.12.0", "zod": "^3.24.2" },
+  "devDependencies": { "@types/node": "^22.13.0", "typescript": "^5.8.2" }
+}

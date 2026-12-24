@@ -1,0 +1,11 @@
+{
+  "name": "faber-clean-code",
+  "displayName": "Faber Clean Code",
+  "version": "1.0.0",
+  "description": "Clean-code & Prettier-style formatter MCP server: fixes indentation, spacing, blank lines, duplicate imports, and redundant comments with low token cost.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-clean-code#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Run /faber-clean-code on this file to check spacing, indentation, duplicate imports, and redundant comments"]
+}

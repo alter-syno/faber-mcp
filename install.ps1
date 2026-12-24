@@ -74,6 +74,9 @@ $ServerCatalog = @(
     @{ Name = 'faber-migrate';       Alias = 'migrate';       Desc = 'SQL & NoSQL migration manager (local/hosted detect)' }
     @{ Name = 'faber-mvc';           Alias = 'mvc';           Desc = 'PascalCase MVC auditor, planner & confirm-first scaffold' }
     @{ Name = 'faber-cloudinary';    Alias = 'cloudinary';    Desc = 'Cloudinary image-storage policy & local media scanner' }
+    @{ Name = 'faber-clean-code';    Alias = 'clean-code';    Desc = 'Low-token clean-code scanner & Prettier-style formatter' }
+    @{ Name = 'faber-brevo';         Alias = 'brevo';         Desc = 'Brevo email policy, anti-slop templates & Email QA' }
+    @{ Name = 'faber-wind';          Alias = 'wind';          Desc = 'Tailwind CDN (tailwindcss.com) & CSS conversion helper' }
 )
 
 $AllAgents = @(

@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -136,6 +136,9 @@ server_desc() {
     faber-migrate)       echo "SQL & NoSQL migration manager (local/hosted detect)" ;;
     faber-mvc)           echo "PascalCase MVC auditor, planner & confirm-first scaffold" ;;
     faber-cloudinary)    echo "Cloudinary image-storage policy & local media scanner" ;;
+    faber-clean-code)    echo "Low-token clean-code scanner & Prettier-style formatter" ;;
+    faber-brevo)         echo "Brevo email policy, anti-slop templates & Email QA" ;;
+    faber-wind)          echo "Tailwind CDN (tailwindcss.com) & CSS conversion helper" ;;
   esac
 }
 
@@ -172,6 +175,9 @@ resolve_servers() {
       21|migrate|faber-migrate)                 out+=(faber-migrate) ;;
       22|mvc|faber-mvc)                         out+=(faber-mvc) ;;
       23|cloudinary|faber-cloudinary)           out+=(faber-cloudinary) ;;
+      24|clean|clean-code|faber-clean-code)     out+=(faber-clean-code) ;;
+      25|brevo|faber-brevo)                     out+=(faber-brevo) ;;
+      26|wind|faber-wind)                       out+=(faber-wind) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")
