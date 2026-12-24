@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
@@ -111,6 +111,54 @@ export function registerSeedTools(server: McpServer, config: SeedConfig): void {
         ? parsed.map((item, i) => anonymizeValue(item, i))
         : anonymizeValue(parsed, 0);
       return jsonResult(result);
+    },
+  );
+
+  server.tool(
+    "snapshot_restore",
+    "RISKY: Restore a saved snapshot file over a target file path in FABER_SEED_DIR. Ask the user to confirm first, then pass confirm: true.",
+    {
+      snapshotFile: z.string(),
+      targetFile: z.string(),
+      confirm: z.boolean().default(false),
+    },
+    async ({ snapshotFile, targetFile, confirm }) => {
+      if (!confirm) {
+        return jsonResult({
+          confirmationRequired: true,
+          risk: `Restoring '${snapshotFile}' will overwrite '${targetFile}'.`,
+          message: "Ask the user to confirm before retrying snapshot_restore with confirm: true.",
+        });
+      }
+      const src = resolveSafeFile(config.snapshotDir, snapshotFile);
+      const dst = resolveSafeFile(config.outDir, targetFile);
+      if (!existsSync(src)) return jsonResult({ error: `Snapshot not found: ${snapshotFile}` });
+      const content = readFileSync(src, "utf8");
+      mkdirSync(path.dirname(dst), { recursive: true });
+      writeFileSync(dst, content, "utf8");
+      return jsonResult({ restored: true, from: snapshotFile, to: dst, bytes: Buffer.byteLength(content, "utf8") });
+    },
+  );
+
+  server.tool(
+    "snapshot_delete",
+    "RISKY: Permanently delete a saved snapshot file. Ask the user to confirm first, then pass confirm: true.",
+    {
+      snapshotFile: z.string(),
+      confirm: z.boolean().default(false),
+    },
+    async ({ snapshotFile, confirm }) => {
+      if (!confirm) {
+        return jsonResult({
+          confirmationRequired: true,
+          risk: `Permanently deletes snapshot '${snapshotFile}'.`,
+          message: "Ask the user to confirm before retrying snapshot_delete with confirm: true.",
+        });
+      }
+      const target = resolveSafeFile(config.snapshotDir, snapshotFile);
+      if (!existsSync(target)) return jsonResult({ error: `Snapshot not found: ${snapshotFile}` });
+      unlinkSync(target);
+      return jsonResult({ deleted: true, snapshotFile });
     },
   );
 }

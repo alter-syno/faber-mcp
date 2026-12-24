@@ -7,7 +7,7 @@ These rules apply whenever an AI agent uses any server from the **Faber MCP** su
 - **Use the MCP tools directly** instead of shelling out to `mysql`, `mysqldump`, `psql`, `mongosh`, `redis-cli`, or messy PowerShell/bash `curl` pipelines.
 - **Discover before guessing**: When a host, port, stack, or file path is unknown, run the discovery/detection tool first and tell the user what you found.
 - **Inspect before mutating**: Always check the existing database, table, collection, endpoint, or `.env` keys before changing anything.
-- **Confirm destructive actions**: Before dropping, truncating, flushing, overwriting, or deleting anything (or running broad `UPDATE`/`DELETE` without a strict filter), show the exact target and ask the user for confirmation.
+- **Confirm destructive or risky actions FIRST**: Tools with risk are included rather than hidden, and require an explicit confirmation flag (`confirm: true` or `confirmExternal: true`). Always show the user the exact target and risk, wait for explicit approval, and only then pass `confirm: true` (e.g., `env_read_raw`, `env_delete_key`, `redis_command` with `KEYS`/`FLUSHDB`/`FLUSHALL`/`CONFIG`/`SHUTDOWN`, `kv_store_delete`, `kv_store_clear`, `doc_delete`, `doc_drop_collection`, `snapshot_restore`, `snapshot_delete`, external URL calls in `faber-api`, or `drop_*`/`truncate_table`/`sql_file_delete` in `faber-sql`).
 - **Respect safety guards**: If read-only mode or path restriction mode is enabled, explain the restriction clearly to the user — never try to work around it.
 - **Keep outputs concise**: Summarize large query results, schemas, and logs cleanly instead of dumping thousands of raw rows.
 

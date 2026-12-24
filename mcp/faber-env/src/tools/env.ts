@@ -185,4 +185,56 @@ export function registerEnvTools(server: McpServer, config: EnvConfig): void {
       });
     },
   );
+
+  server.tool(
+    "env_read_raw",
+    "RISKY: Reveal raw secret value(s) from a .env file. Ask the user for confirmation first, then pass confirm: true.",
+    {
+      file: z.string().default(".env"),
+      key: z.string().optional().describe("Single key to reveal, or omit to reveal all keys"),
+      confirm: z.boolean().default(false).describe("Must be true after explicit user confirmation"),
+    },
+    async ({ file, key, confirm }) => {
+      if (!confirm) {
+        return jsonResult({
+          confirmationRequired: true,
+          risk: "Revealing raw .env values exposes secrets in the conversation context.",
+          message: "Ask the user to confirm before retrying env_read_raw with confirm: true.",
+        });
+      }
+      const filePath = resolveSafePath(config.rootDir, file);
+      if (!existsSync(filePath)) return jsonResult({ error: `File not found: ${file}` });
+      const entries = parseEnvContent(readFileSync(filePath, "utf8"));
+      const filtered = key ? entries.filter((e) => e.key === key) : entries;
+      return jsonResult({ file, count: filtered.length, entries: filtered });
+    },
+  );
+
+  server.tool(
+    "env_delete_key",
+    "RISKY: Permanently delete a key from a .env file. Ask the user for confirmation first, then pass confirm: true.",
+    {
+      file: z.string().default(".env"),
+      key: z.string().regex(/^[A-Za-z_][A-Za-z0-9_.-]*$/),
+      confirm: z.boolean().default(false).describe("Must be true after explicit user confirmation"),
+    },
+    async ({ file, key, confirm }) => {
+      if (config.readOnly) return jsonResult({ error: "FABER_ENV_READ_ONLY=true blocks write operations." });
+      if (!confirm) {
+        return jsonResult({
+          confirmationRequired: true,
+          risk: `Deleting '${key}' from '${file}' may break local services.`,
+          message: "Ask the user to confirm before retrying env_delete_key with confirm: true.",
+        });
+      }
+      const filePath = resolveSafePath(config.rootDir, file);
+      if (!existsSync(filePath)) return jsonResult({ error: `File not found: ${file}` });
+      const lines = readFileSync(filePath, "utf8").split(/\r?\n/);
+      const rx = new RegExp(`^\\s*(?:export\\s+)?${key}\\s*=`);
+      const next = lines.filter((l) => !rx.test(l));
+      const deleted = lines.length - next.length;
+      writeFileSync(filePath, next.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n", "utf8");
+      return jsonResult({ file, key, deleted: deleted > 0, removedLines: deleted });
+    },
+  );
 }

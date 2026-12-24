@@ -45,20 +45,25 @@ export function registerNoSqlTools(server: McpServer, config: NoSqlConfig): void
 
   server.tool(
     "redis_command",
-    "Send a safe command to local Redis/Valkey using pure-JS RESP (blocks KEYS, FLUSHALL, FLUSHDB, SHUTDOWN).",
+    "Send a command to local Redis/Valkey using pure-JS RESP. Risky commands (KEYS, FLUSHALL, FLUSHDB, SHUTDOWN, CONFIG) require user confirmation and confirm: true.",
     {
-      command: z.string().describe("Redis command name, e.g. PING, GET, SET, TTL, TYPE, DBSIZE"),
+      command: z.string().describe("Redis command name, e.g. PING, GET, SET, TTL, TYPE, DBSIZE, FLUSHDB"),
       args: z.array(z.string()).default([]),
       host: z.string().optional(),
       port: z.number().int().optional(),
+      confirm: z.boolean().default(false).describe("Must be true after user confirms risky/destructive commands"),
     },
-    async ({ command, args, host, port }) => {
+    async ({ command, args, host, port, confirm }) => {
       const upper = command.toUpperCase();
-      if (BLOCKED_REDIS.has(upper)) {
-        return jsonResult({ error: `Command '${upper}' is blocked for safety. Use redis_scan instead of KEYS.` });
-      }
-      if (config.readOnly && READ_ONLY_REDIS_BLOCKED.has(upper)) {
+      if (config.readOnly && (READ_ONLY_REDIS_BLOCKED.has(upper) || BLOCKED_REDIS.has(upper))) {
         return jsonResult({ error: `FABER_NOSQL_READ_ONLY=true blocks '${upper}'.` });
+      }
+      if (BLOCKED_REDIS.has(upper) && !confirm) {
+        return jsonResult({
+          confirmationRequired: true,
+          risk: `Redis command '${upper}' is potentially destructive or expensive (e.g. KEYS blocks Redis, FLUSHDB/FLUSHALL deletes data).`,
+          message: `Ask the user to confirm before retrying redis_command '${upper}' with confirm: true.`,
+        });
       }
       const raw = await sendRedisCommand(host || config.redisHost, port || config.redisPort, [upper, ...args]);
       return jsonResult({ command: upper, args, rawResponse: raw });
@@ -159,6 +164,93 @@ export function registerNoSqlTools(server: McpServer, config: NoSqlConfig): void
       const colFile = path.join(config.dataDir, "collections", `${collection}.json`);
       const docs = loadStore<Record<string, unknown>[]>(colFile, []).slice(0, sampleSize);
       return jsonResult({ collection, sampled: docs.length, schema: inferSchema(docs) });
+    },
+  );
+
+  server.tool(
+    "kv_store_delete",
+    "RISKY: Delete a key from the local JSON KV store. Ask the user to confirm first, then pass confirm: true.",
+    { key: z.string(), confirm: z.boolean().default(false) },
+    async ({ key, confirm }) => {
+      if (config.readOnly) return jsonResult({ error: "FABER_NOSQL_READ_ONLY=true blocks write operations." });
+      if (!confirm) return jsonResult({ confirmationRequired: true, risk: `Deleting KV key '${key}'.`, message: "Ask the user to confirm before retrying with confirm: true." });
+      const store = loadStore<Record<string, unknown>>(kvFile, {});
+      const existed = key in store;
+      delete store[key];
+      saveStore(kvFile, store);
+      return jsonResult({ key, deleted: existed });
+    },
+  );
+
+  server.tool(
+    "kv_store_clear",
+    "RISKY: Clear all keys in the local JSON KV store. Ask the user to confirm first, then pass confirm: true.",
+    { confirm: z.boolean().default(false) },
+    async ({ confirm }) => {
+      if (config.readOnly) return jsonResult({ error: "FABER_NOSQL_READ_ONLY=true blocks write operations." });
+      if (!confirm) return jsonResult({ confirmationRequired: true, risk: "Clears every key in the local KV store.", message: "Ask the user to confirm before retrying with confirm: true." });
+      saveStore(kvFile, {});
+      return jsonResult({ cleared: true });
+    },
+  );
+
+  server.tool(
+    "doc_update",
+    "Update documents matching a filter in a local collection.",
+    {
+      collection: z.string().regex(/^[a-zA-Z0-9_-]+$/),
+      filter: z.record(z.unknown()),
+      patch: z.record(z.unknown()),
+    },
+    async ({ collection, filter, patch }) => {
+      if (config.readOnly) return jsonResult({ error: "FABER_NOSQL_READ_ONLY=true blocks write operations." });
+      const colFile = path.join(config.dataDir, "collections", `${collection}.json`);
+      const docs = loadStore<Record<string, unknown>[]>(colFile, []);
+      let updated = 0;
+      const next = docs.map((d) => {
+        if (Object.entries(filter).every(([k, v]) => d[k] === v)) {
+          updated++;
+          return { ...d, ...patch };
+        }
+        return d;
+      });
+      saveStore(colFile, next);
+      return jsonResult({ collection, updated });
+    },
+  );
+
+  server.tool(
+    "doc_delete",
+    "RISKY: Delete documents matching a filter from a local collection. Ask the user to confirm first, then pass confirm: true.",
+    {
+      collection: z.string().regex(/^[a-zA-Z0-9_-]+$/),
+      filter: z.record(z.unknown()),
+      confirm: z.boolean().default(false),
+    },
+    async ({ collection, filter, confirm }) => {
+      if (config.readOnly) return jsonResult({ error: "FABER_NOSQL_READ_ONLY=true blocks write operations." });
+      if (!confirm) return jsonResult({ confirmationRequired: true, risk: `Deleting matching docs from '${collection}'.`, message: "Ask the user to confirm before retrying with confirm: true." });
+      const colFile = path.join(config.dataDir, "collections", `${collection}.json`);
+      const docs = loadStore<Record<string, unknown>[]>(colFile, []);
+      const kept = docs.filter((d) => !Object.entries(filter).every(([k, v]) => d[k] === v));
+      saveStore(colFile, kept);
+      return jsonResult({ collection, deleted: docs.length - kept.length });
+    },
+  );
+
+  server.tool(
+    "doc_drop_collection",
+    "RISKY: Drop (wipe) an entire local collection. Ask the user to confirm first, then pass confirm: true.",
+    {
+      collection: z.string().regex(/^[a-zA-Z0-9_-]+$/),
+      confirm: z.boolean().default(false),
+    },
+    async ({ collection, confirm }) => {
+      if (config.readOnly) return jsonResult({ error: "FABER_NOSQL_READ_ONLY=true blocks write operations." });
+      if (!confirm) return jsonResult({ confirmationRequired: true, risk: `Drops all documents in '${collection}'.`, message: "Ask the user to confirm before retrying with confirm: true." });
+      const colFile = path.join(config.dataDir, "collections", `${collection}.json`);
+      saveStore(colFile, []);
+      return jsonResult({ collection, dropped: true });
     },
   );
 }

@@ -33,9 +33,10 @@ export function registerApiTools(server: McpServer, config: ApiConfig): void {
       query: z.record(z.string()).optional(),
       body: z.union([z.string(), z.record(z.unknown()), z.array(z.unknown())]).optional(),
       timeoutMs: z.number().int().min(100).max(60000).optional(),
+      confirmExternal: z.boolean().default(false).describe("Required true after user confirms hitting non-local URLs"),
     },
-    async ({ method, url, headers = {}, query, body, timeoutMs }) => {
-      const target = new URL(resolveUrl(config, url));
+    async ({ method, url, headers = {}, query, body, timeoutMs, confirmExternal }) => {
+      const target = new URL(resolveUrl(config, url, confirmExternal));
       if (query) {
         for (const [k, v] of Object.entries(query)) target.searchParams.set(k, v);
       }
@@ -87,9 +88,10 @@ export function registerApiTools(server: McpServer, config: ApiConfig): void {
       query: z.string(),
       variables: z.record(z.unknown()).optional(),
       headers: z.record(z.string()).optional(),
+      confirmExternal: z.boolean().default(false).describe("Required true after user confirms hitting non-local URLs"),
     },
-    async ({ url, query, variables, headers = {} }) => {
-      const target = resolveUrl(config, url);
+    async ({ url, query, variables, headers = {}, confirmExternal }) => {
+      const target = resolveUrl(config, url, confirmExternal);
       const start = performance.now();
       const res = await fetch(target, {
         method: "POST",

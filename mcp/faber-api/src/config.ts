@@ -14,15 +14,16 @@ export function loadConfig(): ApiConfig {
   };
 }
 
-export function resolveUrl(config: ApiConfig, urlOrPath: string): string {
+export function isLocalHost(hostname: string): boolean {
+  return new Set(["127.0.0.1", "localhost", "::1", "0.0.0.0"]).has(hostname);
+}
+
+export function resolveUrl(config: ApiConfig, urlOrPath: string, allowExternalConfirm = false): string {
   const full = /^https?:\/\//i.test(urlOrPath)
     ? new URL(urlOrPath)
     : new URL(urlOrPath, config.baseUrl);
-  if (!config.allowExternal) {
-    const localHosts = new Set(["127.0.0.1", "localhost", "::1", "0.0.0.0"]);
-    if (!localHosts.has(full.hostname)) {
-      throw new Error(`External host blocked (${full.hostname}). Set FABER_API_ALLOW_EXTERNAL=true to allow.`);
-    }
+  if (!config.allowExternal && !allowExternalConfirm && !isLocalHost(full.hostname)) {
+    throw new Error(`CONFIRMATION_REQUIRED: External host (${full.hostname}). Ask the user to confirm first, then retry with confirmExternal: true.`);
   }
   return full.toString();
 }
