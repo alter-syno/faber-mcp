@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.1.0 — 2026-12-25
+
+- **New MCP server & plugin: `faber-documentation` (16 MCP servers, 29 skills total)**:
+  - `doc_scan_project` — compact, token-friendly scan of structure, `package.json`, scripts, icons, and existing docs.
+  - `doc_create_plan` — creates `documentation_plan.md` for user approval before writing any docs.
+  - `doc_apply_plan` — writes final anti-slop `README.md`/docs only when `approved: true` and **automatically deletes `documentation_plan.md`**.
+  - `doc_delete_plan` — deletes `documentation_plan.md` cleanly if cancelled.
+- Added detailed, token-optimized `skills/faber-documentation/SKILL.md` (mirrored in `mcp/faber-documentation/skills/`).
+- Expanded `rules/AGENTS.md` to cover all 16 MCP servers, all 29 skills, token-optimization rules, and the plan-first documentation workflow.
+
 ## 3.0.0 — 2026-12-24
 
 - **6 new MCP server plugins (15 MCP servers total, all built & smoke-tested)**:

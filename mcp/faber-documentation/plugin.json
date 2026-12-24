@@ -1,0 +1,14 @@
+{
+  "name": "faber-documentation",
+  "displayName": "Faber Documentation",
+  "version": "1.0.0",
+  "description": "Structured, anti-slop documentation generator: scans project, creates documentation_plan.md for approval, applies README/docs, then deletes the plan.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-documentation#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": [
+    "Scan this repository and create a structured documentation_plan.md for my README",
+    "Apply my approved documentation_plan.md to README.md and delete the plan afterward"
+  ]
+}

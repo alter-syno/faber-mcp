@@ -65,7 +65,8 @@ $ServerCatalog = @(
     @{ Name = 'faber-mail';      Alias = 'mail';      Desc = 'Local Mailpit/MailHog & webhook catcher' }
     @{ Name = 'faber-logs';      Alias = 'logs';      Desc = 'Local log viewer, filter & error grouper' }
     @{ Name = 'faber-auth';      Alias = 'auth';      Desc = 'JWT decoder, Set-Cookie audit & CORS checker' }
-    @{ Name = 'faber-assets';    Alias = 'assets';    Desc = 'Media/SVG scanner, minifier & alt-text auditor' }
+    @{ Name = 'faber-assets';        Alias = 'assets';        Desc = 'Media/SVG scanner, minifier & alt-text auditor' }
+    @{ Name = 'faber-documentation'; Alias = 'documentation'; Desc = 'Plan-first README/docs writer with auto-delete plan' }
 )
 
 $AllAgents = @(

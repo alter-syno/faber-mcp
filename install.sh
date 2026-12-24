@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -127,7 +127,8 @@ server_desc() {
     faber-mail)      echo "Local Mailpit/MailHog & webhook catcher" ;;
     faber-logs)      echo "Local log viewer, filter & error grouper" ;;
     faber-auth)      echo "JWT decoder, Set-Cookie audit & CORS checker" ;;
-    faber-assets)    echo "Media/SVG scanner, minifier & alt-text auditor" ;;
+    faber-assets)        echo "Media/SVG scanner, minifier & alt-text auditor" ;;
+    faber-documentation) echo "Plan-first README/docs writer with auto-delete plan" ;;
   esac
 }
 
@@ -156,6 +157,7 @@ resolve_servers() {
       13|logs|faber-logs)          out+=(faber-logs) ;;
       14|auth|faber-auth)          out+=(faber-auth) ;;
       15|assets|faber-assets)      out+=(faber-assets) ;;
+      16|docs|documentation|faber-documentation) out+=(faber-documentation) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")

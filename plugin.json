@@ -1,8 +1,8 @@
 {
   "name": "faber-mcp",
   "displayName": "Faber MCP",
-  "version": "3.0.0",
-  "description": "All-in-one suite of 15 zero-config local MCP servers (SQL, NoSQL, API, Env, Seed, Optimizer, Anti-Slop, Web, Utility, Ports, Docker, Mail, Logs, Auth, Assets) with confirm-first risky tool guards and 28 bundled AI agent skills.",
+  "version": "3.1.0",
+  "description": "All-in-one suite of 16 zero-config local MCP servers (SQL, NoSQL, API, Env, Seed, Optimizer, Anti-Slop, Web, Utility, Ports, Docker, Mail, Logs, Auth, Assets, Documentation) with confirm-first guards and 29 token-optimized AI agent skills.",
   "logo": "icons/logo.svg",
   "author": {
     "name": "alter-syno",

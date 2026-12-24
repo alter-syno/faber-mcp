@@ -79,6 +79,21 @@
         "typescript": "^5.8.2",
       },
     },
+    "mcp/faber-documentation": {
+      "name": "faber-documentation",
+      "version": "1.0.0",
+      "bin": {
+        "faber-documentation": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
     "mcp/faber-env": {
       "name": "faber-env",
       "version": "1.0.0",
@@ -316,6 +331,8 @@
     "faber-auth": ["faber-auth@workspace:mcp/faber-auth"],
 
     "faber-docker": ["faber-docker@workspace:mcp/faber-docker"],
+
+    "faber-documentation": ["faber-documentation@workspace:mcp/faber-documentation"],
 
     "faber-env": ["faber-env@workspace:mcp/faber-env"],
 

@@ -49,9 +49,23 @@ These rules are loaded automatically by the **Faber MCP** plugin and apply whene
 - Only seed fake data against clearly confirmed **local** databases — never production.
 - **Confirm first (`confirm: true`)**: `snapshot_restore` (overwrites target file) and `snapshot_delete` (permanently deletes snapshot).
 
+### Additional Local Dev MCP Servers (v3.x)
+- **`faber-optimizer` (3 tools)**: `estimate_tokens`, `plan_phases`, `audit_context_budget` — keep prompts and edits phased and token-friendly.
+- **`faber-anti-slop` (1 tool)**: `scan_slop` — report findings first and ask before editing.
+- **`faber-web` (3 tools)**: `web_detect_stack`, `web_list_stacks`, `web_audit_hygiene`.
+- **`faber-utility` (3 tools)**: `git_audit_repo`, `cicd_list_workflows`, `seo_audit_project`.
+- **`faber-ports` (4 tools)**: `dev_ports_summary`, `port_check`, `port_owner`, `process_kill` (**`confirm: true`**).
+- **`faber-docker` (6 tools)**: `docker_detect`, `docker_ps`, `docker_images`, `docker_logs`, `docker_restart` (**`confirm: true`**), `docker_prune` (**`confirm: true`**).
+- **`faber-mail` (6 tools)**: `mail_detect_sink`, `mail_list_messages`, `mail_extract_otp_links`, `mail_webhook_save`, `mail_webhook_list`, `mail_webhook_clear` (**`confirm: true`**).
+- **`faber-logs` (5 tools)**: `logs_discover`, `logs_tail`, `logs_filter`, `logs_group_errors`, `logs_truncate` (**`confirm: true`**).
+- **`faber-auth` (3 tools)**: `jwt_decode`, `cookie_audit`, `cors_check`.
+- **`faber-assets` (4 tools)**: `assets_scan`, `svg_minify`, `alt_text_audit`, `favicon_checklist`.
+- **`faber-documentation` (4 tools)**: `doc_scan_project`, `doc_create_plan`, `doc_apply_plan` (**`approved: true`**, auto-deletes `documentation_plan.md`), `doc_delete_plan`. **Always create `documentation_plan.md` first and wait for approval before writing `README.md`.**
+- **`faber-seed` (10 tools)**: includes `seed_generate_logs` and `seed_generate_test_fixtures` — **always ask the user first** if they want to save a seed file (`saveToFile` + `confirmWrite: true`).
+
 ---
 
-## 3. Skill Routing Guide (22 Bundled Skills)
+## 3. Skill Routing Guide (29 Bundled Skills)
 
 When a user's request matches a skill below, read its `SKILL.md` first and follow its workflow.
 

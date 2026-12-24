@@ -92,6 +92,7 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-logs/icons/logo.svg" alt="Faber Logs" width="36" height="36" /> | **[`faber-logs`](./mcp/faber-logs)** | Ready (v1, 5 tools) | Local log viewer, severity filter, error grouper & confirm-first truncate. |
 | <img src="./mcp/faber-auth/icons/logo.svg" alt="Faber Auth" width="36" height="36" /> | **[`faber-auth`](./mcp/faber-auth)** | Ready (v1, 3 tools) | JWT decoder, expiry checker, `Set-Cookie` security audit & CORS checker. |
 | <img src="./mcp/faber-assets/icons/logo.svg" alt="Faber Assets" width="36" height="36" /> | **[`faber-assets`](./mcp/faber-assets)** | Ready (v1, 4 tools) | Media/SVG asset scanner, SVG minifier, `alt`-text audit & favicon checklist. |
+| <img src="./mcp/faber-documentation/icons/logo.svg" alt="Faber Documentation" width="36" height="36" /> | **[`faber-documentation`](./mcp/faber-documentation)** | Ready (v1, 4 tools) | Plan-first, anti-slop README/docs generator (`documentation_plan.md` → approve → write → auto-delete plan). |
 
 ---
 
