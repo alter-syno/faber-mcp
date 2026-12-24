@@ -1,7 +1,7 @@
 {
   "name": "faber-sql",
-  "version": "1.0.0",
-  "description": "Open-source universal MCP server for local MySQL/MariaDB (XAMPP, Laragon, WAMP, MAMP, standalone) — full SQL, DDL, CRUD, file management, and import/export.",
+  "version": "1.1.0",
+  "description": "Open-source universal MCP server and plugin for local MySQL/MariaDB (XAMPP, Laragon, WAMP, MAMP, standalone) — full SQL, DDL, CRUD, file management, and import/export.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {

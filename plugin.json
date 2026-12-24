@@ -1,0 +1,21 @@
+{
+  "name": "faber-sql",
+  "displayName": "Faber SQL",
+  "version": "1.1.0",
+  "description": "Universal local MySQL/MariaDB MCP server and plugin (XAMPP, Laragon, WAMP, MAMP, Homebrew, standalone) with 39 tools for SQL, DDL, CRUD, .sql file management, and pure-JS import/export.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "homepage": "https://github.com/alter-syno/faber-sql#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-sql.git"
+  },
+  "suggestedPrompts": [
+    "Detect which local MySQL/MariaDB servers are installed and running",
+    "List databases and tables, then describe the schema for my active project",
+    "Export a database as a .sql backup or export a table to .csv / .json"
+  ]
+}

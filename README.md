@@ -21,6 +21,7 @@
 
 <p align="center">
   <a href="#one-command-install">Install</a> •
+  <a href="#plugin-mode-all-in-one">Plugins</a> •
   <a href="#tools-39">Tools</a> •
   <a href="#supported-agents">Supported Agents</a> •
   <a href="#environment-variables">Config</a> •
@@ -79,6 +80,19 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-sql/main/install.s
 ```
 
 > Both installers safely merge or remove only the `faber-sql` entry and preserve all of your other MCP servers.
+
+---
+
+## Plugin Mode (All-in-One)
+
+Faber SQL also ships as an **all-in-one plugin** bundling the MCP config, a shared skill ([`skills/faber-sql/SKILL.md`](./skills/faber-sql/SKILL.md)), and plugin rules ([`rules/AGENTS.md`](./rules/AGENTS.md)) so it works cleanly in plugin-capable agents:
+
+| Agent | Manifest | Install |
+| :--- | :--- | :--- |
+| **Antigravity** | [`plugin.json`](./plugin.json), [`mcp_config.json`](./mcp_config.json) | `.\install.ps1 -Action install -Agent antigravity -Plugin -Yes` (Win) or `./install.sh --install --agent antigravity --plugin --yes` (macOS/Linux) |
+| **Claude Code** | [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json), [`.mcp.json`](./.mcp.json) | Point Claude Code plugin loader to this repo after running `npm run build` |
+| **Cursor** | [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json), [`.mcp.json`](./.mcp.json) | Load this repo as a Cursor plugin after running `npm run build` |
+| **Gemini CLI** | [`gemini-extension.json`](./gemini-extension.json) | `gemini extensions install https://github.com/alter-syno/faber-sql` (after building `dist/`) |
 
 ---
 

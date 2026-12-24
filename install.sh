@@ -12,6 +12,7 @@ DB_PORT="3306"
 DB_USER="root"
 DB_PASSWORD=""
 DATABASE=""
+INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
@@ -43,6 +44,8 @@ Options:
   --user <user>          MySQL/MariaDB user (default: root)
   --password <pass>      MySQL/MariaDB password (default: empty)
   --database <db>        Optional default database
+  --plugin               Install/remove as an Antigravity all-in-one plugin
+                         (~/.gemini/config/plugins/faber-sql)
   --dry-run              Preview changes without writing files
   -y, --yes              Skip interactive prompts
   -h, --help             Show this help
@@ -62,6 +65,7 @@ while [[ $# -gt 0 ]]; do
     --user)      DB_USER="${2:-root}"; shift 2 ;;
     --password)  DB_PASSWORD="${2:-}"; shift 2 ;;
     --database)  DATABASE="${2:-}"; shift 2 ;;
+    --plugin)    INSTALL_PLUGIN=true; shift ;;
     --dry-run)   DRY_RUN=true; shift ;;
     -y|--yes)    YES=true; shift ;;
     -h|--help)   usage; exit 0 ;;
@@ -257,6 +261,57 @@ console.log("  Updated " + filePath);
 EOF
 }
 
+update_antigravity_plugin() {
+  local src_dir="$1"
+  local entry_js="$2"
+  local remove_flag="$3"
+  local plugin_dir="$HOME/.gemini/config/plugins/faber-sql"
+
+  if [[ "$remove_flag" == "true" ]]; then
+    if [[ "$DRY_RUN" == true ]]; then
+      echo "  [dry-run] Remove Antigravity plugin $plugin_dir"
+      return
+    fi
+    if [[ -d "$plugin_dir" ]]; then
+      rm -rf "$plugin_dir"
+      echo "  Removed Antigravity plugin $plugin_dir"
+    fi
+    return
+  fi
+
+  if [[ "$DRY_RUN" == true ]]; then
+    echo "  [dry-run] Install Antigravity plugin to $plugin_dir"
+    return
+  fi
+
+  rm -rf "$plugin_dir"
+  mkdir -p "$plugin_dir"
+  for item in plugin.json README.md skills rules icons; do
+    if [[ -e "$src_dir/$item" ]]; then
+      cp -R "$src_dir/$item" "$plugin_dir/$item"
+    fi
+  done
+
+  node - "$plugin_dir/mcp_config.json" "$entry_js" "$DB_HOST" "$DB_PORT" "$DB_USER" "$DB_PASSWORD" "$DATABASE" <<'EOF'
+const fs = require("node:fs");
+const [filePath, entryJs, host, port, user, password, database] = process.argv.slice(2);
+const env = {
+  FABER_SQL_HOST: host,
+  FABER_SQL_PORT: port,
+  FABER_SQL_USER: user,
+  FABER_SQL_PASSWORD: password,
+};
+if (database) env.FABER_SQL_DATABASE = database;
+const data = {
+  mcpServers: {
+    "faber-sql": { command: "node", args: [entryJs], env },
+  },
+};
+fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + "\n", "utf8");
+EOF
+  echo "  Installed Antigravity plugin to $plugin_dir"
+}
+
 if [[ -z "$ACTION" ]]; then
   if [[ "$YES" == true ]]; then
     ACTION="install"
@@ -335,7 +390,14 @@ if [[ "$AGENT" == "all" ]]; then
   TARGETS=("${ALL_AGENTS[@]}")
 fi
 
+if [[ "$INSTALL_PLUGIN" == true ]]; then
+  update_antigravity_plugin "$INSTALL_DIR" "$ENTRY_JS" "$REMOVE_FLAG"
+fi
+
 for target in "${TARGETS[@]}"; do
+  if [[ "$INSTALL_PLUGIN" == true && "$target" == "antigravity" ]]; then
+    continue
+  fi
   info="$(agent_config_info "$target")"
   cfg_path="${info%%|*}"
   cfg_fmt="${info##*|}"

@@ -29,6 +29,7 @@ param(
     [string]$DbUser = 'root',
     [string]$DbPassword = '',
     [string]$Database = '',
+    [switch]$Plugin,
     [switch]$DryRun,
     [switch]$Yes
 )
@@ -338,6 +339,59 @@ $envLines
     Write-Host "  Updated $FilePath" -ForegroundColor Green
 }
 
+function Update-AntigravityPlugin {
+    param(
+        [string]$SourceDir,
+        [string]$EntryJs,
+        [hashtable]$EnvVars,
+        [bool]$Remove
+    )
+    $pluginDir = Join-Path $HOME '.gemini\config\plugins\faber-sql'
+    if ($Remove) {
+        if ($DryRun) {
+            Write-Host "  [dry-run] Remove Antigravity plugin $pluginDir"
+            return
+        }
+        if (Test-Path $pluginDir) {
+            Remove-Item -Path $pluginDir -Recurse -Force
+            Write-Host "  Removed Antigravity plugin $pluginDir" -ForegroundColor Green
+        }
+        return
+    }
+
+    if ($DryRun) {
+        Write-Host "  [dry-run] Install Antigravity plugin to $pluginDir"
+        return
+    }
+
+    if (Test-Path $pluginDir) {
+        Remove-Item -Path $pluginDir -Recurse -Force
+    }
+    New-Item -ItemType Directory -Force -Path $pluginDir | Out-Null
+
+    foreach ($item in @('plugin.json', 'README.md', 'skills', 'rules', 'icons')) {
+        $src = Join-Path $SourceDir $item
+        if (Test-Path $src) {
+            Copy-Item -Path $src -Destination (Join-Path $pluginDir $item) -Recurse -Force
+        }
+    }
+
+    $entryForward = ConvertTo-ForwardPath $EntryJs
+    $mcpObj = [ordered]@{
+        mcpServers = [ordered]@{
+            'faber-sql' = [ordered]@{
+                command = 'node'
+                args    = @($entryForward)
+                env     = $EnvVars
+            }
+        }
+    }
+    $mcpJson = $mcpObj | ConvertTo-Json -Depth 12
+    $mcpPath = Join-Path $pluginDir 'mcp_config.json'
+    [System.IO.File]::WriteAllText($mcpPath, $mcpJson + "`n", (New-Object System.Text.UTF8Encoding($false)))
+    Write-Host "  Installed Antigravity plugin to $pluginDir" -ForegroundColor Green
+}
+
 if (-not $Action) {
     if ($Yes) {
         $Action = 'install'
@@ -413,7 +467,14 @@ if ($Database) {
 
 $remove = ($Action -eq 'uninstall')
 
+if ($Plugin) {
+    Update-AntigravityPlugin -SourceDir $InstallDir -EntryJs $entryJs -EnvVars $envVars -Remove $remove
+}
+
 foreach ($target in $targets) {
+    if ($Plugin -and $target -eq 'antigravity') {
+        continue
+    }
     $info = Get-AgentConfigInfo -Name $target
     if (-not $info.Path) {
         Write-Warning "Skipping $target (no config path specified)."

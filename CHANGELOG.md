@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 — 2026-12-24
+
+- Added **all-in-one plugin support** so Faber SQL works both as a standalone MCP server and as a bundled plugin (MCP + skill + rules + metadata) across agents:
+  - Antigravity plugin manifest (`plugin.json`) and `mcp_config.json`.
+  - Claude Code plugin manifest (`.claude-plugin/plugin.json`) and `.mcp.json`.
+  - Cursor plugin manifest (`.cursor-plugin/plugin.json`).
+  - Gemini CLI extension manifest (`gemini-extension.json`).
+  - Shared plugin skill (`skills/faber-sql/SKILL.md`) and rules (`rules/AGENTS.md`).
+- Updated `install.ps1` (`-Plugin`) and `install.sh` (`--plugin`) to install or remove the Antigravity plugin bundle in `~/.gemini/config/plugins/faber-sql/` with the resolved `dist/index.js` path (and skip duplicating the `faber-sql` entry in `~/.gemini/config/mcp_config.json`).
+- Bumped `package.json` version to `1.1.0` and documented plugin installation in `README.md`.
+
 ## 1.0.1 — 2026-12-24
 
 - Fixed TypeScript build failure (`TS2345`) with `mysql2@3.27.0` by narrowing `escapeValue()` inputs in `src/sql-utils.ts` before calling `mysql.escape()` (handling `bigint` via `.toString()`, `number`/`string` directly, and falling back to `String(value)`).
