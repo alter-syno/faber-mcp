@@ -94,24 +94,38 @@ Everything an AI agent (or human developer) needs lives centrally at the repo ro
 - **[`rules/AGENTS.md`](./rules/AGENTS.md)** — Runtime safety & confirm-first rules bundled with plugin installs.
 
 ### MCP Server Skills (5)
-[`faber-sql`](./skills/faber-sql/SKILL.md) • [`faber-nosql`](./skills/faber-nosql/SKILL.md) • [`faber-api`](./skills/faber-api/SKILL.md) • [`faber-env`](./skills/faber-env/SKILL.md) • [`faber-seed`](./skills/faber-seed/SKILL.md)
+| Logo | Skill | Purpose |
+| :---: | :--- | :--- |
+| <img src="./mcp/faber-sql/icons/logo.svg" alt="faber-sql" width="28" height="28" /> | [`faber-sql`](./skills/faber-sql/SKILL.md) | Detect, inspect, query, migrate & back up local SQL databases |
+| <img src="./mcp/faber-nosql/icons/logo.svg" alt="faber-nosql" width="28" height="28" /> | [`faber-nosql`](./skills/faber-nosql/SKILL.md) | Inspect local MongoDB, Redis/Valkey & JSON document/KV stores |
+| <img src="./mcp/faber-api/icons/logo.svg" alt="faber-api" width="28" height="28" /> | [`faber-api`](./skills/faber-api/SKILL.md) | Test local HTTP/REST/GraphQL endpoints, routes & schema diffs |
+| <img src="./mcp/faber-env/icons/logo.svg" alt="faber-env" width="28" height="28" /> | [`faber-env`](./skills/faber-env/SKILL.md) | Audit, diff, sync & protect local `.env` files (masked by default) |
+| <img src="./mcp/faber-seed/icons/logo.svg" alt="faber-seed" width="28" height="28" /> | [`faber-seed`](./skills/faber-seed/SKILL.md) | Snapshot, diff, anonymize & seed local databases with fake data |
 
 ### Workflow, Engineering & Hygiene Skills (10)
-| Skill | Purpose |
-| :--- | :--- |
-| [`agent-optimizer`](./skills/agent-optimizer/SKILL.md) | Chop large tasks into phased steps to save tokens & context |
-| [`anti-slop`](./skills/anti-slop/SKILL.md) | Audit code/UI for AI slop and report before fixing |
-| [`cicd-master`](./skills/cicd-master/SKILL.md) | Build GitHub Actions & `CiCd/` pipelines, tests, scans, deploy & rollback |
-| [`faber-graphics`](./skills/faber-graphics/SKILL.md) | Plan & create tailored SVGs, logos, icons, diagrams & visuals |
-| [`faber-plan`](./skills/faber-plan/SKILL.md) | Create verified Pyramid Prompt Plan & `implementation_plan.md` before coding |
-| [`git-astra`](./skills/git-astra/SKILL.md) | Professionalize Git & GitHub repos (branches, README, AGENTS.md, CI/CD) |
-| [`masterize-command`](./skills/masterize-command/SKILL.md) | Enforce official, up-to-date CLI commands instead of hand-writing boilerplate |
-| [`secret-injector`](./skills/secret-injector/SKILL.md) | Safely write API keys/env vars into `.env` files via self-deleting script |
-| [`seo-master`](./skills/seo-master/SKILL.md) | Add complete technical & on-page SEO (metadata, JSON-LD, OG, sitemap, robots) |
-| [`code-basic`](./skills/code-basic/SKILL.md) | Lightweight web apps with HTML, Vanilla JS, CSS/Tailwind/Bootstrap & PHP |
+| Logo | Skill | Purpose |
+| :---: | :--- | :--- |
+| <img src="./skills/agent-optimizer/logo.svg" alt="agent-optimizer" width="28" height="28" /> | [`agent-optimizer`](./skills/agent-optimizer/SKILL.md) | Chop large tasks into phased steps to save tokens & context |
+| <img src="./skills/anti-slop/logo.svg" alt="anti-slop" width="28" height="28" /> | [`anti-slop`](./skills/anti-slop/SKILL.md) | Audit code/UI for AI slop and report before fixing |
+| <img src="./skills/cicd-master/logo.svg" alt="cicd-master" width="28" height="28" /> | [`cicd-master`](./skills/cicd-master/SKILL.md) | Build GitHub Actions & `CiCd/` pipelines, tests, scans, deploy & rollback |
+| <img src="./skills/faber-graphics/logo.svg" alt="faber-graphics" width="28" height="28" /> | [`faber-graphics`](./skills/faber-graphics/SKILL.md) | Plan & create tailored SVGs, logos, icons, diagrams & visuals |
+| <img src="./skills/faber-plan/logo.svg" alt="faber-plan" width="28" height="28" /> | [`faber-plan`](./skills/faber-plan/SKILL.md) | Create verified Pyramid Prompt Plan & `implementation_plan.md` before coding |
+| <img src="./skills/git-astra/logo.svg" alt="git-astra" width="28" height="28" /> | [`git-astra`](./skills/git-astra/SKILL.md) | Professionalize Git & GitHub repos (branches, README, AGENTS.md, CI/CD) |
+| <img src="./skills/masterize-command/logo.svg" alt="masterize-command" width="28" height="28" /> | [`masterize-command`](./skills/masterize-command/SKILL.md) | Enforce official, up-to-date CLI commands instead of hand-writing boilerplate |
+| <img src="./skills/secret-injector/logo.svg" alt="secret-injector" width="28" height="28" /> | [`secret-injector`](./skills/secret-injector/SKILL.md) | Safely write API keys/env vars into `.env` files via self-deleting script |
+| <img src="./skills/seo-master/logo.svg" alt="seo-master" width="28" height="28" /> | [`seo-master`](./skills/seo-master/SKILL.md) | Add complete technical & on-page SEO (metadata, JSON-LD, OG, sitemap, robots) |
+| <img src="./skills/code-basic/logo.svg" alt="code-basic" width="28" height="28" /> | [`code-basic`](./skills/code-basic/SKILL.md) | Lightweight web apps with HTML, Vanilla JS, CSS/Tailwind/Bootstrap & PHP |
 
 ### Full-Stack Project Builder Skills (7)
-[`create-web`](./skills/create-web/SKILL.md) • [`faber-web`](./skills/faber-web/SKILL.md) (Django) • [`astro-web`](./skills/astro-web/SKILL.md) (Rust/Axum) • [`nexus-web`](./skills/nexus-web/SKILL.md) (Express/TS) • [`velled-web`](./skills/velled-web/SKILL.md) (Laravel) • [`solace-web`](./skills/solace-web/SKILL.md) (ASP.NET Core) • [`machiato-web`](./skills/machiato-web/SKILL.md) (Spring Boot)
+| Logo | Skill | Stack |
+| :---: | :--- | :--- |
+| <img src="./skills/create-web/logo.svg" alt="create-web" width="28" height="28" /> | [`create-web`](./skills/create-web/SKILL.md) | Custom stack chosen by the user with approval plan |
+| <img src="./skills/faber-web/logo.svg" alt="faber-web" width="28" height="28" /> | [`faber-web`](./skills/faber-web/SKILL.md) | Next.js + Bun + Django (Python) + Supabase + MongoDB |
+| <img src="./skills/astro-web/logo.svg" alt="astro-web" width="28" height="28" /> | [`astro-web`](./skills/astro-web/SKILL.md) | Next.js + Bun + Rust (Axum) + Supabase + MongoDB |
+| <img src="./skills/nexus-web/logo.svg" alt="nexus-web" width="28" height="28" /> | [`nexus-web`](./skills/nexus-web/SKILL.md) | Next.js + Bun + Express (TypeScript) + Supabase + MongoDB |
+| <img src="./skills/velled-web/logo.svg" alt="velled-web" width="28" height="28" /> | [`velled-web`](./skills/velled-web/SKILL.md) | Next.js + Bun + Laravel (PHP) + Supabase + MongoDB |
+| <img src="./skills/solace-web/logo.svg" alt="solace-web" width="28" height="28" /> | [`solace-web`](./skills/solace-web/SKILL.md) | Next.js + Bun + ASP.NET Core (C#) + Supabase + MongoDB |
+| <img src="./skills/machiato-web/logo.svg" alt="machiato-web" width="28" height="28" /> | [`machiato-web`](./skills/machiato-web/SKILL.md) | Next.js + Bun + Spring Boot (Java) + Supabase + MongoDB |
 
 ---
 
