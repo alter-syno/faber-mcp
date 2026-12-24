@@ -1,36 +1,103 @@
-# Faber MCP Runtime Rules
+# Faber MCP — Runtime Rules & Skill Routing Guide
 
-These rules apply whenever an AI agent uses any server from the **Faber MCP** suite (`faber-sql`, `faber-nosql`, `faber-api`, `faber-env`, `faber-seed`).
+These rules are loaded automatically by the **Faber MCP** plugin and apply whenever an AI agent uses any of the **5 Faber MCP servers** or **22 bundled skills**.
 
-## 1. General Rules (All Servers)
+---
 
-- **Use the MCP tools directly** instead of shelling out to `mysql`, `mysqldump`, `psql`, `mongosh`, `redis-cli`, or messy PowerShell/bash `curl` pipelines.
-- **Discover before guessing**: When a host, port, stack, or file path is unknown, run the discovery/detection tool first and tell the user what you found.
-- **Inspect before mutating**: Always check the existing database, table, collection, endpoint, or `.env` keys before changing anything.
-- **Confirm destructive or risky actions FIRST**: Tools with risk are included rather than hidden, and require an explicit confirmation flag (`confirm: true` or `confirmExternal: true`). Always show the user the exact target and risk, wait for explicit approval, and only then pass `confirm: true` (e.g., `env_read_raw`, `env_delete_key`, `redis_command` with `KEYS`/`FLUSHDB`/`FLUSHALL`/`CONFIG`/`SHUTDOWN`, `kv_store_delete`, `kv_store_clear`, `doc_delete`, `doc_drop_collection`, `snapshot_restore`, `snapshot_delete`, external URL calls in `faber-api`, or `drop_*`/`truncate_table`/`sql_file_delete` in `faber-sql`).
-- **Respect safety guards**: If read-only mode or path restriction mode is enabled, explain the restriction clearly to the user — never try to work around it.
-- **Keep outputs concise**: Summarize large query results, schemas, and logs cleanly instead of dumping thousands of raw rows.
+## 1. Golden Rules (Always Follow)
 
-## 2. Per-Server Rules
+1. **Use MCP tools directly** instead of shelling out to `mysql`, `mysqldump`, `psql`, `mongosh`, `redis-cli`, or messy PowerShell/bash `curl` pipelines.
+2. **Discover before guessing**: When a host, port, stack, file path, or route is unknown, run the discovery tool first (`detect_servers`, `detect_nosql_servers`, `env_list_files`, `discover_routes`) and tell the user what you found.
+3. **Inspect before mutating**: Always check the existing database, table, collection, endpoint, or `.env` keys before changing anything.
+4. **Confirm risky or destructive actions FIRST**: Risky tools are intentionally available rather than hidden, and require an explicit confirmation flag (`confirm: true` or `confirmExternal: true`). Always show the **exact target and risk**, wait for explicit user approval, and only then retry with `confirm: true`.
+5. **Protect secrets**: Never print raw passwords, API keys, tokens, cookies, or `Authorization` headers into chat responses, commits, or logs. Mask by default.
+6. **Respect safety guards**: If a read-only flag (`FABER_SQL_READ_ONLY`, `FABER_ENV_READ_ONLY`, `FABER_NOSQL_READ_ONLY`) or path restriction (`FABER_SQL_RESTRICT_PATHS`) blocks an action, explain the setting clearly — never try to bypass it.
+7. **Keep outputs concise**: Summarize large query results, schemas, JSON bodies, and logs cleanly instead of dumping thousands of raw lines.
 
-- **`faber-sql` (Local SQL)**:
-  - Run `detect_servers` or `test_connection` when unsure which local stack (XAMPP, Laragon, WAMP, MAMP, Homebrew) or port is active.
-  - Use `crud_*` helpers or parameterized `query` calls instead of string-interpolated SQL.
-  - Take a backup (`export_database` or `export_table`) before risky migrations.
-- **`faber-nosql` (Local NoSQL)** *(when installed)*:
-  - Always paginate reads and use `SCAN` instead of `KEYS *` on Redis/Valkey.
-  - Sample a small batch of documents to infer MongoDB schemas rather than loading entire collections.
-- **`faber-api` (Local HTTP / REST / GraphQL)** *(when installed)*:
-  - Use local base URLs and saved environments; never print sensitive Authorization headers or tokens verbatim.
-- **`faber-env` (Local `.env` & Secrets)** *(when installed)*:
-  - **Mask secret values by default.** Never paste raw passwords, API keys, or tokens into chat responses or logs.
-  - Confirm `.gitignore` covers `.env` files before creating new environment files.
-- **`faber-seed` (Backup, Snapshot & Seeding)** *(when installed)*:
-  - Only generate fake data against clearly confirmed **local** databases — never against production hosts.
-  - Prefer deterministic seeds when creating reproducible test fixtures.
+---
 
-## 3. When Something Fails
+## 2. MCP Server Rules (5 Servers, 75 Tools)
 
-1. Read the error message and check whether the local service is actually running.
-2. Verify port, host, credentials, and active database/profile.
-3. Give the user one clear next step (e.g., "Start MySQL in Laragon, then I'll retry `test_connection`").
+### `faber-sql` — Local SQL Databases (39 tools)
+- Supports MySQL & MariaDB across XAMPP, Laragon, WAMP, MAMP, Homebrew, and standalone (expanding to PostgreSQL & SQLite).
+- Start with `detect_servers` / `test_connection` when unsure which local stack or port is active.
+- Use `list_databases`, `list_tables`, and `describe_table` before writing DDL or mutations.
+- Prefer `crud_*` helpers and parameterized `query` calls over string-interpolated SQL.
+- Back up with `export_database` or `export_table` (pure JS, no `mysqldump` needed) before risky schema changes.
+- **Confirm first**: `drop_database`, `drop_table`, `truncate_table`, `sql_file_delete`, or broad `crud_update` / `crud_delete` without a strict filter.
+
+### `faber-nosql` — Local NoSQL Stores (14 tools)
+- Auto-detects MongoDB (`27017`), Redis/Valkey (`6379`), CouchDB (`5984`), and Meilisearch (`7700`) via `detect_nosql_servers`.
+- Includes a pure-JS Redis/Valkey RESP client plus a local file-backed JSON KV & document store with schema inference.
+- Always use paginated `redis_scan` instead of `KEYS *`, and sample small batches with `doc_infer_schema` instead of loading entire collections.
+- **Confirm first (`confirm: true`)**: `redis_command` with `KEYS`, `FLUSHDB`, `FLUSHALL`, `CONFIG`, or `SHUTDOWN`; `kv_store_delete`, `kv_store_clear`, `doc_delete`, `doc_drop_collection`.
+
+### `faber-api` — Local HTTP / REST / GraphQL Tester (5 tools)
+- Covers `http_request`, `graphql_request`, `http_batch_latency`, `discover_routes`, and `schema_diff`.
+- Targets local hosts (`127.0.0.1`, `localhost`, `::1`) by default and masks secret headers (`Authorization`, `Cookie`, `API-Key`, tokens).
+- **Confirm first (`confirmExternal: true`)**: any request targeting an external or production URL.
+
+### `faber-env` — Safe Local `.env` & Secrets Manager (9 tools)
+- Covers `env_list_files`, `env_read_masked`, `env_diff`, `env_sync_example`, `env_set_key`, `env_scan_code`, `env_check_gitignore`, plus risky `env_read_raw` and `env_delete_key`.
+- Always use `env_read_masked` first so secret values never enter context unnecessarily.
+- Check `env_check_gitignore` before creating new `.env*` files (keep `.env.example` unignored).
+- **Confirm first (`confirm: true`)**: `env_read_raw` (exposes raw secrets) and `env_delete_key` (permanently deletes a key).
+
+### `faber-seed` — Backups, Snapshots, Diff & Fake Data Seeding (8 tools)
+- Covers deterministic `seed_generate` (JSON/CSV/SQL), `seed_write_file`, `snapshot_save` (with SHA-256), `snapshot_list`, `snapshot_diff`, `anonymize_json`, plus risky `snapshot_restore` and `snapshot_delete`.
+- Only seed fake data against clearly confirmed **local** databases — never production.
+- **Confirm first (`confirm: true`)**: `snapshot_restore` (overwrites target file) and `snapshot_delete` (permanently deletes snapshot).
+
+---
+
+## 3. Skill Routing Guide (22 Bundled Skills)
+
+When a user's request matches a skill below, read its `SKILL.md` first and follow its workflow.
+
+### MCP Server Skills (5)
+- `faber-sql` — Local SQL inspection, queries, migrations, CRUD, and backups.
+- `faber-nosql` — Local MongoDB, Redis/Valkey, KV, and document stores.
+- `faber-api` — Local HTTP/REST/GraphQL testing, route discovery, and schema diffs.
+- `faber-env` — Safe `.env` auditing, diffing, syncing, and secret protection.
+- `faber-seed` — Deterministic fake data seeding, snapshots, diffs, and anonymization.
+
+### Workflow, Engineering & Hygiene Skills (10)
+- `agent-optimizer` — Split large tasks into sequential phases to conserve tokens/context; ask before moving to the next phase.
+- `anti-slop` — Audit code and UI for AI-generated slop, present a structured report, and ask before fixing.
+- `cicd-master` — Build GitHub Actions and `CiCd/` pipelines (checks, tests, scans, Docker, migrations, deploy, rollback).
+- `code-basic` — Build clean lightweight apps with HTML, Vanilla JS, CSS/Tailwind/Bootstrap, optional PHP, and SQLite/MySQL/Postgres/MongoDB.
+- `faber-graphics` — Plan and create specific, non-generic SVGs, logos, icons, illustrations, and diagrams (ask before creating).
+- `faber-plan` — Create a verified Pyramid Prompt Plan & `implementation_plan.md` before coding (verify docs/versions, optimize free-tier).
+- `git-astra` — Set up or professionalize Git & GitHub repos (branches, CI/CD, README, AGENTS.md, changelog, `.gitignore`).
+- `masterize-command` — Always use official, up-to-date CLI commands instead of hand-writing boilerplate configs or projects.
+- `secret-injector` — Safely inject API keys/env vars from chat or a `.txt` file into `.env` files using a self-deleting script.
+- `seo-master` — Implement complete technical & on-page SEO (metadata, Search Console, JSON-LD, Open Graph, sitemap, `robots.txt`).
+
+### Full-Stack Project Builder Skills (7)
+- `create-web` — Custom full-stack web app (user chooses frontend/backend/DB; writes `implementation.plan.md` and waits for approval).
+- `faber-web` — Next.js + Bun + **Django (Python)** + Supabase + MongoDB.
+- `astro-web` — Next.js + Bun + **Rust (Axum)** + Supabase + MongoDB.
+- `nexus-web` — Next.js + Bun + **Express (TypeScript)** + Supabase + MongoDB.
+- `velled-web` — Next.js + Bun + **Laravel (PHP)** + Supabase + MongoDB.
+- `solace-web` — Next.js + Bun + **ASP.NET Core (C#)** + Supabase + MongoDB.
+- `machiato-web` — Next.js + Bun + **Spring Boot (Java)** + Supabase + MongoDB.
+
+---
+
+## 4. Plugin & Installation Behavior
+
+- **Centralized suite plugin**: Installing via `install.ps1` / `install.sh` bundles all selected MCP servers, `rules/AGENTS.md`, `PROMPTS.md`, icons, and all **22 skills** cleanly:
+  - **Antigravity**: `~/.gemini/config/plugins/faber-mcp/` (automatically removes duplicate standalone `faber-*` entries from `~/.gemini/config/mcp_config.json`).
+  - **Claude Code**: registers MCP servers in `~/.claude.json` and syncs all 22 skills to `~/.claude/skills/`.
+  - **Codex CLI**: registers MCP servers in `~/.codex/config.toml` and syncs all 22 skills to `~/.agents/skills/`.
+  - **Cursor / Gemini CLI / Windsurf / Copilot / Cline / Roo Code / Devin / OpenCode / Continue / Zed**: merges selected `faber-*` entries cleanly without disturbing other MCP servers.
+- **Individual package plugins**: Every server under `mcp/<server>/` also includes its own `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, and `gemini-extension.json`.
+
+---
+
+## 5. When Something Fails
+
+1. Read the exact error message and check whether the local service (MySQL, MongoDB, Redis, dev server) is running.
+2. Verify host, port, credentials, file path, and active profile/environment variables.
+3. If blocked by a `confirm: true` / `confirmExternal: true` guard, explain the exact risk and target to the user and ask for approval before retrying.
+4. Give the user **one clear next step** (e.g., "Start MySQL in Laragon, then I'll retry `test_connection`").
