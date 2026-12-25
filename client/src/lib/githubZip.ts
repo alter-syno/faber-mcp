@@ -1,8 +1,8 @@
 import JSZip from "jszip";
 
-const REPO_OWNER = "alter-syno";
-const REPO_NAME = "faber-mcp";
-const REPO_BRANCH = "main";
+const REPO_OWNER = process.env.NEXT_PUBLIC_REPO_OWNER || "alter-syno";
+const REPO_NAME = process.env.NEXT_PUBLIC_REPO_NAME || "faber-mcp";
+const REPO_BRANCH = process.env.NEXT_PUBLIC_REPO_BRANCH || "main";
 
 export interface ZipProgress {
   phase: "fetching" | "zipping" | "done" | "error";

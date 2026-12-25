@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import {
   AlertCircle,
   BookOpen,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   Download,
   ExternalLink,
@@ -21,6 +24,7 @@ import {
   Terminal,
   X,
 } from "lucide-react";
+import { InfoTooltip } from "@/components/InfoTooltip";
 import {
   downloadBundleZipFromGitHub,
   downloadSkillZipFromGitHub,
@@ -179,10 +183,26 @@ export function LibraryClient({ data }: { data: CatalogData }) {
   const [zipBusy, setZipBusy] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
   const [toast, setToast] = useState<ToastNotice | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const [page, setPage] = useState(1);
+
+  const MOBILE_PAGE_SIZE = 5;
 
   const toastTimerRef = useRef<number | null>(null);
   const marqueeTrackRef = useRef<HTMLDivElement | null>(null);
   const marqueeTweenRef = useRef<gsap.core.Tween | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    setPage(1);
+  }, [tab, category, query]);
 
   const webSkillNames = useMemo(
     () => data.skills.filter((s) => s.scope === "web").map((s) => s.name),
@@ -238,13 +258,13 @@ export function LibraryClient({ data }: { data: CatalogData }) {
   const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
     const next = theme === "dark" ? "light" : "dark";
     const apply = () => {
-      setTheme(next);
       document.documentElement.setAttribute("data-theme", next);
       window.localStorage.setItem("faber-theme", next);
+      flushSync(() => setTheme(next));
     };
 
     const docWithVT = document as Document & {
-      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+      startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> };
     };
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!docWithVT.startViewTransition || reduce) {
@@ -258,11 +278,11 @@ export function LibraryClient({ data }: { data: CatalogData }) {
     const endRadius = Math.hypot(
       Math.max(x, window.innerWidth - x),
       Math.max(y, window.innerHeight - y),
-    );
+    ) + 64;
 
     const transition = docWithVT.startViewTransition(apply);
     transition.ready.then(() => {
-      document.documentElement.animate(
+      const anim = document.documentElement.animate(
         {
           clipPath: [
             `circle(0px at ${x}px ${y}px)`,
@@ -270,11 +290,13 @@ export function LibraryClient({ data }: { data: CatalogData }) {
           ],
         },
         {
-          duration: 380,
+          duration: 420,
           easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "forwards",
           pseudoElement: "::view-transition-new(root)",
         },
       );
+      anim.finished.catch(() => {});
     }).catch(() => {});
   };
 
@@ -380,6 +402,14 @@ export function LibraryClient({ data }: { data: CatalogData }) {
   }, [data.servers, tab, category, query]);
 
   const resultCount = tab === "servers" ? filteredServers.length : filteredSkills.length;
+  const totalPages = Math.max(1, Math.ceil(resultCount / MOBILE_PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const visibleSkills = isMobile
+    ? filteredSkills.slice((safePage - 1) * MOBILE_PAGE_SIZE, safePage * MOBILE_PAGE_SIZE)
+    : filteredSkills;
+  const visibleServers = isMobile
+    ? filteredServers.slice((safePage - 1) * MOBILE_PAGE_SIZE, safePage * MOBILE_PAGE_SIZE)
+    : filteredServers;
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
@@ -407,6 +437,11 @@ export function LibraryClient({ data }: { data: CatalogData }) {
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
+            <InfoTooltip
+              align="right"
+              label="About /mcp hub"
+              text="Copies the clean 3-tool Streamable HTTP hub URL for Claude Web, ChatGPT Web, and Gemini Web."
+            />
             <CopyButton
               text={data.hubUrl}
               label="Copy /mcp"
@@ -551,7 +586,14 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                 ))}
               </div>
 
-              <span className="shrink-0 text-xs text-[var(--text-muted)]">{resultCount} shown</span>
+              <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-[var(--text-muted)]">
+                {resultCount} shown
+                <InfoTooltip
+                  align="right"
+                  label="Pagination info"
+                  text="On mobile, items paginate 5 per page for faster scrolling. Desktop displays all matching items."
+                />
+              </span>
             </div>
           </div>
 
@@ -578,11 +620,13 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             </div>
           ) : tab === "servers" ? (
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredServers.map((srv) => (
+              {visibleServers.map((srv, idx) => (
                 <motion.article
                   key={srv.name}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.24, delay: Math.min(idx, 8) * 0.03, ease: "easeOut" }}
                   whileHover={{ y: -2 }}
-                  transition={{ duration: 0.14 }}
                   onClick={() => setSelectedServer(srv)}
                   className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
                 >
@@ -617,11 +661,13 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             </div>
           ) : (
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredSkills.map((skill) => (
+              {visibleSkills.map((skill, idx) => (
                 <motion.article
                   key={skill.name}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.24, delay: Math.min(idx, 8) * 0.03, ease: "easeOut" }}
                   whileHover={{ y: -2 }}
-                  transition={{ duration: 0.14 }}
                   onClick={() => handleOpenSkill(skill)}
                   className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
                 >
@@ -675,6 +721,33 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                   </div>
                 </motion.article>
               ))}
+            </div>
+          )}
+
+          {/* Mobile-only Pagination (5 items per page) */}
+          {isMobile && totalPages > 1 && (
+            <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2.5 sm:hidden">
+              <button
+                type="button"
+                disabled={safePage <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-medium disabled:opacity-40 cursor-pointer"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+                Prev
+              </button>
+              <span className="text-xs font-medium text-[var(--text-secondary)]">
+                Page {safePage} of {totalPages}
+              </span>
+              <button
+                type="button"
+                disabled={safePage >= totalPages}
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-medium disabled:opacity-40 cursor-pointer"
+              >
+                Next
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
             </div>
           )}
         </section>
@@ -945,9 +1018,19 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                   <Download className="h-4 w-4 shrink-0 text-[var(--text)]" />
                 </button>
 
-                <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
-                  <p className="text-xs font-semibold">Terminal Install (IDE &amp; CLI)</p>
-                  <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+                <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] p-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-xs font-semibold">Terminal Install (IDE &amp; CLI)</p>
+                    <span className="rounded-full bg-[var(--web-bg)] px-2 py-0.5 text-[10px] font-medium text-[var(--web-text)]">
+                      Recommended for Local
+                    </span>
+                    <InfoTooltip
+                      align="left"
+                      label="Why terminal install is recommended"
+                      text="Automatically installs all 44 skills and selected MCP servers, safely merges configs without overwriting other servers, and lets you update or uninstall with one command."
+                    />
+                  </div>
+                  <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
                     Installs skills and MCP servers automatically for all 14 local agents.
                   </p>
                   <div className="mt-3 space-y-2">
