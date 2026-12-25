@@ -1,7 +1,10 @@
 import catalog from "@/data/catalog.json";
-import { LibraryClient, type CatalogData } from "@/components/LibraryClient";
+import { LibraryClient } from "@/Components/Library/LibraryClient";
+import type { CatalogData } from "@/Types/Catalog";
 
-const MCP_BASE = (process.env.NEXT_PUBLIC_MCP_SERVER_URL || "https://fabermcp-jqic.onrender.com").replace(/\/+$/, "");
+const MCP_BASE = (
+  process.env.NEXT_PUBLIC_MCP_SERVER_URL || "https://fabermcp-jqic.onrender.com"
+).replace(/\/+$/, "");
 
 export default function HomePage() {
   const raw = catalog as CatalogData;

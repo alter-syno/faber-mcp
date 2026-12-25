@@ -39,11 +39,7 @@ export function InfoTooltip({
   }, [open]);
 
   const alignCls =
-    align === "left"
-      ? "left-0"
-      : align === "right"
-        ? "right-0"
-        : "left-1/2 -translate-x-1/2";
+    align === "left" ? "left-0" : align === "right" ? "right-0" : "left-1/2 -translate-x-1/2";
 
   const sideCls = side === "bottom" ? "top-full mt-2" : "bottom-full mb-2";
   const initialY = side === "bottom" ? -4 : 4;

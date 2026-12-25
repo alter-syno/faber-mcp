@@ -84,7 +84,9 @@ export function DialogBody({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <div className={cn("overflow-y-auto px-5 py-5 sm:px-6 space-y-5", className)}>{children}</div>;
+  return (
+    <div className={cn("overflow-y-auto px-5 py-5 sm:px-6 space-y-5", className)}>{children}</div>
+  );
 }
 
 export function DialogFooter({
