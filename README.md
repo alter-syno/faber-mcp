@@ -103,6 +103,8 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-clean-code/icons/logo.svg" alt="Faber Clean Code" width="36" height="36" /> | **[`faber-clean-code`](./mcp/faber-clean-code)** | Ready (v1, 3 tools) | Low-token clean-code scanner & Prettier-style formatter (indent, blanks, dedupe imports, comments). |
 | <img src="./mcp/faber-brevo/icons/logo.svg" alt="Faber Brevo" width="36" height="36" /> | **[`faber-brevo`](./mcp/faber-brevo)** | Ready (v1, 4 tools) | Enforces Brevo for all emails, masked config check, non-generic HTML templates & Email QA. |
 | <img src="./mcp/faber-wind/icons/logo.svg" alt="Faber Wind" width="36" height="36" /> | **[`faber-wind`](./mcp/faber-wind)** | Ready (v1, 3 tools) | Tailwind CDN (`cdn.tailwindcss.com`, never jsdelivr) helper & CSS-to-Tailwind analyzer. |
+| <img src="./mcp/faber-run-dev/icons/logo.svg" alt="Faber Run Dev" width="36" height="36" /> | **[`faber-run-dev`](./mcp/faber-run-dev)** | Ready (v1, 3 tools) | Detects frontend/backend stacks & generates cross-platform `run-dev.ps1` / `run-dev.sh` scripts. |
+| <img src="./mcp/faber-deploy/icons/logo.svg" alt="Faber Deploy" width="36" height="36" /> | **[`faber-deploy`](./mcp/faber-deploy)** | Ready (v1, 3 tools) | Ask-first Free Deployment (Vercel / Netlify / Render CLI; Docker only for non-JS servers). |
 
 ---
 

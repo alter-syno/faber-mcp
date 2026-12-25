@@ -1,0 +1,11 @@
+{
+  "name": "faber-deploy",
+  "displayName": "Faber Deploy",
+  "version": "1.0.0",
+  "description": "Free-tier deployment assistant (Vercel for frameworks, Netlify for static HTML/CSS/JS, Render for servers — Docker for non-JS backends). Always asks the user first before implementing.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-deploy#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Detect my stack and ask before configuring Free Deployment (Vercel / Netlify / Render)", "Check whether Vercel CLI, Netlify CLI, Render CLI, and Docker are installed"]
+}

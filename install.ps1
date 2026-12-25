@@ -77,6 +77,8 @@ $ServerCatalog = @(
     @{ Name = 'faber-clean-code';    Alias = 'clean-code';    Desc = 'Low-token clean-code scanner & Prettier-style formatter' }
     @{ Name = 'faber-brevo';         Alias = 'brevo';         Desc = 'Brevo email policy, anti-slop templates & Email QA' }
     @{ Name = 'faber-wind';          Alias = 'wind';          Desc = 'Tailwind CDN (tailwindcss.com) & CSS conversion helper' }
+    @{ Name = 'faber-run-dev';       Alias = 'run-dev';       Desc = 'Stack detector & run-dev.ps1 / run-dev.sh generator' }
+    @{ Name = 'faber-deploy';        Alias = 'deploy';        Desc = 'Ask-first Free Deploy (Vercel / Netlify / Render CLI)' }
 )
 
 $AllAgents = @(

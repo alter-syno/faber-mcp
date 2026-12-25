@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.5.0 — 2026-12-25
+
+- **2 new MCP servers, plugins & skills (28 MCP servers, 41 skills total)**:
+  - **`faber-run-dev` (`/faber-run-dev`, 3 tools)**: `run_dev_detect`, `run_dev_generate_script` (`confirm: true`), `run_dev_list_scripts` — detects frontend & backend stacks and generates `run-dev.ps1` / `run-dev.sh` scripts.
+  - **`faber-deploy` (`/faber-deploy`, 3 tools)**: `deploy_detect_stack`, `deploy_check_clis`, `deploy_generate_config` (`userConfirmed: true`) — asks the user first before configuring Free Deployment (Vercel CLI for web frameworks, Netlify CLI for static HTML/CSS/JS, Render CLI for servers — no Docker for JS frameworks, `Dockerfile` for non-JS/vanilla servers).
+- Added Git branches `develop` and `staging` on `origin`.
+- Updated `install.ps1`, `install.sh`, `README.md`, `plugin.json`, and `rules/AGENTS.md`.
+
 ## 3.4.1 — 2026-12-25
 
 - **Installer & UX upgrades (`install.ps1`, `install.sh`)**:

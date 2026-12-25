@@ -71,6 +71,8 @@ These rules are loaded automatically by the **Faber MCP** plugin and apply whene
 - **`faber-clean-code` (3 tools)**: `clean_scan_file`, `clean_format_file` (**`confirm: true`**), `clean_checklist` — low-token Prettier-style formatting, dedupe imports, remove redundant comments.
 - **`faber-brevo` (4 tools)**: `brevo_check_config`, `brevo_generate_template`, `brevo_qa_email_template`, `brevo_policy` — **force ALL email services to use Brevo**; strictly QA HTML templates against AI slop and raw emojis.
 - **`faber-wind` (3 tools)**: `wind_detect_project`, `wind_generate_cdn_snippet` (**`userConfirmed: true`**), `wind_analyze_css` — on non-framework projects ask user before using `https://cdn.tailwindcss.com` (**never** jsdelivr), and preserve complex animations & media queries in CSS.
+- **`faber-run-dev` (3 tools)**: `run_dev_detect`, `run_dev_generate_script` (**`confirm: true`**), `run_dev_list_scripts` — detect every stack and preview run scripts before writing `run-dev.ps1` / `run-dev.sh`.
+- **`faber-deploy` (3 tools)**: `deploy_detect_stack`, `deploy_check_clis`, `deploy_generate_config` (**`userConfirmed: true`**) — **ALWAYS ask the user first** whether they want Free Deployment (Vercel CLI for web frameworks, Netlify CLI for static HTML/CSS/JS, Render CLI for servers — no Docker for JS frameworks, `Dockerfile` for PHP/Python/Java/C#/Rust/other) or their own custom deployment.
 - **`faber-seed` (10 tools)**: includes `seed_generate_logs` and `seed_generate_test_fixtures` — **always ask the user first** if they want to save a seed file (`saveToFile` + `confirmWrite: true`).
 
 ---

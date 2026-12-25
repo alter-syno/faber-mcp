@@ -109,6 +109,21 @@
         "typescript": "^5.8.2",
       },
     },
+    "mcp/faber-deploy": {
+      "name": "faber-deploy",
+      "version": "1.0.0",
+      "bin": {
+        "faber-deploy": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
     "mcp/faber-docker": {
       "name": "faber-docker",
       "version": "1.0.0",
@@ -320,6 +335,21 @@
         "typescript": "^5.8.2",
       },
     },
+    "mcp/faber-run-dev": {
+      "name": "faber-run-dev",
+      "version": "1.0.0",
+      "bin": {
+        "faber-run-dev": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
     "mcp/faber-seed": {
       "name": "faber-seed",
       "version": "1.0.0",
@@ -486,6 +516,8 @@
 
     "faber-cloudinary": ["faber-cloudinary@workspace:mcp/faber-cloudinary"],
 
+    "faber-deploy": ["faber-deploy@workspace:mcp/faber-deploy"],
+
     "faber-docker": ["faber-docker@workspace:mcp/faber-docker"],
 
     "faber-documentation": ["faber-documentation@workspace:mcp/faber-documentation"],
@@ -513,6 +545,8 @@
     "faber-qa-design": ["faber-qa-design@workspace:mcp/faber-qa-design"],
 
     "faber-qa-server": ["faber-qa-server@workspace:mcp/faber-qa-server"],
+
+    "faber-run-dev": ["faber-run-dev@workspace:mcp/faber-run-dev"],
 
     "faber-seed": ["faber-seed@workspace:mcp/faber-seed"],
 

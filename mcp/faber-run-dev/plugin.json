@@ -1,0 +1,11 @@
+{
+  "name": "faber-run-dev",
+  "displayName": "Faber Run Dev",
+  "version": "1.0.0",
+  "description": "Detects every frontend and backend stack in a project and generates clean run-dev.ps1 / run-dev.sh scripts to start them easily.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-run-dev#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Detect the stacks in this project and generate a run-dev script for Windows and macOS/Linux"]
+}

@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -139,6 +139,8 @@ server_desc() {
     faber-clean-code)    echo "Low-token clean-code scanner & Prettier-style formatter" ;;
     faber-brevo)         echo "Brevo email policy, anti-slop templates & Email QA" ;;
     faber-wind)          echo "Tailwind CDN (tailwindcss.com) & CSS conversion helper" ;;
+    faber-run-dev)       echo "Stack detector & run-dev.ps1 / run-dev.sh generator" ;;
+    faber-deploy)        echo "Ask-first Free Deploy (Vercel / Netlify / Render CLI)" ;;
   esac
 }
 
@@ -178,6 +180,8 @@ resolve_servers() {
       24|clean|clean-code|faber-clean-code)     out+=(faber-clean-code) ;;
       25|brevo|faber-brevo)                     out+=(faber-brevo) ;;
       26|wind|faber-wind)                       out+=(faber-wind) ;;
+      27|run-dev|faber-run-dev)                 out+=(faber-run-dev) ;;
+      28|deploy|faber-deploy)                   out+=(faber-deploy) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")
