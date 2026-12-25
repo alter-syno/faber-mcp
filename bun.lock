@@ -416,6 +416,24 @@
         "typescript": "^5.8.2",
       },
     },
+    "mcp/faber-teacher": {
+      "name": "faber-teacher",
+      "version": "1.0.0",
+      "bin": {
+        "faber-teacher": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "docx": "^9.5.1",
+        "pdfkit": "^0.17.1",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "@types/pdfkit": "^0.17.2",
+        "typescript": "^5.8.2",
+      },
+    },
     "mcp/faber-utility": {
       "name": "faber-utility",
       "version": "1.0.0",
@@ -606,6 +624,8 @@
     "faber-sql": ["faber-sql@workspace:mcp/faber-sql"],
 
     "faber-student": ["faber-student@workspace:mcp/faber-student"],
+
+    "faber-teacher": ["faber-teacher@workspace:mcp/faber-teacher"],
 
     "faber-utility": ["faber-utility@workspace:mcp/faber-utility"],
 

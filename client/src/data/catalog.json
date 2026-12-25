@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-25T21:32:07.785Z",
+  "generatedAt": "2026-12-25T21:53:36.538Z",
   "hubUrl": "https://fabermcp-jqic.onrender.com/mcp",
   "skillsDirectoryUrl": "https://fabermcp-jqic.onrender.com/skills",
   "bundleZipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-web-skills.zip",
   "counts": {
-    "totalSkills": 51,
-    "webSkills": 39,
+    "totalSkills": 57,
+    "webSkills": 45,
     "localSkills": 12,
-    "mcpServers": 30
+    "mcpServers": 31
   },
   "skills": [
     {
@@ -128,6 +128,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-attendance",
+      "description": "Web-only formal attendance helper: accepts a pasted student list, CSV, or Excel table, asks the teacher to confirm Present/Absent/Late/Excused marks, and outputs a formal dated attendance sheet.",
+      "category": "Teacher",
+      "scope": "web",
+      "icon": "/icons/skills/faber-attendance.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-attendance",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-attendance.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-auth",
       "description": "Debug local authentication issues — decode JWT headers/payloads, check token expiry, audit Set-Cookie security flags, and inspect local CORS preflight headers via the faber-auth MCP server.",
       "category": "Shipping & Ops",
@@ -164,6 +177,19 @@
       "icon": "/icons/skills/faber-capstone.svg",
       "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-capstone",
       "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-capstone.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-check",
+      "description": "Web-only worksheet checker: asks for the answer key, activity type, total score, and custom grading rules, checks student answers right/wrong, and always asks the teacher when uncertain.",
+      "category": "Teacher",
+      "scope": "web",
+      "icon": "/icons/skills/faber-check.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-check",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-check.zip",
       "tools": [
         "get_skill"
       ],
@@ -258,6 +284,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-grade",
+      "description": "Web-only teacher grading helper: calculate weighted or transmuted grades, edit student scores, summarize class standing, and always ask for the grading scale and rules first.",
+      "category": "Teacher",
+      "scope": "web",
+      "icon": "/icons/skills/faber-grade.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-grade",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-grade.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-graphics",
       "description": "Plans and creates specific, non-generic visual assets (logos, icons, SVGs, illustrations, diagrams, social images) with an approval step before creation. Use when the user types /faber-graphics or asks to design or generate any image or visual asset.",
       "category": "Design & Media",
@@ -278,6 +317,19 @@
       "icon": "/icons/skills/faber-img-protect.svg",
       "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-img-protect",
       "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-img-protect.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-lesson-plan",
+      "description": "Helps teachers build, review, and fix lesson plans, generate lesson code examples (local tech teachers), and design slide presentations (DOCX/PDF/PPT outline) after asking for rubric, syllabus, slide count, and style.",
+      "category": "Teacher",
+      "scope": "web",
+      "icon": "/icons/skills/faber-lesson-plan.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-lesson-plan",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-lesson-plan.zip",
       "tools": [
         "get_skill"
       ],
@@ -514,6 +566,32 @@
       "icon": "/icons/skills/faber-summarizer.svg",
       "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-summarizer",
       "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-summarizer.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-teacher",
+      "description": "Router entry point for Faber Teacher — guides teachers to faber-lesson-plan, faber-grade, faber-teacher-activity, faber-attendance, or faber-check.",
+      "category": "Teacher",
+      "scope": "web",
+      "icon": "/icons/skills/faber-teacher.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-teacher",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-teacher.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-teacher-activity",
+      "description": "Web-only teacher activity builder: generates classroom activities, quizzes, and performance tasks from lesson content, asks type/structure/scoring first, and supports optional Set A and Set B anti-cheat splits.",
+      "category": "Teacher",
+      "scope": "web",
+      "icon": "/icons/skills/faber-teacher-activity.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-teacher-activity",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-teacher-activity.zip",
       "tools": [
         "get_skill"
       ],
@@ -905,6 +983,15 @@
       "scope": "web",
       "icon": "/icons/mcp/faber-student.svg",
       "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-student"
+    },
+    {
+      "name": "faber-teacher",
+      "version": "1.0.0",
+      "description": "Faber Teacher MCP server and standalone skills pack for lesson plans, presentations, grading, activities (Set A/B), attendance, and worksheet checking (local stdio + remote Streamable HTTP).",
+      "category": "Teacher",
+      "scope": "web",
+      "icon": "/icons/mcp/faber-teacher.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-teacher"
     },
     {
       "name": "faber-utility",

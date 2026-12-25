@@ -81,6 +81,7 @@ $ServerCatalog = @(
     @{ Name = 'faber-deploy';        Alias = 'deploy';        Desc = 'Ask-first Free Deploy (Vercel / Netlify / Render CLI)' }
     @{ Name = 'faber-motion';        Alias = 'motion';        Desc = 'Motion scanner: Framer/GSAP/Three.js or vanilla JS' }
     @{ Name = 'faber-student';       Alias = 'student';       Desc = 'Student toolkit: capstone, thesis, SHS research, essay & activity' }
+    @{ Name = 'faber-teacher';       Alias = 'teacher';       Desc = 'Teacher toolkit: lesson plans, slides, grading, Set A/B, attendance & check' }
 )
 
 $AllAgents = @(

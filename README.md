@@ -118,11 +118,12 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-run-dev/icons/logo.svg" alt="Faber Run Dev" width="36" height="36" /> | **[`faber-run-dev`](./mcp/faber-run-dev)** | Ready (v1, 3 tools) | Detects frontend/backend stacks & generates cross-platform `run-dev.ps1` / `run-dev.sh` scripts. |
 | <img src="./mcp/faber-deploy/icons/logo.svg" alt="Faber Deploy" width="36" height="36" /> | **[`faber-deploy`](./mcp/faber-deploy)** | Ready (v1, 3 tools) | Ask-first Free Deployment (Vercel / Netlify / Render CLI; Docker only for non-JS servers). |
 | <img src="./mcp/faber-motion/icons/logo.svg" alt="Faber Motion" width="36" height="36" /> | **[`faber-motion`](./mcp/faber-motion)** | Ready (v1, 3 tools) | Animation/interactivity scanner (Framer Motion, GSAP, Three.js or adaptive vanilla `faber-motion.js`). |
-| <img src="./mcp/faber-student/icons/logo.svg" alt="Faber Student" width="36" height="36" /> | **[`faber-student`](./mcp/faber-student/README.md)** | Ready (v1, 11 tools) | Student toolkit (capstone, thesis, SHS research, essay, activity) with local stdio + remote HTTP modes, full code scan, Crossref citation check & `.docx`/`.pdf` export. |
+| <img src="./mcp/faber-student/icons/logo.svg" alt="Faber Student" width="36" height="36" /> | **[`faber-student`](./mcp/faber-student/README.md)** | Ready (v1, 11 tools) | Student toolkit (capstone, thesis, SHS research, essay, activity, summarizer) with local stdio + remote HTTP modes, full code scan, Crossref citation check & `.docx`/`.pdf` export. |
+| <img src="./mcp/faber-teacher/icons/logo.svg" alt="Faber Teacher" width="36" height="36" /> | **[`faber-teacher`](./mcp/faber-teacher/README.md)** | Ready (v1, 11 tools) | Teacher toolkit (lesson plans, code examples, slides, weighted grading, Set A/B anti-cheat activities, formal attendance, worksheet checking). |
 
 ---
 
-## Skills, Rules & Prompts (50 Skills)
+## Skills, Rules & Prompts (57 Skills)
 
 Everything an AI agent (or human developer) needs lives centrally at the repo root and is automatically bundled into the **Antigravity plugin** (`~/.gemini/config/plugins/faber-mcp/skills/`) and synced to **Claude Code** (`~/.claude/skills/`) and **Codex** (`~/.agents/skills/`) by `install.ps1` / `install.sh`:
 

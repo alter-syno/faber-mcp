@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.9.0 — 2026-12-26
+
+- **New MCP server & 6 standalone skills: `faber-teacher` (31 MCP servers, 57 skills total)**
+  - **`faber-teacher`**, **`faber-lesson-plan`** (Local + Web, code examples + slide outline), **`faber-grade`**, **`faber-teacher-activity`** (optional Set A/B anti-cheat split — named to avoid colliding with `faber-student`'s `faber-activity`), **`faber-attendance`**, and **`faber-check`** (marks ambiguous items `needs_teacher_review` and asks the teacher).
+  - Dual-mode MCP server (`--mode=stdio` local + `--mode=http` Streamable HTTP) with 11 tools including `calculate_grade`, `build_activity_sets`, `format_attendance`, `check_worksheet`, `generate_lesson_plan`, `generate_slide_outline`, `scan_teacher_files`, `export_lesson_docx`, and `export_lesson_pdf`.
+  - Registered across `install.ps1`, `install.sh`, root `skills/`, remote gateway `server/` (**45 web-accessible skills**), `README.md`, and `client/` web catalog.
+
 ## 3.8.1 — 2026-12-26
 
 - Added **`faber-summarizer`** to the bundled `faber-student` MCP & skills pack (now **7** student skills, **51 total skills** / **39 web-accessible** / **12 local-only** / **30 MCP servers**).
