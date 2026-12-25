@@ -265,4 +265,30 @@ export function registerServerTools(server: McpServer, skills: Map<string, Skill
       return jsonResult({ table, count, rows });
     },
   );
+
+  // Expose every web-accessible skill as an MCP Prompt so clients like Claude Web/Desktop
+  // surface them as selectable slash commands / prompts.
+  for (const skill of [...skills.values()].sort((a, b) => a.name.localeCompare(b.name))) {
+    server.registerPrompt(
+      skill.name,
+      {
+        title: skill.name,
+        description: skill.description,
+        argsSchema: {
+          request: z.string().optional().describe("What you want to build, review, or fix using this skill."),
+        },
+      },
+      async ({ request }) => ({
+        messages: [
+          {
+            role: "user" as const,
+            content: {
+              type: "text" as const,
+              text: `${skill.content}\n\n---\n\nUser request: ${request?.trim() || "Follow this skill and ask what I need help with."}`,
+            },
+          },
+        ],
+      }),
+    );
+  }
 }

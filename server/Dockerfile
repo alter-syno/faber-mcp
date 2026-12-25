@@ -7,6 +7,7 @@ COPY server/package.json server/tsconfig.json ./server/
 WORKDIR /app/server
 RUN npm install
 COPY server/src ./src
+COPY server/icons ./icons
 RUN npm run build
 
 ENV PORT=3456

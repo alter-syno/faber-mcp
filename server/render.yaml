@@ -10,7 +10,7 @@ services:
       - key: PORT
         value: "3456"
       - key: PUBLIC_URL
-        value: "https://fabermcp.onrender.com"
+        value: "https://fabermcp-jqic.onrender.com"
       - key: ALLOWED_ORIGINS
         value: "*"
       - key: RATE_LIMIT_PER_MIN

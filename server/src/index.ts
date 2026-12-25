@@ -11,12 +11,15 @@ import { loadAllSkills, LOCAL_ONLY_SKILLS } from "./skills.js";
 import { registerServerTools } from "./tools.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const LOGO_RAW_URL = "https://raw.githubusercontent.com/alter-syno/faber-mcp/main/icons/logo.svg";
+const LOGO_RAW_SVG_URL = "https://raw.githubusercontent.com/alter-syno/faber-mcp/main/icons/logo.svg";
+const LOGO_RAW_PNG_URL = "https://raw.githubusercontent.com/alter-syno/faber-mcp/main/icons/logo.png";
 
-function loadLogoSvg(): Buffer | null {
+function loadLogoAsset(fileName: string): Buffer | null {
   const candidates = [
-    path.resolve(__dirname, "../../icons/logo.svg"),
-    "/app/icons/logo.svg",
+    path.resolve(__dirname, "../icons", fileName),
+    path.resolve(__dirname, "../../icons", fileName),
+    path.join("/app/server/icons", fileName),
+    path.join("/app/icons", fileName),
   ];
   for (const p of candidates) {
     if (existsSync(p)) return readFileSync(p);
@@ -26,11 +29,14 @@ function loadLogoSvg(): Buffer | null {
 
 const config = loadConfig();
 const skills = loadAllSkills(config.skillsDir, { webOnly: true });
-const logoSvg = loadLogoSvg();
+const logoSvg = loadLogoAsset("logo.svg");
+const logoPng = loadLogoAsset("logo.png");
 const logoIcons = [
+  ...(logoPng ? [{ src: `${config.publicUrl}/logo.png`, mimeType: "image/png", sizes: ["256x256"] }] : []),
+  ...(logoSvg ? [{ src: `${config.publicUrl}/logo.svg`, mimeType: "image/svg+xml", sizes: ["any"] }] : []),
   ...(logoSvg ? [{ src: `data:image/svg+xml;base64,${logoSvg.toString("base64")}`, mimeType: "image/svg+xml", sizes: ["any"] }] : []),
-  { src: `${config.publicUrl}/logo.svg`, mimeType: "image/svg+xml", sizes: ["any"] },
-  { src: LOGO_RAW_URL, mimeType: "image/svg+xml", sizes: ["any"] },
+  { src: LOGO_RAW_PNG_URL, mimeType: "image/png", sizes: ["256x256"] },
+  { src: LOGO_RAW_SVG_URL, mimeType: "image/svg+xml", sizes: ["any"] },
 ];
 
 function createMcpInstance(): McpServer {
@@ -62,7 +68,18 @@ const httpServer = http.createServer(async (req, res) => {
       res.writeHead(200, { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=86400" });
       res.end(logoSvg);
     } else {
-      res.writeHead(302, { Location: LOGO_RAW_URL });
+      res.writeHead(302, { Location: LOGO_RAW_SVG_URL });
+      res.end();
+    }
+    return;
+  }
+
+  if (url.pathname === "/logo.png" || url.pathname === "/apple-touch-icon.png" || url.pathname === "/favicon.ico") {
+    if (logoPng) {
+      res.writeHead(200, { "Content-Type": "image/png", "Cache-Control": "public, max-age=86400" });
+      res.end(logoPng);
+    } else {
+      res.writeHead(302, { Location: LOGO_RAW_PNG_URL });
       res.end();
     }
     return;
@@ -77,9 +94,11 @@ const httpServer = http.createServer(async (req, res) => {
       transport: "streamable-http",
       endpoint: `${config.publicUrl}/mcp`,
       logo: `${config.publicUrl}/logo.svg`,
+      logoPng: `${config.publicUrl}/logo.png`,
       authRequired: Boolean(config.bearerToken),
       webOnly: true,
       skillsLoaded: skills.size,
+      promptsCount: skills.size,
       excludedLocalSkills: [...LOCAL_ONLY_SKILLS].sort(),
       toolsCount: 14,
       compatibleClients: [
