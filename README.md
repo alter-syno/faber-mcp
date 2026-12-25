@@ -20,14 +20,26 @@
 </p>
 
 <p align="center">
+  <a href="https://fabermcp.vercel.app"><strong>Web Library (fabermcp.vercel.app)</strong></a> •
+  <a href="#remote-web-gateway-claude--chatgpt--gemini">Remote MCP</a> •
   <a href="#centralized-installer">Install</a> •
   <a href="#packages">Packages</a> •
   <a href="#skills-rules--prompts">Skills &amp; Prompts</a> •
   <a href="#supported-agents">Supported Agents</a> •
-  <a href="#development">Development</a> •
   <a href="./CONTRIBUTING.md">Contributing</a> •
   <a href="./LICENSE">MIT License</a>
 </p>
+
+---
+
+## Remote Web Gateway (Claude / ChatGPT / Gemini)
+
+Browse all **44 skills** and **29 MCP servers** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **32 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
+
+- **Clean Hub (3 strict router tools + 32 MCP prompts):** `https://fabermcp-jqic.onrender.com/mcp`
+- **Isolated Per-Skill URLs:** `https://fabermcp-jqic.onrender.com/mcp/<skill-name>`
+- **Skills Directory (JSON):** `https://fabermcp-jqic.onrender.com/skills`
+- **Local-only skills (12):** `faber-api`, `faber-docker`, `faber-env`, `faber-logs`, `faber-mail`, `faber-migrate`, `faber-nosql`, `faber-ports`, `faber-run-dev`, `faber-seed`, `faber-sql`, `secret-injector` (require local PC installer below).
 
 ---
 
@@ -109,7 +121,7 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 
 ---
 
-## Skills, Rules & Prompts (22 Skills)
+## Skills, Rules & Prompts (44 Skills)
 
 Everything an AI agent (or human developer) needs lives centrally at the repo root and is automatically bundled into the **Antigravity plugin** (`~/.gemini/config/plugins/faber-mcp/skills/`) and synced to **Claude Code** (`~/.claude/skills/`) and **Codex** (`~/.agents/skills/`) by `install.ps1` / `install.sh`:
 

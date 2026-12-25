@@ -8,7 +8,6 @@ WORKDIR /app/server
 RUN npm install
 COPY server/src ./src
 COPY server/icons ./icons
-COPY server/downloads ./downloads
 RUN npm run build
 
 ENV PORT=3456

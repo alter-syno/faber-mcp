@@ -31,10 +31,6 @@ const config = loadConfig();
 const skills = loadAllSkills(config.skillsDir, { webOnly: true });
 const logoSvg = loadLogoAsset("logo.svg");
 const logoPng = loadLogoAsset("logo.png");
-const downloadsDir = [
-  path.resolve(__dirname, "../downloads"),
-  "/app/server/downloads",
-].find((p) => existsSync(p)) || path.resolve(__dirname, "../downloads");
 const logoIcons = [
   ...(logoPng ? [{ src: `${config.publicUrl}/logo.png`, mimeType: "image/png", sizes: ["256x256"] }] : []),
   ...(logoSvg ? [{ src: `${config.publicUrl}/logo.svg`, mimeType: "image/svg+xml", sizes: ["any"] }] : []),
@@ -102,30 +98,6 @@ const httpServer = http.createServer(async (req, res) => {
     return;
   }
 
-  if (url.pathname.startsWith("/downloads/")) {
-    const fileName = path.basename(decodeURIComponent(url.pathname.slice("/downloads/".length)));
-    if (!/^[a-z0-9-]+\.zip$/i.test(fileName)) {
-      res.writeHead(400, { "Content-Type": "application/json" });
-      res.end(JSON.stringify({ error: "Invalid zip file name." }));
-      return;
-    }
-    const zipPath = path.join(downloadsDir, fileName);
-    if (!existsSync(zipPath)) {
-      res.writeHead(404, { "Content-Type": "application/json" });
-      res.end(JSON.stringify({ error: `Archive '${fileName}' not found.` }));
-      return;
-    }
-    const data = readFileSync(zipPath);
-    res.writeHead(200, {
-      "Content-Type": "application/zip",
-      "Content-Disposition": `attachment; filename="${fileName}"`,
-      "Content-Length": data.length,
-      "Cache-Control": "public, max-age=3600",
-    });
-    res.end(data);
-    return;
-  }
-
   if (url.pathname === "/skills") {
     const list = [...skills.values()]
       .sort((a, b) => a.name.localeCompare(b.name))
@@ -133,7 +105,6 @@ const httpServer = http.createServer(async (req, res) => {
         name: s.name,
         description: s.description,
         endpoint: `${config.publicUrl}/mcp/${s.name}`,
-        downloadUrl: `${config.publicUrl}/downloads/${s.name}.zip`,
         tools: getScopedToolNames(s.name),
       }));
     res.writeHead(200, { "Content-Type": "application/json" });
@@ -141,7 +112,6 @@ const httpServer = http.createServer(async (req, res) => {
       scope: "web-only",
       count: list.length,
       hubEndpoint: `${config.publicUrl}/mcp`,
-      bundleDownloadUrl: `${config.publicUrl}/downloads/faber-web-skills.zip`,
       skills: list,
     }, null, 2));
     return;
@@ -156,7 +126,6 @@ const httpServer = http.createServer(async (req, res) => {
       transport: "streamable-http",
       endpoint: `${config.publicUrl}/mcp`,
       skillsDirectory: `${config.publicUrl}/skills`,
-      bundleDownloadUrl: `${config.publicUrl}/downloads/faber-web-skills.zip`,
       scopedEndpointPattern: `${config.publicUrl}/mcp/<skill-name>`,
       logo: `${config.publicUrl}/logo.svg`,
       logoPng: `${config.publicUrl}/logo.png`,
