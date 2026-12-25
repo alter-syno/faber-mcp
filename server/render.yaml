@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: faber-mcp-server
+    name: fabermcp
     runtime: docker
     plan: free
     dockerfilePath: ./server/Dockerfile
@@ -9,6 +9,8 @@ services:
     envVars:
       - key: PORT
         value: "3456"
+      - key: PUBLIC_URL
+        value: "https://fabermcp.onrender.com"
       - key: ALLOWED_ORIGINS
         value: "*"
       - key: RATE_LIMIT_PER_MIN

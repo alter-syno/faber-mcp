@@ -14,8 +14,9 @@
 
 | Endpoint | Purpose |
 | :--- | :--- |
-| `ALL /mcp` | Official MCP **Streamable HTTP** endpoint (use this URL in every AI agent/app) |
-| `GET /health` | Health check returning skills loaded (`44`), tools count, and compatibility info |
+| `ALL /mcp` | Official MCP **Streamable HTTP** endpoint (`https://fabermcp.onrender.com/mcp`) |
+| `GET /logo.svg` / `GET /favicon.svg` | Public Faber MCP SVG logo (also embedded in MCP `serverInfo.icons`) |
+| `GET /health` | Health check returning skills loaded (`44`), tools count, logo URL, and compatibility info |
 | `GET /.well-known/oauth-protected-resource` | OAuth/resource metadata discovery for web connectors |
 
 ---
@@ -51,7 +52,7 @@ https://something.trycloudflare.com/mcp
 3. Optional: set `FABER_SERVER_TOKEN` in Render env vars to require `Authorization: Bearer <token>`.
 4. Your public endpoint will be:
 ```text
-https://<your-service>.onrender.com/mcp
+https://fabermcp.onrender.com/mcp
 ```
 
 ---

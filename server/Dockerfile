@@ -1,6 +1,7 @@
 FROM node:22-slim
 WORKDIR /app
 
+COPY icons ./icons
 COPY skills ./skills
 COPY server/package.json server/tsconfig.json ./server/
 WORKDIR /app/server

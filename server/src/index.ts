@@ -1,5 +1,8 @@
 #!/usr/bin/env node
+import { existsSync, readFileSync } from "node:fs";
 import http from "node:http";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { applyCors, checkAuth, checkRateLimit } from "./auth.js";
@@ -7,16 +10,37 @@ import { loadConfig } from "./config.js";
 import { loadAllSkills } from "./skills.js";
 import { registerServerTools } from "./tools.js";
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const LOGO_RAW_URL = "https://raw.githubusercontent.com/alter-syno/faber-mcp/main/icons/logo.svg";
+
+function loadLogoSvg(): Buffer | null {
+  const candidates = [
+    path.resolve(__dirname, "../../icons/logo.svg"),
+    "/app/icons/logo.svg",
+  ];
+  for (const p of candidates) {
+    if (existsSync(p)) return readFileSync(p);
+  }
+  return null;
+}
+
 const config = loadConfig();
 const skills = loadAllSkills(config.skillsDir);
+const logoSvg = loadLogoSvg();
+const logoIcons = [
+  ...(logoSvg ? [{ src: `data:image/svg+xml;base64,${logoSvg.toString("base64")}`, mimeType: "image/svg+xml", sizes: ["any"] }] : []),
+  { src: `${config.publicUrl}/logo.svg`, mimeType: "image/svg+xml", sizes: ["any"] },
+  { src: LOGO_RAW_URL, mimeType: "image/svg+xml", sizes: ["any"] },
+];
 
 function createMcpInstance(): McpServer {
   const mcp = new McpServer({
-    name: "faber-mcp-server",
-    title: "Faber MCP Gateway",
+    name: "fabermcp",
+    title: "Faber MCP",
     version: "1.0.0",
     description: "Remote Streamable HTTP MCP gateway exposing all 44 Faber skills and cloud-safe Faber MCP tools for Claude, ChatGPT, Gemini, and every Streamable HTTP MCP client.",
     websiteUrl: "https://github.com/alter-syno/faber-mcp",
+    icons: logoIcons,
   });
   registerServerTools(mcp, skills);
   return mcp;
@@ -33,14 +57,26 @@ const httpServer = http.createServer(async (req, res) => {
 
   const url = new URL(req.url || "/", config.publicUrl);
 
+  if (url.pathname === "/logo.svg" || url.pathname === "/favicon.svg") {
+    if (logoSvg) {
+      res.writeHead(200, { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=86400" });
+      res.end(logoSvg);
+    } else {
+      res.writeHead(302, { Location: LOGO_RAW_URL });
+      res.end();
+    }
+    return;
+  }
+
   if (url.pathname === "/" || url.pathname === "/health") {
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({
       status: "ok",
-      name: "faber-mcp-server",
+      name: "fabermcp",
       version: "1.0.0",
       transport: "streamable-http",
       endpoint: `${config.publicUrl}/mcp`,
+      logo: `${config.publicUrl}/logo.svg`,
       authRequired: Boolean(config.bearerToken),
       skillsLoaded: skills.size,
       toolsCount: 14,
@@ -80,7 +116,7 @@ const httpServer = http.createServer(async (req, res) => {
   if (!checkAuth(req, config)) {
     res.writeHead(401, {
       "Content-Type": "application/json",
-      "WWW-Authenticate": 'Bearer realm="faber-mcp"',
+      "WWW-Authenticate": 'Bearer realm="fabermcp"',
     });
     res.end(JSON.stringify({ error: "Unauthorized. Provide Authorization: Bearer <FABER_SERVER_TOKEN>." }));
     return;
@@ -108,6 +144,7 @@ const httpServer = http.createServer(async (req, res) => {
 httpServer.listen(config.port, "0.0.0.0", () => {
   console.log(`Faber MCP HTTP Gateway running on ${config.publicUrl}`);
   console.log(`  MCP endpoint: ${config.publicUrl}/mcp`);
+  console.log(`  Logo: ${config.publicUrl}/logo.svg`);
   console.log(`  Health check: ${config.publicUrl}/health`);
   console.log(`  Skills loaded: ${skills.size}`);
   console.log(`  Auth required: ${Boolean(config.bearerToken)}`);
