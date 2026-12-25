@@ -1,0 +1,11 @@
+{
+  "name": "faber-motion",
+  "displayName": "Faber Motion",
+  "version": "1.0.0",
+  "description": "Scans UI components for missing animations, transitions, and interactivity; recommends Framer Motion, GSAP, or Three.js for frameworks and generates adaptive faber-motion.js for vanilla HTML/CSS/JS.",
+  "logo": "icons/logo.svg",
+  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-motion#readme",
+  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "suggestedPrompts": ["Run /faber-motion to scan my UI components for missing animations and interactions", "Generate an adaptive faber-motion.js file for my plain HTML/CSS/JS site"]
+}

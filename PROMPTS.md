@@ -107,8 +107,12 @@ Copy and paste these prompts into any MCP-compatible AI agent (Antigravity, Curs
 ### `faber-logs` (5 tools)
 - *"Discover `.log` files in this project and group repeated `ERROR` lines by frequency."*
 
-### `faber-assets` (4 tools)
+### `faber-assets` (`/faber-assets`, 5 tools)
+- *"Run `assets_audit_brands` to find any brand names (Google, GitHub, Stripe, etc.) using fake letter badges or generic icons instead of real official SVG logos."*
 - *"Scan `public/` for oversized images, check favicon/OG files, and audit HTML/JSX for missing `alt` text."*
+
+### `faber-motion` (`/faber-motion`, 3 tools)
+- *"Run `/faber-motion` to scan my UI components for missing animations/interactivity and recommend Framer Motion, GSAP, Three.js, or generate an adaptive `faber-motion.js` for vanilla HTML/CSS/JS."*
 
 ### `faber-optimizer` (3 tools)
 - *"Audit the context budget of `src/` and rank the largest files by estimated token count."*

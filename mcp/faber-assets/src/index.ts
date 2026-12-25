@@ -49,6 +49,50 @@ export function findMissingAlt(text: string): number {
   return missing;
 }
 
+const KNOWN_BRANDS = [
+  "Google", "GitHub", "GitLab", "Apple", "Microsoft", "Meta", "Facebook",
+  "Instagram", "LinkedIn", "Twitter", "YouTube", "TikTok", "Discord", "Slack",
+  "Stripe", "PayPal", "Supabase", "Firebase", "Vercel", "Netlify", "Render",
+  "Docker", "Kubernetes", "Cloudflare", "AWS", "OpenAI", "Anthropic", "Figma",
+  "Notion", "Linear", "Brevo", "Cloudinary", "MongoDB", "PostgreSQL", "MySQL",
+  "Redis", "Prisma", "Next.js", "React", "Vue", "Svelte", "Angular", "Tailwind",
+];
+
+export interface BrandLogoFinding {
+  file: string;
+  line: number;
+  brand: string;
+  reason: string;
+  suggestion: string;
+}
+
+export function auditBrandMarks(file: string, text: string): BrandLogoFinding[] {
+  const findings: BrandLogoFinding[] = [];
+  const lines = text.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    for (const brand of KNOWN_BRANDS) {
+      const rx = new RegExp(`\\b${brand.replace(".", "\\.")}\\b`, "i");
+      if (!rx.test(line)) continue;
+      const nearby = lines.slice(Math.max(0, i - 2), i + 3).join(" ");
+      const hasRealSvgOrLogo = /<svg\b|\.svg\b|simpleicons|lucide|brand|logo|icon/i.test(nearby);
+      const hasLetterBadge = new RegExp(`>\\s*${brand[0]}\\s*<`, "i").test(nearby);
+      if (hasLetterBadge || (!hasRealSvgOrLogo && /<(?:button|a|span|div|li|h[1-6])\b/i.test(line))) {
+        findings.push({
+          file,
+          line: i + 1,
+          brand,
+          reason: hasLetterBadge
+            ? `Uses a single letter badge ('${brand[0]}') instead of the real ${brand} logo.`
+            : `Mentions '${brand}' in a UI element without a real SVG/brand logo asset nearby.`,
+          suggestion: `Replace with the real official ${brand} SVG logo (e.g. official brand kit or Simple Icons: https://simpleicons.org/?q=${encodeURIComponent(brand.toLowerCase())}).`,
+        });
+      }
+    }
+  }
+  return findings;
+}
+
 const server = new McpServer({
   name: "faber-assets",
   title: "Faber Assets",
@@ -100,6 +144,23 @@ server.tool("favicon_checklist", "Check whether standard favicon and OG image fi
     appleTouchIcon: has("apple-touch-icon.png"),
     ogImage: has("og.png") || has("opengraph-image.png") || has("og-image.png"),
     manifest: has("manifest.json") || has("site.webmanifest"),
+  });
+});
+
+server.tool("assets_audit_brands", "Scan HTML/JSX/TSX/Vue/Svelte files for known brand names (Google, GitHub, Stripe, etc.) rendered as plain text, wrong icons, or single-letter badges instead of real official SVG logos.", {
+  dir: z.string().default("."),
+  maxFindings: z.number().int().min(10).max(200).default(80),
+}, async ({ dir, maxFindings }) => {
+  const root = path.resolve(dir);
+  const files = walk(root, /\.(html|jsx|tsx|vue|svelte)$/i);
+  const findings: BrandLogoFinding[] = [];
+  for (const f of files) {
+    findings.push(...auditBrandMarks(path.relative(root, f).replace(/\\/g, "/"), readFileSync(f, "utf8")));
+  }
+  return jsonResult({
+    scannedFiles: files.length,
+    totalFindings: findings.length,
+    findings: findings.slice(0, maxFindings),
   });
 });
 

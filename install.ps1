@@ -65,7 +65,7 @@ $ServerCatalog = @(
     @{ Name = 'faber-mail';      Alias = 'mail';      Desc = 'Local Mailpit/MailHog & webhook catcher' }
     @{ Name = 'faber-logs';      Alias = 'logs';      Desc = 'Local log viewer, filter & error grouper' }
     @{ Name = 'faber-auth';      Alias = 'auth';      Desc = 'JWT decoder, Set-Cookie audit & CORS checker' }
-    @{ Name = 'faber-assets';        Alias = 'assets';        Desc = 'Media/SVG scanner, minifier & alt-text auditor' }
+    @{ Name = 'faber-assets';        Alias = 'assets';        Desc = 'Real brand logos/icons, SVG minifier & alt-text audit' }
     @{ Name = 'faber-documentation'; Alias = 'documentation'; Desc = 'Plan-first README/docs writer with auto-delete plan' }
     @{ Name = 'faber-qa-design';     Alias = 'qa-design';     Desc = 'Strict UI/UX QA layout, responsiveness & polish auditor' }
     @{ Name = 'faber-phase';         Alias = 'phase';         Desc = 'Token-aware phased planner with stop-and-ask gates' }
@@ -79,6 +79,7 @@ $ServerCatalog = @(
     @{ Name = 'faber-wind';          Alias = 'wind';          Desc = 'Tailwind CDN (tailwindcss.com) & CSS conversion helper' }
     @{ Name = 'faber-run-dev';       Alias = 'run-dev';       Desc = 'Stack detector & run-dev.ps1 / run-dev.sh generator' }
     @{ Name = 'faber-deploy';        Alias = 'deploy';        Desc = 'Ask-first Free Deploy (Vercel / Netlify / Render CLI)' }
+    @{ Name = 'faber-motion';        Alias = 'motion';        Desc = 'Motion scanner: Framer/GSAP/Three.js or vanilla JS' }
 )
 
 $AllAgents = @(

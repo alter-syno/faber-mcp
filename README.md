@@ -91,7 +91,7 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-mail/icons/logo.svg" alt="Faber Mail" width="36" height="36" /> | **[`faber-mail`](./mcp/faber-mail)** | Ready (v1, 6 tools) | Local Mailpit/MailHog email & webhook catcher with OTP/link extraction. |
 | <img src="./mcp/faber-logs/icons/logo.svg" alt="Faber Logs" width="36" height="36" /> | **[`faber-logs`](./mcp/faber-logs)** | Ready (v1, 5 tools) | Local log viewer, severity filter, error grouper & confirm-first truncate. |
 | <img src="./mcp/faber-auth/icons/logo.svg" alt="Faber Auth" width="36" height="36" /> | **[`faber-auth`](./mcp/faber-auth)** | Ready (v1, 3 tools) | JWT decoder, expiry checker, `Set-Cookie` security audit & CORS checker. |
-| <img src="./mcp/faber-assets/icons/logo.svg" alt="Faber Assets" width="36" height="36" /> | **[`faber-assets`](./mcp/faber-assets)** | Ready (v1, 4 tools) | Media/SVG asset scanner, SVG minifier, `alt`-text audit & favicon checklist. |
+| <img src="./mcp/faber-assets/icons/logo.svg" alt="Faber Assets" width="36" height="36" /> | **[`faber-assets`](./mcp/faber-assets)** | Ready (v2, 5 tools) | **Real brand logos/icons auditor** (`assets_audit_brands`), SVG minifier, `alt`-text audit & favicon checklist. |
 | <img src="./mcp/faber-documentation/icons/logo.svg" alt="Faber Documentation" width="36" height="36" /> | **[`faber-documentation`](./mcp/faber-documentation)** | Ready (v1, 4 tools) | Plan-first, anti-slop README/docs generator (`documentation_plan.md` → approve → write → auto-delete plan). |
 | <img src="./mcp/faber-qa-design/icons/logo.svg" alt="Faber QA Design" width="36" height="36" /> | **[`faber-qa-design`](./mcp/faber-qa-design)** | Ready (v1, 3 tools) | Strict UI/UX QA auditor (layout, margins, responsiveness, overlap, no-emoji icons, tooltips, headings, dividers, loading & animations). |
 | <img src="./mcp/faber-phase/icons/logo.svg" alt="Faber Phase" width="36" height="36" /> | **[`faber-phase`](./mcp/faber-phase)** | Ready (v1, 4 tools) | Token-aware phased planner with budget checks, auto-splitting, state persistence & stop-and-ask gates. |
@@ -105,6 +105,7 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-wind/icons/logo.svg" alt="Faber Wind" width="36" height="36" /> | **[`faber-wind`](./mcp/faber-wind)** | Ready (v1, 3 tools) | Tailwind CDN (`cdn.tailwindcss.com`, never jsdelivr) helper & CSS-to-Tailwind analyzer. |
 | <img src="./mcp/faber-run-dev/icons/logo.svg" alt="Faber Run Dev" width="36" height="36" /> | **[`faber-run-dev`](./mcp/faber-run-dev)** | Ready (v1, 3 tools) | Detects frontend/backend stacks & generates cross-platform `run-dev.ps1` / `run-dev.sh` scripts. |
 | <img src="./mcp/faber-deploy/icons/logo.svg" alt="Faber Deploy" width="36" height="36" /> | **[`faber-deploy`](./mcp/faber-deploy)** | Ready (v1, 3 tools) | Ask-first Free Deployment (Vercel / Netlify / Render CLI; Docker only for non-JS servers). |
+| <img src="./mcp/faber-motion/icons/logo.svg" alt="Faber Motion" width="36" height="36" /> | **[`faber-motion`](./mcp/faber-motion)** | Ready (v1, 3 tools) | Animation/interactivity scanner (Framer Motion, GSAP, Three.js or adaptive vanilla `faber-motion.js`). |
 
 ---
 

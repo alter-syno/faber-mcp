@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.6.0 — 2026-12-25
+
+- **Upgraded `faber-assets` (`/faber-assets`, 5 tools)**: Added `assets_audit_brands` to detect known brands (Google, GitHub, Stripe, Apple, Microsoft, Supabase, Vercel, Netlify, Render, Docker, etc.) shown as fake single-letter badges (e.g., `G` for Google) or missing real official SVG logos.
+- **New MCP server, plugin & skill: `faber-motion` (`/faber-motion`, 3 tools — 29 MCP servers, 42 skills total)**:
+  - `motion_detect_stack` — recommends Framer Motion, GSAP, or Three.js for frameworks, or pure-JS adaptive motion for vanilla HTML/CSS/JS.
+  - `motion_scan` — scans UI components for missing animations, transitions, interactivity, and `prefers-reduced-motion`.
+  - `motion_generate_vanilla_js` (`confirm: true`) — generates zero-dependency `faber-motion.js` (scroll reveals, slide-up, scale, 3D tilt, magnetic buttons, reduced-motion safe).
+- Updated `install.ps1`, `install.sh`, `README.md`, `plugin.json`, `AGENTS.md`, and `PROMPTS.md`.
+
 ## 3.5.1 — 2026-12-25
 
 - `0ad958b` — Updated `faber-deploy/SKILL.md`, `faber-run-dev/SKILL.md`, and `rules/AGENTS.md` from `FaberRules` and synced to live Antigravity plugin.

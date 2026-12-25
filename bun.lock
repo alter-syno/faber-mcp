@@ -214,6 +214,21 @@
         "typescript": "^5.8.2",
       },
     },
+    "mcp/faber-motion": {
+      "name": "faber-motion",
+      "version": "1.0.0",
+      "bin": {
+        "faber-motion": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "typescript": "^5.8.2",
+      },
+    },
     "mcp/faber-mvc": {
       "name": "faber-mvc",
       "version": "1.0.0",
@@ -529,6 +544,8 @@
     "faber-mail": ["faber-mail@workspace:mcp/faber-mail"],
 
     "faber-migrate": ["faber-migrate@workspace:mcp/faber-migrate"],
+
+    "faber-motion": ["faber-motion@workspace:mcp/faber-motion"],
 
     "faber-mvc": ["faber-mvc@workspace:mcp/faber-mvc"],
 

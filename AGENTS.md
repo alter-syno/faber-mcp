@@ -1,6 +1,6 @@
 # AGENTS.md — Faber MCP Guide for AI Coding Agents
 
-This file tells AI coding agents how the **Faber MCP** monorepo (**28 MCP servers**, **41 skills**) is organized, how to make changes safely, and how to use the suite correctly.
+This file tells AI coding agents how the **Faber MCP** monorepo (**29 MCP servers**, **42 skills**) is organized, how to make changes safely, and how to use the suite correctly.
 
 ---
 
@@ -28,7 +28,7 @@ faber-mcp/
 
 ---
 
-## 2. MCP Server Packages (28)
+## 2. MCP Server Packages (29)
 
 | Group | Packages |
 | :--- | :--- |
@@ -36,7 +36,7 @@ faber-mcp/
 | **Quality Assurance & Code Health (5)** | `faber-qa-design`, `faber-qa-server`, `faber-qa-database`, `faber-anti-slop`, `faber-clean-code` |
 | **Architecture, Web, Dev & Deploy (7)** | `faber-mvc`, `faber-web`, `faber-wind`, `faber-utility`, `faber-documentation`, `faber-run-dev`, `faber-deploy` |
 | **Media, Email, Auth & API (5)** | `faber-cloudinary`, `faber-brevo`, `faber-mail`, `faber-auth`, `faber-api` |
-| **Local Runtime, Env & Workflow (7)** | `faber-env`, `faber-ports`, `faber-docker`, `faber-logs`, `faber-assets`, `faber-optimizer`, `faber-phase` |
+| **Local Runtime, Env & Workflow (8)** | `faber-env`, `faber-ports`, `faber-docker`, `faber-logs`, `faber-assets`, `faber-motion`, `faber-optimizer`, `faber-phase` |
 
 ---
 
