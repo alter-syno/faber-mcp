@@ -1,6 +1,6 @@
 # AGENTS.md — Faber MCP Guide for AI Coding Agents
 
-This file tells AI coding agents how the **Faber MCP** monorepo is organized, how to make changes safely, and how to use the Faber MCP servers correctly.
+This file tells AI coding agents how the **Faber MCP** monorepo (**28 MCP servers**, **41 skills**) is organized, how to make changes safely, and how to use the suite correctly.
 
 ---
 
@@ -8,67 +8,57 @@ This file tells AI coding agents how the **Faber MCP** monorepo is organized, ho
 
 ```text
 faber-mcp/
-├── install.ps1             # Centralized, selectable installer (Windows)
+├── install.ps1             # Centralized, selectable installer (Windows PowerShell 5.1+ / 7+)
 ├── install.sh              # Centralized, selectable installer (macOS / Linux)
 ├── configs/                # MCP JSON/TOML templates for all 14 supported agents
-├── plugin.json             # Antigravity plugin manifest
+├── plugin.json             # Root Antigravity all-in-one plugin manifest
 ├── .claude-plugin/         # Claude Code plugin manifest
 ├── .cursor-plugin/         # Cursor plugin manifest
 ├── gemini-extension.json   # Gemini CLI extension manifest
 ├── rules/
-│   └── AGENTS.md           # Runtime safety & usage rules loaded by plugins
-├── skills/                 # Step-by-step skill guides for each MCP server
-│   ├── faber-sql/SKILL.md
-│   ├── faber-nosql/SKILL.md
-│   ├── faber-api/SKILL.md
-│   ├── faber-env/SKILL.md
-│   └── faber-seed/SKILL.md
-├── PROMPTS.md              # Ready-to-use prompt library for developers
+│   └── AGENTS.md           # Runtime safety, confirm-first & skill-routing rules
+├── skills/                 # 41 bundled skills (24 MCP skills + 10 workflow + 7 web builders)
+├── PROMPTS.md              # Ready-to-use prompt library covering all 28 MCP servers
+├── CHANGELOG.md            # Versioned release notes
 ├── icons/
 │   ├── logo.svg            # Faber MCP master logo
 │   └── agents/             # Supported AI agent badges
-└── mcp/                    # Self-contained MCP server packages
-    ├── faber-sql/          # Local SQL (MySQL, MariaDB; Postgres & SQLite planned)
-    ├── faber-nosql/        # Local NoSQL (MongoDB, Redis/Valkey, KV)
-    ├── faber-api/          # Local HTTP / REST / GraphQL tester
-    ├── faber-env/          # Safe local .env & secrets manager
-    └── faber-seed/         # Local DB backup, snapshot, diff & fake data seeder
+└── mcp/                    # 28 self-contained TypeScript ESM MCP server packages
 ```
 
 ---
 
-## 2. Core Principles for Every Package
+## 2. MCP Server Packages (28)
 
-- **Zero-config local discovery**: Auto-detect common local stacks (XAMPP, Laragon, WAMP, MAMP, Homebrew, Docker, standalone) before asking the user for paths or ports.
-- **Pure JavaScript first**: Avoid shelling out to external CLI binaries (`mysqldump`, `mongodump`, `curl`, etc.) so every server works reliably across Windows, macOS, and Linux.
-- **Strict TypeScript ESM**: Source lives in `mcp/<server>/src/`, compiled output in `mcp/<server>/dist/`. No unnecessary comments or dead code.
-- **Safe by default**:
-  - Support optional read-only guards (e.g., `FABER_SQL_READ_ONLY=true`) and path restrictions.
-  - Never print raw secret values into LLM context (`faber-env` masks by default).
-  - Never run destructive actions without clearly verifying the target first.
-- **Consistent branding**: Every server keeps `mcp/<server>/icons/logo.svg` using the Faber dark rounded square (`#111113`), border (`#27272A`), white strokes (`#F4F4F5`), and top-right diamond spark.
+| Group | Packages |
+| :--- | :--- |
+| **Databases & Seeding (4)** | `faber-sql` (MySQL/MariaDB/Postgres/SQLite), `faber-nosql` (MongoDB Compass/`mongosh`, Redis/Valkey, KV/Doc), `faber-migrate`, `faber-seed` (DB, logs, test fixtures, snapshots, anonymizer) |
+| **Quality Assurance & Code Health (5)** | `faber-qa-design`, `faber-qa-server`, `faber-qa-database`, `faber-anti-slop`, `faber-clean-code` |
+| **Architecture, Web, Dev & Deploy (7)** | `faber-mvc`, `faber-web`, `faber-wind`, `faber-utility`, `faber-documentation`, `faber-run-dev`, `faber-deploy` |
+| **Media, Email, Auth & API (5)** | `faber-cloudinary`, `faber-brevo`, `faber-mail`, `faber-auth`, `faber-api` |
+| **Local Runtime, Env & Workflow (7)** | `faber-env`, `faber-ports`, `faber-docker`, `faber-logs`, `faber-assets`, `faber-optimizer`, `faber-phase` |
 
 ---
 
-## 3. Workflow When Editing Code in This Repo
+## 3. Core Principles for Every Package
 
-1. Check which package is affected under `mcp/<server>/`.
-2. Keep changes scoped to that package unless updating the centralized installer, docs, or skills.
-3. Verify the build (and smoke test when available):
+- **Zero-config local discovery**: Auto-detect local stacks (XAMPP, Laragon, WAMP, MAMP, Homebrew, Docker, standalone) before asking the user for paths or ports.
+- **Strict TypeScript ESM**: Source in `mcp/<server>/src/`, compiled output in `mcp/<server>/dist/`, smoke test in `src/test/smoke.ts`.
+- **Safe by default**: Confirm-first flags (`confirm: true`, `confirmExternal: true`, `userConfirmed: true`, `approved: true`, `confirmWrite: true`) on risky/destructive actions; secret masking in `.env`, auth, and connection tools.
+- **Consistent branding**: Every package keeps `mcp/<server>/icons/logo.svg` using the dark rounded square (`#111113`), border (`#27272A`), white strokes (`#F4F4F5`), and colored top-right diamond spark.
+- **Per-package skills**: Matching skills live in both root `skills/` and `mcp/<server>/skills/`.
+
+---
+
+## 4. Workflow When Editing This Repo
+
+1. Run `bun install` from the repo root when adding dependencies (Bun workspaces).
+2. Build and smoke-test modified packages:
    ```bash
-   npm --prefix mcp/faber-sql run build
-   npm --prefix mcp/faber-sql run smoke
+   bun --cwd mcp/<server> run build
+   bun --cwd mcp/<server> run smoke
    ```
-4. When adding or renaming a server:
-   - Update `$ServerCatalog` in `install.ps1` and `ALL_SERVERS` / `server_desc()` in `install.sh`.
-   - Add `skills/<server>/SKILL.md`, `mcp/<server>/icons/logo.svg`, and `mcp/<server>/README.md`.
-   - Update `README.md`, `PROMPTS.md`, and `rules/AGENTS.md`.
-5. When adding a new AI agent target:
-   - Add its template in `configs/`.
-   - Update `install.ps1`, `install.sh`, and the Supported Agents table in `README.md`.
-
----
-
-## 4. Using Faber MCP Tools (Summary)
-
-See [`rules/AGENTS.md`](./rules/AGENTS.md) for the full runtime rules and [`skills/`](./skills/) for each server's detailed workflow.
+3. When adding or updating a server:
+   - Update `$ServerCatalog` in `install.ps1` and `ALL_SERVERS` / `server_desc()` / `resolve_servers()` in `install.sh`.
+   - Update `README.md`, `PROMPTS.md`, `AGENTS.md`, `rules/AGENTS.md`, `plugin.json`, and `CHANGELOG.md`.
+4. See [`rules/AGENTS.md`](./rules/AGENTS.md) for full runtime rules and [`PROMPTS.md`](./PROMPTS.md) for usage examples.

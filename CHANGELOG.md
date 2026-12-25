@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.5.1 — 2026-12-25
+
+- `0ad958b` — Updated `faber-deploy/SKILL.md`, `faber-run-dev/SKILL.md`, and `rules/AGENTS.md` from `FaberRules` and synced to live Antigravity plugin.
+- Updated `AGENTS.md` and `PROMPTS.md` to cover all **28 MCP servers** and **41 bundled skills** (synced `PROMPTS.md` to Antigravity plugin).
+
 ## 3.5.0 — 2026-12-25
 
 - **2 new MCP servers, plugins & skills (28 MCP servers, 41 skills total)**:

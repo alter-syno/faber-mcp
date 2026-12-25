@@ -1,60 +1,117 @@
 # Faber MCP — Prompt Library
 
-Copy and paste these prompts into any MCP-compatible AI agent (Antigravity, Cursor, Claude Code, Codex, Gemini CLI, Windsurf, Copilot, Devin, etc.) to get reliable, safe results with **Faber MCP**.
+Copy and paste these prompts into any MCP-compatible AI agent (Antigravity, Cursor, Claude Code, Codex, Gemini CLI, Windsurf, Copilot, Devin, OpenCode, etc.) to use all **28 Faber MCP servers** safely.
 
 ---
 
-## `faber-sql` — Local SQL (MySQL / MariaDB; Postgres & SQLite planned)
+## Databases & Seeding
 
-### Discovery & Inspection
-- *"Detect which local MySQL/MariaDB servers are installed and running on my machine."*
-- *"Test the connection to my active database and show me the server version and status."*
-- *"List all databases, pick `shop_db`, list its tables, and summarize the schema and foreign keys."*
-- *"Explain this slow query and suggest an index that would speed it up: `SELECT ...`"*
+### `faber-sql` — MySQL, MariaDB, PostgreSQL & SQLite (47 tools)
+- *"Detect all local SQL engines running on my machine (including `.sqlite`/`.db` files)."*
+- *"List databases in `shop_db`, show tables and foreign keys, and export a `.sql` backup before migrating."*
+- *"Query my local PostgreSQL database and describe the `users` table."*
+- *"Inspect the SQLite database `./dev.db` and show the first 10 rows."*
 
-### Creating & Migrating Safely
-- *"Create a database called `app_dev` with `users` and `orders` tables linked by a foreign key, using proper indexes and timestamps."*
-- *"Write a migration script `001_add_roles.sql`, show me the SQL first, and then execute it on `app_dev`."*
-- *"Before altering the `orders` table, export a `.sql` backup of `app_dev` and verify the file was created."*
+### `faber-nosql` — MongoDB Compass/`mongosh`, Redis/Valkey & Local KV/Doc (45 tools)
+- *"Detect local MongoDB Compass, `mongosh`, `mongod`, and Redis/Valkey instances."*
+- *"List MongoDB collections in `app_db` and infer the schema from 50 sample documents."*
+- *"Run an aggregation pipeline on `orders` grouped by status."*
+- *"Scan Redis keys matching `session:*` with their TTLs using `redis_scan`."*
 
-### Querying & CRUD
-- *"Insert 5 realistic test users into `users` using safe parameterized inserts and show me the resulting rows."*
-- *"Update user `bob@example.com`'s role to `admin`, then count how many admins exist."*
-- *"Show me the 10 most recent orders joined with customer names."*
+### `faber-migrate` — SQL & NoSQL Migrations (5 tools)
+- *"Scan this project's `.env*` files for local and hosted database connections (masked) and list existing migrations."*
+- *"Add a new timestamped SQL migration called `add_user_roles`."*
 
-### Export & Import
-- *"Export `shop_db` as a `.sql` backup."*
-- *"Export the `users` table as `.csv` and `.json`."*
-- *"Import `seed_users.csv` into the `users` table after previewing the column mapping."*
-
-### Switching Local Stacks
-- *"Switch my active SQL connection from XAMPP to Laragon on port 3306."*
+### `faber-seed` — DB, Logs & Test-Fixture Seeder (10 tools)
+- *"Generate 25 deterministic fake users for my local DB (ask me first before saving a seed file)."*
+- *"Generate 30 realistic JSONL application logs for testing (ask me before saving)."*
+- *"Generate TypeScript test fixtures for `orders` (ask me before saving)."*
+- *"Anonymize this local JSON dump by scrubbing emails, phones, IPs, and tokens."*
 
 ---
 
-## `faber-nosql` — Local NoSQL *(planned)*
-- *"Detect local MongoDB and Redis instances running on my machine."*
-- *"List collections in `app_db` and infer the document schema from 20 sample documents."*
-- *"Scan Redis keys matching `session:*` with their TTLs (paginated, max 50 keys)."*
-- *"Export the `events` MongoDB collection to JSON."*
+## Quality Assurance & Code Health
+
+### `faber-qa-design` (`/faber-qa-design`, 3 tools)
+- *"Run `/faber-qa-design` on `src/` and check margins, spacing, mobile/desktop responsiveness, overlap, non-emoji icons, placeholders, tooltips, headings, dividers, loading states, and animations."*
+
+### `faber-qa-server` (`/faber-qa-server`, 2 tools)
+- *"Run `/faber-qa-server` on my backend for fast fetch, blocking I/O, N+1 loops, and CORS (ask me before checking OOP)."*
+
+### `faber-qa-database` (`/faber-qa-database`, 2 tools)
+- *"Run `/faber-qa-database` to check SQL/NoSQL relations, foreign keys, RLS, indexes, SQLi safety, and migrations (ask me before checking backups)."*
+
+### `faber-anti-slop` (`/anti-slop`, 1 tool)
+- *"Scan this project for AI-generated slop (`TODO`/`FIXME`, `console.log`, empty catches, placeholders, `: any`, `@ts-ignore`) and report before fixing."*
+
+### `faber-clean-code` (`/faber-clean-code`, 3 tools)
+- *"Scan `src/app.ts` with `clean_scan_file`, then format it cleanly only after I confirm."*
 
 ---
 
-## `faber-api` — Local HTTP / REST / GraphQL *(planned)*
-- *"Discover the API routes in this project and test `GET /api/health`."*
-- *"Send a `POST /api/users` request with sample JSON and verify the response status and schema."*
-- *"Compare the response time of `GET /api/products` across 5 local requests."*
+## Architecture, Web, Dev & Deploy
+
+### `faber-mvc` (`/faber-mvc`, 3 tools)
+- *"Audit my server folder for PascalCase MVC structure and show a refactor plan before creating folders."*
+
+### `faber-web` (3 tools)
+- *"Detect which web stack this repo uses, recommend the matching Faber builder skill, and audit production hygiene files."*
+
+### `faber-wind` (`/faber-wind`, 3 tools)
+- *"Check whether this project is a framework or plain HTML/PHP (ask me before adding `https://cdn.tailwindcss.com`), and analyze `style.css` for safe Tailwind conversion while keeping complex animations."*
+
+### `faber-utility` (3 tools)
+- *"Run `git_audit_repo`, `cicd_list_workflows`, and `seo_audit_project` on this repository."*
+
+### `faber-documentation` (`/faber-documentation`, 4 tools)
+- *"Scan this repo and create a structured `documentation_plan.md` for `README.md`. Wait for my approval before applying and auto-deleting the plan."*
+
+### `faber-run-dev` (`/faber-run-dev`, 3 tools)
+- *"Detect all runnable frontend and backend stacks here and preview `run-dev.ps1` / `run-dev.sh` scripts before saving."*
+
+### `faber-deploy` (`/faber-deploy`, 3 tools)
+- *"Detect my stack and check Vercel/Netlify/Render/Docker CLIs — ask me first before configuring Free Deployment."*
 
 ---
 
-## `faber-env` — Local `.env` & Secrets *(planned)*
-- *"Compare `.env` against `.env.example` and tell me which keys are missing — do NOT print secret values."*
-- *"Scan my source code for `process.env.*` references that are missing from `.env.example`."*
-- *"Check if `.gitignore` properly ignores all `.env` files."*
+## Media, Email, Auth & API
+
+### `faber-cloudinary` (`/faber-cloudinary`, 3 tools)
+- *"Check my Cloudinary env keys (masked) and scan local images that must move to Cloudinary (ask me first for non-image assets)."*
+
+### `faber-brevo` (`/faber-brevo`, 4 tools)
+- *"Check my Brevo env config (masked) and generate a clean, non-generic verification email template with Email QA."*
+
+### `faber-mail` (6 tools)
+- *"Detect if Mailpit/MailHog is running locally and extract OTP codes and verification links from recent emails."*
+
+### `faber-auth` (3 tools)
+- *"Decode this JWT payload/expiry, audit this `Set-Cookie` header, and check CORS preflight on `http://127.0.0.1:3000/api`."*
+
+### `faber-api` (5 tools)
+- *"Discover API routes in this project, test `GET /api/health`, and measure latency across 5 requests."*
 
 ---
 
-## `faber-seed` — Backups, Snapshots & Seeding *(planned)*
-- *"Take a snapshot of my local database before I run the new migration."*
-- *"Generate 25 deterministic fake orders matching the `orders` table schema."*
-- *"Diff the schemas of `app_dev` and `app_staging` and list every column mismatch."*
+## Local Runtime, Env & Agent Workflow
+
+### `faber-env` (9 tools)
+- *"Compare `.env` against `.env.example` without printing raw secret values, scan code for missing env keys, and verify `.gitignore`."*
+
+### `faber-ports` (4 tools)
+- *"Show which common dev ports are currently busy and find what process owns port `3000`."*
+
+### `faber-docker` (6 tools)
+- *"Check Docker status, list running containers, and show the last 50 log lines for `api`."*
+
+### `faber-logs` (5 tools)
+- *"Discover `.log` files in this project and group repeated `ERROR` lines by frequency."*
+
+### `faber-assets` (4 tools)
+- *"Scan `public/` for oversized images, check favicon/OG files, and audit HTML/JSX for missing `alt` text."*
+
+### `faber-optimizer` (3 tools)
+- *"Audit the context budget of `src/` and rank the largest files by estimated token count."*
+
+### `faber-phase` (`/faber-phase`, 4 tools)
+- *"Split this implementation into token-safe phases with `phase_plan`, execute only Phase 1, and stop to ask me before continuing."*
