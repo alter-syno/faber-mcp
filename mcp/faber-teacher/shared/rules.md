@@ -41,3 +41,15 @@ Write as a practising teacher would for this class.
 
 ## 7. Effort and tokens
 Open reference files only when needed. Read each file once. Reply with the result and open questions, not a recap. After an edit, show only what changed unless the teacher needs the full sheet.
+
+## 8. Interactive choices and prompted fields
+Whenever you ask the teacher a question (lesson details, slide count/style, grading weights, activity type, Set A/B split, attendance marks, answer key rules, or uncertain worksheet items):
+- If the AI app supports interactive UI (buttons, dropdowns, checkboxes, or form fields), render each question as an interactive choice or input field.
+- In plain chat, present concise **fill-in-the-blank prompt fields** with selectable options and an example:
+  ```text
+  Subject / Section: ______
+  Output Format: [ DOCX / PDF / PPT / Markdown ]
+  Set A / Set B split?: [ Yes / No ]
+  ```
+- For per-item or per-student inputs (attendance, grades, uncertain worksheet items), give **each student or item its own labeled field** so the teacher can fill in or confirm one line at a time.
+- Wait for the teacher's selections/answers before finalizing or saving.
