@@ -7,7 +7,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { applyCors, checkAuth, checkRateLimit } from "./auth.js";
 import { loadConfig } from "./config.js";
-import { loadAllSkills } from "./skills.js";
+import { loadAllSkills, LOCAL_ONLY_SKILLS } from "./skills.js";
 import { registerServerTools } from "./tools.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -25,7 +25,7 @@ function loadLogoSvg(): Buffer | null {
 }
 
 const config = loadConfig();
-const skills = loadAllSkills(config.skillsDir);
+const skills = loadAllSkills(config.skillsDir, { webOnly: true });
 const logoSvg = loadLogoSvg();
 const logoIcons = [
   ...(logoSvg ? [{ src: `data:image/svg+xml;base64,${logoSvg.toString("base64")}`, mimeType: "image/svg+xml", sizes: ["any"] }] : []),
@@ -38,7 +38,7 @@ function createMcpInstance(): McpServer {
     name: "fabermcp",
     title: "Faber MCP",
     version: "1.0.0",
-    description: "Remote Streamable HTTP MCP gateway exposing all 44 Faber skills and cloud-safe Faber MCP tools for Claude, ChatGPT, Gemini, and every Streamable HTTP MCP client.",
+    description: `Remote Streamable HTTP MCP gateway exposing ${skills.size} web-accessible Faber skills and stateless tools (local-PC/folder/daemon skills excluded) for Claude, ChatGPT, Gemini, and every Streamable HTTP MCP client.`,
     websiteUrl: "https://github.com/alter-syno/faber-mcp",
     icons: logoIcons,
   });
@@ -78,7 +78,9 @@ const httpServer = http.createServer(async (req, res) => {
       endpoint: `${config.publicUrl}/mcp`,
       logo: `${config.publicUrl}/logo.svg`,
       authRequired: Boolean(config.bearerToken),
+      webOnly: true,
       skillsLoaded: skills.size,
+      excludedLocalSkills: [...LOCAL_ONLY_SKILLS].sort(),
       toolsCount: 14,
       compatibleClients: [
         "Claude Web / Desktop / Code",
@@ -146,6 +148,6 @@ httpServer.listen(config.port, "0.0.0.0", () => {
   console.log(`  MCP endpoint: ${config.publicUrl}/mcp`);
   console.log(`  Logo: ${config.publicUrl}/logo.svg`);
   console.log(`  Health check: ${config.publicUrl}/health`);
-  console.log(`  Skills loaded: ${skills.size}`);
+  console.log(`  Web-only skills loaded: ${skills.size} (${LOCAL_ONLY_SKILLS.size} local-PC skills excluded)`);
   console.log(`  Auth required: ${Boolean(config.bearerToken)}`);
 });

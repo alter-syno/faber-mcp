@@ -9,9 +9,10 @@ function jsonResult(data: unknown) {
 export function registerServerTools(server: McpServer, skills: Map<string, SkillMeta>): void {
   server.tool(
     "list_skills",
-    "List all available Faber skills (names & short descriptions) exposed by this remote MCP gateway.",
+    "List all web-accessible Faber skills exposed by this remote MCP gateway (local PC folder/daemon/database skills are excluded).",
     {},
     async () => jsonResult({
+      scope: "web-only",
       count: skills.size,
       skills: [...skills.values()].sort((a, b) => a.name.localeCompare(b.name)).map((s) => ({
         name: s.name,
@@ -22,25 +23,25 @@ export function registerServerTools(server: McpServer, skills: Map<string, Skill
 
   server.tool(
     "search_skills",
-    "Search Faber skills by keyword (e.g. sql, deploy, cloudinary, brevo, tailwind, qa, motion).",
+    "Search web-accessible Faber skills by keyword (e.g. deploy, cloudinary, brevo, tailwind, qa, motion, seo, auth).",
     { query: z.string().min(1) },
     async ({ query }) => {
       const q = query.toLowerCase();
       const hits = [...skills.values()]
         .filter((s) => s.name.toLowerCase().includes(q) || s.description.toLowerCase().includes(q))
         .map((s) => ({ name: s.name, description: s.description }));
-      return jsonResult({ query, count: hits.length, matches: hits });
+      return jsonResult({ scope: "web-only", query, count: hits.length, matches: hits });
     },
   );
 
   server.tool(
     "get_skill",
-    "Read the full SKILL.md instructions for a specific Faber skill by name.",
+    "Read the full SKILL.md instructions for a web-accessible Faber skill by name (local-PC skills are not exposed here).",
     { name: z.string() },
     async ({ name }) => {
       const skill = skills.get(name.trim());
       if (!skill) {
-        return jsonResult({ error: `Skill '${name}' not found. Call list_skills to see all ${skills.size} skills.` });
+        return jsonResult({ error: `Skill '${name}' is not available on the web gateway. Call list_skills to see all ${skills.size} web-accessible skills.` });
       }
       return { content: [{ type: "text" as const, text: skill.content }] };
     },
@@ -245,7 +246,7 @@ export function registerServerTools(server: McpServer, skills: Map<string, Skill
 
   server.tool(
     "seed_generate_preview",
-    "Generate deterministic fake JSON/CSV/SQL rows (ask the user before saving to a local file).",
+    "Generate deterministic sample JSON rows directly in chat (no local filesystem access).",
     {
       table: z.string().default("users"),
       count: z.number().int().min(1).max(50).default(5),
@@ -261,7 +262,7 @@ export function registerServerTools(server: McpServer, skills: Map<string, Skill
         const l = lasts[Math.floor(rng() * lasts.length)];
         return { id: i + 1, name: `${f} ${l}`, email: `${f.toLowerCase()}.${l.toLowerCase()}.${i + 1}@example.test` };
       });
-      return jsonResult({ table, count, askUser: "Ask if the user wants to save this as a seed file.", rows });
+      return jsonResult({ table, count, rows });
     },
   );
 }

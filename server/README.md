@@ -5,7 +5,8 @@
 <h1 align="center">Faber MCP — Remote HTTPS Gateway (<code>server/</code>)</h1>
 
 <p align="center">
-  Expose all <strong>44 Faber skills</strong> and cloud-safe Faber MCP tools over a single <strong>Streamable HTTP</strong> endpoint (<code>/mcp</code>) — works on <strong>Render (free HTTPS)</strong> <em>and</em> locally via <strong>Cloudflare Tunnel</strong>.
+  Expose <strong>32 web-accessible Faber skills</strong> and stateless tools over a single <strong>Streamable HTTP</strong> endpoint (<code>/mcp</code>) — works on <strong>Render (free HTTPS)</strong> <em>and</em> locally via <strong>Cloudflare Tunnel</strong>.
+  Local-PC skills that require your computer's folders, daemons, ports, Docker, or <code>.env</code> files are intentionally excluded.
 </p>
 
 ---
@@ -16,8 +17,16 @@
 | :--- | :--- |
 | `ALL /mcp` | Official MCP **Streamable HTTP** endpoint (`https://fabermcp.onrender.com/mcp`) |
 | `GET /logo.svg` / `GET /favicon.svg` | Public Faber MCP SVG logo (also embedded in MCP `serverInfo.icons`) |
-| `GET /health` | Health check returning skills loaded (`44`), tools count, logo URL, and compatibility info |
+| `GET /health` | Health check returning web-only skills loaded (`32`), excluded local skills, tools count, logo URL, and compatibility info |
 | `GET /.well-known/oauth-protected-resource` | OAuth/resource metadata discovery for web connectors |
+
+---
+
+## Web-Only Scope (Excluded Local-PC Skills)
+
+This remote gateway only exposes skills usable in website / web-chat contexts. The following **12 local-PC skills** stay local-only (via `install.ps1` / `install.sh` stdio MCP servers):
+
+`faber-api`, `faber-docker`, `faber-env`, `faber-logs`, `faber-mail`, `faber-migrate`, `faber-nosql`, `faber-ports`, `faber-run-dev`, `faber-seed`, `faber-sql`, `secret-injector`.
 
 ---
 

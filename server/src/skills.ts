@@ -8,6 +8,26 @@ export interface SkillMeta {
   content: string;
 }
 
+/**
+ * Skills that require direct access to the user's local PC folders, local daemons,
+ * local databases, ports, Docker, logs, Mailpit, or .env files.
+ * Excluded from the remote web MCP gateway (outside web chat scope).
+ */
+export const LOCAL_ONLY_SKILLS = new Set<string>([
+  "faber-api",
+  "faber-docker",
+  "faber-env",
+  "faber-logs",
+  "faber-mail",
+  "faber-migrate",
+  "faber-nosql",
+  "faber-ports",
+  "faber-run-dev",
+  "faber-seed",
+  "faber-sql",
+  "secret-injector",
+]);
+
 function extractDescription(markdown: string): string {
   const fm = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (fm) {
@@ -18,11 +38,13 @@ function extractDescription(markdown: string): string {
   return firstPara ? firstPara.trim().slice(0, 180) : "Faber MCP skill guide.";
 }
 
-export function loadAllSkills(skillsDir: string): Map<string, SkillMeta> {
+export function loadAllSkills(skillsDir: string, options: { webOnly?: boolean } = {}): Map<string, SkillMeta> {
+  const webOnly = options.webOnly ?? true;
   const map = new Map<string, SkillMeta>();
   if (!existsSync(skillsDir)) return map;
   for (const entry of readdirSync(skillsDir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
+    if (webOnly && LOCAL_ONLY_SKILLS.has(entry.name)) continue;
     const skillFile = path.join(skillsDir, entry.name, "SKILL.md");
     if (!existsSync(skillFile)) continue;
     const content = readFileSync(skillFile, "utf8");
