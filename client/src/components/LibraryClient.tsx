@@ -122,6 +122,7 @@ function CopyButton({
   toastLabel,
   onNotify,
   variant = "ghost",
+  className = "",
 }: {
   text: string;
   label?: string;
@@ -129,6 +130,7 @@ function CopyButton({
   toastLabel?: string;
   onNotify?: (kind: ToastNotice["kind"], text: string) => void;
   variant?: "ghost" | "primary" | "outline";
+  className?: string;
 }) {
   const [copied, setCopied] = useState(false);
 
@@ -155,7 +157,7 @@ function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium cursor-pointer ${cls}`}
+      className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium cursor-pointer ${cls} ${className}`}
       aria-label={label}
     >
       {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
@@ -404,8 +406,15 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <CopyButton text={data.hubUrl} label="Copy /mcp" toastLabel="Copied hub /mcp URL" onNotify={notify} variant="outline" />
+          <div className="flex items-center gap-2 shrink-0">
+            <CopyButton
+              text={data.hubUrl}
+              label="Copy /mcp"
+              toastLabel="Copied hub /mcp URL"
+              onNotify={notify}
+              variant="outline"
+              className="w-[108px]"
+            />
             <button
               type="button"
               onClick={toggleTheme}
@@ -542,18 +551,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                 ))}
               </div>
 
-              <div className="flex shrink-0 items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowDownloadModal(true)}
-                  disabled={zipBusy}
-                  className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-medium hover:bg-[var(--bg-hover)] disabled:opacity-50 cursor-pointer"
-                >
-                  {zipBusy ? <Loader2 className="h-3 w-3 animate-spin" /> : <Download className="h-3 w-3" />}
-                  Download All Skills
-                </button>
-                <span className="text-xs text-[var(--text-muted)]">{resultCount} shown</span>
-              </div>
+              <span className="shrink-0 text-xs text-[var(--text-muted)]">{resultCount} shown</span>
             </div>
           </div>
 
