@@ -3,30 +3,83 @@ name: faber-mockup
 description: Populate profile avatars and product mockups with realistic, watermark-free free stock images matched to the person's name/gender and the exact product category. Use when the user types /faber-mockup or asks for realistic placeholder profile or product photos.
 ---
 
-# Faber Mockup — Context-Matched Free Stock Images
+<img src="./logo.svg" alt="faber-mockup logo" width="36" height="36" />
 
-Use `/faber-mockup` whenever building UI mockups, seed records, cards, testimonials, team sections, or e-commerce catalogs that need realistic **profile photos** or **product images** instead of empty gray boxes or unrelated random photos.
+# Faber Mockup
 
-## Core Rules
+## What this does
+Fills your design with realistic sample photos: people for avatars, matching pictures for products.
 
-1. **Match Profile Photos to Name & Gender**
-   - Pick realistic portraits that reasonably match the person's name and gender presentation (e.g., `Elena Santos` → woman portrait, `Marcus Reyes` → man portrait).
-   - If a name is gender-neutral or ambiguous (e.g., `Alex`, `Jordan`, `Sam`, `Taylor`), use a clean neutral portrait or let the user choose — avoid stereotyping.
-   - Always include meaningful `alt` text (e.g., `alt="Portrait of Elena Santos"`).
-   - Never reuse the exact same portrait URL across multiple visible people on the same screen.
+## How to ask
+```
+/faber-mockup add photos to the team cards
+/faber-mockup add product images to the coffee menu
+```
 
-2. **Match Product Images to the Exact Product**
-   - Match every item to its actual product category and title (e.g., *"Wireless Mechanical Keyboard"* → mechanical keyboard photo, *"Espresso Machine"* → espresso machine photo).
-   - Match aspect ratios to containers (`object-cover`, e.g., `1:1` for avatars/thumbnails, `4:3` or `16:10` for product cards) to prevent stretching or awkward cropping.
+## Words used here
+| Word | Meaning |
+|---|---|
+| Mockup | A sample version of a screen |
+| Seed data | Sample records loaded into the app |
+| License | The rules for using a photo |
+| Attribution | Crediting the photographer |
 
-3. **Use Free, Watermark-Free Stock Sources**
-   - Prefer legitimate, free-to-use stock sources (Unsplash, Pexels, Pixabay) — **never** watermarked stock domains (Shutterstock, Getty, iStock, etc.).
-   - When the project uses live API keys, read them from `.env` safely (pair with **`faber-env`**). Never hardcode API keys.
-   - Verify URLs load cleanly when possible; if offline or blocked, fall back to clean local assets or initial-based avatars clearly marked as temporary placeholders.
+## Hard rules
+1. **Sample content only.** Never present a stock person as a real customer, employee or reviewer. No invented testimonials, reviews or ratings on a live site. Label sample data clearly and remove it before launch.
+2. Only free-to-use sources (Unsplash, Pexels, Pixabay) or the user's files. Never watermarked stock sites.
+3. Read the current license and API terms before use (attribution, hotlinking, people and brand limits).
+4. Never guess a photo URL or ID. Open each one and check it shows the right thing.
+5. API keys come from `.env`, server side only. Never hardcode them.
+6. Ask before overwriting existing images.
 
-4. **Workflow**
-   1. Scan the target components/seed data to list every profile photo and product image slot.
-   2. Group slots by gender/presentation (profiles) or category (products).
-   3. Assign unique, context-matched, watermark-free image URLs with descriptive `alt` text.
-   4. For uploaded/permanent production media, follow **`faber-cloudinary`** policy.
-   5. For visual alignment and responsive cropping checks, pair with **`faber-qa-design`**.
+## Matching people
+- Use the description the user or data gives. A name alone only suggests a gender; if unclear (Alex, Jordan, Sam), use a neutral avatar or ask.
+- Fit the setting (for example, a mix that suits the app's audience) without stereotypes.
+- No photos of children. No sensitive contexts (health, debt, crime) with real faces; use initials.
+- One person per photo on a screen.
+
+## Matching products
+| Item | Good | Bad |
+|---|---|---|
+| Iced caramel latte | Iced caramel coffee | Hot black coffee |
+| Mechanical keyboard | Mechanical keyboard | Laptop on a desk |
+
+Do not show another company's branded product as the user's own.
+
+## Sizes
+| Use | Ratio | Width to fetch |
+|---|---|---|
+| Avatar | 1:1 | 256px |
+| Product card | 4:3 | 800px |
+| Banner | 16:9 | 1600px |
+
+Use `object-cover`, set width and height, and write useful `alt` text.
+
+## Steps
+1. List every image slot and what it needs.
+2. Show the plan and source. Ask.
+3. Add images and keep a list of source links and photographers (`ImageCredits.md`).
+4. Check each loads, matches and crops well on phone and desktop.
+
+## Done when
+- [ ] Every slot filled or marked as placeholder
+- [ ] Sources recorded
+- [ ] Sample data labeled
+- [ ] No broken links
+
+## Report format
+```
+Filled: <slot -> source>
+Placeholders left: <list and why>
+Before launch: replace sample people and data
+```
+
+## If something goes wrong
+| Problem | What to do |
+|---|---|
+| Cannot reach the source | Use initials or a local placeholder and say so |
+| Link broke later | Store a licensed copy (`faber-cloudinary`) |
+| Old `source.unsplash.com` links | That service is retired; use the official API or a direct photo page |
+
+## Related
+`faber-env`, `faber-cloudinary`, `faber-qa-design`.

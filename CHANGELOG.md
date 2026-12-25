@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.6.2 — 2026-12-25
+
+- Updated `faber-mockup` (`SKILL.md`, `logo.svg`) and `faber-img-protect` (`SKILL.md`, `logo.svg`, `references/ImgProtect.js`) from `FaberNew` and synced to live Antigravity plugin.
+- Updated `plugin.json` and `rules/AGENTS.md` to reflect all **29 MCP servers & 44 skills**.
+
 ## 3.6.1 — 2026-12-25
 
 - **2 new skills (44 skills total, 29 MCP servers)**:

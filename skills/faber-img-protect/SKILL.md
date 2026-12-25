@@ -3,80 +3,88 @@ name: faber-img-protect
 description: Protect all asset and UI images from casual clicking, dragging, right-click saving, and selection by creating ONE centralized reusable utility file and applying it across all image elements in the codebase. Use when the user types /faber-img-protect.
 ---
 
-# Faber Img Protect — Centralized Non-Clickable & Download-Deterrent Image Utility
+<img src="./logo.svg" alt="faber-img-protect logo" width="36" height="36" />
 
-Use `/faber-img-protect` whenever the user wants images across their app to be **non-clickable, non-draggable, and deterred from casual right-click/save downloads**, managed from **one single centralized utility file**.
+# Faber Img Protect
 
-## Core Rules
+## What this does
+Makes it harder to casually save your images: no right-click saving, dragging or long-press saving. It uses ONE shared file.
 
-1. **Create ONE Centralized Utility File** (adapt extension to the project stack):
-   - **JS / TS / React / Next.js / Vue / Svelte:** `src/utils/imgProtect.ts` (or `src/utils/imgProtect.js`)
-   - **Vanilla HTML / CSS / JS:** `js/img-protect.js` (linked once globally in `<head>` or before `</body>`)
-   - **Never** copy-paste inline `onContextMenu` / `onDragStart` handlers separately onto every `<img>` when the centralized utility can handle them cleanly.
+## Be honest first
+Tell the user: this is a **deterrent, not protection**. Screenshots, DevTools and direct URLs still work. For real control, use low-resolution or watermarked images, or signed URLs (`faber-cloudinary`).
 
-2. **What the Centralized Utility Must Do**
-   - Block right-click (`contextmenu`) on protected images (`<img>`, `<picture>`, `.protected-img`, `[data-img-protect]`).
-   - Block drag-to-save (`dragstart`) and set `draggable="false"`.
-   - Disable user selection and iOS/mobile long-press callout (`user-select: none; -webkit-user-drag: none; -webkit-touch-callout: none;`).
-   - Disable clicking on non-interactive images (`pointer-events: none;`) **without breaking** images inside intentional links/buttons (use a wrapper overlay or apply `pointer-events: none` to the `<img>` itself while keeping the parent `<button>`/`<a>` clickable).
-   - Automatically observe dynamically rendered images (e.g., via `MutationObserver`) so lazy-loaded/SPA images are protected too.
+## How to ask
+```
+/faber-img-protect protect the gallery images
+/faber-img-protect apply to all images in my app
+```
 
-3. **Reference Implementation (Single Centralized File)**
-   ```js
-   // img-protect.js (or adapt to src/utils/imgProtect.ts)
-   export function initImageProtection(selector = 'img, picture, [data-img-protect]') {
-     if (typeof document === 'undefined') return () => {};
+## Words used here
+| Word | Meaning |
+|---|---|
+| Context menu | The right-click menu |
+| Callout | The phone menu after a long press |
+| Utility | One shared file reused everywhere |
 
-     const styleId = 'faber-img-protect-style';
-     if (!document.getElementById(styleId)) {
-       const style = document.createElement('style');
-       style.id = styleId;
-       style.textContent = `
-         ${selector} {
-           -webkit-user-drag: none;
-           -webkit-touch-callout: none;
-           user-select: none;
-           -webkit-user-select: none;
-           pointer-events: none;
-         }
-         [data-img-protect-wrap] {
-           position: relative;
-           user-select: none;
-           -webkit-touch-callout: none;
-         }
-       `;
-       document.head.appendChild(style);
-     }
+## Hard rules
+1. ONE utility file. No inline `onContextMenu` or `onDragStart` on each image.
+2. Links and buttons around images MUST still work. Never put `pointer-events: none` on a parent.
+3. Keep `alt` text and keyboard access.
+4. Do not block right-click or text selection on the whole page.
+5. Never claim images cannot be copied.
 
-     const isProtected = (target) =>
-       target instanceof Element && Boolean(target.closest(selector + ', [data-img-protect-wrap]'));
+## Where the file goes (follow the project's naming rules first)
+| Stack | File |
+|---|---|
+| React, Next.js, Vue, Svelte | `src/utils/imgProtect.ts` or `.js` |
+| Plain HTML | `js/img-protect.js` |
 
-     const block = (e) => { if (isProtected(e.target)) e.preventDefault(); };
-     document.addEventListener('contextmenu', block, true);
-     document.addEventListener('dragstart', block, true);
+Copy `references/ImgProtect.js` and add types if the project uses TypeScript.
 
-     const mark = (root = document) => {
-       root.querySelectorAll(selector).forEach((el) => el.setAttribute('draggable', 'false'));
-     };
-     mark();
+## Mount once
+React / Next.js (a client component rendered in the root layout):
+```tsx
+"use client";
+import { useEffect } from "react";
+import { initImageProtection } from "@/utils/imgProtect";
 
-     const observer = new MutationObserver(() => mark());
-     observer.observe(document.documentElement, { childList: true, subtree: true });
+export function ImageProtection() {
+  useEffect(() => initImageProtection(), []);
+  return null;
+}
+```
+Plain HTML:
+```html
+<script type="module">
+  import { initImageProtection } from "./js/img-protect.js";
+  initImageProtection();
+</script>
+```
+Modules need a web server; they do not load from a `file://` page.
 
-     return () => {
-       document.removeEventListener('contextmenu', block, true);
-       document.removeEventListener('dragstart', block, true);
-       observer.disconnect();
-     };
-   }
-   ```
+## Options in HTML
+| Attribute | Effect |
+|---|---|
+| `data-img-allow` on an `<img>` | Leave it normal (downloads, zoom, image maps) |
+| `data-img-protect` on a box | For CSS background images |
 
-4. **Be Honest About Client-Side Limits**
-   - Always tell the user clearly: client-side JS/CSS blocks **casual** clicking, dragging, right-click saving, and long-press saving, but **cannot prevent** screenshots, screen recording, or DevTools network downloads. For true asset restriction, recommend signed/watermarked URLs (e.g., via **`faber-cloudinary`**).
+Images with `pointer-events: none` receive no hover or click of their own. Put tooltips and click handlers on the parent, or use `data-img-allow`.
 
-5. **Workflow**
-   1. Scan the project for all `<img>`, `<picture>`, and background asset containers.
-   2. Create the **single centralized utility file** matching the project stack.
-   3. Mount it **once** at the app root (`layout.tsx`, `main.tsx`, `App.vue`, or base HTML template).
-   4. Keep clickable cards/buttons working by placing `pointer-events: none` on the `<img>` only, never disabling the parent `<a href>` / `<button>`.
-   5. Run **`faber-qa-design`** afterward to confirm layout and interactions still work cleanly.
+## Steps
+1. Find images, background images and any zoom or lightbox features.
+2. Show what will change, including what to exempt. Ask.
+3. Add the file and mount it once.
+4. Test right-click, drag, long press on a phone, linked images, buttons and newly loaded images.
+
+## Done when
+- [ ] One file, mounted once
+- [ ] Links and buttons work
+- [ ] Zoom and downloads meant to work still work
+- [ ] User told the limits
+
+## If something goes wrong
+| Problem | What to do |
+|---|---|
+| Image click stopped working | Move the handler to the parent or add `data-img-allow` |
+| "document is not defined" | Call it only in the browser (`useEffect`, `onMounted`) |
+| Images inside an iframe or shadow DOM unaffected | Run it inside that document; say so |
