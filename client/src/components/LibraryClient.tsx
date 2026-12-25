@@ -14,7 +14,6 @@ import {
   Loader2,
   Moon,
   Search,
-  Server,
   Sparkles,
   Sun,
   Terminal,
@@ -31,6 +30,7 @@ export interface SkillItem {
   description: string;
   category: string;
   scope: "web" | "local";
+  icon: string;
   mcpUrl: string | null;
   zipUrl: string | null;
   tools: string[];
@@ -43,6 +43,7 @@ export interface ServerItem {
   description: string;
   category: string;
   scope: "web" | "local";
+  icon: string;
   mcpUrl: string | null;
 }
 
@@ -61,11 +62,31 @@ export interface CatalogData {
   servers: ServerItem[];
 }
 
-type FilterTab = "web" | "local" | "servers";
+type FilterTab = "web" | "all" | "local" | "servers";
 type GuidePlatform = "claude" | "chatgpt" | "gemini" | "local";
 
 const INSTALL_PS1 = "irm https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.ps1 | iex";
 const INSTALL_SH = "curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.sh | bash";
+
+const AGENT_BADGES = [
+  { name: "Antigravity", flag: "antigravity", icon: "/icons/agents/antigravity.svg", config: "~/.gemini/config/plugins/faber-mcp/mcp_config.json" },
+  { name: "Claude Code", flag: "claude-code", icon: "/icons/agents/claude-code.svg", config: "~/.claude.json" },
+  { name: "Cursor", flag: "cursor", icon: "/icons/agents/cursor-badge.svg", config: "~/.cursor/mcp.json" },
+  { name: "Windsurf", flag: "windsurf", icon: "/icons/agents/windsurf-badge.svg", config: "~/.codeium/windsurf/mcp_config.json" },
+  { name: "Codex CLI", flag: "codex", icon: "/icons/agents/codex.svg", config: "~/.codex/config.toml" },
+  { name: "Gemini CLI", flag: "gemini", icon: "/icons/agents/gemini.svg", config: "~/.gemini/settings.json" },
+  { name: "GitHub Copilot", flag: "copilot", icon: "/icons/agents/copilot.svg", config: "Code/User/mcp.json" },
+];
+
+const EXTRA_AGENTS = [
+  { name: "Claude Desktop", flag: "claude-desktop", config: "%APPDATA%/Claude/claude_desktop_config.json" },
+  { name: "Devin (IDE / CLI)", flag: "devin", config: "%APPDATA%/devin/mcp_config.json" },
+  { name: "OpenCode", flag: "opencode", config: "~/.config/opencode/opencode.json" },
+  { name: "Cline", flag: "cline", config: "saoudrizwan.claude-dev/settings/cline_mcp_settings.json" },
+  { name: "Roo Code", flag: "roo-code", config: "rooveterinaryinc.roo-cline/settings/mcp_settings.json" },
+  { name: "Continue", flag: "continue", config: "~/.continue/config.json" },
+  { name: "Zed", flag: "zed", config: "~/.config/zed/settings.json" },
+];
 
 function CopyButton({
   text,
@@ -102,10 +123,10 @@ function CopyButton({
     <button
       type="button"
       onClick={handleCopy}
-      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${cls}`}
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer ${cls}`}
       aria-label={label}
     >
-      {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+      {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
       <span>{copied ? copiedLabel : label}</span>
     </button>
   );
@@ -198,6 +219,8 @@ export function LibraryClient({ data }: { data: CatalogData }) {
     const set = new Set<string>(["All"]);
     if (tab === "servers") {
       data.servers.forEach((s) => set.add(s.category));
+    } else if (tab === "all") {
+      data.skills.forEach((s) => set.add(s.category));
     } else {
       data.skills.filter((s) => s.scope === tab).forEach((s) => set.add(s.category));
     }
@@ -208,7 +231,8 @@ export function LibraryClient({ data }: { data: CatalogData }) {
     if (tab === "servers") return [];
     const q = query.trim().toLowerCase();
     return data.skills.filter((s) => {
-      if (s.scope !== tab) return false;
+      if (tab === "web" && s.scope !== "web") return false;
+      if (tab === "local" && s.scope !== "local") return false;
       if (category !== "All" && s.category !== category) return false;
       if (!q) return true;
       return (
@@ -237,28 +261,18 @@ export function LibraryClient({ data }: { data: CatalogData }) {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
-      {/* Compact sticky header */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-5">
-          <a href="#top" className="flex items-center gap-2 text-sm font-semibold tracking-tight">
-            <img
-              src="/logo.svg"
-              alt="Faber MCP"
-              width={24}
-              height={24}
-              className="rounded-md select-none"
-              draggable={false}
-            />
+      {/* Header */}
+      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <a href="#top" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight">
+            <img src="/logo.svg" alt="Faber MCP" width={26} height={26} className="rounded-md select-none" draggable={false} />
             <span>Faber MCP</span>
           </a>
 
-          <nav className="hidden items-center gap-5 text-xs text-[var(--text-secondary)] sm:flex">
-            <a href="#library" className="hover:text-[var(--text)] transition-colors">
-              Library
-            </a>
-            <a href="#guides" className="hover:text-[var(--text)] transition-colors">
-              Guides
-            </a>
+          <nav className="hidden items-center gap-6 text-xs font-medium text-[var(--text-secondary)] sm:flex">
+            <a href="#library" className="hover:text-[var(--text)] transition-colors">Library</a>
+            <a href="#local-agents" className="hover:text-[var(--text)] transition-colors">Local Install</a>
+            <a href="#guides" className="hover:text-[var(--text)] transition-colors">Web Guides</a>
             <a
               href="https://github.com/alter-syno/faber-mcp"
               target="_blank"
@@ -270,13 +284,14 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             </a>
           </nav>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <CopyButton text={data.hubUrl} label="Copy /mcp" variant="outline" />
             <button
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text)] transition-colors cursor-pointer"
+              title="Toggle dark/light theme"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text)] transition-colors cursor-pointer"
             >
               {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
@@ -284,65 +299,84 @@ export function LibraryClient({ data }: { data: CatalogData }) {
         </div>
       </header>
 
-      <main id="top" className="mx-auto max-w-5xl px-4 sm:px-5">
-        {/* Balanced, compact hero */}
-        <section className="mx-auto max-w-2xl pb-8 pt-10 text-center sm:pt-14">
-          <div className="mb-3.5 inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
-            <Sparkles className="h-3 w-3 text-[var(--accent)]" />
+      <main id="top" className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Hero */}
+        <section className="mx-auto max-w-2xl pb-10 pt-12 text-center sm:pt-16">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-1 text-xs font-medium text-[var(--text-secondary)]">
+            <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>
-              {data.counts.webSkills} Web Skills · {data.counts.localSkills} Local PC · {data.counts.mcpServers} MCP Servers
+              Local: all {data.counts.totalSkills} skills &amp; {data.counts.mcpServers} MCP servers · Web: {data.counts.webSkills} skills
             </span>
           </div>
 
-          <h1 className="font-editorial text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+          <h1 className="font-editorial text-3xl font-medium leading-tight tracking-tight sm:text-5xl">
             Faber MCP Library
           </h1>
-          <p className="mx-auto mt-2.5 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)]">
-            Live from GitHub — download any web skill as a <code className="rounded bg-[var(--bg-surface)] px-1 py-0.5 text-xs">.zip</code> for Claude &amp; Gemini{" "}
-            <code className="rounded bg-[var(--bg-surface)] px-1 py-0.5 text-xs">/</code> commands, or copy an isolated{" "}
-            <code className="rounded bg-[var(--bg-surface)] px-1 py-0.5 text-xs">/mcp</code> URL.
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            <strong>Local AI agents</strong> (Antigravity, Claude Code, Cursor, Windsurf, Codex, Gemini CLI) support{" "}
+            <strong>all {data.counts.totalSkills} skills</strong>. Web chats support the{" "}
+            <strong>{data.counts.webSkills} web-accessible skills</strong> via live GitHub{" "}
+            <code className="rounded bg-[var(--bg-surface)] px-1.5 py-0.5 text-xs">.zip</code> or isolated{" "}
+            <code className="rounded bg-[var(--bg-surface)] px-1.5 py-0.5 text-xs">/mcp</code> URLs.
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+          {/* Official agent logos strip */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+            {AGENT_BADGES.map((agent) => (
+              <a
+                key={agent.name}
+                href="#local-agents"
+                title={`Install on ${agent.name}`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+              >
+                <img src={agent.icon} alt={agent.name} width={16} height={16} className="h-4 w-4 select-none" draggable={false} />
+                <span>{agent.name}</span>
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={handleDownloadBundle}
               disabled={zipBusy}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--text)] px-4 py-2 text-xs font-medium text-[var(--bg)] transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--text)] px-4 py-2.5 text-xs font-medium text-[var(--bg)] transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer"
             >
               {zipBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
               Zip All {data.counts.webSkills} Web Skills
             </button>
             <a
-              href="#guides"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-xs font-medium text-[var(--text)] transition-colors hover:bg-[var(--bg-hover)]"
+              href="#local-agents"
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-xs font-medium text-[var(--text)] transition-colors hover:bg-[var(--bg-hover)]"
             >
-              <BookOpen className="h-3.5 w-3.5" />
-              Setup Guides
+              <Terminal className="h-3.5 w-3.5" />
+              Local Agent Install Guide
             </a>
           </div>
         </section>
 
         {/* Search & Filters */}
-        <section id="library" className="scroll-mt-16 pb-14">
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-2.5 sm:p-3">
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+        <section id="library" className="scroll-mt-20 pb-16">
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 sm:p-4">
+            <div className="flex flex-col gap-3 md:flex-row md:items-center">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)]" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search skills or MCP servers..."
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] py-1.5 pl-8 pr-3 text-xs text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+                  aria-label="Search skills or MCP servers"
+                  placeholder="Search skills or MCP servers (e.g. qa-design, sql, brevo, wind)..."
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] py-2 pl-10 pr-4 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none"
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-0.5">
+              <div className="flex flex-wrap items-center gap-1 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-1">
                 {([
-                  ["web", `Web Skills (${data.counts.webSkills})`],
-                  ["local", `Local PC (${data.counts.localSkills})`],
-                  ["servers", `MCP Servers (${data.counts.mcpServers})`],
+                  ["web", `Web (${data.counts.webSkills})`],
+                  ["all", `All Local (${data.counts.totalSkills})`],
+                  ["local", `Local-Only (${data.counts.localSkills})`],
+                  ["servers", `MCP (${data.counts.mcpServers})`],
                 ] as [FilterTab, string][]).map(([key, label]) => (
                   <button
                     key={key}
@@ -351,7 +385,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                       setTab(key);
                       setCategory("All");
                     }}
-                    className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
                       tab === key
                         ? "bg-[var(--bg-surface)] text-[var(--text)]"
                         : "text-[var(--text-secondary)] hover:text-[var(--text)]"
@@ -363,14 +397,14 @@ export function LibraryClient({ data }: { data: CatalogData }) {
               </div>
             </div>
 
-            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-2.5">
-              <div className="flex flex-wrap gap-1">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
+              <div className="flex flex-wrap gap-1.5">
                 {categories.map((cat) => (
                   <button
                     key={cat}
                     type="button"
                     onClick={() => setCategory(cat)}
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] transition-colors cursor-pointer ${
+                    className={`rounded-full px-3 py-1 text-xs transition-colors cursor-pointer ${
                       category === cat
                         ? "bg-[var(--accent-soft)] text-[var(--accent-text)] font-medium"
                         : "text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text)]"
@@ -380,48 +414,53 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                   </button>
                 ))}
               </div>
-              <span className="text-[11px] text-[var(--text-muted)]">{resultCount} shown</span>
+              <span className="text-xs text-[var(--text-muted)]">{resultCount} shown</span>
             </div>
           </div>
 
           {tab === "local" && (
-            <p className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-2 text-xs text-[var(--text-secondary)]">
-              These {data.counts.localSkills} skills access local PC folders, databases, Docker, ports, or <code>.env</code> files and are intentionally excluded from web downloads. Install them locally using <code>install.ps1</code> or <code>install.sh</code>.
-            </p>
+            <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+              These <strong>{data.counts.localSkills} skills</strong> work in <strong>local AI agents</strong> (Antigravity, Claude Code, Cursor, Windsurf, Devin, OpenCode, etc.) because they access your PC folders, local databases, Docker, ports, or <code>.env</code> files. They are excluded from web chat downloads.
+            </div>
           )}
 
           {/* Grid */}
           {resultCount === 0 ? (
-            <div className="mt-8 rounded-xl border border-dashed border-[var(--border)] py-12 text-center">
-              <p className="text-xs text-[var(--text-secondary)]">No matching items found.</p>
+            <div className="mt-8 rounded-2xl border border-dashed border-[var(--border)] py-14 text-center">
+              <p className="text-sm text-[var(--text-secondary)]">No matching skills or MCP servers found.</p>
               <button
                 type="button"
                 onClick={() => {
                   setQuery("");
                   setCategory("All");
                 }}
-                className="mt-2 text-xs font-medium text-[var(--accent-text)] hover:underline cursor-pointer"
+                className="mt-3 text-xs font-medium text-[var(--accent-text)] hover:underline cursor-pointer"
               >
                 Reset filters
               </button>
             </div>
           ) : tab === "servers" ? (
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {filteredServers.map((srv) => (
                 <article
                   key={srv.name}
                   onClick={() => setSelectedServer(srv)}
-                  className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
+                  className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg)] text-[var(--text-secondary)]">
-                          <Server className="h-3.5 w-3.5" />
-                        </span>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <img
+                          src={srv.icon}
+                          alt={`${srv.name} logo`}
+                          width={32}
+                          height={32}
+                          className="h-8 w-8 shrink-0 rounded-lg select-none"
+                          draggable={false}
+                        />
                         <div className="min-w-0">
-                          <h3 className="truncate text-[13px] font-semibold tracking-tight">{srv.name}</h3>
-                          <p className="text-[10px] text-[var(--text-muted)]">v{srv.version} · {srv.category}</p>
+                          <h3 className="truncate text-sm font-semibold tracking-tight">{srv.name}</h3>
+                          <p className="text-[11px] text-[var(--text-muted)]">v{srv.version} · {srv.category}</p>
                         </div>
                       </div>
                       <span
@@ -431,34 +470,44 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                             : "bg-[var(--local-bg)] text-[var(--local-text)]"
                         }`}
                       >
-                        {srv.scope === "web" ? <Globe className="h-2.5 w-2.5" /> : <HardDrive className="h-2.5 w-2.5" />}
-                        {srv.scope === "web" ? "Web" : "Local"}
+                        {srv.scope === "web" ? <Globe className="h-3 w-3" /> : <HardDrive className="h-3 w-3" />}
+                        {srv.scope === "web" ? "Web + Local" : "Local PC"}
                       </span>
                     </div>
-                    <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-[var(--text-secondary)]">
                       {srv.description || "Faber MCP server package."}
                     </p>
                   </div>
-                  <div className="mt-3 flex items-center justify-between border-t border-[var(--border)] pt-2.5">
-                    <span className="text-[10px] text-[var(--text-muted)]">Click for setup</span>
-                    {srv.mcpUrl && <CopyButton text={srv.mcpUrl} label="Copy URL" />}
+                  <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3">
+                    <span className="text-[11px] text-[var(--text-muted)]">Click for setup</span>
+                    {srv.mcpUrl && <CopyButton text={srv.mcpUrl} label="Copy /mcp" />}
                   </div>
                 </article>
               ))}
             </div>
           ) : (
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {filteredSkills.map((skill) => (
                 <article
                   key={skill.name}
                   onClick={() => setSelectedSkill(skill)}
-                  className="flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
+                  className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
                 >
                   <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <h3 className="truncate font-mono text-[13px] font-semibold tracking-tight">/{skill.name}</h3>
-                        <p className="text-[10px] text-[var(--text-muted)]">{skill.category}</p>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <img
+                          src={skill.icon}
+                          alt={`${skill.name} logo`}
+                          width={32}
+                          height={32}
+                          className="h-8 w-8 shrink-0 rounded-lg select-none"
+                          draggable={false}
+                        />
+                        <div className="min-w-0">
+                          <h3 className="truncate font-mono text-sm font-semibold tracking-tight">/{skill.name}</h3>
+                          <p className="text-[11px] text-[var(--text-muted)]">{skill.category}</p>
+                        </div>
                       </div>
                       <span
                         className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${
@@ -467,23 +516,23 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                             : "bg-[var(--local-bg)] text-[var(--local-text)]"
                         }`}
                       >
-                        {skill.scope === "web" ? <Globe className="h-2.5 w-2.5" /> : <HardDrive className="h-2.5 w-2.5" />}
+                        {skill.scope === "web" ? <Globe className="h-3 w-3" /> : <HardDrive className="h-3 w-3" />}
                         {skill.scope === "web" ? "Web" : "Local"}
                       </span>
                     </div>
-                    <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-[var(--text-secondary)]">
                       {skill.description}
                     </p>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between gap-1.5 border-t border-[var(--border)] pt-2.5">
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
                     {skill.scope === "web" ? (
                       <>
                         <button
                           type="button"
                           onClick={(e) => handleDownloadSkill(skill, e)}
                           disabled={zipBusy}
-                          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[var(--text)] hover:bg-[var(--bg-hover)] disabled:opacity-50 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--text)] hover:bg-[var(--bg-hover)] disabled:opacity-50 transition-colors cursor-pointer"
                         >
                           <Download className="h-3.5 w-3.5" />
                           Zip
@@ -491,7 +540,14 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                         {skill.mcpUrl && <CopyButton text={skill.mcpUrl} label="Copy /mcp" />}
                       </>
                     ) : (
-                      <span className="text-[10px] text-[var(--text-muted)]">Requires local installer</span>
+                      <a
+                        href="#local-agents"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text)]"
+                      >
+                        <Terminal className="h-3.5 w-3.5" />
+                        Install locally
+                      </a>
                     )}
                   </div>
                 </article>
@@ -500,72 +556,141 @@ export function LibraryClient({ data }: { data: CatalogData }) {
           )}
         </section>
 
-        {/* Compact Setup Guides */}
-        <section id="guides" className="scroll-mt-16 border-t border-[var(--border)] py-12">
-          <h2 className="font-editorial text-2xl font-medium tracking-tight">Setup guides</h2>
-          <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            Every web skill zips directly in your browser from GitHub — no stale files.
-          </p>
+        {/* Local AI Agents Full Installation Guide */}
+        <section id="local-agents" className="scroll-mt-20 border-t border-[var(--border)] py-14">
+          <div className="max-w-2xl">
+            <h2 className="font-editorial text-2xl font-medium tracking-tight sm:text-3xl">
+              Local AI agent installation guide
+            </h2>
+            <p className="mt-2 text-sm text-[var(--text-secondary)]">
+              Run one command to interactively install <strong>all {data.counts.totalSkills} skills</strong> and any of the{" "}
+              <strong>{data.counts.mcpServers} MCP servers</strong> across 14 local AI coding agents (safe merge — preserves all your other MCP servers).
+            </p>
+          </div>
 
-          <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
-            <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
-              <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent-text)]">
-                <Download className="h-3.5 w-3.5" />
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
+              <p className="text-xs font-semibold">Windows (PowerShell)</p>
+              <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+                <code className="truncate text-xs text-[var(--text-secondary)]">{INSTALL_PS1}</code>
+                <CopyButton text={INSTALL_PS1} label="Copy" />
               </div>
-              <h3 className="mt-3 text-xs font-semibold">1. Literal / Skills</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Click <strong>Zip</strong> on any web skill, then upload it in{" "}
-                <strong>Plugins → Skills → Add</strong> on Claude Web or Gemini Web.
+              <p className="mt-3 text-[11px] text-[var(--text-muted)]">
+                Non-interactive example: <code>.\install.ps1 -Action install -Servers faber-sql -Agent antigravity -Yes</code>
               </p>
             </div>
 
-            <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
-              <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--web-bg)] text-[var(--web-text)]">
-                <Globe className="h-3.5 w-3.5" />
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
+              <p className="text-xs font-semibold">macOS &amp; Linux (Bash)</p>
+              <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
+                <code className="truncate text-xs text-[var(--text-secondary)]">{INSTALL_SH}</code>
+                <CopyButton text={INSTALL_SH} label="Copy" />
               </div>
-              <h3 className="mt-3 text-xs font-semibold">2. Remote MCP URL</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Paste the clean 3-tool hub or an isolated <code>/mcp/&lt;skill&gt;</code> URL.
+              <p className="mt-3 text-[11px] text-[var(--text-muted)]">
+                Non-interactive example: <code>./install.sh --install --servers faber-sql --agent cursor --yes</code>
               </p>
-              <div className="mt-3 flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5">
-                <code className="truncate text-[10px] text-[var(--text-secondary)]">{data.hubUrl}</code>
+            </div>
+          </div>
+
+          <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)]">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-secondary)]">
+                  <tr>
+                    <th className="px-4 py-3 font-medium">Agent / IDE / CLI</th>
+                    <th className="px-4 py-3 font-medium">CLI Flag</th>
+                    <th className="px-4 py-3 font-medium">Default Config File</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--border)]">
+                  {AGENT_BADGES.map((a) => (
+                    <tr key={a.flag} className="hover:bg-[var(--bg-surface)]/50">
+                      <td className="px-4 py-2.5 font-medium">
+                        <div className="flex items-center gap-2.5">
+                          <img src={a.icon} alt={a.name} width={18} height={18} className="h-[18px] w-[18px] select-none" draggable={false} />
+                          <span>{a.name}</span>
+                        </div>
+                      </td>
+                      <td className="px-4 py-2.5"><code className="rounded bg-[var(--bg)] px-1.5 py-0.5 text-[11px]">{a.flag}</code></td>
+                      <td className="px-4 py-2.5 font-mono text-[11px] text-[var(--text-secondary)]">{a.config}</td>
+                    </tr>
+                  ))}
+                  {EXTRA_AGENTS.map((a) => (
+                    <tr key={a.flag} className="hover:bg-[var(--bg-surface)]/50">
+                      <td className="px-4 py-2.5 font-medium">{a.name}</td>
+                      <td className="px-4 py-2.5"><code className="rounded bg-[var(--bg)] px-1.5 py-0.5 text-[11px]">{a.flag}</code></td>
+                      <td className="px-4 py-2.5 font-mono text-[11px] text-[var(--text-secondary)]">{a.config}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        {/* Web Guides */}
+        <section id="guides" className="scroll-mt-20 border-t border-[var(--border)] py-14">
+          <h2 className="font-editorial text-2xl font-medium tracking-tight sm:text-3xl">Web chat setup guides</h2>
+          <p className="mt-2 text-sm text-[var(--text-secondary)]">
+            Every web skill is fetched live from GitHub and zipped right inside your browser.
+          </p>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
+              <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-text)]">
+                <Download className="h-4 w-4" />
+              </div>
+              <h3 className="mt-4 text-sm font-semibold">1. Claude &amp; Gemini / Skills</h3>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Click <strong>Zip</strong> on any web skill, then upload it under{" "}
+                <strong>Plugins → Skills → Add</strong> in Claude Web or Gemini Web for literal <code>/</code> autocomplete.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
+              <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--web-bg)] text-[var(--web-text)]">
+                <Globe className="h-4 w-4" />
+              </div>
+              <h3 className="mt-4 text-sm font-semibold">2. Remote MCP Hub</h3>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Paste the clean 3-tool hub URL, or use any isolated <code>/mcp/&lt;skill&gt;</code> URL so the AI only sees that single skill.
+              </p>
+              <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2">
+                <code className="truncate text-[11px] text-[var(--text-secondary)]">{data.hubUrl}</code>
                 <CopyButton text={data.hubUrl} label="Copy" />
               </div>
             </div>
 
-            <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4">
-              <div className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--local-bg)] text-[var(--local-text)]">
-                <Terminal className="h-3.5 w-3.5" />
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
+              <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--local-bg)] text-[var(--local-text)]">
+                <BookOpen className="h-4 w-4" />
               </div>
-              <h3 className="mt-3 text-xs font-semibold">3. Local PC Suite</h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                For local DBs, Docker, ports, logs, and <code>.env</code> in IDEs:
+              <h3 className="mt-4 text-sm font-semibold">3. ChatGPT Web Icon</h3>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Download our 256×256 PNG logo (4.9 KB) and upload it directly in ChatGPT&apos;s custom MCP server modal.
               </p>
-              <div className="mt-3 flex flex-col gap-1.5">
-                <div className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1">
-                  <code className="truncate text-[10px] text-[var(--text-secondary)]">Win: irm .../install.ps1 | iex</code>
-                  <CopyButton text={INSTALL_PS1} label="Copy" />
-                </div>
-                <div className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1">
-                  <code className="truncate text-[10px] text-[var(--text-secondary)]">Unix: curl .../install.sh | bash</code>
-                  <CopyButton text={INSTALL_SH} label="Copy" />
-                </div>
-              </div>
+              <a
+                href="/logo.png"
+                download="faber-mcp-logo.png"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-xs font-medium hover:bg-[var(--bg-hover)]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Download logo.png
+              </a>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-[var(--border)] py-6">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 text-[11px] text-[var(--text-muted)] sm:flex-row sm:px-5">
-          <p>Faber MCP · fabermcp.vercel.app</p>
-          <div className="flex items-center gap-4">
-            <a href={data.skillsDirectoryUrl} target="_blank" rel="noreferrer" className="hover:text-[var(--text)]">
-              /skills JSON
-            </a>
-            <a href="https://github.com/alter-syno/faber-mcp" target="_blank" rel="noreferrer" className="hover:text-[var(--text)]">
-              GitHub
-            </a>
+      <footer className="border-t border-[var(--border)] py-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-xs text-[var(--text-muted)] sm:flex-row sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2">
+            <img src="/logo.svg" alt="Faber MCP" width={18} height={18} className="rounded" />
+            <span>Faber MCP · fabermcp.vercel.app</span>
+          </div>
+          <div className="flex items-center gap-5">
+            <a href={data.skillsDirectoryUrl} target="_blank" rel="noreferrer" className="hover:text-[var(--text)]">/skills JSON</a>
+            <a href="https://github.com/alter-syno/faber-mcp" target="_blank" rel="noreferrer" className="hover:text-[var(--text)]">GitHub</a>
           </div>
         </div>
       </footer>
@@ -575,23 +700,23 @@ export function LibraryClient({ data }: { data: CatalogData }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 right-4 z-50 w-72 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-3.5 shadow-2xl"
+          className="fixed bottom-5 right-5 z-50 w-72 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-4 shadow-2xl"
         >
           <div className="flex items-center gap-2 text-xs font-medium">
             {zipState.phase === "done" ? (
-              <Check className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+              <Check className="h-4 w-4 shrink-0 text-emerald-500" />
             ) : zipState.phase === "error" ? (
-              <AlertCircle className="h-3.5 w-3.5 shrink-0 text-rose-400" />
+              <AlertCircle className="h-4 w-4 shrink-0 text-rose-500" />
             ) : (
-              <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[var(--accent)]" />
+              <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[var(--accent)]" />
             )}
             <span className="truncate">{zipState.label}</span>
           </div>
           {zipState.phase !== "error" && (
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface)]">
+            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface)]">
               <div
                 className={`h-full rounded-full transition-all duration-200 ${
-                  zipState.phase === "done" ? "bg-emerald-400" : "bg-[var(--accent)]"
+                  zipState.phase === "done" ? "bg-emerald-500" : "bg-[var(--accent)]"
                 }`}
                 style={{ width: `${Math.max(4, zipState.percent)}%` }}
               />
@@ -607,46 +732,49 @@ export function LibraryClient({ data }: { data: CatalogData }) {
           onClick={() => setSelectedSkill(null)}
         >
           <div
-            className="w-full max-w-lg rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-5 shadow-2xl"
+            className="w-full max-w-lg rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
-              <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="font-mono text-base font-semibold">/{selectedSkill.name}</h2>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                      selectedSkill.scope === "web"
-                        ? "bg-[var(--web-bg)] text-[var(--web-text)]"
-                        : "bg-[var(--local-bg)] text-[var(--local-text)]"
-                    }`}
-                  >
-                    {selectedSkill.scope === "web" ? "Web Ready" : "Local PC Only"}
-                  </span>
+              <div className="flex items-center gap-3">
+                <img src={selectedSkill.icon} alt={`${selectedSkill.name} logo`} width={36} height={36} className="h-9 w-9 rounded-lg" />
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h2 className="font-mono text-base font-semibold">/{selectedSkill.name}</h2>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                        selectedSkill.scope === "web"
+                          ? "bg-[var(--web-bg)] text-[var(--web-text)]"
+                          : "bg-[var(--local-bg)] text-[var(--local-text)]"
+                      }`}
+                    >
+                      {selectedSkill.scope === "web" ? "Web + Local" : "Local PC Only"}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-[var(--text-muted)]">{selectedSkill.category}</p>
                 </div>
-                <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">{selectedSkill.category}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedSkill(null)}
                 aria-label="Close modal"
-                className="rounded-md p-1 text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text)] cursor-pointer"
+                className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
               {selectedSkill.description}
             </p>
 
             {selectedSkill.scope === "web" && (
-              <div className="mt-4 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => handleDownloadSkill(selectedSkill)}
                   disabled={zipBusy}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--text)] px-3.5 py-1.5 text-xs font-medium text-[var(--bg)] hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[var(--text)] px-4 py-2 text-xs font-medium text-[var(--bg)] hover:opacity-90 disabled:opacity-50 cursor-pointer"
                 >
                   {zipBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
                   Zip &amp; Download from GitHub
@@ -658,16 +786,11 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             )}
 
             {selectedSkill.tools.length > 0 && (
-              <div className="mt-4">
-                <p className="text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
-                  Scoped MCP tools
-                </p>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
+              <div className="mt-5">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">Scoped MCP tools</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
                   {selectedSkill.tools.map((t) => (
-                    <code
-                      key={t}
-                      className="rounded border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
-                    >
+                    <code key={t} className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-[11px] text-[var(--text-secondary)]">
                       {t}
                     </code>
                   ))}
@@ -675,8 +798,8 @@ export function LibraryClient({ data }: { data: CatalogData }) {
               </div>
             )}
 
-            <div className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3.5">
-              <div className="flex flex-wrap gap-1 border-b border-[var(--border)] pb-2.5">
+            <div className="mt-5 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
+              <div className="flex flex-wrap gap-1 border-b border-[var(--border)] pb-3">
                 {([
                   ["claude", "Claude Web"],
                   ["chatgpt", "ChatGPT Web"],
@@ -687,10 +810,8 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                     key={key}
                     type="button"
                     onClick={() => setGuideTab(key)}
-                    className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium cursor-pointer ${
-                      guideTab === key
-                        ? "bg-[var(--bg-surface)] text-[var(--text)]"
-                        : "text-[var(--text-muted)] hover:text-[var(--text)]"
+                    className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium cursor-pointer ${
+                      guideTab === key ? "bg-[var(--bg-surface)] text-[var(--text)]" : "text-[var(--text-muted)] hover:text-[var(--text)]"
                     }`}
                   >
                     {key === "local" && <Laptop className="h-3 w-3" />}
@@ -698,12 +819,11 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                   </button>
                 ))}
               </div>
-              <div className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+              <div className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
                 {guideTab === "claude" && selectedSkill.scope === "web" && (
                   <p>
-                    Click <strong>Zip &amp; Download</strong>, then upload it under{" "}
-                    <strong>claude.ai/plugins → Skills → Add</strong> for literal <code>/{selectedSkill.name}</code>. Or paste{" "}
-                    <code>{selectedSkill.mcpUrl}</code> under <strong>Connectors</strong>.
+                    Click <strong>Zip &amp; Download</strong>, then upload it under <strong>claude.ai/plugins → Skills → Add</strong> for literal{" "}
+                    <code>/{selectedSkill.name}</code>. Or paste <code>{selectedSkill.mcpUrl}</code> under <strong>Connectors</strong>.
                   </p>
                 )}
                 {guideTab === "chatgpt" && selectedSkill.scope === "web" && (
@@ -713,15 +833,15 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                 )}
                 {guideTab === "gemini" && selectedSkill.scope === "web" && (
                   <p>
-                    Open <strong>gemini.google.com/customize/connectors</strong>. Upload the zipped skill under{" "}
-                    <strong>Skills</strong>, or paste <code>{selectedSkill.mcpUrl}</code> under <strong>Connectors</strong>.
+                    Open <strong>gemini.google.com/customize/connectors</strong>. Upload the zipped skill under <strong>Skills</strong>, or paste{" "}
+                    <code>{selectedSkill.mcpUrl}</code> under <strong>Connectors</strong>.
                   </p>
                 )}
                 {(guideTab === "local" || selectedSkill.scope === "local") && (
                   <div>
-                    <p>Install locally for Antigravity, Claude Code, Cursor, Devin, or OpenCode:</p>
-                    <div className="mt-2 flex items-center justify-between rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1.5">
-                      <code className="truncate text-[10px]">{INSTALL_PS1}</code>
+                    <p>Install locally for Antigravity, Claude Code, Cursor, Windsurf, Codex, Gemini CLI, Devin, or OpenCode:</p>
+                    <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2">
+                      <code className="truncate text-[11px]">{INSTALL_PS1}</code>
                       <CopyButton text={INSTALL_PS1} label="Copy" />
                     </div>
                   </div>
@@ -739,37 +859,40 @@ export function LibraryClient({ data }: { data: CatalogData }) {
           onClick={() => setSelectedServer(null)}
         >
           <div
-            className="w-full max-w-md rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-5 shadow-2xl"
+            className="w-full max-w-md rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="text-base font-semibold">{selectedServer.name}</h2>
-                <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
-                  v{selectedServer.version} · {selectedServer.category} · {selectedServer.scope === "web" ? "Web & Local" : "Local PC Only"}
-                </p>
+              <div className="flex items-center gap-3">
+                <img src={selectedServer.icon} alt={`${selectedServer.name} logo`} width={36} height={36} className="h-9 w-9 rounded-lg" />
+                <div>
+                  <h2 className="text-base font-semibold">{selectedServer.name}</h2>
+                  <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                    v{selectedServer.version} · {selectedServer.category} · {selectedServer.scope === "web" ? "Web + Local" : "Local PC Only"}
+                  </p>
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedServer(null)}
                 aria-label="Close modal"
-                className="rounded-md p-1 text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text)] cursor-pointer"
+                className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text)] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
               {selectedServer.description || "Faber MCP server package."}
             </p>
-            <div className="mt-4 flex flex-col gap-2">
+            <div className="mt-5 flex flex-col gap-2">
               {selectedServer.mcpUrl && (
-                <div className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5">
-                  <code className="truncate text-[11px]">{selectedServer.mcpUrl}</code>
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2">
+                  <code className="truncate text-xs">{selectedServer.mcpUrl}</code>
                   <CopyButton text={selectedServer.mcpUrl} label="Copy" />
                 </div>
               )}
-              <div className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5">
-                <code className="truncate text-[11px]">{INSTALL_PS1}</code>
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2">
+                <code className="truncate text-xs">{INSTALL_PS1}</code>
                 <CopyButton text={INSTALL_PS1} label="Win" />
               </div>
             </div>

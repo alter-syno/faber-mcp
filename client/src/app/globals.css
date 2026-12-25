@@ -1,16 +1,17 @@
 @import "tailwindcss";
+@source "../";
 
 :root,
 [data-theme="dark"] {
   --bg: #141413;
   --bg-elevated: #1c1b19;
   --bg-surface: #232220;
-  --bg-hover: #2a2926;
+  --bg-hover: #2b2a27;
   --border: #2e2d2a;
-  --border-strong: #3e3c37;
+  --border-strong: #403e39;
   --text: #f3f2ee;
-  --text-secondary: #b5b2a8;
-  --text-muted: #848178;
+  --text-secondary: #b8b5ab;
+  --text-muted: #8b887f;
   --accent: #e11d48;
   --accent-soft: rgba(225, 29, 72, 0.14);
   --accent-text: #fda4af;
@@ -24,12 +25,12 @@
   --bg: #faf9f5;
   --bg-elevated: #ffffff;
   --bg-surface: #f2f0e9;
-  --bg-hover: #e9e6dc;
-  --border: #e5e2d9;
-  --border-strong: #d4d0c5;
+  --bg-hover: #e8e5dc;
+  --border: #e4e1d8;
+  --border-strong: #d1cdc1;
   --text: #141413;
   --text-secondary: #4e4c46;
-  --text-muted: #76736b;
+  --text-muted: #726f67;
   --accent: #e11d48;
   --accent-soft: rgba(225, 29, 72, 0.08);
   --accent-text: #be123c;
@@ -39,17 +40,19 @@
   --local-text: #334155;
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: var(--bg);
-  color: var(--text);
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--text);
+  }
 
-body {
-  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  background-color: var(--bg);
-  color: var(--text);
-  overflow-x: hidden;
+  body {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
 }
 
 .font-editorial {
