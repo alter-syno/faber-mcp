@@ -123,9 +123,37 @@ export async function downloadSkillZipFromGitHub(
 export async function downloadBundleZipFromGitHub(
   skillNames: string[],
   onProgress: (progress: ZipProgress) => void,
+  bundleName = "faber-web-skills",
 ): Promise<void> {
   const zip = new JSZip();
   const total = skillNames.length;
+  const manifestBase = {
+    name: bundleName,
+    version: "1.0.0",
+    description: `Faber MCP skills bundle (${total} skills) compatible with Claude, Cursor, Antigravity, Gemini CLI, and other MCP/skill agents.`,
+    author: { name: "Faber MCP", url: `https://github.com/${REPO_OWNER}/${REPO_NAME}` },
+    repository: `https://github.com/${REPO_OWNER}/${REPO_NAME}`,
+    license: "MIT",
+    skills: "./skills/",
+  };
+
+  // Universal plugin manifests so multi-skill bundles pass validation in Claude Web,
+  // Claude Code, Cursor, Antigravity, and Gemini CLI.
+  zip.file(".claude-plugin/plugin.json", JSON.stringify(manifestBase, null, 2));
+  zip.file(".cursor-plugin/plugin.json", JSON.stringify(manifestBase, null, 2));
+  zip.file("plugin.json", JSON.stringify(manifestBase, null, 2));
+  zip.file(
+    "gemini-extension.json",
+    JSON.stringify(
+      {
+        name: bundleName,
+        version: "1.0.0",
+        description: manifestBase.description,
+      },
+      null,
+      2,
+    ),
+  );
 
   for (let i = 0; i < total; i++) {
     const name = skillNames[i];
@@ -139,12 +167,12 @@ export async function downloadBundleZipFromGitHub(
     const rawUrl = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/skills/${name}/SKILL.md`;
     const res = await fetch(rawUrl);
     if (!res.ok) continue;
-    zip.file(`${name}/SKILL.md`, await res.text());
+    zip.file(`skills/${name}/SKILL.md`, await res.text());
   }
 
   onProgress({
     phase: "zipping",
-    label: `Compressing faber-web-skills.zip...`,
+    label: `Compressing ${bundleName}.zip...`,
     current: total,
     total,
     percent: 82,
@@ -153,17 +181,17 @@ export async function downloadBundleZipFromGitHub(
   const blob = await zip.generateAsync({ type: "blob", compression: "DEFLATE" }, (meta) => {
     onProgress({
       phase: "zipping",
-      label: `Compressing faber-web-skills.zip (${Math.round(meta.percent)}%)...`,
+      label: `Compressing ${bundleName}.zip (${Math.round(meta.percent)}%)...`,
       current: total,
       total,
       percent: Math.round(75 + meta.percent * 0.24),
     });
   });
 
-  triggerDownload(blob, "faber-web-skills.zip");
+  triggerDownload(blob, `${bundleName}.zip`);
   onProgress({
     phase: "done",
-    label: `Downloaded faber-web-skills.zip (${total} web skills)`,
+    label: `Downloaded ${bundleName}.zip (${total} skills)`,
     current: total,
     total,
     percent: 100,

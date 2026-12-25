@@ -211,8 +211,10 @@ export function LibraryClient({ data }: { data: CatalogData }) {
     setShowDownloadModal(false);
     setZipBusy(true);
     try {
-      await downloadBundleZipFromGitHub(names, (p) =>
-        setZipState({ ...p, label: p.label.replace(/\.\.\./g, "") }),
+      await downloadBundleZipFromGitHub(
+        names,
+        (p) => setZipState({ ...p, label: p.label.replace(/\.\.\./g, "") }),
+        label.replace(/\.zip$/i, ""),
       );
       notify("success", `Downloaded ${label} (${names.length} skills)`);
       window.setTimeout(() => setZipState(null), 2400);
