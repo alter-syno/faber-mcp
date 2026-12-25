@@ -15,9 +15,18 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Faber MCP — Skills & MCP Library",
+  metadataBase: new URL("https://fabermcp.vercel.app"),
+  title: "Faber MCP — Web Skills & MCP Library",
   description:
-    "Browse 32 web-accessible Faber skills, downloadable Claude/Gemini .zip archives, isolated /mcp endpoints, and 29 local MCP servers with setup guides.",
+    "Browse 32 web-ready Faber skills, zip them live from GitHub for Claude & Gemini slash commands, and copy isolated /mcp endpoints.",
+  openGraph: {
+    title: "Faber MCP — Web Skills & MCP Library",
+    description:
+      "Browse 32 web-ready Faber skills, zip them live from GitHub, and copy isolated /mcp URLs.",
+    url: "https://fabermcp.vercel.app",
+    siteName: "Faber MCP",
+    images: [{ url: "/logo.png", width: 256, height: 256, alt: "Faber MCP" }],
+  },
 };
 
 export default function RootLayout({
