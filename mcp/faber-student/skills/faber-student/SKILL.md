@@ -15,6 +15,7 @@ Purpose: pick one skill, then hand over. Do not do the task here.
 | Senior High School research (PR1, PR2, Research 1/2) | `faber-research` | Local, Web, Panelist |
 | Essay, reaction paper, position paper | `faber-essay` | Web |
 | Assignment, activity, quiz review, performance task | `faber-activity` | Web |
+| Summarizing long lessons, PDFs, papers, notes, or transcripts | `faber-summarizer` | Local, Web |
 
 Tie-breakers: an SHS student doing research goes to `faber-research`, even if they build an app for it. A college capstone called "thesis" that builds a system goes to `faber-capstone`.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.8.1 — 2026-12-26
+
+- Added **`faber-summarizer`** to the bundled `faber-student` MCP & skills pack (now **7** student skills, **51 total skills** / **39 web-accessible** / **12 local-only** / **30 MCP servers**).
+  - Updated `faber-student` router, `server/` smoke test, `client/` catalog & Vitest test, and rebuilt standalone zips.
+
 ## 3.8.0 — 2026-12-26
 
 - **New MCP server & 6 standalone skills: `faber-student` (30 MCP servers, 50 skills total)**

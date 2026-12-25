@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-25T20:40:03.815Z",
+  "generatedAt": "2026-12-25T21:32:07.785Z",
   "hubUrl": "https://fabermcp-jqic.onrender.com/mcp",
   "skillsDirectoryUrl": "https://fabermcp-jqic.onrender.com/skills",
   "bundleZipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-web-skills.zip",
   "counts": {
-    "totalSkills": 50,
-    "webSkills": 38,
+    "totalSkills": 51,
+    "webSkills": 39,
     "localSkills": 12,
     "mcpServers": 30
   },
@@ -91,7 +91,7 @@
     },
     {
       "name": "faber-activity",
-      "description": "Web-only helper for assignments, activities, quiz review, and performance tasks. Teaches step by step, builds practice quizzes, and refuses live quiz or exam answers.",
+      "description": "Use for homework, assignments, class activities, problem solving, quiz or exam review, and performance tasks. Teaches step by step and will not answer a live quiz or exam.",
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-activity.svg",
@@ -158,7 +158,7 @@
     },
     {
       "name": "faber-capstone",
-      "description": "Helps students build, scan, document, review, and defend capstone projects (local full code scan + manifest + faber-docs/ + Prompt.md, web ideation/review, and strict panelist mode).",
+      "description": "Use for capstone or software project work - title ideas, scanning the codebase, writing or reviewing chapters, system diagrams, Prompt.md handoff, consistency check, or mock defense.",
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-capstone.svg",
@@ -246,7 +246,7 @@
     },
     {
       "name": "faber-essay",
-      "description": "Web-only essay assistant for English, Filipino, or Taglish essays, reaction papers, and position papers. Outlines first, matches student voice, and checks factual claims.",
+      "description": "Use for essays, reaction papers, reflective and position papers in English, Filipino, or Taglish - outlining, feedback, drafting in the student's voice, and checking claims.",
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-essay.svg",
@@ -449,7 +449,7 @@
     },
     {
       "name": "faber-research",
-      "description": "Guides Senior High School students in Practical Research 1 (qualitative), Practical Research 2 (quantitative), and Strengthened SHS research (SY 2026-2027+) with DepEd verification and SHS-level explanations.",
+      "description": "Use for Senior High School research - Practical Research 1 (qualitative), Practical Research 2 (quantitative), and Strengthened SHS Research 1/2 electives. Explains at SHS level and checks the current DepEd curriculum.",
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-research.svg",
@@ -495,7 +495,7 @@
     },
     {
       "name": "faber-student",
-      "description": "Bundle entry point that routes students (Philippines and elsewhere) to faber-capstone, faber-thesis, faber-research, faber-essay, or faber-activity based on their task and local/web mode.",
+      "description": "Entry point for student academic help when the task type is not yet clear (capstone, thesis, SHS research, essay, reaction paper, assignment, quiz review, performance task; English, Filipino, Taglish). Routes to the matching faber skill.",
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-student.svg",
@@ -507,8 +507,21 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-summarizer",
+      "description": "Summarizes long lessons, lecture notes, PDFs, research papers, articles, transcripts, or chapters into clear study notes, key takeaways, definitions, and review questions without inventing facts.",
+      "category": "Student",
+      "scope": "web",
+      "icon": "/icons/skills/faber-summarizer.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-summarizer",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-summarizer.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-thesis",
-      "description": "Guides college and graduate students through theses in any field (business, education, nursing, social science, IT) with local/web/panelist workflows, Philippine default format, and Prompt.md handoff.",
+      "description": "Use for college or graduate theses and dissertations in any field (business, education, nursing, social science, engineering, IT) - research questions, literature review, methodology, instruments, data analysis, review, or mock defense. Not for SHS research.",
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-thesis.svg",
