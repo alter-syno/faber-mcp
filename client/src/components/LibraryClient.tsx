@@ -67,49 +67,68 @@ export interface CatalogData {
 
 type FilterTab = "web" | "all" | "local" | "servers";
 type GuidePlatform = "claude" | "chatgpt" | "gemini" | "local";
+type ToastNotice = { id: number; kind: "success" | "error" | "info"; text: string };
 
 const INSTALL_PS1 = "irm https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.ps1 | iex";
 const INSTALL_SH = "curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.sh | bash";
 
-const AGENT_BADGES = [
+const ALL_AGENTS = [
   { name: "Antigravity", flag: "antigravity", icon: "/icons/agents/antigravity.svg", config: "~/.gemini/config/plugins/faber-mcp/mcp_config.json" },
   { name: "Claude Code", flag: "claude-code", icon: "/icons/agents/claude-code.svg", config: "~/.claude.json" },
+  { name: "Claude Desktop", flag: "claude-desktop", icon: "/icons/agents/claude-desktop.svg", config: "%APPDATA%/Claude/claude_desktop_config.json" },
   { name: "Cursor", flag: "cursor", icon: "/icons/agents/cursor-badge.svg", config: "~/.cursor/mcp.json" },
   { name: "Windsurf", flag: "windsurf", icon: "/icons/agents/windsurf-badge.svg", config: "~/.codeium/windsurf/mcp_config.json" },
   { name: "Codex CLI", flag: "codex", icon: "/icons/agents/codex.svg", config: "~/.codex/config.toml" },
   { name: "Gemini CLI", flag: "gemini", icon: "/icons/agents/gemini.svg", config: "~/.gemini/settings.json" },
   { name: "GitHub Copilot", flag: "copilot", icon: "/icons/agents/copilot.svg", config: "Code/User/mcp.json" },
+  { name: "Devin (IDE / CLI)", flag: "devin", icon: "/icons/agents/devin.png", config: "%APPDATA%/devin/mcp_config.json" },
+  { name: "OpenCode", flag: "opencode", icon: "/icons/agents/opencode.svg", config: "~/.config/opencode/opencode.json" },
+  { name: "Cline", flag: "cline", icon: "/icons/agents/cline.svg", config: "saoudrizwan.claude-dev/settings/cline_mcp_settings.json" },
+  { name: "Roo Code", flag: "roo-code", icon: "/icons/agents/roo-code.png", config: "rooveterinaryinc.roo-cline/settings/mcp_settings.json" },
+  { name: "Continue", flag: "continue", icon: "/icons/agents/continue.png", config: "~/.continue/config.json" },
+  { name: "Zed", flag: "zed", icon: "/icons/agents/zed.svg", config: "~/.config/zed/settings.json" },
 ];
 
-const EXTRA_AGENTS = [
-  { name: "Claude Desktop", flag: "claude-desktop", config: "%APPDATA%/Claude/claude_desktop_config.json" },
-  { name: "Devin (IDE / CLI)", flag: "devin", config: "%APPDATA%/devin/mcp_config.json" },
-  { name: "OpenCode", flag: "opencode", config: "~/.config/opencode/opencode.json" },
-  { name: "Cline", flag: "cline", config: "saoudrizwan.claude-dev/settings/cline_mcp_settings.json" },
-  { name: "Roo Code", flag: "roo-code", config: "rooveterinaryinc.roo-cline/settings/mcp_settings.json" },
-  { name: "Continue", flag: "continue", config: "~/.continue/config.json" },
-  { name: "Zed", flag: "zed", config: "~/.config/zed/settings.json" },
-];
-
-const MARQUEE_AGENTS = [
-  ...AGENT_BADGES.map((a) => ({ name: a.name, icon: a.icon as string | null })),
-  { name: "Devin", icon: null },
-  { name: "OpenCode", icon: null },
-  { name: "Cline", icon: null },
-  { name: "Roo Code", icon: null },
-  { name: "Continue", icon: null },
-  { name: "Zed", icon: null },
-];
+function AgentIcon({ src, name, size = 16 }: { src: string; name: string; size?: number }) {
+  const [broken, setBroken] = useState(false);
+  if (broken) {
+    return (
+      <span
+        className="inline-flex shrink-0 items-center justify-center rounded bg-[var(--bg-surface)] font-mono text-[10px] font-semibold text-[var(--text-secondary)]"
+        style={{ width: size, height: size }}
+        aria-hidden="true"
+      >
+        {name.slice(0, 1).toUpperCase()}
+      </span>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt={name}
+      width={size}
+      height={size}
+      className="shrink-0 object-contain select-none"
+      style={{ width: size, height: size }}
+      draggable={false}
+      onError={() => setBroken(true)}
+    />
+  );
+}
 
 function CopyButton({
   text,
   label = "Copy",
   copiedLabel = "Copied",
+  toastLabel,
+  onNotify,
   variant = "ghost",
 }: {
   text: string;
   label?: string;
   copiedLabel?: string;
+  toastLabel?: string;
+  onNotify?: (kind: ToastNotice["kind"], text: string) => void;
   variant?: "ghost" | "primary" | "outline";
 }) {
   const [copied, setCopied] = useState(false);
@@ -119,9 +138,10 @@ function CopyButton({
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1500);
+      onNotify?.("success", toastLabel || "Copied to clipboard");
+      window.setTimeout(() => setCopied(false), 1400);
     } catch {
-      setCopied(false);
+      onNotify?.("error", "Clipboard permission blocked");
     }
   };
 
@@ -152,11 +172,14 @@ export function LibraryClient({ data }: { data: CatalogData }) {
   const [category, setCategory] = useState<string>("All");
   const [selectedSkill, setSelectedSkill] = useState<SkillItem | null>(null);
   const [selectedServer, setSelectedServer] = useState<ServerItem | null>(null);
+  const [showDownloadModal, setShowDownloadModal] = useState(false);
   const [guideTab, setGuideTab] = useState<GuidePlatform>("claude");
   const [zipState, setZipState] = useState<ZipProgress | null>(null);
   const [zipBusy, setZipBusy] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
+  const [toast, setToast] = useState<ToastNotice | null>(null);
 
+  const toastTimerRef = useRef<number | null>(null);
   const marqueeTrackRef = useRef<HTMLDivElement | null>(null);
   const marqueeTweenRef = useRef<gsap.core.Tween | null>(null);
 
@@ -164,6 +187,13 @@ export function LibraryClient({ data }: { data: CatalogData }) {
     () => data.skills.filter((s) => s.scope === "web").map((s) => s.name),
     [data.skills],
   );
+  const allSkillNames = useMemo(() => data.skills.map((s) => s.name), [data.skills]);
+
+  const notify = (kind: ToastNotice["kind"], text: string) => {
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    setToast({ id: Date.now(), kind, text });
+    toastTimerRef.current = window.setTimeout(() => setToast(null), 2600);
+  };
 
   useEffect(() => {
     const saved = window.localStorage.getItem("faber-theme");
@@ -182,7 +212,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
     const ctx = gsap.context(() => {
       marqueeTweenRef.current = gsap.to(track, {
         xPercent: -50,
-        duration: 28,
+        duration: 32,
         ease: "none",
         repeat: -1,
       });
@@ -191,7 +221,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
     return () => ctx.revert();
   }, []);
 
-  // Elapsed timer while zipping so users clearly see processing status
+  // Elapsed seconds while zipping
   useEffect(() => {
     if (!zipBusy) {
       setElapsedSec(0);
@@ -222,6 +252,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
       if (e.key === "Escape") {
         setSelectedSkill(null);
         setSelectedServer(null);
+        setShowDownloadModal(false);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -238,37 +269,38 @@ export function LibraryClient({ data }: { data: CatalogData }) {
     if (skill.scope !== "web" || zipBusy) return;
     setZipBusy(true);
     try {
-      await downloadSkillZipFromGitHub(skill.name, (p) => setZipState(p));
-      window.setTimeout(() => setZipState(null), 3200);
+      await downloadSkillZipFromGitHub(skill.name, (p) => setZipState({
+        ...p,
+        label: p.label.replace(/\.\.\./g, ""),
+      }));
+      notify("success", `Downloaded ${skill.name}.zip`);
+      window.setTimeout(() => setZipState(null), 2200);
     } catch (err) {
-      setZipState({
-        phase: "error",
-        label: err instanceof Error ? err.message : "Failed to zip skill from GitHub.",
-        current: 0,
-        total: 1,
-        percent: 0,
-      });
-      window.setTimeout(() => setZipState(null), 5000);
+      const msg = err instanceof Error ? err.message : "Zip download failed";
+      setZipState({ phase: "error", label: msg, current: 0, total: 1, percent: 0 });
+      notify("error", msg);
+      window.setTimeout(() => setZipState(null), 4000);
     } finally {
       setZipBusy(false);
     }
   };
 
-  const handleDownloadBundle = async () => {
+  const handleDownloadBundle = async (names: string[], label: string) => {
     if (zipBusy) return;
+    setShowDownloadModal(false);
     setZipBusy(true);
     try {
-      await downloadBundleZipFromGitHub(webSkillNames, (p) => setZipState(p));
-      window.setTimeout(() => setZipState(null), 3500);
+      await downloadBundleZipFromGitHub(names, (p) => setZipState({
+        ...p,
+        label: p.label.replace(/\.\.\./g, ""),
+      }));
+      notify("success", `Downloaded ${label} (${names.length} skills)`);
+      window.setTimeout(() => setZipState(null), 2400);
     } catch (err) {
-      setZipState({
-        phase: "error",
-        label: err instanceof Error ? err.message : "Failed to build bundle from GitHub.",
-        current: 0,
-        total: webSkillNames.length,
-        percent: 0,
-      });
-      window.setTimeout(() => setZipState(null), 5000);
+      const msg = err instanceof Error ? err.message : "Bundle zip failed";
+      setZipState({ phase: "error", label: msg, current: 0, total: names.length, percent: 0 });
+      notify("error", msg);
+      window.setTimeout(() => setZipState(null), 4000);
     } finally {
       setZipBusy(false);
     }
@@ -323,7 +355,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          <a href="#top" className="flex items-center gap-2.5 text-sm font-semibold tracking-tight shrink-0">
+          <a href="#top" className="flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight">
             <img src="/logo.svg" alt="Faber MCP" width={26} height={26} className="rounded-md select-none" draggable={false} />
             <span>Faber MCP</span>
           </a>
@@ -345,7 +377,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <CopyButton text={data.hubUrl} label="Copy /mcp" variant="outline" />
+            <CopyButton text={data.hubUrl} label="Copy /mcp" toastLabel="Copied hub /mcp URL" onNotify={notify} variant="outline" />
             <button
               type="button"
               onClick={toggleTheme}
@@ -364,13 +396,13 @@ export function LibraryClient({ data }: { data: CatalogData }) {
         <motion.section
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
+          transition={{ duration: 0.3, ease: "easeOut" }}
           className="mx-auto max-w-2xl pb-10 pt-12 text-center sm:pt-16"
         >
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-1 text-xs font-medium text-[var(--text-secondary)]">
             <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>
-              Local: all {data.counts.totalSkills} skills &amp; {data.counts.mcpServers} MCP · Web: {data.counts.webSkills} skills
+              Local: {data.counts.totalSkills} skills &amp; {data.counts.mcpServers} MCP · Web: {data.counts.webSkills} skills
             </span>
           </div>
 
@@ -384,24 +416,20 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             <code className="rounded bg-[var(--bg-surface)] px-1.5 py-0.5 text-xs">/mcp</code> URLs.
           </p>
 
-          {/* Infinite Marquee Strip with Left/Right Fade */}
+          {/* Infinite Marquee Strip with all 14 real agent logos & left/right fade */}
           <div
             className="marquee-fade relative mx-auto mt-6 w-full max-w-2xl overflow-hidden py-1"
             onMouseEnter={() => marqueeTweenRef.current?.pause()}
             onMouseLeave={() => marqueeTweenRef.current?.resume()}
           >
             <div ref={marqueeTrackRef} className="flex w-max items-center gap-3">
-              {[...MARQUEE_AGENTS, ...MARQUEE_AGENTS].map((agent, idx) => (
+              {[...ALL_AGENTS, ...ALL_AGENTS].map((agent, idx) => (
                 <a
-                  key={`${agent.name}-${idx}`}
+                  key={`${agent.flag}-${idx}`}
                   href="#local-agents"
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
                 >
-                  {agent.icon ? (
-                    <img src={agent.icon} alt={agent.name} width={16} height={16} className="h-4 w-4 select-none" draggable={false} />
-                  ) : (
-                    <Terminal className="h-3.5 w-3.5 text-[var(--text-muted)]" />
-                  )}
+                  <AgentIcon src={agent.icon} name={agent.name} size={16} />
                   <span>{agent.name}</span>
                 </a>
               ))}
@@ -411,12 +439,12 @@ export function LibraryClient({ data }: { data: CatalogData }) {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={handleDownloadBundle}
+              onClick={() => setShowDownloadModal(true)}
               disabled={zipBusy}
               className="inline-flex items-center gap-2 rounded-xl bg-[var(--text)] px-4 py-2.5 text-xs font-medium text-[var(--bg)] hover:opacity-90 disabled:opacity-50 cursor-pointer"
             >
               {zipBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
-              {zipBusy ? `Processing… (${elapsedSec}s)` : `Download All (${data.counts.webSkills}) Web Skills`}
+              {zipBusy ? `Processing (${elapsedSec}s)` : "Download All Skills"}
             </button>
             <a
               href="#local-agents"
@@ -428,7 +456,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
           </div>
         </motion.section>
 
-        {/* Search & Filters (mobile horizontal scroll safe) */}
+        {/* Search & Filters */}
         <section id="library" className="scroll-mt-20 pb-16">
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 sm:p-4">
             <div className="flex flex-col gap-3 md:flex-row md:items-center">
@@ -439,12 +467,12 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   aria-label="Search skills or MCP servers"
-                  placeholder="Search skills or MCP servers (e.g. qa-design, sql, brevo, wind)..."
+                  placeholder="Search skills or MCP servers"
                   className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg)] py-2 pl-10 pr-4 text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center gap-1 overflow-x-auto flex-nowrap whitespace-nowrap scrollbar-none rounded-xl border border-[var(--border)] bg-[var(--bg)] p-1">
+              <div className="flex flex-nowrap items-center gap-1 overflow-x-auto whitespace-nowrap scrollbar-none rounded-xl border border-[var(--border)] bg-[var(--bg)] p-1">
                 {([
                   ["web", `Web (${data.counts.webSkills})`],
                   ["all", `All Local (${data.counts.totalSkills})`],
@@ -459,9 +487,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                       setCategory("All");
                     }}
                     className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium cursor-pointer ${
-                      tab === key
-                        ? "bg-[var(--bg-surface)] text-[var(--text)]"
-                        : "text-[var(--text-secondary)] hover:text-[var(--text)]"
+                      tab === key ? "bg-[var(--bg-surface)] text-[var(--text)]" : "text-[var(--text-secondary)] hover:text-[var(--text)]"
                     }`}
                   >
                     {label}
@@ -471,7 +497,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             </div>
 
             <div className="mt-3 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-3">
-              <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap whitespace-nowrap scrollbar-none">
+              <div className="flex flex-nowrap items-center gap-1.5 overflow-x-auto whitespace-nowrap scrollbar-none">
                 {categories.map((cat) => (
                   <button
                     key={cat}
@@ -489,17 +515,15 @@ export function LibraryClient({ data }: { data: CatalogData }) {
               </div>
 
               <div className="flex shrink-0 items-center gap-2">
-                {tab === "web" && (
-                  <button
-                    type="button"
-                    onClick={handleDownloadBundle}
-                    disabled={zipBusy}
-                    className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-medium hover:bg-[var(--bg-hover)] disabled:opacity-50 cursor-pointer"
-                  >
-                    {zipBusy ? <Loader2 className="h-3 w-3 animate-spin" /> : <Download className="h-3 w-3" />}
-                    Download All
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => setShowDownloadModal(true)}
+                  disabled={zipBusy}
+                  className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 py-1 text-[11px] font-medium hover:bg-[var(--bg-hover)] disabled:opacity-50 cursor-pointer"
+                >
+                  {zipBusy ? <Loader2 className="h-3 w-3 animate-spin" /> : <Download className="h-3 w-3" />}
+                  Download All Skills
+                </button>
                 <span className="text-xs text-[var(--text-muted)]">{resultCount} shown</span>
               </div>
             </div>
@@ -507,7 +531,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
 
           {tab === "local" && (
             <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-xs leading-relaxed text-[var(--text-secondary)]">
-              These <strong>{data.counts.localSkills} skills</strong> work in <strong>local AI agents (IDE &amp; CLI)</strong> because they access your PC folders, local databases, Docker, ports, or <code>.env</code> files. They are excluded from web chat downloads.
+              These <strong>{data.counts.localSkills} skills</strong> work in <strong>local AI agents (IDE &amp; CLI)</strong> because they access PC folders, local databases, Docker, ports, or <code>.env</code> files. They are excluded from web chat downloads.
             </div>
           )}
 
@@ -532,13 +556,13 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                 <motion.article
                   key={srv.name}
                   whileHover={{ y: -2 }}
-                  transition={{ duration: 0.15 }}
+                  transition={{ duration: 0.14 }}
                   onClick={() => setSelectedServer(srv)}
                   className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="flex min-w-0 items-center gap-2.5">
                         <img src={srv.icon} alt={`${srv.name} logo`} width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg select-none" draggable={false} />
                         <div className="min-w-0">
                           <h3 className="truncate text-sm font-semibold tracking-tight">{srv.name}</h3>
@@ -560,7 +584,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                   </div>
                   <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3">
                     <span className="text-[11px] text-[var(--text-muted)]">Click for setup</span>
-                    {srv.mcpUrl && <CopyButton text={srv.mcpUrl} label="Copy /mcp" />}
+                    {srv.mcpUrl && <CopyButton text={srv.mcpUrl} label="Copy /mcp" toastLabel={`Copied ${srv.name} URL`} onNotify={notify} />}
                   </div>
                 </motion.article>
               ))}
@@ -571,13 +595,13 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                 <motion.article
                   key={skill.name}
                   whileHover={{ y: -2 }}
-                  transition={{ duration: 0.15 }}
+                  transition={{ duration: 0.14 }}
                   onClick={() => handleOpenSkill(skill)}
                   className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5 hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="flex min-w-0 items-center gap-2.5">
                         <img src={skill.icon} alt={`${skill.name} logo`} width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg select-none" draggable={false} />
                         <div className="min-w-0">
                           <h3 className="truncate font-mono text-sm font-semibold tracking-tight">/{skill.name}</h3>
@@ -610,7 +634,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                           <Download className="h-3.5 w-3.5" />
                           Zip
                         </button>
-                        {skill.mcpUrl && <CopyButton text={skill.mcpUrl} label="Copy /mcp" />}
+                        {skill.mcpUrl && <CopyButton text={skill.mcpUrl} label="Copy /mcp" toastLabel={`Copied ${skill.name} URL`} onNotify={notify} />}
                       </>
                     ) : (
                       <a
@@ -629,15 +653,15 @@ export function LibraryClient({ data }: { data: CatalogData }) {
           )}
         </section>
 
-        {/* Local AI Agents Full Installation Guide */}
+        {/* Local AI Agents Full Installation Guide (all 14 real icons) */}
         <section id="local-agents" className="scroll-mt-20 border-t border-[var(--border)] py-14">
           <div className="max-w-2xl">
             <h2 className="font-editorial text-2xl font-medium tracking-tight sm:text-3xl">
               Local AI agent installation guide (IDE &amp; CLI)
             </h2>
             <p className="mt-2 text-sm text-[var(--text-secondary)]">
-              Run one command to install <strong>all {data.counts.totalSkills} skills</strong> and any of the{" "}
-              <strong>{data.counts.mcpServers} MCP servers</strong> across 14 local AI coding agents (safe merge — preserves all your other MCP servers).
+              Install <strong>all {data.counts.totalSkills} skills</strong> and any of the{" "}
+              <strong>{data.counts.mcpServers} MCP servers</strong> across 14 local AI coding agents with one command.
             </p>
           </div>
 
@@ -645,23 +669,17 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
               <p className="text-xs font-semibold">Windows (PowerShell)</p>
               <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
-                <code className="truncate text-xs text-[var(--text-secondary)]">{INSTALL_PS1}</code>
-                <CopyButton text={INSTALL_PS1} label="Copy" />
+                <code className="break-all text-xs text-[var(--text-secondary)]">{INSTALL_PS1}</code>
+                <CopyButton text={INSTALL_PS1} label="Copy" toastLabel="Copied PowerShell installer" onNotify={notify} />
               </div>
-              <p className="mt-3 text-[11px] text-[var(--text-muted)]">
-                Flag example: <code>.\install.ps1 -Action install -Servers faber-sql -Agent antigravity -Yes</code>
-              </p>
             </div>
 
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-5">
               <p className="text-xs font-semibold">macOS &amp; Linux (Bash)</p>
               <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5">
-                <code className="truncate text-xs text-[var(--text-secondary)]">{INSTALL_SH}</code>
-                <CopyButton text={INSTALL_SH} label="Copy" />
+                <code className="break-all text-xs text-[var(--text-secondary)]">{INSTALL_SH}</code>
+                <CopyButton text={INSTALL_SH} label="Copy" toastLabel="Copied Bash installer" onNotify={notify} />
               </div>
-              <p className="mt-3 text-[11px] text-[var(--text-muted)]">
-                Flag example: <code>./install.sh --install --servers faber-sql --agent cursor --yes</code>
-              </p>
             </div>
           </div>
 
@@ -676,21 +694,14 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border)]">
-                  {AGENT_BADGES.map((a) => (
+                  {ALL_AGENTS.map((a) => (
                     <tr key={a.flag} className="hover:bg-[var(--bg-surface)]/50">
                       <td className="px-4 py-2.5 font-medium">
                         <div className="flex items-center gap-2.5">
-                          <img src={a.icon} alt={a.name} width={18} height={18} className="h-[18px] w-[18px] select-none" draggable={false} />
+                          <AgentIcon src={a.icon} name={a.name} size={18} />
                           <span>{a.name}</span>
                         </div>
                       </td>
-                      <td className="px-4 py-2.5"><code className="rounded bg-[var(--bg)] px-1.5 py-0.5 text-[11px]">{a.flag}</code></td>
-                      <td className="px-4 py-2.5 font-mono text-[11px] text-[var(--text-secondary)]">{a.config}</td>
-                    </tr>
-                  ))}
-                  {EXTRA_AGENTS.map((a) => (
-                    <tr key={a.flag} className="hover:bg-[var(--bg-surface)]/50">
-                      <td className="px-4 py-2.5 font-medium">{a.name}</td>
                       <td className="px-4 py-2.5"><code className="rounded bg-[var(--bg)] px-1.5 py-0.5 text-[11px]">{a.flag}</code></td>
                       <td className="px-4 py-2.5 font-mono text-[11px] text-[var(--text-secondary)]">{a.config}</td>
                     </tr>
@@ -715,7 +726,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
               </div>
               <h3 className="mt-4 text-sm font-semibold">1. Claude &amp; Gemini / Skills</h3>
               <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Click <strong>Zip</strong> (or <strong>Download All</strong>), then upload under{" "}
+                Click <strong>Zip</strong> or <strong>Download All Skills</strong>, then upload under{" "}
                 <strong>Plugins → Skills → Add</strong> in Claude Web or Gemini Web for literal <code>/</code> autocomplete.
               </p>
             </div>
@@ -729,8 +740,8 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                 Paste the clean 3-tool hub URL, or use any isolated <code>/mcp/&lt;skill&gt;</code> URL.
               </p>
               <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2">
-                <code className="truncate text-[11px] text-[var(--text-secondary)]">{data.hubUrl}</code>
-                <CopyButton text={data.hubUrl} label="Copy" />
+                <code className="break-all text-[11px] text-[var(--text-secondary)]">{data.hubUrl}</code>
+                <CopyButton text={data.hubUrl} label="Copy" toastLabel="Copied hub /mcp URL" onNotify={notify} />
               </div>
             </div>
 
@@ -745,6 +756,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
               <a
                 href="/logo.png"
                 download="faber-mcp-logo.png"
+                onClick={() => notify("success", "Downloading faber-mcp-logo.png")}
                 className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-xs font-medium hover:bg-[var(--bg-hover)]"
               >
                 <Download className="h-3.5 w-3.5" />
@@ -769,28 +781,29 @@ export function LibraryClient({ data }: { data: CatalogData }) {
         </div>
       </footer>
 
-      {/* Live Zip Progress Toast (with elapsed seconds) */}
+      {/* Live Zip Progress Toast */}
       <AnimatePresence>
         {zipState && (
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.18 }}
+            key="zip-progress-toast"
+            initial={{ opacity: 0, y: 16, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.96 }}
+            transition={{ duration: 0.16 }}
             role="status"
             aria-live="polite"
             className="fixed bottom-5 right-5 z-50 w-80 max-w-[calc(100vw-2rem)] rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-4 shadow-2xl"
           >
             <div className="flex items-center justify-between gap-2 text-xs font-medium">
-              <div className="flex items-center gap-2 min-w-0">
+              <div className="flex items-start gap-2">
                 {zipState.phase === "done" ? (
-                  <Check className="h-4 w-4 shrink-0 text-emerald-500" />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                 ) : zipState.phase === "error" ? (
-                  <AlertCircle className="h-4 w-4 shrink-0 text-rose-500" />
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
                 ) : (
-                  <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[var(--accent)]" />
+                  <Loader2 className="mt-0.5 h-4 w-4 shrink-0 animate-spin text-[var(--accent)]" />
                 )}
-                <span className="truncate">{zipState.label}</span>
+                <span className="break-words">{zipState.label}</span>
               </div>
               {zipBusy && <span className="shrink-0 text-[10px] text-[var(--text-muted)]">{elapsedSec}s</span>}
             </div>
@@ -806,7 +819,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                 </div>
                 {zipBusy && elapsedSec >= 3 && (
                   <p className="mt-1.5 text-[10px] text-[var(--text-muted)]">
-                    Processing files from GitHub — please keep this tab open.
+                    Processing files from GitHub — keep this tab open
                   </p>
                 )}
               </>
@@ -815,10 +828,125 @@ export function LibraryClient({ data }: { data: CatalogData }) {
         )}
       </AnimatePresence>
 
+      {/* Operation Toast */}
+      <AnimatePresence>
+        {toast && !zipState && (
+          <motion.div
+            key={toast.id}
+            initial={{ opacity: 0, y: 12, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            transition={{ duration: 0.16 }}
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-xs font-medium shadow-2xl"
+          >
+            {toast.kind === "success" ? (
+              <Check className="h-3.5 w-3.5 text-emerald-500" />
+            ) : toast.kind === "error" ? (
+              <AlertCircle className="h-3.5 w-3.5 text-rose-500" />
+            ) : (
+              <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
+            )}
+            <span>{toast.text}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Download All Skills Modal */}
+      <AnimatePresence>
+        {showDownloadModal && (
+          <motion.div
+            key="download-all-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+            onClick={() => setShowDownloadModal(false)}
+          >
+            <motion.div
+              key="download-all-dialog"
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 6 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
+              className="w-full max-w-lg rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-semibold">Download All Skills</h2>
+                  <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                    Choose a web zip bundle, all local skills zip, or terminal installer.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowDownloadModal(false)}
+                  aria-label="Close download dialog"
+                  className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text)] cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="mt-5 space-y-3">
+                <button
+                  type="button"
+                  onClick={() => handleDownloadBundle(webSkillNames, "faber-web-skills.zip")}
+                  className="flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-left hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
+                >
+                  <div>
+                    <p className="text-xs font-semibold">Web Skills Bundle (.zip)</p>
+                    <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+                      {data.counts.webSkills} web-accessible skills for Claude Web &amp; Gemini Web
+                    </p>
+                  </div>
+                  <Download className="h-4 w-4 shrink-0 text-[var(--web-text)]" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleDownloadBundle(allSkillNames, "faber-all-skills.zip")}
+                  className="flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-left hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
+                >
+                  <div>
+                    <p className="text-xs font-semibold">All Local Skills Bundle (.zip)</p>
+                    <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+                      All {data.counts.totalSkills} skills including local DB, Docker, ports &amp; .env guides
+                    </p>
+                  </div>
+                  <Download className="h-4 w-4 shrink-0 text-[var(--text)]" />
+                </button>
+
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
+                  <p className="text-xs font-semibold">Terminal Install (IDE &amp; CLI)</p>
+                  <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+                    Installs skills and MCP servers automatically for all 14 local agents.
+                  </p>
+                  <div className="mt-3 space-y-2">
+                    <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2">
+                      <code className="break-all text-[11px]">Windows: {INSTALL_PS1}</code>
+                      <CopyButton text={INSTALL_PS1} label="Copy" toastLabel="Copied Windows installer" onNotify={notify} />
+                    </div>
+                    <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2">
+                      <code className="break-all text-[11px]">macOS/Linux: {INSTALL_SH}</code>
+                      <CopyButton text={INSTALL_SH} label="Copy" toastLabel="Copied macOS/Linux installer" onNotify={notify} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Skill Detail Modal */}
       <AnimatePresence>
         {selectedSkill && (
           <motion.div
+            key="skill-modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -827,10 +955,11 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             onClick={() => setSelectedSkill(null)}
           >
             <motion.div
+              key="skill-modal-dialog"
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: 4 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
+              exit={{ opacity: 0, scale: 0.96, y: 6 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
               className="w-full max-w-lg rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
@@ -842,9 +971,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                       <h2 className="font-mono text-base font-semibold">/{selectedSkill.name}</h2>
                       <span
                         className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                          selectedSkill.scope === "web"
-                            ? "bg-[var(--web-bg)] text-[var(--web-text)]"
-                            : "bg-[var(--local-bg)] text-[var(--local-text)]"
+                          selectedSkill.scope === "web" ? "bg-[var(--web-bg)] text-[var(--web-text)]" : "bg-[var(--local-bg)] text-[var(--local-text)]"
                         }`}
                       >
                         {selectedSkill.scope === "web" ? "Web + Local" : "Local IDE / CLI Only"}
@@ -876,10 +1003,10 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                     className="inline-flex items-center gap-2 rounded-xl bg-[var(--text)] px-4 py-2 text-xs font-medium text-[var(--bg)] hover:opacity-90 disabled:opacity-50 cursor-pointer"
                   >
                     {zipBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
-                    {zipBusy ? `Processing… (${elapsedSec}s)` : "Zip & Download from GitHub"}
+                    {zipBusy ? `Processing (${elapsedSec}s)` : "Zip & Download from GitHub"}
                   </button>
                   {selectedSkill.mcpUrl && (
-                    <CopyButton text={selectedSkill.mcpUrl} label="Copy isolated /mcp" variant="outline" />
+                    <CopyButton text={selectedSkill.mcpUrl} label="Copy isolated /mcp" toastLabel={`Copied ${selectedSkill.name} URL`} onNotify={notify} variant="outline" />
                   )}
                 </div>
               )}
@@ -897,7 +1024,6 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                 </div>
               )}
 
-              {/* Setup guide box — ONLY Local IDE / CLI for local-only skills! */}
               <div className="mt-5 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
                 {selectedSkill.scope === "local" ? (
                   <div className="space-y-3 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -906,20 +1032,20 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                       <span>Local Agent (IDE &amp; CLI Only)</span>
                     </div>
                     <p>
-                      This skill requires local PC access (folders, DBs, Docker, ports, or <code>.env</code>). Install it locally for Antigravity, Claude Code, Cursor, Windsurf, Codex CLI, Gemini CLI, Devin, or OpenCode:
+                      Install locally for Antigravity, Claude Code, Cursor, Windsurf, Codex CLI, Gemini CLI, Devin, or OpenCode:
                     </p>
                     <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2">
-                      <code className="truncate text-[11px]">Win: {INSTALL_PS1}</code>
-                      <CopyButton text={INSTALL_PS1} label="Copy" />
+                      <code className="break-all text-[11px]">Windows: {INSTALL_PS1}</code>
+                      <CopyButton text={INSTALL_PS1} label="Copy" toastLabel="Copied Windows installer" onNotify={notify} />
                     </div>
                     <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2">
-                      <code className="truncate text-[11px]">Unix: {INSTALL_SH}</code>
-                      <CopyButton text={INSTALL_SH} label="Copy" />
+                      <code className="break-all text-[11px]">macOS/Linux: {INSTALL_SH}</code>
+                      <CopyButton text={INSTALL_SH} label="Copy" toastLabel="Copied macOS/Linux installer" onNotify={notify} />
                     </div>
                   </div>
                 ) : (
                   <>
-                    <div className="flex items-center gap-1 overflow-x-auto flex-nowrap whitespace-nowrap scrollbar-none border-b border-[var(--border)] pb-3">
+                    <div className="flex flex-nowrap items-center gap-1 overflow-x-auto whitespace-nowrap scrollbar-none border-b border-[var(--border)] pb-3">
                       {([
                         ["claude", "Claude Web"],
                         ["chatgpt", "ChatGPT Web"],
@@ -942,7 +1068,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                     <div className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
                       {guideTab === "claude" && (
                         <p>
-                          Click <strong>Zip &amp; Download</strong>, then upload it under <strong>claude.ai/plugins → Skills → Add</strong> for literal{" "}
+                          Click <strong>Zip &amp; Download</strong>, then upload under <strong>claude.ai/plugins → Skills → Add</strong> for literal{" "}
                           <code>/{selectedSkill.name}</code>. Or paste <code>{selectedSkill.mcpUrl}</code> under <strong>Connectors</strong>.
                         </p>
                       )}
@@ -953,20 +1079,19 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                       )}
                       {guideTab === "gemini" && (
                         <p>
-                          Open <strong>gemini.google.com/customize/connectors</strong>. Upload the zipped skill under <strong>Skills</strong>, or paste{" "}
+                          Open <strong>gemini.google.com/customize/connectors</strong>. Upload the zip under <strong>Skills</strong>, or paste{" "}
                           <code>{selectedSkill.mcpUrl}</code> under <strong>Connectors</strong>.
                         </p>
                       )}
                       {guideTab === "local" && (
                         <div className="space-y-2">
-                          <p>Install locally for Antigravity, Claude Code, Cursor, Windsurf, Codex CLI, Gemini CLI, Devin, or OpenCode:</p>
                           <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2">
-                            <code className="truncate text-[11px]">{INSTALL_PS1}</code>
-                            <CopyButton text={INSTALL_PS1} label="Win" />
+                            <code className="break-all text-[11px]">Windows: {INSTALL_PS1}</code>
+                            <CopyButton text={INSTALL_PS1} label="Copy" toastLabel="Copied Windows installer" onNotify={notify} />
                           </div>
                           <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2">
-                            <code className="truncate text-[11px]">{INSTALL_SH}</code>
-                            <CopyButton text={INSTALL_SH} label="Unix" />
+                            <code className="break-all text-[11px]">macOS/Linux: {INSTALL_SH}</code>
+                            <CopyButton text={INSTALL_SH} label="Copy" toastLabel="Copied macOS/Linux installer" onNotify={notify} />
                           </div>
                         </div>
                       )}
@@ -983,6 +1108,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
       <AnimatePresence>
         {selectedServer && (
           <motion.div
+            key="server-modal-backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -991,10 +1117,11 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             onClick={() => setSelectedServer(null)}
           >
             <motion.div
+              key="server-modal-dialog"
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: 4 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
+              exit={{ opacity: 0, scale: 0.96, y: 6 }}
+              transition={{ duration: 0.16, ease: "easeOut" }}
               className="w-full max-w-md rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
@@ -1023,17 +1150,17 @@ export function LibraryClient({ data }: { data: CatalogData }) {
               <div className="mt-5 flex flex-col gap-2">
                 {selectedServer.mcpUrl && (
                   <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2">
-                    <code className="truncate text-xs">{selectedServer.mcpUrl}</code>
-                    <CopyButton text={selectedServer.mcpUrl} label="Copy" />
+                    <code className="break-all text-xs">{selectedServer.mcpUrl}</code>
+                    <CopyButton text={selectedServer.mcpUrl} label="Copy" toastLabel={`Copied ${selectedServer.name} URL`} onNotify={notify} />
                   </div>
                 )}
                 <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2">
-                  <code className="truncate text-xs">{INSTALL_PS1}</code>
-                  <CopyButton text={INSTALL_PS1} label="Win" />
+                  <code className="break-all text-xs">Win: {INSTALL_PS1}</code>
+                  <CopyButton text={INSTALL_PS1} label="Copy" toastLabel="Copied Windows installer" onNotify={notify} />
                 </div>
                 <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2">
-                  <code className="truncate text-xs">{INSTALL_SH}</code>
-                  <CopyButton text={INSTALL_SH} label="Unix" />
+                  <code className="break-all text-xs">Unix: {INSTALL_SH}</code>
+                  <CopyButton text={INSTALL_SH} label="Copy" toastLabel="Copied macOS/Linux installer" onNotify={notify} />
                 </div>
               </div>
             </motion.div>
