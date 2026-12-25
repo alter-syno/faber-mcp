@@ -19,6 +19,8 @@
   --web-text: #6ee7b7;
   --local-bg: rgba(148, 163, 184, 0.14);
   --local-text: #cbd5e1;
+  --sel-bg: rgba(225, 29, 72, 0.38);
+  --sel-text: #ffffff;
 }
 
 [data-theme="light"] {
@@ -38,14 +40,28 @@
   --web-text: #047857;
   --local-bg: rgba(71, 85, 105, 0.1);
   --local-text: #334155;
+  --sel-bg: #ffe4e6;
+  --sel-text: #881337;
 }
 
-/* Instant crisp theme switch — prevents sluggish color/bg transitions */
-html.theme-switching,
-html.theme-switching *,
-html.theme-switching *::before,
-html.theme-switching *::after {
-  transition: none !important;
+/* Monochrome white SVGs turn crisp black in light mode */
+[data-theme="light"] .theme-mono-icon {
+  filter: invert(1);
+}
+
+/* Smooth circular View Transition for dark/light mode toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+::selection {
+  background-color: var(--sel-bg);
+  color: var(--sel-text);
 }
 
 @layer base {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import {
@@ -73,23 +72,23 @@ const INSTALL_PS1 = "irm https://raw.githubusercontent.com/alter-syno/faber-mcp/
 const INSTALL_SH = "curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.sh | bash";
 
 const ALL_AGENTS = [
-  { name: "Antigravity", flag: "antigravity", icon: "/icons/agents/antigravity.svg", config: "~/.gemini/config/plugins/faber-mcp/mcp_config.json" },
-  { name: "Claude Code", flag: "claude-code", icon: "/icons/agents/claude-code.svg", config: "~/.claude.json" },
-  { name: "Claude Desktop", flag: "claude-desktop", icon: "/icons/agents/claude-desktop.svg", config: "%APPDATA%/Claude/claude_desktop_config.json" },
-  { name: "Cursor", flag: "cursor", icon: "/icons/agents/cursor-badge.svg", config: "~/.cursor/mcp.json" },
-  { name: "Windsurf", flag: "windsurf", icon: "/icons/agents/windsurf-badge.svg", config: "~/.codeium/windsurf/mcp_config.json" },
-  { name: "Codex CLI", flag: "codex", icon: "/icons/agents/codex.svg", config: "~/.codex/config.toml" },
-  { name: "Gemini CLI", flag: "gemini", icon: "/icons/agents/gemini.svg", config: "~/.gemini/settings.json" },
-  { name: "GitHub Copilot", flag: "copilot", icon: "/icons/agents/copilot.svg", config: "Code/User/mcp.json" },
-  { name: "Devin (IDE / CLI)", flag: "devin", icon: "/icons/agents/devin.png", config: "%APPDATA%/devin/mcp_config.json" },
-  { name: "OpenCode", flag: "opencode", icon: "/icons/agents/opencode.svg", config: "~/.config/opencode/opencode.json" },
-  { name: "Cline", flag: "cline", icon: "/icons/agents/cline.svg", config: "saoudrizwan.claude-dev/settings/cline_mcp_settings.json" },
-  { name: "Roo Code", flag: "roo-code", icon: "/icons/agents/roo-code.png", config: "rooveterinaryinc.roo-cline/settings/mcp_settings.json" },
-  { name: "Continue", flag: "continue", icon: "/icons/agents/continue.png", config: "~/.continue/config.json" },
-  { name: "Zed", flag: "zed", icon: "/icons/agents/zed.svg", config: "~/.config/zed/settings.json" },
+  { name: "Antigravity", flag: "antigravity", icon: "/icons/agents/antigravity.svg", mono: false, config: "~/.gemini/config/plugins/faber-mcp/mcp_config.json" },
+  { name: "Claude Code", flag: "claude-code", icon: "/icons/agents/claude-code.svg", mono: false, config: "~/.claude.json" },
+  { name: "Claude Desktop", flag: "claude-desktop", icon: "/icons/agents/claude-desktop.svg", mono: false, config: "%APPDATA%/Claude/claude_desktop_config.json" },
+  { name: "Cursor", flag: "cursor", icon: "/icons/agents/cursor-badge.svg", mono: false, config: "~/.cursor/mcp.json" },
+  { name: "Windsurf", flag: "windsurf", icon: "/icons/agents/windsurf-badge.svg", mono: false, config: "~/.codeium/windsurf/mcp_config.json" },
+  { name: "Codex CLI", flag: "codex", icon: "/icons/agents/codex.svg", mono: false, config: "~/.codex/config.toml" },
+  { name: "Gemini CLI", flag: "gemini", icon: "/icons/agents/gemini.svg", mono: false, config: "~/.gemini/settings.json" },
+  { name: "GitHub Copilot", flag: "copilot", icon: "/icons/agents/copilot.svg", mono: false, config: "Code/User/mcp.json" },
+  { name: "Devin (IDE / CLI)", flag: "devin", icon: "/icons/agents/devin.png", mono: false, config: "%APPDATA%/devin/mcp_config.json" },
+  { name: "OpenCode", flag: "opencode", icon: "/icons/agents/opencode.svg", mono: true, config: "~/.config/opencode/opencode.json" },
+  { name: "Cline", flag: "cline", icon: "/icons/agents/cline.svg", mono: true, config: "saoudrizwan.claude-dev/settings/cline_mcp_settings.json" },
+  { name: "Roo Code", flag: "roo-code", icon: "/icons/agents/roo-code.png", mono: false, config: "rooveterinaryinc.roo-cline/settings/mcp_settings.json" },
+  { name: "Continue", flag: "continue", icon: "/icons/agents/continue.png", mono: false, config: "~/.continue/config.json" },
+  { name: "Zed", flag: "zed", icon: "/icons/agents/zed.svg", mono: true, config: "~/.config/zed/settings.json" },
 ];
 
-function AgentIcon({ src, name, size = 16 }: { src: string; name: string; size?: number }) {
+function AgentIcon({ src, name, size = 16, mono = false }: { src: string; name: string; size?: number; mono?: boolean }) {
   const [broken, setBroken] = useState(false);
   if (broken) {
     return (
@@ -108,7 +107,7 @@ function AgentIcon({ src, name, size = 16 }: { src: string; name: string; size?:
       alt={name}
       width={size}
       height={size}
-      className="shrink-0 object-contain select-none"
+      className={`shrink-0 object-contain select-none ${mono ? "theme-mono-icon" : ""}`}
       style={{ width: size, height: size }}
       draggable={false}
       onError={() => setBroken(true)}
@@ -234,17 +233,47 @@ export function LibraryClient({ data }: { data: CatalogData }) {
     return () => window.clearInterval(id);
   }, [zipBusy]);
 
-  const toggleTheme = () => {
+  const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
     const next = theme === "dark" ? "light" : "dark";
-    document.documentElement.classList.add("theme-switching");
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    window.localStorage.setItem("faber-theme", next);
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        document.documentElement.classList.remove("theme-switching");
-      });
-    });
+    const apply = () => {
+      setTheme(next);
+      document.documentElement.setAttribute("data-theme", next);
+      window.localStorage.setItem("faber-theme", next);
+    };
+
+    const docWithVT = document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!docWithVT.startViewTransition || reduce) {
+      apply();
+      return;
+    }
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+
+    const transition = docWithVT.startViewTransition(apply);
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 380,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          pseudoElement: "::view-transition-new(root)",
+        },
+      );
+    }).catch(() => {});
   };
 
   useEffect(() => {
@@ -364,7 +393,6 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             <a href="#library" className="hover:text-[var(--text)]">Library</a>
             <a href="#local-agents" className="hover:text-[var(--text)]">Local Install</a>
             <a href="#guides" className="hover:text-[var(--text)]">Web Guides</a>
-            <Link href="/about" className="hover:text-[var(--text)]">About</Link>
             <a
               href="https://github.com/alter-syno/faber-mcp"
               target="_blank"
@@ -429,7 +457,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                   href="#local-agents"
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text)]"
                 >
-                  <AgentIcon src={agent.icon} name={agent.name} size={16} />
+                  <AgentIcon src={agent.icon} name={agent.name} size={16} mono={agent.mono} />
                   <span>{agent.name}</span>
                 </a>
               ))}
@@ -698,7 +726,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                     <tr key={a.flag} className="hover:bg-[var(--bg-surface)]/50">
                       <td className="px-4 py-2.5 font-medium">
                         <div className="flex items-center gap-2.5">
-                          <AgentIcon src={a.icon} name={a.name} size={18} />
+                          <AgentIcon src={a.icon} name={a.name} size={18} mono={a.mono} />
                           <span>{a.name}</span>
                         </div>
                       </td>
@@ -749,18 +777,18 @@ export function LibraryClient({ data }: { data: CatalogData }) {
               <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--local-bg)] text-[var(--local-text)]">
                 <BookOpen className="h-4 w-4" />
               </div>
-              <h3 className="mt-4 text-sm font-semibold">3. ChatGPT Web Icon</h3>
+              <h3 className="mt-4 text-sm font-semibold">3. ChatGPT Connector Icon</h3>
               <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-                Download our 256×256 PNG logo (4.9 KB) for ChatGPT&apos;s custom MCP server modal.
+                Download our 256×256 PNG brand icon (4.9 KB) for ChatGPT&apos;s custom MCP server modal.
               </p>
               <a
                 href="/logo.png"
-                download="faber-mcp-logo.png"
-                onClick={() => notify("success", "Downloading faber-mcp-logo.png")}
+                download="faber-mcp-icon.png"
+                onClick={() => notify("success", "Downloading faber-mcp-icon.png")}
                 className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-xs font-medium hover:bg-[var(--bg-hover)]"
               >
                 <Download className="h-3.5 w-3.5" />
-                Download logo.png
+                Download PNG Icon
               </a>
             </div>
           </div>
@@ -774,7 +802,6 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             <span>Faber MCP · fabermcp.vercel.app</span>
           </div>
           <div className="flex items-center gap-5">
-            <Link href="/about" className="hover:text-[var(--text)]">About</Link>
             <a href={data.skillsDirectoryUrl} target="_blank" rel="noreferrer" className="hover:text-[var(--text)]">/skills JSON</a>
             <a href="https://github.com/alter-syno/faber-mcp" target="_blank" rel="noreferrer" className="hover:text-[var(--text)]">GitHub</a>
           </div>

@@ -36,7 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${newsreader.variable}`} data-theme="dark">
-      <body className="antialiased selection:bg-rose-500/25 selection:text-rose-200">
+      <body className="antialiased">
         {children}
       </body>
     </html>
