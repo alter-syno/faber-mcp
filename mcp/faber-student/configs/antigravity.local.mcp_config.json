@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "faber-student": {
+      "command": "node",
+      "args": ["~/.faber-mcp/mcp/faber-student/dist/index.js", "--mode=stdio"]
+    }
+  }
+}

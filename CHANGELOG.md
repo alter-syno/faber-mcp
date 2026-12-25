@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.8.0 — 2026-12-26
+
+- **New MCP server & 6 standalone skills: `faber-student` (30 MCP servers, 50 skills total)**
+  - **`faber-student`**, **`faber-capstone`**, **`faber-thesis`**, **`faber-research`** (DepEd Strengthened SHS SY 2026–2027 verified), **`faber-essay`**, and **`faber-activity`** — generated from one shared source (`mcp/faber-student/shared/`) so every skill also works completely standalone.
+  - Dual-mode MCP server (`--mode=stdio` local + `--mode=http` Streamable HTTP) with 11 tools: `scan_project`, `read_file_chunk`, `scan_status`, `create_docs_structure`, `generate_prompt_md`, `check_consistency`, `verify_reference` (live Crossref check), `export_docx`, `export_pdf`, `list_skills`, `get_skill`.
+  - Strict local safety: read-only on student source code, writes strictly inside `faber-docs/`, blocks `..`/symlink escapes, skips `.env*`/keys/secrets/binaries/deps.
+  - Registered across `install.ps1`, `install.sh`, root `skills/`, remote gateway `server/` (**38 web-accessible skills**), `README.md`, and `client/` web catalog (**https://fabermcp.vercel.app**).
+
 ## 3.7.0 — 2026-12-25
 
 - **New Remote HTTPS MCP Gateway (`server/`)** — Streamable HTTP (`/mcp`) exposing all **44 Faber skills** and **14 cloud-safe MCP tools** for **Claude Web**, **ChatGPT Web**, **Gemini Web**, Cursor, Windsurf, Devin, OpenCode, VS Code Copilot, Cline, Roo Code, Continue, Zed, n8n, Zapier, LangChain, CrewAI, and any Streamable HTTP MCP client.

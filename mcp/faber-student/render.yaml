@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: faber-student-mcp
+    runtime: docker
+    plan: free
+    dockerfilePath: ./mcp/faber-student/Dockerfile
+    dockerContext: ./mcp/faber-student
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "3460"
+      - key: ALLOWED_ORIGINS
+        value: "*"

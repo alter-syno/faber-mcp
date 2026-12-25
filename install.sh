@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -142,6 +142,7 @@ server_desc() {
     faber-run-dev)       echo "Stack detector & run-dev.ps1 / run-dev.sh generator" ;;
     faber-deploy)        echo "Ask-first Free Deploy (Vercel / Netlify / Render CLI)" ;;
     faber-motion)        echo "Motion scanner: Framer/GSAP/Three.js or vanilla JS" ;;
+    faber-student)       echo "Student toolkit: capstone, thesis, SHS research, essay & activity" ;;
   esac
 }
 
@@ -184,6 +185,7 @@ resolve_servers() {
       27|run-dev|faber-run-dev)                 out+=(faber-run-dev) ;;
       28|deploy|faber-deploy)                   out+=(faber-deploy) ;;
       29|motion|faber-motion)                   out+=(faber-motion) ;;
+      30|student|faber-student)                 out+=(faber-student) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")

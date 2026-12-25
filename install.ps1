@@ -80,6 +80,7 @@ $ServerCatalog = @(
     @{ Name = 'faber-run-dev';       Alias = 'run-dev';       Desc = 'Stack detector & run-dev.ps1 / run-dev.sh generator' }
     @{ Name = 'faber-deploy';        Alias = 'deploy';        Desc = 'Ask-first Free Deploy (Vercel / Netlify / Render CLI)' }
     @{ Name = 'faber-motion';        Alias = 'motion';        Desc = 'Motion scanner: Framer/GSAP/Three.js or vanilla JS' }
+    @{ Name = 'faber-student';       Alias = 'student';       Desc = 'Student toolkit: capstone, thesis, SHS research, essay & activity' }
 )
 
 $AllAgents = @(

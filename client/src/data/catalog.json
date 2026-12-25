@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-25T09:54:02.853Z",
+  "generatedAt": "2026-12-25T20:40:03.815Z",
   "hubUrl": "https://fabermcp-jqic.onrender.com/mcp",
   "skillsDirectoryUrl": "https://fabermcp-jqic.onrender.com/skills",
   "bundleZipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-web-skills.zip",
   "counts": {
-    "totalSkills": 44,
-    "webSkills": 32,
+    "totalSkills": 50,
+    "webSkills": 38,
     "localSkills": 12,
-    "mcpServers": 29
+    "mcpServers": 30
   },
   "skills": [
     {
@@ -90,6 +90,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-activity",
+      "description": "Web-only helper for assignments, activities, quiz review, and performance tasks. Teaches step by step, builds practice quizzes, and refuses live quiz or exam answers.",
+      "category": "Student",
+      "scope": "web",
+      "icon": "/icons/skills/faber-activity.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-activity",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-activity.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-api",
       "description": "Tests, inspects and validates local HTTP, REST and GraphQL endpoints through the faber-api MCP server. Use to send requests, discover routes (Express, Next.js, Laravel, FastAPI, OpenAPI), debug status codes, compare response shapes or check latency. Don't use for direct database work (faber-sql, faber-nosql) or .env audits (faber-env).",
       "category": "Local Runtime",
@@ -142,6 +155,19 @@
         "brevo_generate_template"
       ],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-capstone",
+      "description": "Helps students build, scan, document, review, and defend capstone projects (local full code scan + manifest + faber-docs/ + Prompt.md, web ideation/review, and strict panelist mode).",
+      "category": "Student",
+      "scope": "web",
+      "icon": "/icons/skills/faber-capstone.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-capstone",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-capstone.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-clean-code",
@@ -217,6 +243,19 @@
       "zipUrl": null,
       "tools": [],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-essay",
+      "description": "Web-only essay assistant for English, Filipino, or Taglish essays, reaction papers, and position papers. Outlines first, matches student voice, and checks factual claims.",
+      "category": "Student",
+      "scope": "web",
+      "icon": "/icons/skills/faber-essay.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-essay",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-essay.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-graphics",
@@ -409,6 +448,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-research",
+      "description": "Guides Senior High School students in Practical Research 1 (qualitative), Practical Research 2 (quantitative), and Strengthened SHS research (SY 2026-2027+) with DepEd verification and SHS-level explanations.",
+      "category": "Student",
+      "scope": "web",
+      "icon": "/icons/skills/faber-research.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-research",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-research.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-run-dev",
       "description": "Detect every runnable frontend and backend stack in a project and generate clean cross-platform run-dev.ps1 / run-dev.sh scripts using the faber-run-dev MCP server. Use when the user types /faber-run-dev.",
       "category": "Local Runtime",
@@ -440,6 +492,32 @@
       "zipUrl": null,
       "tools": [],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-student",
+      "description": "Bundle entry point that routes students (Philippines and elsewhere) to faber-capstone, faber-thesis, faber-research, faber-essay, or faber-activity based on their task and local/web mode.",
+      "category": "Student",
+      "scope": "web",
+      "icon": "/icons/skills/faber-student.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-student",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-student.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-thesis",
+      "description": "Guides college and graduate students through theses in any field (business, education, nursing, social science, IT) with local/web/panelist workflows, Philippine default format, and Prompt.md handoff.",
+      "category": "Student",
+      "scope": "web",
+      "icon": "/icons/skills/faber-thesis.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-thesis",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-thesis.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-web",
@@ -805,6 +883,15 @@
       "scope": "local",
       "icon": "/icons/mcp/faber-sql.svg",
       "mcpUrl": null
+    },
+    {
+      "name": "faber-student",
+      "version": "1.0.0",
+      "description": "Faber Student MCP server and standalone skills pack for capstones, theses, SHS research, essays, and coursework (local stdio + remote Streamable HTTP).",
+      "category": "Student",
+      "scope": "web",
+      "icon": "/icons/mcp/faber-student.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-student"
     },
     {
       "name": "faber-utility",
