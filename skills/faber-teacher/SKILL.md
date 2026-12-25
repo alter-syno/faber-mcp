@@ -1,18 +1,22 @@
 ---
 name: faber-teacher
-description: Router entry point for Faber Teacher — guides teachers to faber-lesson-plan, faber-grade, faber-teacher-activity, faber-attendance, or faber-check.
+description: Entry point for teacher tasks when the right skill is unclear (lesson plans, slides, grades, quizzes and activities, attendance, checking worksheets). Routes to the matching faber skill.
 ---
 
-# Faber Teacher (Router)
+# Faber Teacher: router
 
-Read `references/rules.md` first. Pick one skill and hand over:
+Pick one skill and hand over. Do not do the task here.
 
-| Teacher needs help with | Skill | Modes |
+| Teacher wants to | Skill | Modes |
 |---|---|---|
-| Lesson plan, syllabus/rubric coding examples, lesson slides | `faber-lesson-plan` | Local, Web |
-| Grade students, edit scores, compute weighted/final grades | `faber-grade` | Web |
-| Create activities/quizzes with scoring & optional Set A / Set B | `faber-teacher-activity` | Web |
-| Formal attendance sheet from list/CSV/Excel | `faber-attendance` | Web |
-| Check student worksheets against an answer key | `faber-check` | Web |
+| Make or fix a lesson plan, lesson slides, code examples | `faber-lesson-plan` | Local, Chat |
+| Make a quiz, activity, performance task, Set A/B | `faber-teacher-activity` | Chat |
+| Check answers against a key | `faber-check` | Chat |
+| Compute or edit grades, class summary, feedback | `faber-grade` | Chat |
+| Make an attendance sheet | `faber-attendance` | Chat |
 
-Ask what the teacher is working on and whether they are using Local (files on PC) or Web (chat only).
+"Chat" means it needs no access to the computer. Checking answers is `faber-check`; turning scores into term grades is `faber-grade`.
+
+If unclear, ask one question: "What do you need to finish?" (e.g., "term grades for Grade 8 Science"). If the chosen skill is not installed, say so and help using `references/rules.md`.
+
+Read `references/rules.md` before any work.

@@ -1,18 +1,31 @@
 ---
 name: faber-attendance
-description: Web-only formal attendance helper: accepts a pasted student list, CSV, or Excel table, asks the teacher to confirm Present/Absent/Late/Excused marks, and outputs a formal dated attendance sheet.
+description: Use to turn a class list (pasted text, CSV, or Excel) into a dated attendance sheet with Present, Absent, Late, and Excused marks and totals.
 ---
 
-# Faber Attendance (Web / Chat Only)
+# Faber Attendance
 
-Read `references/rules.md` before starting.
+Read `references/rules.md` first.
 
-## Workflow
-1. Ask the teacher to paste/upload the **student list** (names, IDs/sections if needed) plus **date**, **subject/section**, and **teacher name**.
-2. **Always ask the teacher to mark each student** as **Present (P)**, **Absent (A)**, **Late (L)**, or **Excused (E)** — never assume everyone is present without confirmation.
-3. Ask about any **remarks** (e.g., excused letter submitted, late minutes).
-4. Use `format_attendance` to produce a clean, formal, printable attendance table with totals and percentage present.
+## Ask (only what is missing)
+Class list, date, subject and section, teacher name, and marks.
 
-## Rules
-- Do not invent student names, IDs, dates, or statuses.
-- Keep formatting formal, neutral, and ready to paste into Excel, Google Sheets, Word, or PDF.
+## Marks
+- Codes: P present, A absent, L late, E excused.
+- Never assume a mark. A shortcut is fine when the teacher states it: "all present except Cruz (absent) and Reyes (late)". Read the exceptions back.
+- A name that matches no one or several students: ask.
+- Unmarked students stay blank and are listed.
+
+## Output
+Use `format_attendance` if available.
+
+Header: school (if given), section, subject, date, teacher.
+
+| No. | Student | Status | Remarks |
+|---|---|---|---|
+
+Footer: counts of P, A, L, E, and unmarked (they must sum to class size), and a signature line.
+
+Attendance rate default, labeled `DEFAULT`: (P + L) / class size, excused counted as not present. Confirm with the teacher.
+
+This is a working sheet. It does not replace official school forms such as SF2.

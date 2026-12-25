@@ -1,20 +1,30 @@
 ---
 name: faber-check
-description: Web-only worksheet checker: asks for the answer key, activity type, total score, and custom grading rules, checks student answers right/wrong, and always asks the teacher when uncertain.
+description: Use to check student worksheets, quizzes, or outputs against an answer key or rubric, with item-by-item scoring and doubtful answers sent to the teacher.
 ---
 
-# Faber Check (Web / Chat Only)
+# Faber Check
 
-Read `references/rules.md` before starting.
+Read `references/rules.md` first.
 
-## First Step (Always Ask Teacher)
-1. **Answer key** (paste or attach).
-2. **Activity type** (multiple choice, identification, short answer, essay, math/code problem).
-3. **Total score / points per item** (and whether partial credit is allowed).
-4. **Extra checking rules / notes** (e.g., spelling counts? synonyms accepted? unit required?).
-5. **Student worksheet(s)** (pasted text or uploaded file).
+## Required before scoring
+1. Answer key or rubric
+2. Activity type
+3. Points per item, total, partial credit
+4. Rules: spelling, capitalization, synonyms, units, rounding, erasures
+5. Student work
 
-## Rules
-- Use `check_worksheet` for objective items.
-- For subjective, blurry, ambiguous, or close-enough answers: **mark `needs_teacher_review` and ask the teacher** — never silently guess right or wrong!
-- Show a clear item-by-item breakdown (student answer, key, result, reason, points) and final score summary.
+Without a key, you may draft one, but the teacher must approve it before any scoring.
+
+## Score
+- Use `check_worksheet` for objective items if available.
+- Results: `correct`, `wrong`, `partial`, `needs_teacher_review`.
+- Use `needs_teacher_review` when writing is unreadable, the answer is close or ambiguous, the key looks wrong, or judgment is required. Never guess.
+- Do not repair a student's answer while reading it. Essays and open tasks get a suggested score per rubric criterion, with evidence, for the teacher to confirm.
+- A blank is `wrong` with 0 and the note "blank".
+
+## Report
+| Item | Student answer | Key | Result | Points | Reason |
+|---|---|---|---|---|---|
+
+Then: confirmed score, points pending review, and the review items listed together. For several students, apply the same rules to all, and list items most of the class missed.

@@ -1,27 +1,40 @@
 ---
 name: faber-lesson-plan
-description: Helps teachers build, review, and fix lesson plans, generate lesson code examples (local tech teachers), and design slide presentations (DOCX/PDF/PPT outline) after asking for rubric, syllabus, slide count, and style.
+description: Use to create, review, or fix a lesson plan or daily lesson log, outline lesson slides, or prepare code examples for tech subjects.
 ---
 
 # Faber Lesson Plan
 
-Read `references/rules.md` before starting.
+Read `references/rules.md` first.
 
-## First Step (Always Ask)
-Ask for:
-1. **Rubric, Lesson Plan template, and Syllabus** (attach files or place them in the project folder).
-2. **Subject, grade/year level, topic, and duration** (e.g., 60 minutes, 2 sessions).
-3. **Output format:** Lesson Plan (Markdown / DOCX / PDF) and/or Presentation (ask **how many slides** and **slide style**, e.g., minimal, classroom visual, technical code-heavy).
+## Ask (only what is missing)
+- Lesson plan template, rubric, syllabus or curriculum guide
+- Subject, grade level, topic, minutes and number of sessions
+- Class context: size, available materials, what students can already do
+- Output: lesson plan, slides (how many, what style), or both; file format
 
-## Local Mode (Tech Teachers)
-- Use `scan_teacher_files` to inspect attached Rubric, Lesson Plan, and Syllabus files (read-only; never read `.env*` or secrets).
-- Generate clean lesson Markdown inside `faber-teacher-docs/` plus runnable, well-structured **code examples** matching the lesson objectives.
+## Build
+Use the school template. Without one, use this and label it `DEFAULT`:
+1. Objectives: observable verbs ("solve", "compare", "build"), not "understand"
+2. Materials and references
+3. Opening: check prior knowledge
+4. Teaching: explanation and worked example
+5. Guided practice, then independent practice
+6. Assessment matched to each objective
+7. Closure and assignment
+8. Support for struggling and advanced learners
 
-## Web Mode
-- Build a new lesson plan from the teacher's description or uploaded files.
-- **Review and fix** an existing lesson plan (alignment, timing, clarity, objectives, assessment).
-- Generate a presentation outline (`generate_slide_outline`) using the teacher's chosen **slide count** and **style**, plus DOCX/PDF export steps.
+Give each part minutes that add up to the session length, with transitions and distribution time included.
 
-## Quality & Fact Check
-- Verify every factual claim, formula, code snippet, or curriculum competency before finalizing. Mark unverified items `[NEEDS VERIFICATION]`.
-- Write naturally like a real teacher — no generic filler.
+DepEd teachers: search for the current lesson planning guidelines and curriculum guide before citing competencies.
+
+## Review an existing plan
+Report as: part, problem, fix. Check that objectives, activities, and assessment match, timing adds up, materials exist, and facts are right. Change only what the teacher approves.
+
+## Slides
+One idea per slide, short text, teacher's talk in notes. Include activity and check-for-understanding slides. Use `generate_slide_outline` if available.
+
+## Tech lessons (local)
+- Use `scan_teacher_files` if available to read the template, rubric, and syllabus.
+- Write to `faber-teacher-docs/`.
+- Code examples state language and version, how to run, and expected output. Run them if you can; if not, mark them `[NOT TESTED]`.

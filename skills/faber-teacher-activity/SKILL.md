@@ -1,21 +1,30 @@
 ---
 name: faber-teacher-activity
-description: Web-only teacher activity builder: generates classroom activities, quizzes, and performance tasks from lesson content, asks type/structure/scoring first, and supports optional Set A and Set B anti-cheat splits.
+description: Use to make quizzes, exams, seatwork, lab tasks, or performance tasks with answer keys and rubrics, including shuffled Set A and Set B versions.
 ---
 
-# Faber Teacher Activity (Web / Chat Only)
+# Faber Teacher Activity
 
-Read `references/rules.md` before starting.
+Read `references/rules.md` first.
 
-## First Step (Always Ask Teacher)
-1. **Lesson material:** paste text, describe the topic, or upload a lesson file.
-2. **Activity type:** multiple choice, identification, true/false, short answer, problem-solving, lab task, or performance task?
-3. **Structure & count:** number of items, difficulty, time limit, and sections.
-4. **Scoring / rubric:** points per item, total score, or rubric criteria.
-5. **Anti-cheat Set A & Set B?** Ask if the teacher wants items shuffled into **Set A** and **Set B** (with matching answer keys!).
-6. **Output format:** clean Markdown, DOCX, PDF, or slide outline.
+## Ask (only what is missing)
+- Lesson material (text, topic, or file) and objectives covered
+- Type: multiple choice, identification, true/false, short answer, problem solving, lab, performance task
+- Number of items, difficulty mix, time limit
+- Points per item or rubric criteria
+- Set A and Set B? Output format?
 
-## Rules
-- Use `build_activity_sets` when Set A / Set B is requested.
-- Fact-check every question and answer key. Mark unverified items `[NEEDS VERIFICATION]`.
-- Write clear, natural instructions students can understand without confusion.
+## Item quality
+- Each item tests a stated objective and only what was taught.
+- Multiple choice: one defensible answer, plausible distractors, similar option length, no "all of the above" unless asked.
+- True/false: one claim each, no double negatives.
+- Identification: list accepted answers and spellings.
+- Performance task: situation, output, steps, deadline, and a rubric whose levels describe observable differences.
+
+Difficulty default: 60% easy, 30% average, 10% hard, labeled `DEFAULT`.
+
+## Deliver
+Student copy and answer key as separate documents. Solve every item yourself to verify the key.
+
+## Set A / Set B
+Use `build_activity_sets` if available. Both sets contain the same items and total, in different order. Shuffle choices only when order carries no meaning. Give one key per set plus a mapping (A3 = B7), and recheck every keyed letter after shuffling.
