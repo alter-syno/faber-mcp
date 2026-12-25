@@ -41,6 +41,9 @@ Better: "The system lets the registrar search enrollment records by student numb
 
 ## 6. Asking questions
 - Ask at most 3 to 4 at a time, in simple words, each with an example answer.
+- Always use **interactive choices or prompted fields**:
+  - If the AI app supports interactive UI (buttons, dropdowns, checkboxes, or form fields), render each question as an interactive choice or input field.
+  - In plain chat, present clean fill-in-the-blank prompt fields with selectable options (e.g., `Subject: ______`, `Citation Style: [ APA 7th / IEEE / MLA / Other: ____ ]`, `Have school manual?: [ Yes / No ]`).
 - Do not ask for what the user already gave or what a file already shows.
 - Accept "I don't know". Then check project files or official sources, propose an answer with evidence, or mark `[NEEDS VERIFICATION]`.
 
