@@ -22,9 +22,11 @@ import {
   Sparkles,
   Sun,
   Terminal,
-  X,
 } from "lucide-react";
 import { InfoTooltip } from "@/components/InfoTooltip";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogBody, DialogFooter, DialogHeader } from "@/components/ui/dialog";
 import {
   downloadBundleZipFromGitHub,
   downloadSkillZipFromGitHub,
@@ -413,6 +415,34 @@ export function LibraryClient({ data }: { data: CatalogData }) {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+      {/* Top-of-screen live loading bar during GitHub fetch & zip compression */}
+      <AnimatePresence>
+        {(zipBusy || zipState) && (
+          <motion.div
+            key="top-loading-bar"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed left-0 right-0 top-0 z-[100] h-1 bg-[var(--bg-surface)] overflow-hidden"
+            aria-hidden="true"
+          >
+            <motion.div
+              className={`h-full ${
+                zipState?.phase === "done"
+                  ? "bg-emerald-500"
+                  : zipState?.phase === "error"
+                    ? "bg-rose-600"
+                    : "bg-[var(--accent)]"
+              }`}
+              initial={{ width: "8%" }}
+              animate={{ width: `${Math.max(zipBusy ? 12 : 100, zipState?.percent ?? 12)}%` }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
@@ -438,6 +468,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
 
           <div className="flex items-center gap-2 shrink-0">
             <InfoTooltip
+              side="bottom"
               align="right"
               label="About /mcp hub"
               text="Copies the clean 3-tool Streamable HTTP hub URL for Claude Web, ChatGPT Web, and Gemini Web."
@@ -529,7 +560,13 @@ export function LibraryClient({ data }: { data: CatalogData }) {
         </motion.section>
 
         {/* Search & Filters */}
-        <section id="library" className="scroll-mt-20 pb-16">
+        <motion.section
+          id="library"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.28, delay: 0.08, ease: "easeOut" }}
+          className="scroll-mt-20 pb-16"
+        >
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3 sm:p-4">
             <div className="flex flex-col gap-3 md:flex-row md:items-center">
               <div className="relative flex-1">
@@ -750,7 +787,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
               </button>
             </div>
           )}
-        </section>
+        </motion.section>
 
         {/* Local AI Agents Full Installation Guide (all 14 real icons) */}
         <section id="local-agents" className="scroll-mt-20 border-t border-[var(--border)] py-14">
@@ -952,167 +989,135 @@ export function LibraryClient({ data }: { data: CatalogData }) {
       </AnimatePresence>
 
       {/* Download All Skills Modal */}
-      <AnimatePresence>
-        {showDownloadModal && (
-          <motion.div
-            key="download-all-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-            onClick={() => setShowDownloadModal(false)}
-          >
-            <motion.div
-              key="download-all-dialog"
-              initial={{ opacity: 0, scale: 0.96, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 6 }}
-              transition={{ duration: 0.16, ease: "easeOut" }}
-              className="w-full max-w-lg rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
+      <Dialog open={showDownloadModal} onClose={() => setShowDownloadModal(false)}>
+        <DialogHeader onClose={() => setShowDownloadModal(false)}>
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent-text)]">
+              <Download className="h-4 w-4" />
+            </span>
+            <div>
+              <h2 className="text-sm font-semibold tracking-tight">Download All Skills</h2>
+              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                Choose a live GitHub zip bundle or one-command local installer.
+              </p>
+            </div>
+          </div>
+        </DialogHeader>
+
+        <DialogBody>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <button
+              type="button"
+              onClick={() => handleDownloadBundle(webSkillNames, "faber-web-skills.zip")}
+              className="group flex flex-col items-start justify-between rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-left transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
             >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <h2 className="text-base font-semibold">Download All Skills</h2>
-                  <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                    Choose a web zip bundle, all local skills zip, or terminal installer.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setShowDownloadModal(false)}
-                  aria-label="Close download dialog"
-                  className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text)] cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+              <div className="flex w-full items-center justify-between">
+                <Badge variant="web">
+                  <Globe className="h-3 w-3" />
+                  Web Bundle
+                </Badge>
+                <Download className="h-4 w-4 text-[var(--text-muted)] group-hover:text-[var(--text)]" />
               </div>
+              <p className="mt-3 text-xs font-semibold">{data.counts.webSkills} Web Skills (.zip)</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                Upload to Claude Web or Gemini Web for literal slash commands.
+              </p>
+            </button>
 
-              <div className="mt-5 space-y-3">
-                <button
-                  type="button"
-                  onClick={() => handleDownloadBundle(webSkillNames, "faber-web-skills.zip")}
-                  className="flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-left hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
-                >
-                  <div>
-                    <p className="text-xs font-semibold">Web Skills Bundle (.zip)</p>
-                    <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
-                      {data.counts.webSkills} web-accessible skills for Claude Web &amp; Gemini Web
-                    </p>
-                  </div>
-                  <Download className="h-4 w-4 shrink-0 text-[var(--web-text)]" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleDownloadBundle(allSkillNames, "faber-all-skills.zip")}
-                  className="flex w-full items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-left hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
-                >
-                  <div>
-                    <p className="text-xs font-semibold">All Local Skills Bundle (.zip)</p>
-                    <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
-                      All {data.counts.totalSkills} skills including local DB, Docker, ports &amp; .env guides
-                    </p>
-                  </div>
-                  <Download className="h-4 w-4 shrink-0 text-[var(--text)]" />
-                </button>
-
-                <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] p-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-xs font-semibold">Terminal Install (IDE &amp; CLI)</p>
-                    <span className="rounded-full bg-[var(--web-bg)] px-2 py-0.5 text-[10px] font-medium text-[var(--web-text)]">
-                      Recommended for Local
-                    </span>
-                    <InfoTooltip
-                      align="left"
-                      label="Why terminal install is recommended"
-                      text="Automatically installs all 44 skills and selected MCP servers, safely merges configs without overwriting other servers, and lets you update or uninstall with one command."
-                    />
-                  </div>
-                  <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
-                    Installs skills and MCP servers automatically for all 14 local agents.
-                  </p>
-                  <div className="mt-3 space-y-2">
-                    <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2">
-                      <code className="break-all text-[11px]">Windows: {INSTALL_PS1}</code>
-                      <CopyButton text={INSTALL_PS1} label="Copy" toastLabel="Copied Windows installer" onNotify={notify} />
-                    </div>
-                    <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2">
-                      <code className="break-all text-[11px]">macOS/Linux: {INSTALL_SH}</code>
-                      <CopyButton text={INSTALL_SH} label="Copy" toastLabel="Copied macOS/Linux installer" onNotify={notify} />
-                    </div>
-                  </div>
-                </div>
+            <button
+              type="button"
+              onClick={() => handleDownloadBundle(allSkillNames, "faber-all-skills.zip")}
+              className="group flex flex-col items-start justify-between rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 text-left transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] cursor-pointer"
+            >
+              <div className="flex w-full items-center justify-between">
+                <Badge variant="local">
+                  <HardDrive className="h-3 w-3" />
+                  Full Archive
+                </Badge>
+                <Download className="h-4 w-4 text-[var(--text-muted)] group-hover:text-[var(--text)]" />
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <p className="mt-3 text-xs font-semibold">All {data.counts.totalSkills} Skills (.zip)</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-secondary)]">
+                Includes local DB, Docker, ports, logs &amp; .env skill guides.
+              </p>
+            </button>
+          </div>
+
+          <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] p-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <Terminal className="h-3.5 w-3.5 text-[var(--text)]" />
+              <p className="text-xs font-semibold">Terminal Install (IDE &amp; CLI)</p>
+              <Badge variant="web">Recommended for Local</Badge>
+              <InfoTooltip
+                align="left"
+                label="Why terminal install is recommended"
+                text="Automatically installs all 44 skills and selected MCP servers, safely merges configs without overwriting other servers, and lets you update or uninstall with one command."
+              />
+            </div>
+            <p className="mt-1.5 text-[11px] text-[var(--text-secondary)]">
+              One-command setup for all 14 supported local agents.
+            </p>
+            <div className="mt-3 space-y-2">
+              <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted)]">Windows PowerShell</p>
+                  <code className="break-all text-[11px] text-[var(--text)]">{INSTALL_PS1}</code>
+                </div>
+                <CopyButton text={INSTALL_PS1} label="Copy" toastLabel="Copied Windows installer" onNotify={notify} />
+              </div>
+              <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-medium uppercase tracking-wider text-[var(--text-muted)]">macOS / Linux Bash</p>
+                  <code className="break-all text-[11px] text-[var(--text)]">{INSTALL_SH}</code>
+                </div>
+                <CopyButton text={INSTALL_SH} label="Copy" toastLabel="Copied macOS/Linux installer" onNotify={notify} />
+              </div>
+            </div>
+          </div>
+        </DialogBody>
+
+        <DialogFooter>
+          <span className="text-[11px] text-[var(--text-muted)]">Zipped live in your browser from GitHub</span>
+          <Button variant="outline" size="sm" onClick={() => setShowDownloadModal(false)}>
+            Close
+          </Button>
+        </DialogFooter>
+      </Dialog>
 
       {/* Skill Detail Modal */}
-      <AnimatePresence>
+      <Dialog open={Boolean(selectedSkill)} onClose={() => setSelectedSkill(null)}>
         {selectedSkill && (
-          <motion.div
-            key="skill-modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-            onClick={() => setSelectedSkill(null)}
-          >
-            <motion.div
-              key="skill-modal-dialog"
-              initial={{ opacity: 0, scale: 0.96, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 6 }}
-              transition={{ duration: 0.16, ease: "easeOut" }}
-              className="w-full max-w-lg rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <img src={selectedSkill.icon} alt={`${selectedSkill.name} logo`} width={36} height={36} className="h-9 w-9 rounded-lg" />
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="font-mono text-base font-semibold">/{selectedSkill.name}</h2>
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
-                          selectedSkill.scope === "web" ? "bg-[var(--web-bg)] text-[var(--web-text)]" : "bg-[var(--local-bg)] text-[var(--local-text)]"
-                        }`}
-                      >
-                        {selectedSkill.scope === "web" ? "Web + Local" : "Local IDE / CLI Only"}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-xs text-[var(--text-muted)]">{selectedSkill.category}</p>
+          <>
+            <DialogHeader onClose={() => setSelectedSkill(null)}>
+              <div className="flex items-center gap-3">
+                <img src={selectedSkill.icon} alt={`${selectedSkill.name}`} width={40} height={40} className="h-10 w-10 shrink-0 rounded-xl border border-[var(--border)]" />
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="truncate font-mono text-base font-semibold tracking-tight">/{selectedSkill.name}</h2>
+                    <Badge variant={selectedSkill.scope === "web" ? "web" : "local"}>
+                      {selectedSkill.scope === "web" ? "Web + Local" : "Local IDE / CLI Only"}
+                    </Badge>
                   </div>
+                  <p className="mt-0.5 text-xs text-[var(--text-muted)]">{selectedSkill.category}</p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedSkill(null)}
-                  aria-label="Close modal"
-                  className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text)] cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
               </div>
+            </DialogHeader>
 
-              <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+            <DialogBody>
+              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                 {selectedSkill.description}
               </p>
 
               {selectedSkill.scope === "web" && (
-                <div className="mt-5 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleDownloadSkill(selectedSkill)}
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    size="default"
                     disabled={zipBusy}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[var(--text)] px-4 py-2 text-xs font-medium text-[var(--bg)] hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                    onClick={() => handleDownloadSkill(selectedSkill)}
                   >
                     {zipBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
-                    {zipBusy ? `Processing (${elapsedSec}s)` : "Zip & Download from GitHub"}
-                  </button>
+                    {zipBusy ? `Processing (${elapsedSec}s)` : "Zip & Download"}
+                  </Button>
                   {selectedSkill.mcpUrl && (
                     <CopyButton text={selectedSkill.mcpUrl} label="Copy isolated /mcp" toastLabel={`Copied ${selectedSkill.name} URL`} onNotify={notify} variant="outline" />
                   )}
@@ -1120,11 +1125,11 @@ export function LibraryClient({ data }: { data: CatalogData }) {
               )}
 
               {selectedSkill.tools.length > 0 && (
-                <div className="mt-5">
+                <div>
                   <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">Scoped MCP tools</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {selectedSkill.tools.map((t) => (
-                      <code key={t} className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2 py-1 text-[11px] text-[var(--text-secondary)]">
+                      <code key={t} className="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-[11px] text-[var(--text-secondary)]">
                         {t}
                       </code>
                     ))}
@@ -1132,10 +1137,10 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                 </div>
               )}
 
-              <div className="mt-5 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
+              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4">
                 {selectedSkill.scope === "local" ? (
                   <div className="space-y-3 text-xs leading-relaxed text-[var(--text-secondary)]">
-                    <div className="inline-flex items-center gap-1.5 font-medium text-[var(--text)]">
+                    <div className="inline-flex items-center gap-1.5 font-semibold text-[var(--text)]">
                       <Laptop className="h-3.5 w-3.5" />
                       <span>Local Agent (IDE &amp; CLI Only)</span>
                     </div>
@@ -1207,55 +1212,41 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                   </>
                 )}
               </div>
-            </motion.div>
-          </motion.div>
+            </DialogBody>
+
+            <DialogFooter>
+              <span className="text-[11px] text-[var(--text-muted)]">
+                {selectedSkill.hasMcpServer ? "Includes dedicated local MCP server" : "Skill prompt guide"}
+              </span>
+              <Button variant="outline" size="sm" onClick={() => setSelectedSkill(null)}>
+                Close
+              </Button>
+            </DialogFooter>
+          </>
         )}
-      </AnimatePresence>
+      </Dialog>
 
       {/* Server Detail Modal */}
-      <AnimatePresence>
+      <Dialog open={Boolean(selectedServer)} onClose={() => setSelectedServer(null)} className="max-w-md">
         {selectedServer && (
-          <motion.div
-            key="server-modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-            onClick={() => setSelectedServer(null)}
-          >
-            <motion.div
-              key="server-modal-dialog"
-              initial={{ opacity: 0, scale: 0.96, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 6 }}
-              transition={{ duration: 0.16, ease: "easeOut" }}
-              className="w-full max-w-md rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-6 shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <img src={selectedServer.icon} alt={`${selectedServer.name} logo`} width={36} height={36} className="h-9 w-9 rounded-lg" />
-                  <div>
-                    <h2 className="text-base font-semibold">{selectedServer.name}</h2>
-                    <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                      v{selectedServer.version} · {selectedServer.category} · {selectedServer.scope === "web" ? "Web + Local" : "Local IDE / CLI Only"}
-                    </p>
-                  </div>
+          <>
+            <DialogHeader onClose={() => setSelectedServer(null)}>
+              <div className="flex items-center gap-3">
+                <img src={selectedServer.icon} alt={`${selectedServer.name}`} width={40} height={40} className="h-10 w-10 shrink-0 rounded-xl border border-[var(--border)]" />
+                <div className="min-w-0">
+                  <h2 className="truncate text-base font-semibold tracking-tight">{selectedServer.name}</h2>
+                  <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                    v{selectedServer.version} · {selectedServer.category} · {selectedServer.scope === "web" ? "Web + Local" : "Local IDE / CLI Only"}
+                  </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedServer(null)}
-                  aria-label="Close modal"
-                  className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--text)] cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+            </DialogHeader>
+
+            <DialogBody>
+              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                 {selectedServer.description || "Faber MCP server package."}
               </p>
-              <div className="mt-5 flex flex-col gap-2">
+              <div className="space-y-2">
                 {selectedServer.mcpUrl && (
                   <div className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3 py-2">
                     <code className="break-all text-xs">{selectedServer.mcpUrl}</code>
@@ -1271,10 +1262,19 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                   <CopyButton text={INSTALL_SH} label="Copy" toastLabel="Copied macOS/Linux installer" onNotify={notify} />
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </DialogBody>
+
+            <DialogFooter>
+              <Badge variant={selectedServer.scope === "web" ? "web" : "local"}>
+                {selectedServer.scope === "web" ? "Remote + Local" : "Local Only"}
+              </Badge>
+              <Button variant="outline" size="sm" onClick={() => setSelectedServer(null)}>
+                Close
+              </Button>
+            </DialogFooter>
+          </>
         )}
-      </AnimatePresence>
+      </Dialog>
     </div>
   );
 }
