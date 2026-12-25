@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { loadConfig } from "../config.js";
 import { loadAllSkills, LOCAL_ONLY_SKILLS } from "../skills.js";
+import { getScopedToolNames, registerHubTools, registerScopedSkillTools } from "../tools.js";
 
 const cfg = loadConfig();
 const skills = loadAllSkills(cfg.skillsDir, { webOnly: true });
@@ -15,4 +17,13 @@ for (const localSkill of LOCAL_ONLY_SKILLS) {
   assert.ok(!skills.has(localSkill), `Local-only skill '${localSkill}' must be excluded from web gateway`);
 }
 
-console.log(`faber-mcp-server smoke test passed (${skills.size} web-only skills loaded, ${LOCAL_ONLY_SKILLS.size} local-only excluded)`);
+assert.deepEqual(getScopedToolNames("faber-brevo"), ["get_skill", "brevo_generate_template"]);
+assert.deepEqual(getScopedToolNames("faber-motion"), ["get_skill"]);
+
+const hub = new McpServer({ name: "hub-test", version: "1.0.0" });
+registerHubTools(hub, skills);
+
+const scoped = new McpServer({ name: "scoped-test", version: "1.0.0" });
+registerScopedSkillTools(scoped, skills.get("faber-brevo")!);
+
+console.log(`faber-mcp-server smoke test passed (${skills.size} web-only skills, 3 hub router tools, scoped endpoints verified)`);

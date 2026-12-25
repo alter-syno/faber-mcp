@@ -7,8 +7,8 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { applyCors, checkAuth, checkRateLimit } from "./auth.js";
 import { loadConfig } from "./config.js";
-import { loadAllSkills, LOCAL_ONLY_SKILLS } from "./skills.js";
-import { registerServerTools } from "./tools.js";
+import { loadAllSkills, LOCAL_ONLY_SKILLS, type SkillMeta } from "./skills.js";
+import { getScopedToolNames, registerHubTools, registerScopedSkillTools } from "./tools.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const LOGO_RAW_SVG_URL = "https://raw.githubusercontent.com/alter-syno/faber-mcp/main/icons/logo.svg";
@@ -39,16 +39,29 @@ const logoIcons = [
   { src: LOGO_RAW_SVG_URL, mimeType: "image/svg+xml", sizes: ["any"] },
 ];
 
-function createMcpInstance(): McpServer {
+function createHubMcpInstance(): McpServer {
   const mcp = new McpServer({
     name: "fabermcp",
     title: "Faber MCP",
-    version: "1.0.0",
-    description: `Remote Streamable HTTP MCP gateway exposing ${skills.size} web-accessible Faber skills and stateless tools (local-PC/folder/daemon skills excluded) for Claude, ChatGPT, Gemini, and every Streamable HTTP MCP client.`,
+    version: "1.1.0",
+    description: `Clean web-only Streamable HTTP MCP hub exposing 3 strict skill-router tools and ${skills.size} Faber MCP prompts. Use /mcp/<skill-name> for isolated single-skill endpoints.`,
     websiteUrl: "https://github.com/alter-syno/faber-mcp",
     icons: logoIcons,
   });
-  registerServerTools(mcp, skills);
+  registerHubTools(mcp, skills);
+  return mcp;
+}
+
+function createScopedMcpInstance(skill: SkillMeta): McpServer {
+  const mcp = new McpServer({
+    name: skill.name,
+    title: `Faber MCP — ${skill.name}`,
+    version: "1.1.0",
+    description: `Isolated MCP endpoint for ${skill.name}: ${skill.description}`,
+    websiteUrl: "https://github.com/alter-syno/faber-mcp",
+    icons: logoIcons,
+  });
+  registerScopedSkillTools(mcp, skill);
   return mcp;
 }
 
@@ -85,22 +98,43 @@ const httpServer = http.createServer(async (req, res) => {
     return;
   }
 
+  if (url.pathname === "/skills") {
+    const list = [...skills.values()]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((s) => ({
+        name: s.name,
+        description: s.description,
+        endpoint: `${config.publicUrl}/mcp/${s.name}`,
+        tools: getScopedToolNames(s.name),
+      }));
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({
+      scope: "web-only",
+      count: list.length,
+      hubEndpoint: `${config.publicUrl}/mcp`,
+      skills: list,
+    }, null, 2));
+    return;
+  }
+
   if (url.pathname === "/" || url.pathname === "/health") {
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({
       status: "ok",
       name: "fabermcp",
-      version: "1.0.0",
+      version: "1.1.0",
       transport: "streamable-http",
       endpoint: `${config.publicUrl}/mcp`,
+      skillsDirectory: `${config.publicUrl}/skills`,
+      scopedEndpointPattern: `${config.publicUrl}/mcp/<skill-name>`,
       logo: `${config.publicUrl}/logo.svg`,
       logoPng: `${config.publicUrl}/logo.png`,
       authRequired: Boolean(config.bearerToken),
       webOnly: true,
       skillsLoaded: skills.size,
       promptsCount: skills.size,
+      hubToolsCount: 3,
       excludedLocalSkills: [...LOCAL_ONLY_SKILLS].sort(),
-      toolsCount: 14,
       compatibleClients: [
         "Claude Web / Desktop / Code",
         "ChatGPT Web (Custom MCP Server)",
@@ -122,10 +156,26 @@ const httpServer = http.createServer(async (req, res) => {
     return;
   }
 
-  if (url.pathname !== "/mcp") {
+  const isHub = url.pathname === "/mcp";
+  const scopedMatch = url.pathname.match(/^\/mcp\/([^/]+)$/);
+  if (!isHub && !scopedMatch) {
     res.writeHead(404, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ error: "Not found. Use POST /mcp for Streamable HTTP MCP or GET /health." }));
+    res.end(JSON.stringify({ error: "Not found. Use /mcp (hub), /mcp/<skill-name> (isolated skill), /skills, or /health." }));
     return;
+  }
+
+  let scopedSkill: SkillMeta | undefined;
+  if (scopedMatch) {
+    const requested = decodeURIComponent(scopedMatch[1]);
+    scopedSkill = skills.get(requested);
+    if (!scopedSkill) {
+      res.writeHead(404, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({
+        error: `Skill '${requested}' is not available on the web gateway.`,
+        hint: `GET ${config.publicUrl}/skills for all ${skills.size} web-accessible per-skill MCP endpoints.`,
+      }));
+      return;
+    }
   }
 
   if (!checkRateLimit(req, config)) {
@@ -144,7 +194,7 @@ const httpServer = http.createServer(async (req, res) => {
   }
 
   try {
-    const mcp = createMcpInstance();
+    const mcp = scopedSkill ? createScopedMcpInstance(scopedSkill) : createHubMcpInstance();
     const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
     });
@@ -164,8 +214,10 @@ const httpServer = http.createServer(async (req, res) => {
 
 httpServer.listen(config.port, "0.0.0.0", () => {
   console.log(`Faber MCP HTTP Gateway running on ${config.publicUrl}`);
-  console.log(`  MCP endpoint: ${config.publicUrl}/mcp`);
-  console.log(`  Logo: ${config.publicUrl}/logo.svg`);
+  console.log(`  Hub MCP endpoint: ${config.publicUrl}/mcp (3 strict router tools + ${skills.size} prompts)`);
+  console.log(`  Per-skill endpoints: ${config.publicUrl}/mcp/<skill-name>`);
+  console.log(`  Skills directory: ${config.publicUrl}/skills`);
+  console.log(`  Logo (SVG / PNG): ${config.publicUrl}/logo.svg | ${config.publicUrl}/logo.png`);
   console.log(`  Health check: ${config.publicUrl}/health`);
   console.log(`  Web-only skills loaded: ${skills.size} (${LOCAL_ONLY_SKILLS.size} local-PC skills excluded)`);
   console.log(`  Auth required: ${Boolean(config.bearerToken)}`);

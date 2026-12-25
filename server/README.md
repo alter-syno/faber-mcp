@@ -15,9 +15,11 @@
 
 | Endpoint | Purpose |
 | :--- | :--- |
-| `ALL /mcp` | Official MCP **Streamable HTTP** endpoint (`https://fabermcp.onrender.com/mcp`) |
-| `GET /logo.svg` / `GET /favicon.svg` | Public Faber MCP SVG logo (also embedded in MCP `serverInfo.icons`) |
-| `GET /health` | Health check returning web-only skills loaded (`32`), excluded local skills, tools count, logo URL, and compatibility info |
+| `ALL /mcp` | Clean **hub** endpoint: **3 strict skill-router tools** (`list_skills`, `search_skills`, `get_skill`) + **32 MCP Prompts** |
+| `ALL /mcp/<skill-name>` | **Isolated per-skill** endpoint (e.g. `/mcp/faber-brevo`, `/mcp/faber-qa-design`) — exposes only that 1 skill, its prompt, and its matching helper tool (if any) |
+| `GET /skills` | JSON directory listing all 32 web-accessible per-skill MCP URLs |
+| `GET /logo.svg` / `GET /logo.png` / `GET /favicon.ico` | Public Faber MCP SVG & 256×256 PNG logo (also embedded in MCP `serverInfo.icons`) |
+| `GET /health` | Health check returning web-only skills loaded (`32`), `hubToolsCount: 3`, excluded local skills, logo URLs, and compatibility info |
 | `GET /.well-known/oauth-protected-resource` | OAuth/resource metadata discovery for web connectors |
 
 ---
