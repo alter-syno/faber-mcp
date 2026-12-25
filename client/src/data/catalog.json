@@ -1,0 +1,764 @@
+{
+  "generatedAt": "2026-12-25T09:40:56.357Z",
+  "hubUrl": "https://fabermcp-jqic.onrender.com/mcp",
+  "skillsDirectoryUrl": "https://fabermcp-jqic.onrender.com/skills",
+  "bundleZipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-web-skills.zip",
+  "counts": {
+    "totalSkills": 44,
+    "webSkills": 32,
+    "localSkills": 12,
+    "mcpServers": 29
+  },
+  "skills": [
+    {
+      "name": "agent-optimizer",
+      "description": "Faber MCP skill guide.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/agent-optimizer",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/agent-optimizer.zip",
+      "tools": [
+        "get_skill",
+        "estimate_tokens"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "anti-slop",
+      "description": "Faber MCP skill guide.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/anti-slop",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/anti-slop.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "astro-web",
+      "description": "Faber MCP skill guide.",
+      "category": "Web Builders",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/astro-web",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/astro-web.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "cicd-master",
+      "description": "Faber MCP skill guide.",
+      "category": "Shipping & Ops",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/cicd-master",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/cicd-master.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "code-basic",
+      "description": "Faber MCP skill guide.",
+      "category": "Web Builders",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/code-basic",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/code-basic.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "create-web",
+      "description": "Faber MCP skill guide.",
+      "category": "Web Builders",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/create-web",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/create-web.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-api",
+      "description": "Tests, inspects and validates local HTTP, REST and GraphQL endpoints through the faber-api MCP server. Use to send requests, discover routes (Express, Next.js, Laravel, FastAPI, OpenAPI), debug status codes, compare response shapes or check latency. Don't use for direct database work (faber-sql, faber-nosql) or .env audits (faber-env).",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "tools": [],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-assets",
+      "description": "Scan local images, SVGs, logos, and icons via the faber-assets MCP server — ensures known brand marks (Google, GitHub, Stripe, etc.) use their real official logo instead of fake letter badges or generic icons, minifies SVGs, audits alt text, and checks favicons/OG images. Use when the user types /faber-assets.",
+      "category": "Design & Media",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-assets",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-assets.zip",
+      "tools": [
+        "get_skill",
+        "svg_minify"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-auth",
+      "description": "Debug local authentication issues — decode JWT headers/payloads, check token expiry, audit Set-Cookie security flags, and inspect local CORS preflight headers via the faber-auth MCP server.",
+      "category": "Shipping & Ops",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-auth",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-auth.zip",
+      "tools": [
+        "get_skill",
+        "jwt_decode",
+        "cookie_audit"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-brevo",
+      "description": "Enforce Brevo for all project email services, inspect masked Brevo env keys, generate non-generic HTML email templates, and run strict Email QA against AI slop and emoji icons. Use when the user types /faber-brevo.",
+      "category": "Shipping & Ops",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-brevo",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-brevo.zip",
+      "tools": [
+        "get_skill",
+        "brevo_generate_template"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-clean-code",
+      "description": "Token-efficient clean-code and Prettier-style formatter skill. Fixes indentation, trailing whitespace, blank lines, duplicate imports, redundant comments, and structure without wasting AI tokens. Use when the user types /faber-clean-code.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-clean-code",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-clean-code.zip",
+      "tools": [
+        "get_skill",
+        "clean_format_text"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-cloudinary",
+      "description": "Enforce storing all image types in Cloudinary (never local disk or DB blobs), verify masked Cloudinary env configuration, scan local media assets, and always ask the user first before deciding storage for non-image assets. Use when the user types /faber-cloudinary.",
+      "category": "Design & Media",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-cloudinary",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-cloudinary.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-deploy",
+      "description": "Configure free-tier deployment using Vercel CLI (web frameworks), Netlify CLI (basic HTML/CSS/JS), and Render CLI (servers — NO Docker for JS frameworks, Dockerfile for PHP/Python/Java/C#/Rust/other). ALWAYS asks the user first before implementing Free Deployment so they can choose their own platform. Use when the user types /faber-deploy.",
+      "category": "Shipping & Ops",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-deploy",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-deploy.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-docker",
+      "description": "Inspect Docker daemon, running containers, images, capped container logs, and compose files via the faber-docker MCP server, with confirm-first restart and prune actions.",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "tools": [],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-documentation",
+      "description": "Generate or edit crisp, structured, anti-slop README.md and project documentation (with icons/logos, setup instructions, guides, tables, and credits) using the faber-documentation MCP server. Always creates documentation_plan.md first, waits for user approval, applies the docs, and auto-deletes documentation_plan.md afterward.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-documentation",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-documentation.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-env",
+      "description": "Audits, compares, syncs and validates local .env files through the faber-env MCP server without exposing secret values. Use for .env, .env.local, .env.example, missing or unused environment variables, config mismatches across repos or monorepos, and .gitignore coverage of secrets. Don't use for calling endpoints (faber-api) or database work (faber-sql, faber-nosql).",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "tools": [],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-graphics",
+      "description": "Plans and creates specific, non-generic visual assets (logos, icons, SVGs, illustrations, diagrams, social images) with an approval step before creation. Use when the user types /faber-graphics or asks to design or generate any image or visual asset.",
+      "category": "Design & Media",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-graphics",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-graphics.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-img-protect",
+      "description": "Protect all asset and UI images from casual clicking, dragging, right-click saving, and selection by creating ONE centralized reusable utility file and applying it across all image elements in the codebase. Use when the user types /faber-img-protect.",
+      "category": "Design & Media",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-img-protect",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-img-protect.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-logs",
+      "description": "Discover, tail, filter, group repeated errors, and safely truncate local .log and .jsonl files using the faber-logs MCP server.",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "tools": [],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-mail",
+      "description": "Test local emails (Mailpit/MailHog), extract OTPs and verification links, and store/inspect local webhook payloads via the faber-mail MCP server.",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "tools": [],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-migrate",
+      "description": "Unified SQL & NoSQL database migration manager. Always scans project connections first (local or hosted, masked), then lists, adds, updates, or deletes migrations with confirm-first safety. Use when the user types /faber-migrate.",
+      "category": "Databases",
+      "scope": "local",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "tools": [],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-mockup",
+      "description": "Populate profile avatars and product mockups with realistic, watermark-free free stock images matched to the person's name/gender and the exact product category. Use when the user types /faber-mockup or asks for realistic placeholder profile or product photos.",
+      "category": "Design & Media",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-mockup",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-mockup.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-motion",
+      "description": "Scan UI components for missing animations, transitions, and interactivity. Uses Framer Motion, GSAP, or Three.js on web frameworks, or generates a zero-dependency adaptive faber-motion.js script for vanilla HTML/CSS/JS. Use when the user types /faber-motion.",
+      "category": "Design & Media",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-motion",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-motion.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-mvc",
+      "description": "Audit, plan, and generate a clean PascalCase MVC architecture (Models, Views, Controllers, Routes, Services, Middleware, Config, Utils) and refactor existing servers only after user confirmation. Use when the user types /faber-mvc.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-mvc",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-mvc.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-nosql",
+      "description": "Inspects and manages local MongoDB, Redis/Valkey and other document or key-value stores (including Docker containers) through the faber-nosql MCP server. Use for collections, documents, schema sampling, aggregation pipelines, Redis keys, TTLs, queues, memory and slowlog. Don't use for SQL databases (faber-sql) or for seeding, snapshots and anonymizing (faber-seed).",
+      "category": "Databases",
+      "scope": "local",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "tools": [],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-phase",
+      "description": "Token-aware phased implementation workflow that chops large tasks into phases sized to fit the available token/usage budget, executes ONE phase at a time, checks remaining usage, splits oversized phases automatically, and STOPS after every phase to ask the user before continuing. Use when the user types /faber-phase.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-phase",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-phase.zip",
+      "tools": [
+        "get_skill",
+        "estimate_tokens",
+        "plan_phases"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-plan",
+      "description": "Creates a specific, true-to-life Pyramid Prompt Plan and implementation_plan.md before coding, verifying docs/versions via web search, asking the user for missing details, and optimizing for free-tier plans. Use when the user types /faber-plan before implementing a feature or project.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-plan",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-plan.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-ports",
+      "description": "Inspect listening local ports, PIDs, and common dev services (MySQL, Postgres, Redis, MongoDB, Vite, Next.js, Mailpit) via the faber-ports MCP server, with confirm-first process termination.",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "tools": [],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-qa-database",
+      "description": "Strict SQL & NoSQL database QA audit checking relational integrity, foreign keys, NoSQL references, indexes, RLS policies (Supabase/Postgres), SQL injection safety, query optimization, migrations, and optional backup verification. Use when the user types /faber-qa-database.",
+      "category": "QA & Review",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-qa-database",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-qa-database.zip",
+      "tools": [
+        "get_skill",
+        "qa_checklists"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-qa-design",
+      "description": "Strict professional UI/UX Quality Assurance audit for layout, margins, spacing, edges/corners, mobile & desktop responsiveness, overlapping elements, animations, glitches, non-emoji icons, informative placeholders, 'i' info buttons/tooltips, headings, dividers, and loading/empty/error states. Use when the user types /faber-qa-design or asks for a UI/layout QA review.",
+      "category": "QA & Review",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-qa-design",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-qa-design.zip",
+      "tools": [
+        "get_skill",
+        "qa_checklists"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-qa-server",
+      "description": "Strict backend server QA audit checking fast fetch, blocking I/O, traffic bottlenecks, rate limiting, caching, pagination, error handling, CORS, structure, and optional OOP architecture. Use when the user types /faber-qa-server.",
+      "category": "QA & Review",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-qa-server",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-qa-server.zip",
+      "tools": [
+        "get_skill",
+        "qa_checklists"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-run-dev",
+      "description": "Detect every runnable frontend and backend stack in a project and generate clean cross-platform run-dev.ps1 / run-dev.sh scripts using the faber-run-dev MCP server. Use when the user types /faber-run-dev.",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "tools": [],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-seed",
+      "description": "Snapshots, restores, diffs, anonymizes, and seeds local databases, application logs, and test fixtures using the faber-seed MCP server. ALWAYS ask the user if they want to save a seed file based on their request before writing files.",
+      "category": "Databases",
+      "scope": "local",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "tools": [],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-sql",
+      "description": "Inspects, queries, changes, migrates, backs up, exports and imports local MySQL/MariaDB databases (XAMPP, Laragon, WAMP, MAMP, Homebrew, standalone) through the faber-sql MCP server. Use for SQL databases, tables, columns, indexes, views, routines, queries, CRUD, EXPLAIN, .sql scripts, or .sql/.csv/.json import and export. Don't use for MongoDB or Redis (faber-nosql), or for fake data, snapshots and anonymizing (faber-seed).",
+      "category": "Databases",
+      "scope": "local",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "tools": [],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-web",
+      "description": "Faber MCP skill guide.",
+      "category": "Web Builders",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-web",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-web.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-wind",
+      "description": "Tailwind CSS workflow helper. On non-framework projects, ALWAYS asks the user before using https://cdn.tailwindcss.com (never jsdelivr), and analyzes CSS files to convert simple rules to Tailwind while keeping complex animations and responsive configs in CSS. Use when the user types /faber-wind.",
+      "category": "Design & Media",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-wind",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-wind.zip",
+      "tools": [
+        "get_skill",
+        "wind_cdn_snippet"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "git-astra",
+      "description": "Faber MCP skill guide.",
+      "category": "Shipping & Ops",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/git-astra",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/git-astra.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "machiato-web",
+      "description": "Faber MCP skill guide.",
+      "category": "Web Builders",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/machiato-web",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/machiato-web.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "masterize-command",
+      "description": "Forces the use of official, up-to-date CLI commands instead of hand-writing files. Use when the user types /masterize-command, and BEFORE creating a project, app, module, component, config or migration, or installing any package.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/masterize-command",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/masterize-command.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "nexus-web",
+      "description": "Faber MCP skill guide.",
+      "category": "Web Builders",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/nexus-web",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/nexus-web.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "secret-injector",
+      "description": "Writes API keys and environment variables from chat or a .txt file into the correct .env files with a temporary script that deletes itself. Use when the user types /secret-injector or asks to add, update or rotate keys or env variables.",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "tools": [],
+      "hasMcpServer": false
+    },
+    {
+      "name": "seo-master",
+      "description": "Faber MCP skill guide.",
+      "category": "Shipping & Ops",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/seo-master",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/seo-master.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "solace-web",
+      "description": "Faber MCP skill guide.",
+      "category": "Web Builders",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/solace-web",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/solace-web.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "velled-web",
+      "description": "Faber MCP skill guide.",
+      "category": "Web Builders",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/velled-web",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/velled-web.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    }
+  ],
+  "servers": [
+    {
+      "name": "faber-anti-slop",
+      "version": "1.0.0",
+      "description": "MCP server for scanning codebases for AI-generated slop, debug leftovers, empty catches, TODOs, placeholder copy, and oversized files.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-anti-slop"
+    },
+    {
+      "name": "faber-api",
+      "version": "1.0.0",
+      "description": "Local HTTP, REST & GraphQL MCP server — typed requests, latency checks, route discovery, and JSON schema diff.",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null
+    },
+    {
+      "name": "faber-assets",
+      "version": "1.0.0",
+      "description": "Local media & SVG asset MCP server — scan assets, minify SVGs, audit alt text, and check favicon/OG completeness.",
+      "category": "Design & Media",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-assets"
+    },
+    {
+      "name": "faber-auth",
+      "version": "1.0.0",
+      "description": "Local auth debugging MCP server — decode JWTs (no raw signing secrets), check expiry, audit Set-Cookie flags, and inspect CORS headers.",
+      "category": "Shipping & Ops",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-auth"
+    },
+    {
+      "name": "faber-brevo",
+      "version": "1.0.0",
+      "description": "Brevo email service MCP server — enforces Brevo for all project emails, checks masked env config, generates non-generic HTML templates, and runs strict Email QA.",
+      "category": "Shipping & Ops",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-brevo"
+    },
+    {
+      "name": "faber-clean-code",
+      "version": "1.0.0",
+      "description": "Token-optimized clean-code & Prettier-like formatter MCP server — scans indentation, trailing whitespace, blank lines, duplicate imports, redundant comments, and safely formats files.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-clean-code"
+    },
+    {
+      "name": "faber-cloudinary",
+      "version": "1.0.0",
+      "description": "Cloudinary media-policy MCP server — enforces storing all image types in Cloudinary, checks masked env config, scans local images/assets, and prompts the user before uploading non-image files.",
+      "category": "Design & Media",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-cloudinary"
+    },
+    {
+      "name": "faber-deploy",
+      "version": "1.0.0",
+      "description": "Free-tier deployment planner & CLI helper MCP server — Vercel for web frameworks, Netlify for static HTML/CSS/JS, Render for servers (Docker only for non-JS backends). Always asks the user first before configuring deployment.",
+      "category": "Shipping & Ops",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-deploy"
+    },
+    {
+      "name": "faber-docker",
+      "version": "1.0.0",
+      "description": "Docker & Compose MCP server — inspect containers, images, capped logs, compose files, and confirm-first restart/prune.",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null
+    },
+    {
+      "name": "faber-documentation",
+      "version": "1.0.0",
+      "description": "Token-optimized documentation MCP server — scans project structure, drafts a structured documentation_plan.md for user approval, writes anti-slop README/docs with credits & guides, then deletes the plan.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-documentation"
+    },
+    {
+      "name": "faber-env",
+      "version": "1.0.0",
+      "description": "Safe local .env and secrets manager MCP server — masked reads, diff, sync, code audit, and .gitignore safety checks.",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null
+    },
+    {
+      "name": "faber-logs",
+      "version": "1.0.0",
+      "description": "Local log viewer and error-triage MCP server — discover, tail, filter, group errors, and confirm-first log truncation.",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null
+    },
+    {
+      "name": "faber-mail",
+      "version": "1.0.0",
+      "description": "Local email & webhook catcher MCP server — detect Mailpit/MailHog, list messages, extract OTPs/links, and capture local webhook payloads.",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null
+    },
+    {
+      "name": "faber-migrate",
+      "version": "1.0.0",
+      "description": "SQL & NoSQL database migration MCP server — detects local & hosted DB connections (masked), lists, adds, updates, and deletes migrations with confirm-first safety.",
+      "category": "Databases",
+      "scope": "local",
+      "mcpUrl": null
+    },
+    {
+      "name": "faber-motion",
+      "version": "1.0.0",
+      "description": "UI animation & interaction MCP server — scans components for missing motion/transitions, recommends Framer Motion / GSAP / Three.js for frameworks, and generates adaptive pure-JS faber-motion.js for vanilla HTML/CSS/JS.",
+      "category": "Design & Media",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-motion"
+    },
+    {
+      "name": "faber-mvc",
+      "version": "1.0.0",
+      "description": "PascalCase MVC structure auditor, refactor planner, and confirm-first scaffolder MCP server.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-mvc"
+    },
+    {
+      "name": "faber-nosql",
+      "version": "2.0.0",
+      "description": "Universal local NoSQL MCP server — full MongoDB Compass & mongosh tools, Redis/Valkey RESP client, and local JSON document/KV store with schema inference.",
+      "category": "Databases",
+      "scope": "local",
+      "mcpUrl": null
+    },
+    {
+      "name": "faber-optimizer",
+      "version": "1.0.0",
+      "description": "MCP server for agent token, context, and phase optimization — chop large tasks into sequential phases and track progress safely.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-optimizer"
+    },
+    {
+      "name": "faber-phase",
+      "version": "1.0.0",
+      "description": "Token-aware phased implementation MCP server — chops tasks into phases that fit available token/usage budget, checks remaining capacity, persists progress, and stops for user approval between every phase.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-phase"
+    },
+    {
+      "name": "faber-ports",
+      "version": "1.0.0",
+      "description": "Local port, PID, and dev-service inspector MCP server — check busy ports, list listeners, and kill stale processes with confirm-first safety.",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null
+    },
+    {
+      "name": "faber-qa-database",
+      "version": "1.0.0",
+      "description": "Strict database QA MCP server — audits SQL & NoSQL schemas for relations/foreign keys, indexes, RLS security, parameterized queries, migrations, and optional backup verification.",
+      "category": "QA & Review",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-qa-database"
+    },
+    {
+      "name": "faber-qa-design",
+      "version": "1.0.0",
+      "description": "Strict UI/UX Quality Assurance MCP server — checks layout margins, spacing, mobile/desktop responsiveness, overlapping risks, animation glitches, non-emoji icons, tooltips/info buttons, placeholders, headings, dividers, and loading states.",
+      "category": "QA & Review",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-qa-design"
+    },
+    {
+      "name": "faber-qa-server",
+      "version": "1.0.0",
+      "description": "Strict backend QA MCP server — checks fast fetch, traffic bottlenecks, rate limits, caching, pagination, structure, and optional OOP audit.",
+      "category": "QA & Review",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-qa-server"
+    },
+    {
+      "name": "faber-run-dev",
+      "version": "1.0.0",
+      "description": "Local dev runner script generator MCP server — detects frontend & backend stacks and creates cross-platform run-dev.ps1 / run-dev.sh scripts with confirm-first safety.",
+      "category": "Local Runtime",
+      "scope": "local",
+      "mcpUrl": null
+    },
+    {
+      "name": "faber-seed",
+      "version": "1.0.0",
+      "description": "Local DB backup, snapshot, diff, anonymization & deterministic fake data seeder MCP server.",
+      "category": "Databases",
+      "scope": "local",
+      "mcpUrl": null
+    },
+    {
+      "name": "faber-sql",
+      "version": "1.1.0",
+      "description": "Open-source universal MCP server and plugin for local MySQL/MariaDB (XAMPP, Laragon, WAMP, MAMP, standalone) — full SQL, DDL, CRUD, file management, and import/export.",
+      "category": "Databases",
+      "scope": "local",
+      "mcpUrl": null
+    },
+    {
+      "name": "faber-utility",
+      "version": "1.0.0",
+      "description": "Developer utility MCP server unifying Git/GitHub readiness (git-astra), CI/CD checks (cicd-master), and SEO auditing (seo-master).",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-utility"
+    },
+    {
+      "name": "faber-web",
+      "version": "1.0.0",
+      "description": "Unified MCP server for full-stack web projects (Next.js, Django, Rust Axum, Express, Laravel, ASP.NET, Spring Boot, Code Basic) — stack detection and security/hygiene audit.",
+      "category": "Web Builders",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-web"
+    },
+    {
+      "name": "faber-wind",
+      "version": "1.0.0",
+      "description": "Tailwind CSS helper MCP server — asks users before adding https://cdn.tailwindcss.com (never jsdelivr) on non-framework projects, and analyzes CSS files for safe Tailwind conversion while preserving complex animations & responsive rules.",
+      "category": "Design & Media",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-wind"
+    }
+  ]
+}
