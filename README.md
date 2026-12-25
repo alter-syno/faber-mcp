@@ -139,6 +139,8 @@ Everything an AI agent (or human developer) needs lives centrally at the repo ro
 | <img src="./skills/secret-injector/logo.svg" alt="secret-injector" width="28" height="28" /> | [`secret-injector`](./skills/secret-injector/SKILL.md) | Safely write API keys/env vars into `.env` files via self-deleting script |
 | <img src="./skills/seo-master/logo.svg" alt="seo-master" width="28" height="28" /> | [`seo-master`](./skills/seo-master/SKILL.md) | Add complete technical & on-page SEO (metadata, JSON-LD, OG, sitemap, robots) |
 | <img src="./skills/code-basic/logo.svg" alt="code-basic" width="28" height="28" /> | [`code-basic`](./skills/code-basic/SKILL.md) | Lightweight web apps with HTML, Vanilla JS, CSS/Tailwind/Bootstrap & PHP |
+| <img src="./skills/faber-mockup/logo.svg" alt="faber-mockup" width="28" height="28" /> | [`faber-mockup`](./skills/faber-mockup/SKILL.md) | Free, watermark-free stock images matched to person name/gender & product |
+| <img src="./skills/faber-img-protect/logo.svg" alt="faber-img-protect" width="28" height="28" /> | [`faber-img-protect`](./skills/faber-img-protect/SKILL.md) | One centralized utility making images non-clickable & download-deterrent |
 
 ### Full-Stack Project Builder Skills (7)
 | Logo | Skill | Stack |

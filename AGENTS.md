@@ -1,6 +1,6 @@
 # AGENTS.md — Faber MCP Guide for AI Coding Agents
 
-This file tells AI coding agents how the **Faber MCP** monorepo (**29 MCP servers**, **42 skills**) is organized, how to make changes safely, and how to use the suite correctly.
+This file tells AI coding agents how the **Faber MCP** monorepo (**29 MCP servers**, **44 skills**) is organized, how to make changes safely, and how to use the suite correctly.
 
 ---
 

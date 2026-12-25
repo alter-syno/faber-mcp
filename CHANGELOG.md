@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.6.1 — 2026-12-25
+
+- **2 new skills (44 skills total, 29 MCP servers)**:
+  - **`faber-mockup` (`/faber-mockup`)** — Matches free, watermark-free stock photos to profile name/gender and exact product categories with descriptive `alt` text.
+  - **`faber-img-protect` (`/faber-img-protect`)** — Creates ONE centralized utility file (`imgProtect.ts` / `img-protect.js`) protecting all images from casual clicking, dragging, right-click saving, and mobile long-press saving (with `MutationObserver` for SPA/dynamic images).
+- `e2bf137` — Updated `faber-assets` and `faber-motion` skills from `FaberMedia`.
+
 ## 3.6.0 — 2026-12-25
 
 - **Upgraded `faber-assets` (`/faber-assets`, 5 tools)**: Added `assets_audit_brands` to detect known brands (Google, GitHub, Stripe, Apple, Microsoft, Supabase, Vercel, Netlify, Render, Docker, etc.) shown as fake single-letter badges (e.g., `G` for Google) or missing real official SVG logos.
