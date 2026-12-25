@@ -36,10 +36,18 @@ for (const name of expectedSkills) {
   assert.ok(readFileSync(rulesRef, "utf8").includes("NEEDS VERIFICATION"), "Rules must include NEEDS VERIFICATION");
 }
 
-// 4. Verify "I don't know" handling is built into shared rules and capstone skill
-assert.ok(skills.get("faber-capstone")!.content.includes("I don't know"), "faber-capstone must handle 'I don't know'");
+// 4. Verify "I don't know" handling is built into capstone (SKILL.md or references/local-scan.md / rules.md)
+const capRefs =
+  skills.get("faber-capstone")!.content +
+  "\n" +
+  readFileSync(path.join(pkgRoot, "skills/faber-capstone/references/rules.md"), "utf8") +
+  "\n" +
+  (existsSync(path.join(pkgRoot, "skills/faber-capstone/references/local-scan.md"))
+    ? readFileSync(path.join(pkgRoot, "skills/faber-capstone/references/local-scan.md"), "utf8")
+    : "");
+assert.ok(/don't know/i.test(capRefs), "faber-capstone must handle 'I don't know'");
 assert.ok(skills.get("faber-research")!.content.includes("2026-2027"), "faber-research must note SY 2026-2027 DepEd SHS shift");
-assert.ok(skills.get("faber-activity")!.content.includes("live"), "faber-activity must refuse live quiz answers");
+assert.ok(/live|right now|during an active/i.test(skills.get("faber-activity")!.content), "faber-activity must refuse live quiz answers");
 
 // 5. Verify secret skipping & path traversal blocking
 assert.ok(shouldSkipFile(".env")?.includes("secret"), ".env must be skipped as secret");

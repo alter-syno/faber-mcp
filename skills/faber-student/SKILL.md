@@ -1,19 +1,30 @@
 ---
 name: faber-student
-description: Bundle entry point that routes students (Philippines and elsewhere) to faber-capstone, faber-thesis, faber-research, faber-essay, or faber-activity based on their task and local/web mode.
+description: Entry point for student academic help when the task type is not yet clear (capstone, thesis, SHS research, essay, reaction paper, assignment, quiz review, performance task; English, Filipino, Taglish). Routes to the matching faber skill.
 ---
 
-# Faber Student (Router)
+# Faber Student: router
 
-Welcome! Ask a few simple questions to pick the right skill:
-1. What are you working on?
-   - **Capstone / software project manuscript** -> use `faber-capstone`
-   - **College or graduate thesis (any field)** -> use `faber-thesis`
-   - **Senior High School research (PR1 / PR2 / Strengthened SHS)** -> use `faber-research`
-   - **Essay or reaction paper** -> use `faber-essay` (web/chat)
-   - **Assignment, activity, quiz review, or performance task** -> use `faber-activity` (web/chat)
-2. Are you running **locally** (can read project files) or on the **web** (chat only)?
-   - `faber-capstone`, `faber-thesis`, `faber-research`: Local + Web
-   - `faber-essay`, `faber-activity`: Web (chat only)
+Purpose: pick one skill, then hand over. Do not do the task here.
 
-Always follow `references/rules.md`. Keep questions short, give an example answer for each, and accept "I don't know".
+## Route
+| The user wants help with | Skill | Modes |
+|---|---|---|
+| Capstone or software project manuscript, system documentation | `faber-capstone` | Local, Web, Panelist |
+| College or graduate thesis, dissertation, any field | `faber-thesis` | Local, Web, Panelist |
+| Senior High School research (PR1, PR2, Research 1/2) | `faber-research` | Local, Web, Panelist |
+| Essay, reaction paper, position paper | `faber-essay` | Web |
+| Assignment, activity, quiz review, performance task | `faber-activity` | Web |
+
+Tie-breakers: an SHS student doing research goes to `faber-research`, even if they build an app for it. A college capstone called "thesis" that builds a system goes to `faber-capstone`.
+
+## Ask only if unclear
+1. "What are you working on?" (e.g., "Grade 12 research about study habits")
+2. "Can I open your project files, or are we only chatting?" (skip if your tools already answer this)
+
+"Web" also covers any plain chat.
+
+If the chosen skill is not installed, say so and help using `references/rules.md`.
+
+## Before any work
+Read `references/rules.md`.

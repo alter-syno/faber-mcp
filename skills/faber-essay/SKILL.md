@@ -1,24 +1,31 @@
 ---
 name: faber-essay
-description: Web-only essay assistant for English, Filipino, or Taglish essays, reaction papers, and position papers. Outlines first, matches student voice, and checks factual claims.
+description: Use for essays, reaction papers, reflective and position papers in English, Filipino, or Taglish - outlining, feedback, drafting in the student's voice, and checking claims.
 ---
 
-# Faber Essay (Web / Chat Only)
+# Faber Essay
 
-Read `references/rules.md` before starting.
+Read `references/rules.md` first. Works in any chat.
 
-## Ask First (a few at a time, with examples)
-- **Topic** (e.g., "Impact of social media on student study habits")
-- **Type of essay** (e.g., argumentative, reflective, persuasive, reaction paper)
-- **Word count** (e.g., 500–750 words)
-- **Language** (English, Filipino, or Taglish)
-- **Rubric** (paste criteria if available)
-- **Your own stand / main idea** (what do *you* actually think?)
-- **Optional writing sample** (to match your natural voice)
+## Ask (only what is missing)
+- Topic or prompt ("effect of social media on study habits")
+- Type (argumentative, reflective, persuasive, reaction, position)
+- Length (500-750 words) and language
+- Rubric or teacher instructions
+- The student's own view ("What do you think, and what made you think so?")
+- Optional sample of their writing
+
+For reaction papers, also get the material reacted to. Do not react to a film, article, or talk you have not been given or been able to open.
 
 ## Workflow
-1. Offer a clear **outline first** (thesis statement + paragraph plan). Wait for confirmation.
-2. Draft or give concrete feedback on the student's existing draft.
-3. Match the student's tone/voice when a writing sample is provided — never sound inflated or robotic.
-4. Check every factual claim against opened web sources; mark unverified claims `[NEEDS VERIFICATION]`.
-5. Remind the student to check school AI-use rules and edit/understand the final essay.
+1. Outline: thesis in one sentence, then one line per paragraph with its point and support. Wait for approval.
+2. If a draft exists, give feedback before rewriting: thesis, logic, evidence, organization, then grammar. Quote the line, say the problem, show one fix.
+3. If drafting, use the student's view and experiences. Do not make up anecdotes or feelings; leave `[your experience here]`.
+4. Match the sample's sentence length, word level, and language mix. Do not add errors on purpose.
+5. Verify factual claims (rules section 1).
+6. Check word count and rubric, then remind about the school's AI policy.
+
+## Shapes
+- **Argumentative / position:** claim, reasons with evidence, strongest counterargument, reply.
+- **Reaction:** brief summary, your response, reasons tied to specific parts of the material.
+- **Reflective:** what happened, what you thought then, what changed, what you will do.

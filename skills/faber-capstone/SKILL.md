@@ -1,36 +1,40 @@
 ---
 name: faber-capstone
-description: Helps students build, scan, document, review, and defend capstone projects (local full code scan + manifest + faber-docs/ + Prompt.md, web ideation/review, and strict panelist mode).
+description: Use for capstone or software project work - title ideas, scanning the codebase, writing or reviewing chapters, system diagrams, Prompt.md handoff, consistency check, or mock defense.
 ---
 
 # Faber Capstone
 
-Read `references/rules.md`, `references/panelist-rubric.md`, and `references/prompt-md-template.md` before starting.
+## Load
+| File | When |
+|---|---|
+| `references/rules.md` | Always, first |
+| `references/local-scan.md` | You can read the project files and need facts from them |
+| `references/panelist-rubric.md` | Review, consistency check, or mock defense |
+| `references/prompt-md-template.md` | Creating `Prompt.md` |
 
-## Local Mode (can read project files)
-1. Ask a few simple questions (with example answers): project title, program, school, team, problem solved, target users, project stage, country, citation style, and whether they have a school manual.
-2. Run a **full code scan** using the MCP tools when available (`scan_project`, `read_file_chunk`, `scan_status`):
-   - First list every file and save `faber-docs/scan/manifest.md` (path, line count, status, lines read).
-   - Read every source, config, schema, and doc file from line 1 to the last line (chunk large files consecutively until EOF).
-   - Skip dependencies, build output, binaries, and secrets (`.env*`, keys, credentials). Record every skipped item and why. Never copy a secret.
-   - Scan is complete **only** when every file is `read` or `skipped`. Never describe unread code.
-3. Ask plain-language questions about what code cannot show (why the project exists, who was interviewed, how it was tested).
-4. If the user says **"I don't know"**, scan phase by phase and propose answers with **file path and line number** as evidence for the user to confirm:
-   - Phase 1: structure and technology used
-   - Phase 2: database and data flow
-   - Phase 3: features and user roles
-   - Phase 4: logic of each module, line by line
-   - Phase 5: security, errors, and testing
-   - Phase 6: gaps between the code and the claimed objectives
-5. Create `faber-docs/` with one Markdown file per part: preliminaries, each chapter, references, appendices, Mermaid system diagrams, and missing-information list.
-6. Generate `faber-docs/Prompt.md` from `references/prompt-md-template.md`.
+## Start
+Identify the request: ideas, documentation, review, or defense. Do only that.
 
-## Web Mode (chat only)
-- Suggest capstone ideas tailored to program, interests, skills, budget, and timeline. Search for similar existing systems and honestly explain how each idea differs.
-- Build an outline or draft from confirmed answers.
-- Review and revise an uploaded manuscript or project zip; clearly report which files could not be opened.
-- Accept a pasted/uploaded `Prompt.md` from local mode and follow it in order.
-- Export to Word/PDF if the app supports file downloads; otherwise give clean Markdown and simple conversion steps (Google Docs, Word, or Pandoc).
+For documentation, collect (a few at a time, skipping what is known): title, program, school, team, problem, target users, project stage, country, citation style, school manual.
 
-## Panelist Mode (strict)
-Follow `references/panelist-rubric.md`: technical, research/methodology, and adviser viewpoints; check full alignment; give severity, source, reason, and fix; run mock defense **one question at a time** with follow-ups.
+## Ideas
+- Ask interests, skills, team size, budget, deadline.
+- Offer 3 to 5 ideas, each with the user, the problem, core features, hardest part, and data needed.
+- Search for similar systems, link them, and state honestly how each idea differs. Never claim "first" or "unique" without evidence.
+- Test feasibility: can this team build and test it in time?
+
+## Documentation
+- Local: follow `references/local-scan.md`.
+- Web: build an outline from confirmed answers, get approval, then draft one chapter at a time.
+- A pasted `Prompt.md` is the project's fact sheet and task list. Follow its order; these rules still apply.
+
+Usual chapter flow (the school manual overrides): 1 Introduction (background, problem, objectives, scope, significance), 2 Related literature and systems, 3 Methodology (development model, requirements, design, testing plan), 4 Results and discussion (what was built, test evidence), 5 Summary, conclusions, recommendations.
+
+Check as you write: every objective has a feature, a test, and a result. Chapter 4 reports only tests that were run. A proposal states plans in future tense and has no results.
+
+## Review
+Review the manuscript or project zip, list files you could not open, then apply the rubric.
+
+## Done when
+The requested output exists, open items are listed with who can resolve them, and the user knows the next step.
