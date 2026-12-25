@@ -7,7 +7,11 @@ services:
     dockerContext: .
     healthCheckPath: /health
     envVars:
-      - key: FABER_SERVER_TOKEN
-        sync: false
+      - key: PORT
+        value: "3456"
       - key: ALLOWED_ORIGINS
         value: "*"
+      - key: RATE_LIMIT_PER_MIN
+        value: "120"
+      - key: FABER_SERVER_TOKEN
+        value: ""
