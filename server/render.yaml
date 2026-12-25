@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: faber-mcp-server
+    runtime: docker
+    plan: free
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: FABER_SERVER_TOKEN
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: "*"

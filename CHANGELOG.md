@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.7.0 — 2026-12-25
+
+- **New Remote HTTPS MCP Gateway (`server/`)** — Streamable HTTP (`/mcp`) exposing all **44 Faber skills** and **14 cloud-safe MCP tools** for **Claude Web**, **ChatGPT Web**, **Gemini Web**, Cursor, Windsurf, Devin, OpenCode, VS Code Copilot, Cline, Roo Code, Continue, Zed, n8n, Zapier, LangChain, CrewAI, and any Streamable HTTP MCP client.
+  - Supports **both** free cloud hosting (**Render** via `server/Dockerfile` & `server/render.yaml`) and local HTTPS tunneling (**Cloudflare Tunnel** via `server/start-tunnel.ps1` / `server/start-tunnel.sh`).
+  - Optional Bearer token auth (`FABER_SERVER_TOKEN`), CORS allowlist, per-IP rate limiting, `GET /health`, and `/.well-known/oauth-protected-resource` discovery stub.
+  - Verified build, smoke test (`44 skills loaded`), and live `/health` check.
+
 ## 3.6.2 — 2026-12-25
 
 - Updated `faber-mockup` (`SKILL.md`, `logo.svg`) and `faber-img-protect` (`SKILL.md`, `logo.svg`, `references/ImgProtect.js`) from `FaberNew` and synced to live Antigravity plugin.

@@ -1,0 +1,33 @@
+{
+  "name": "faber-mcp-server",
+  "version": "1.0.0",
+  "description": "Remote Streamable HTTP MCP gateway exposing all 44 Faber skills and cloud-safe Faber MCP tools over HTTPS (/mcp) for Claude, ChatGPT, Gemini, Cursor, Windsurf, Devin, OpenCode, Copilot, n8n, and any Streamable HTTP MCP client.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "faber-mcp-server": "dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git",
+    "directory": "server"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch",
+    "smoke": "node dist/test/smoke.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.2"
+  }
+}
