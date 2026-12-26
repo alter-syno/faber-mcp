@@ -1,6 +1,6 @@
 ---
 name: faber-summarizer
-description: Summarizes long lessons, lecture notes, PDFs, research papers, articles, transcripts, or chapters into clear study notes, key takeaways, definitions, and review questions without inventing facts.
+description: Summarizes stories, long lessons, lecture notes, PDFs, research papers, articles, transcripts, or chapters into clear study notes, key takeaways, definitions, and review questions without inventing facts.
 ---
 
 # Faber Summarizer

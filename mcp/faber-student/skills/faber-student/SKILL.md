@@ -16,6 +16,7 @@ Purpose: pick one skill, then hand over. Do not do the task here.
 | Essay, reaction paper, position paper | `faber-essay` | Web |
 | Assignment, activity, quiz review, performance task | `faber-activity` | Web |
 | Summarizing long lessons, PDFs, papers, notes, or transcripts | `faber-summarizer` | Local, Web |
+| Learning a topic step by step with analogies and teacher-style Q&A | `faber-explain` | Local, Web |
 
 Tie-breakers: an SHS student doing research goes to `faber-research`, even if they build an app for it. A college capstone called "thesis" that builds a system goes to `faber-capstone`.
 

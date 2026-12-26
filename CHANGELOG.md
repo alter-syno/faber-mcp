@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.9.1 — 2026-12-26
+
+- Added **`/faber-explain`** to the bundled `faber-student` MCP & skills pack (now **8** student skills, **58 total skills** / **46 web-accessible** / **12 local-only** / **31 MCP servers**).
+  - Step-by-step teacher-style explanations with real-life analogies, interactive check-for-understanding prompts, internet fact-checking, and honest uncertainty handling.
+- Updated `faber-summarizer` description to explicitly cover stories alongside lessons, PDFs, papers, and transcripts.
+- Rebuilt zips and synced `faber-student` router, `server/` smoke test, and `client/` catalog & Vitest tests.
+
 ## 3.9.0 — 2026-12-26
 
 - **New MCP server & 6 standalone skills: `faber-teacher` (31 MCP servers, 57 skills total)**

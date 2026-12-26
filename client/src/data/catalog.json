@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-25T21:53:36.538Z",
+  "generatedAt": "2026-12-26T07:31:07.691Z",
   "hubUrl": "https://fabermcp-jqic.onrender.com/mcp",
   "skillsDirectoryUrl": "https://fabermcp-jqic.onrender.com/skills",
   "bundleZipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-web-skills.zip",
   "counts": {
-    "totalSkills": 57,
-    "webSkills": 45,
+    "totalSkills": 58,
+    "webSkills": 46,
     "localSkills": 12,
     "mcpServers": 31
   },
@@ -129,7 +129,7 @@
     },
     {
       "name": "faber-attendance",
-      "description": "Web-only formal attendance helper: accepts a pasted student list, CSV, or Excel table, asks the teacher to confirm Present/Absent/Late/Excused marks, and outputs a formal dated attendance sheet.",
+      "description": "Use to turn a class list (pasted text, CSV, or Excel) into a dated attendance sheet with Present, Absent, Late, and Excused marks and totals.",
       "category": "Teacher",
       "scope": "web",
       "icon": "/icons/skills/faber-attendance.svg",
@@ -184,7 +184,7 @@
     },
     {
       "name": "faber-check",
-      "description": "Web-only worksheet checker: asks for the answer key, activity type, total score, and custom grading rules, checks student answers right/wrong, and always asks the teacher when uncertain.",
+      "description": "Use to check student worksheets, quizzes, or outputs against an answer key or rubric, with item-by-item scoring and doubtful answers sent to the teacher.",
       "category": "Teacher",
       "scope": "web",
       "icon": "/icons/skills/faber-check.svg",
@@ -284,8 +284,21 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-explain",
+      "description": "Acts as a patient, plain-spoken teacher that explains any lesson, concept, formula, or question step by step using real-life analogies and concrete examples. Checks understanding interactively, fact-checks online, and asks when unsure.",
+      "category": "Student",
+      "scope": "web",
+      "icon": "/icons/skills/faber-explain.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-explain",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-explain.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-grade",
-      "description": "Web-only teacher grading helper: calculate weighted or transmuted grades, edit student scores, summarize class standing, and always ask for the grading scale and rules first.",
+      "description": "Use to compute term or final grades, apply weights and transmutation, edit scores, find missing outputs, summarize class standing, or draft student feedback.",
       "category": "Teacher",
       "scope": "web",
       "icon": "/icons/skills/faber-grade.svg",
@@ -324,7 +337,7 @@
     },
     {
       "name": "faber-lesson-plan",
-      "description": "Helps teachers build, review, and fix lesson plans, generate lesson code examples (local tech teachers), and design slide presentations (DOCX/PDF/PPT outline) after asking for rubric, syllabus, slide count, and style.",
+      "description": "Use to create, review, or fix a lesson plan or daily lesson log, outline lesson slides, or prepare code examples for tech subjects.",
       "category": "Teacher",
       "scope": "web",
       "icon": "/icons/skills/faber-lesson-plan.svg",
@@ -560,7 +573,7 @@
     },
     {
       "name": "faber-summarizer",
-      "description": "Summarizes long lessons, lecture notes, PDFs, research papers, articles, transcripts, or chapters into clear study notes, key takeaways, definitions, and review questions without inventing facts.",
+      "description": "Summarizes stories, long lessons, lecture notes, PDFs, research papers, articles, transcripts, or chapters into clear study notes, key takeaways, definitions, and review questions without inventing facts.",
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-summarizer.svg",
@@ -573,7 +586,7 @@
     },
     {
       "name": "faber-teacher",
-      "description": "Router entry point for Faber Teacher — guides teachers to faber-lesson-plan, faber-grade, faber-teacher-activity, faber-attendance, or faber-check.",
+      "description": "Entry point for teacher tasks when the right skill is unclear (lesson plans, slides, grades, quizzes and activities, attendance, checking worksheets). Routes to the matching faber skill.",
       "category": "Teacher",
       "scope": "web",
       "icon": "/icons/skills/faber-teacher.svg",
@@ -586,7 +599,7 @@
     },
     {
       "name": "faber-teacher-activity",
-      "description": "Web-only teacher activity builder: generates classroom activities, quizzes, and performance tasks from lesson content, asks type/structure/scoring first, and supports optional Set A and Set B anti-cheat splits.",
+      "description": "Use to make quizzes, exams, seatwork, lab tasks, or performance tasks with answer keys and rubrics, including shuffled Set A and Set B versions.",
       "category": "Teacher",
       "scope": "web",
       "icon": "/icons/skills/faber-teacher-activity.svg",
