@@ -315,10 +315,67 @@ const [filePath, format, removeFlag, serversCsv, installDir, dbHost, dbPort, dbU
 const remove = removeFlag === 'true';
 const servers = serversCsv.split(',').filter(Boolean);
 
+function parseJsonc(raw) {
+  let text = raw.replace(/^\uFEFF/, '');
+  let out = '';
+  let inString = false;
+  let escape = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const next = text[i + 1];
+    if (inString) {
+      out += ch;
+      if (escape) escape = false;
+      else if (ch === '\\') escape = true;
+      else if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') {
+      inString = true;
+      out += ch;
+    } else if (ch === '/' && next === '/') {
+      while (i < text.length && text[i] !== '\n') i++;
+      if (i < text.length) out += '\n';
+    } else if (ch === '/' && next === '*') {
+      i += 2;
+      while (i < text.length && !(text[i] === '*' && text[i + 1] === '/')) i++;
+      i++;
+    } else {
+      out += ch;
+    }
+  }
+  let cleaned = '';
+  inString = false;
+  escape = false;
+  for (let i = 0; i < out.length; i++) {
+    const ch = out[i];
+    if (inString) {
+      cleaned += ch;
+      if (escape) escape = false;
+      else if (ch === '\\') escape = true;
+      else if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') {
+      inString = true;
+      cleaned += ch;
+    } else if (ch === ',') {
+      let j = i + 1;
+      while (j < out.length && /\s/.test(out[j])) j++;
+      if (out[j] === '}' || out[j] === ']') continue;
+      cleaned += ch;
+    } else {
+      cleaned += ch;
+    }
+  }
+  const trimmed = cleaned.trim();
+  return trimmed ? JSON.parse(trimmed) : {};
+}
+
 let data = {};
 if (fs.existsSync(filePath)) {
-  const raw = fs.readFileSync(filePath, 'utf8').trim();
-  if (raw) data = JSON.parse(raw);
+  const raw = fs.readFileSync(filePath, 'utf8');
+  if (raw.trim()) data = parseJsonc(raw);
 }
 
 const envFor = (srv) => {
