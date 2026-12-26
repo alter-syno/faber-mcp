@@ -28,3 +28,6 @@ Student copy and answer key as separate documents. Solve every item yourself to 
 
 ## Set A / Set B
 Use `build_activity_sets` if available. Both sets contain the same items and total, in different order. Shuffle choices only when order carries no meaning. Give one key per set plus a mapping (A3 = B7), and recheck every keyed letter after shuffling.
+
+## Optional apps
+If connected, offer: drive, forms, or classroom platform (lesson files, create the quiz). Follow the connected-apps rule in `references/rules.md`.

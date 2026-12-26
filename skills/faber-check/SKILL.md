@@ -28,3 +28,6 @@ Without a key, you may draft one, but the teacher must approve it before any sco
 |---|---|---|---|---|---|
 
 Then: confirmed score, points pending review, and the review items listed together. For several students, apply the same rules to all, and list items most of the class missed.
+
+## Optional apps
+If connected, offer: forms, drive, or classroom platform (answer key, submissions). Follow the connected-apps rule in `references/rules.md`.

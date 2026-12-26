@@ -23,3 +23,6 @@ The exact instructions or question, subject, grade or year level, rubric if grad
 If the student is still stuck after two tries, walk through the solution fully, then give one similar problem to do alone.
 
 Check your own computations before presenting them.
+
+## Optional apps
+If connected, offer: drive or classroom platform (instructions, rubric). Follow the connected-apps rule in `references/rules.md`.

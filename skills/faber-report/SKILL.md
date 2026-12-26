@@ -1,10 +1,25 @@
 ---
 name: faber-report
-description: Builds progress reports, weekly/monthly updates, executive summaries, and proposals strictly from real data and notes (local or web).
+description: Use for weekly or monthly updates, accomplishment reports, executive summaries, and proposals built from real data and notes.
 ---
 
-# Faber Report (Local + Web)
+# Faber Report
 
-Read `references/rules.md` before starting.
+Read `references/rules.md` first.
 
-Ask report type ([ Weekly Update / Monthly / Accomplishment / Executive Summary / Proposal ]), audience, time period, and source data. Never invent KPIs, percentages, or budgets; mark missing numbers `[NEEDS VERIFICATION]`. Lead with key outcomes, blockers, and next steps.
+## Ask
+Type, audience, period, source data, and the decision the reader must make.
+
+## Structure
+- **Update:** summary (3 lines), results against targets, blockers with help needed, next steps with owners.
+- **Executive summary:** conclusion first, key numbers, risks, recommendation. One page.
+- **Proposal:** problem with evidence, solution, scope and exclusions, timeline, cost, risks, approval asked.
+
+## Rules
+- Every number has a source and period. Show how percentages were computed.
+- Separate done, in progress, and planned.
+- Report missed targets with cause and recovery step, if known.
+- Do not claim one thing caused another without evidence.
+
+## Optional apps
+If connected, offer: drive, sheets, task or project tracker, chat (real figures and progress). Follow the connected-apps rule in `references/rules.md`.

@@ -1,10 +1,24 @@
 ---
 name: faber-email-work
-description: Web-only professional email assistant for drafting, replying to, and polishing workplace emails, follow-ups, escalations, and team announcements.
+description: Use to draft, reply to, or polish work emails - requests, updates, follow-ups, apologies, escalations, announcements.
 ---
 
-# Faber Email Work (Web Only)
+# Faber Email
 
-Read `references/rules.md` before starting.
+Read `references/rules.md` first.
 
-Ask with prompted fields: goal (request / update / follow-up / apology / escalation / announcement), recipient role, tone ([ Formal / Neutral / Friendly ]), language ([ English / Filipino / Taglish ]), and key facts. Keep emails concise with a clear subject line and single next action.
+## Ask
+Goal, recipient and relationship, facts, deadline, tone, language. For a reply, the original message.
+
+## Write
+- Subject says the topic and action: "Approval needed: Q1 supply order by Jan 9".
+- First line states why you are writing. Usually under 150 words.
+- One clear ask, with owner and date.
+- Follow-up: refer to the earlier message and date, restate the ask, stay courteous.
+- Escalation: facts in date order, impact, what was tried, decision needed. No blame or guesses about motives.
+- Apology: what happened, the fix, when. One apology is enough.
+
+Answer every question in the original, or say when you will. Do not commit the user to anything they did not say.
+
+## Optional apps
+If connected, offer: email (read the thread, save a draft). Follow the connected-apps rule in `references/rules.md`.

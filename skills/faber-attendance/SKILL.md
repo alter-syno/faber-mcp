@@ -16,18 +16,6 @@ Class list, date, subject and section, teacher name, and marks.
 - A name that matches no one or several students: ask.
 - Unmarked students stay blank and are listed.
 
-## Per-Student Prompt Fields
-Before finalizing the sheet, **list every student from the class list with their own attendance field** so the teacher can easily fill in or confirm each student one by one:
-
-```text
-1. <Student Name> — Status [P / A / L / E]: ______  | Remarks: ______
-2. <Student Name> — Status [P / A / L / E]: ______  | Remarks: ______
-```
-
-- If the AI app supports interactive forms/fields, render one status field (`P`, `A`, `L`, `E`) and one optional remarks field **per student**.
-- Otherwise, display the copy-paste checklist above listing **all** students in order so the teacher can reply with each student's mark.
-- Never pre-fill or finalize any student's mark until the teacher confirms it.
-
 ## Output
 Use `format_attendance` if available.
 
@@ -41,3 +29,6 @@ Footer: counts of P, A, L, E, and unmarked (they must sum to class size), and a 
 Attendance rate default, labeled `DEFAULT`: (P + L) / class size, excused counted as not present. Confirm with the teacher.
 
 This is a working sheet. It does not replace official school forms such as SF2.
+
+## Optional apps
+If connected, offer: sheets or drive (class list, save the sheet). Follow the connected-apps rule in `references/rules.md`.

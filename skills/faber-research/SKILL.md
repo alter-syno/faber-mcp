@@ -41,3 +41,6 @@ The subject name suggests an approach for PR1 and PR2; for newer electives, conf
 
 ## Modes
 Local: `references/local-scan.md`. Web: one part at a time. Panelist: the rubric, at SHS depth and tone.
+
+## Optional apps
+If connected, offer: drive or forms (teacher template, survey responses without names). Follow the connected-apps rule in `references/rules.md`.

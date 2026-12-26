@@ -38,3 +38,6 @@ Review the manuscript or project zip, list files you could not open, then apply 
 
 ## Done when
 The requested output exists, open items are listed with who can resolve them, and the user knows the next step.
+
+## Optional apps
+If connected, offer: drive or repository (manuscript, code), calendar or tasks (deadlines). Follow the connected-apps rule in `references/rules.md`.

@@ -1,25 +1,30 @@
 ---
 name: faber-gov
-description: Formats formal government employee documents (Memorandum, Office/Special Order, Transmittal Letter, Endorsement, Notice of Meeting, Accomplishment Report, Resolution, Routing Slip). Asks agency template first, verifies official issuances, never invents memo numbers or laws.
+description: Use for government office documents - memorandum, office or special order, transmittal, indorsement, notice of meeting, accomplishment report, resolution, routing slip.
 ---
 
-# Faber Gov (Government Document Formats)
+# Faber Gov
 
-Read `references/rules.md` before starting.
+Read `references/rules.md` first. If no agency template is given, also read `references/gov-formats.md`.
 
-## First Step (Interactive Prompt Fields)
-Ask only what is missing:
+## Ask
 ```text
-Country / Agency: ______ (e.g., Philippines — DepEd / LGU / DOH / Agency)
-Document Type: [ Memorandum / Office Order / Special Order / Transmittal Letter / Indorsement / Notice of Meeting / Accomplishment Report / Resolution / Routing Slip ]
-Have Official Letterhead/Template?: [ Yes (upload/paste) / No (use DEFAULT format) ]
-Document / Memo No. & Date: ______ (leave blank -> [TO BE ASSIGNED])
-Signatory Name & Position: ______
+Country and agency: ____
+Document type: ____
+Agency template or letterhead: [ upload / none ]
+From, to, subject: ____
+Number and date: ____ (blank = [TO BE ASSIGNED])
+Signatory and position: ____
+Purpose and key facts: ____
 ```
 
-## Strict Rules
-- Agency templates, manuals, and official issuances (e.g., CSC, DBM, COA, DepEd, DILG) override every default.
-- Never invent memorandum numbers, Republic Acts, Executive Orders, dates, budget figures, or signatures — use `[TO BE ASSIGNED]` or `[NEEDS VERIFICATION]`.
-- Search official government sources when citing laws or policies. If no web search is available, say so clearly.
-- Keep language formal, exact, respectful, and ready to transfer onto agency letterhead.
-- Use `build_gov_document` when available; export to DOCX/PDF locally if requested.
+## Rules
+- The agency's manual and official issuances override everything here.
+- Cite a law or issuance only after opening an official source; give its number, date, and title.
+- Formal and direct: state the action required, who must act, and the date.
+- Never produce a signature, seal, or control number. Leave blanks.
+- The output is a draft for the signing authority's review.
+- Use `build_gov_document` if available.
+
+## Optional apps
+If connected, offer: drive or documents (agency templates, earlier issuances). Follow the connected-apps rule in `references/rules.md`.

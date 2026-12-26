@@ -1,10 +1,26 @@
 ---
 name: faber-resume
-description: Web-only resume, CV, and cover letter tailor. Matches real experience to a target job post without inventing skills, dates, or achievements.
+description: Use to write or tailor a resume, CV, or cover letter to a job post using only the person's real experience.
 ---
 
-# Faber Resume (Web Only)
+# Faber Resume
 
-Read `references/rules.md` before starting.
+Read `references/rules.md` first.
 
-Ask with prompted fields: target role, job posting text, current resume/experience, country format (PH/US/EU), and tone. Never fabricate jobs, metrics, degrees, or skills — ask the user for real numbers instead. Offer ATS-friendly bullet improvements and a concise tailored cover letter.
+## Ask
+Job post, current resume or history, target country (PH, US, EU), years of experience.
+
+## Method
+1. List the post's requirements. Mark each: met (with evidence), partly met, or gap.
+2. Rewrite bullets as action + task + result. Use numbers only if the user gives them; ask "how many, how often, how long?"
+3. Use the post's terms where they are true of the person.
+4. Order by relevance; one page for early career, two if experience needs it.
+5. Cover letter: under 300 words; why this role, two matching examples, a clear close.
+
+## Rules
+- Never add skills, titles, dates, degrees, or results. Tell the user the gaps.
+- Plain single-column layout with standard headings reads well in applicant tracking systems.
+- Photo, age, and civil status depend on country and employer; omit by default for US applications.
+
+## Optional apps
+If connected, offer: drive or documents (current resume, job post). Follow the connected-apps rule in `references/rules.md`.

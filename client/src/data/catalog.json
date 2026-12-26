@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T07:41:46.345Z",
+  "generatedAt": "2026-12-26T07:49:25.741Z",
   "hubUrl": "https://fabermcp-jqic.onrender.com/mcp",
   "skillsDirectoryUrl": "https://fabermcp-jqic.onrender.com/skills",
   "bundleZipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-web-skills.zip",
@@ -224,7 +224,7 @@
     },
     {
       "name": "faber-contract",
-      "description": "Web-only plain-English summary and red-flag checklist for contracts, NDAs, and job offers. Always includes a clear 'not legal advice' notice.",
+      "description": "Use to explain a contract, NDA, or job offer in plain language and flag clauses to ask about. Not legal advice.",
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-contract.svg",
@@ -274,7 +274,7 @@
     },
     {
       "name": "faber-email-work",
-      "description": "Web-only professional email assistant for drafting, replying to, and polishing workplace emails, follow-ups, escalations, and team announcements.",
+      "description": "Use to draft, reply to, or polish work emails - requests, updates, follow-ups, apologies, escalations, announcements.",
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-email-work.svg",
@@ -324,7 +324,7 @@
     },
     {
       "name": "faber-gov",
-      "description": "Formats formal government employee documents (Memorandum, Office/Special Order, Transmittal Letter, Endorsement, Notice of Meeting, Accomplishment Report, Resolution, Routing Slip). Asks agency template first, verifies official issuances, never invents memo numbers or laws.",
+      "description": "Use for government office documents - memorandum, office or special order, transmittal, indorsement, notice of meeting, accomplishment report, resolution, routing slip.",
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-gov.svg",
@@ -376,7 +376,7 @@
     },
     {
       "name": "faber-interview",
-      "description": "Web-only mock interview coach: asks one question at a time for your target role, gives concrete feedback, and tightens real STAR stories.",
+      "description": "Use for mock job interviews, answer feedback, and shaping real experience into STAR stories.",
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-interview.svg",
@@ -389,7 +389,7 @@
     },
     {
       "name": "faber-invoice",
-      "description": "Web-only invoice builder and payment follow-up drafter. Computes exact subtotal, discount, tax, and total from user-provided line items.",
+      "description": "Use to draft a freelance or project invoice with exact totals, or a payment follow-up message.",
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-invoice.svg",
@@ -437,7 +437,7 @@
     },
     {
       "name": "faber-meeting",
-      "description": "Turns meeting notes or transcripts into structured agendas, minutes, decisions, action items with owners and due dates (local or web).",
+      "description": "Use for meeting agendas, minutes from notes or transcripts, decisions, and action items with owners and due dates.",
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-meeting.svg",
@@ -550,7 +550,7 @@
     },
     {
       "name": "faber-present",
-      "description": "Structures pitch decks, status presentations, and speaker notes — asks slide count, audience, goal, and style first.",
+      "description": "Use to structure pitch decks, status presentations, government briefings, and speaker notes.",
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-present.svg",
@@ -605,7 +605,7 @@
     },
     {
       "name": "faber-report",
-      "description": "Builds progress reports, weekly/monthly updates, executive summaries, and proposals strictly from real data and notes (local or web).",
+      "description": "Use for weekly or monthly updates, accomplishment reports, executive summaries, and proposals built from real data and notes.",
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-report.svg",
@@ -631,7 +631,7 @@
     },
     {
       "name": "faber-resume",
-      "description": "Web-only resume, CV, and cover letter tailor. Matches real experience to a target job post without inventing skills, dates, or achievements.",
+      "description": "Use to write or tailor a resume, CV, or cover letter to a job post using only the person's real experience.",
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-resume.svg",
@@ -655,7 +655,7 @@
     },
     {
       "name": "faber-schedule",
-      "description": "Web-only task prioritization and work schedule planner. Groups tasks into High/Medium/Low priority blocks with realistic deadlines.",
+      "description": "Use to prioritize tasks and plan a realistic day or week around deadlines and meetings.",
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-schedule.svg",
@@ -679,7 +679,7 @@
     },
     {
       "name": "faber-sop",
-      "description": "Creates step-by-step Standard Operating Procedures (SOPs), onboarding guides, checklists, and internal wiki docs from workflows or existing files.",
+      "description": "Use to write SOPs, onboarding guides, checklists, or internal wiki pages from a workflow or existing files.",
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-sop.svg",
@@ -692,7 +692,7 @@
     },
     {
       "name": "faber-spreadsheet",
-      "description": "Builds and explains Excel & Google Sheets formulas, cleans pasted CSV/table data, and summarizes real datasets without inventing missing values.",
+      "description": "Use for Excel or Google Sheets formulas, fixing formula errors, cleaning CSV or table data, and summarizing datasets.",
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-spreadsheet.svg",
@@ -808,7 +808,7 @@
     },
     {
       "name": "faber-work",
-      "description": "Entry point router for Faber Work — picks the right skill for resumes, work emails, meetings, reports, SOPs, interviews, spreadsheets, presentations, contracts, invoices, schedules, and government documents.",
+      "description": "Entry point for workplace tasks when the right skill is unclear (government documents, resume, email, meetings, reports, SOPs, interviews, spreadsheets, slides, contracts, invoices, schedules). Routes to the matching faber skill.",
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-work.svg",

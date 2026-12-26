@@ -31,3 +31,6 @@ Ask (skipping what is known): field and level, topic, current stage, school manu
 
 ## Done when
 The requested section is delivered, its sources are listed, and open items are marked.
+
+## Optional apps
+If connected, offer: drive or reference manager (drafts, sources, data). Follow the connected-apps rule in `references/rules.md`.

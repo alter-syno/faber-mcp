@@ -28,3 +28,6 @@ Confirm student, activity, old value, and new value. Show the grade before and a
 
 ## Feedback
 Two or three sentences: one specific strength, one next step, based only on the scores and notes given.
+
+## Optional apps
+If connected, offer: sheets or classroom platform (scores, write computed grades). Follow the connected-apps rule in `references/rules.md`.

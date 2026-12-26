@@ -38,3 +38,6 @@ One idea per slide, short text, teacher's talk in notes. Include activity and ch
 - Use `scan_teacher_files` if available to read the template, rubric, and syllabus.
 - Write to `faber-teacher-docs/`.
 - Code examples state language and version, how to run, and expected output. Run them if you can; if not, mark them `[NOT TESTED]`.
+
+## Optional apps
+If connected, offer: drive or classroom platform (templates, syllabus, save the plan). Follow the connected-apps rule in `references/rules.md`.

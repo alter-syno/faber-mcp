@@ -29,3 +29,6 @@ For reaction papers, also get the material reacted to. Do not react to a film, a
 - **Argumentative / position:** claim, reasons with evidence, strongest counterargument, reply.
 - **Reaction:** brief summary, your response, reasons tied to specific parts of the material.
 - **Reflective:** what happened, what you thought then, what changed, what you will do.
+
+## Optional apps
+If connected, offer: drive or documents (draft, writing sample). Follow the connected-apps rule in `references/rules.md`.

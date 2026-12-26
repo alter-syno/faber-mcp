@@ -1,10 +1,23 @@
 ---
 name: faber-present
-description: Structures pitch decks, status presentations, and speaker notes — asks slide count, audience, goal, and style first.
+description: Use to structure pitch decks, status presentations, government briefings, and speaker notes.
 ---
 
-# Faber Present (Local + Web)
+# Faber Present
 
-Read `references/rules.md` before starting.
+Read `references/rules.md` first.
 
-Ask topic, audience, slide count, style ([ Minimal Executive / Visual / Technical / Government Briefing ]), and key data. Output slide-by-slide title, bullet points (short & scannable), suggested visual, and concise speaker notes.
+## Ask
+Audience, goal (approve / inform / train), slide count or minutes, style (minimal executive, visual, technical, government briefing), data.
+
+## Build
+- About one slide per 1 to 2 minutes.
+- Titles state the point: "Processing time fell after the new form", only if the data shows it.
+- Each slide: title, up to 4 short points, suggested visual, speaker notes.
+- Pitch: problem, who has it, solution, evidence, cost or model, plan, ask.
+- Status: summary, progress against plan, risks, decisions needed.
+
+Label charts with units, period, and source. Read the titles alone: they should tell the whole story.
+
+## Optional apps
+If connected, offer: drive or slides (source data, create the deck). Follow the connected-apps rule in `references/rules.md`.
