@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-26T07:31:07.691Z",
+  "generatedAt": "2026-12-26T07:41:46.345Z",
   "hubUrl": "https://fabermcp-jqic.onrender.com/mcp",
   "skillsDirectoryUrl": "https://fabermcp-jqic.onrender.com/skills",
   "bundleZipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-web-skills.zip",
   "counts": {
-    "totalSkills": 58,
-    "webSkills": 46,
+    "totalSkills": 71,
+    "webSkills": 59,
     "localSkills": 12,
-    "mcpServers": 31
+    "mcpServers": 32
   },
   "skills": [
     {
@@ -223,6 +223,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-contract",
+      "description": "Web-only plain-English summary and red-flag checklist for contracts, NDAs, and job offers. Always includes a clear 'not legal advice' notice.",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-contract.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-contract",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-contract.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-deploy",
       "description": "Configure free-tier deployment using Vercel CLI (web frameworks), Netlify CLI (basic HTML/CSS/JS), and Render CLI (servers — NO Docker for JS frameworks, Dockerfile for PHP/Python/Java/C#/Rust/other). ALWAYS asks the user first before implementing Free Deployment so they can choose their own platform. Use when the user types /faber-deploy.",
       "category": "Shipping & Ops",
@@ -260,6 +273,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-email-work",
+      "description": "Web-only professional email assistant for drafting, replying to, and polishing workplace emails, follow-ups, escalations, and team announcements.",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-email-work.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-email-work",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-email-work.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-env",
       "description": "Audits, compares, syncs and validates local .env files through the faber-env MCP server without exposing secret values. Use for .env, .env.local, .env.example, missing or unused environment variables, config mismatches across repos or monorepos, and .gitignore coverage of secrets. Don't use for calling endpoints (faber-api) or database work (faber-sql, faber-nosql).",
       "category": "Local Runtime",
@@ -291,6 +317,19 @@
       "icon": "/icons/skills/faber-explain.svg",
       "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-explain",
       "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-explain.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-gov",
+      "description": "Formats formal government employee documents (Memorandum, Office/Special Order, Transmittal Letter, Endorsement, Notice of Meeting, Accomplishment Report, Resolution, Routing Slip). Asks agency template first, verifies official issuances, never invents memo numbers or laws.",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-gov.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-gov",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-gov.zip",
       "tools": [
         "get_skill"
       ],
@@ -336,6 +375,32 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-interview",
+      "description": "Web-only mock interview coach: asks one question at a time for your target role, gives concrete feedback, and tightens real STAR stories.",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-interview.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-interview",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-interview.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-invoice",
+      "description": "Web-only invoice builder and payment follow-up drafter. Computes exact subtotal, discount, tax, and total from user-provided line items.",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-invoice.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-invoice",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-invoice.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-lesson-plan",
       "description": "Use to create, review, or fix a lesson plan or daily lesson log, outline lesson slides, or prepare code examples for tech subjects.",
       "category": "Teacher",
@@ -369,6 +434,19 @@
       "zipUrl": null,
       "tools": [],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-meeting",
+      "description": "Turns meeting notes or transcripts into structured agendas, minutes, decisions, action items with owners and due dates (local or web).",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-meeting.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-meeting",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-meeting.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-migrate",
@@ -471,6 +549,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-present",
+      "description": "Structures pitch decks, status presentations, and speaker notes — asks slide count, audience, goal, and style first.",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-present.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-present",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-present.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-qa-database",
       "description": "Strict SQL & NoSQL database QA audit checking relational integrity, foreign keys, NoSQL references, indexes, RLS policies (Supabase/Postgres), SQL injection safety, query optimization, migrations, and optional backup verification. Use when the user types /faber-qa-database.",
       "category": "QA & Review",
@@ -513,6 +604,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-report",
+      "description": "Builds progress reports, weekly/monthly updates, executive summaries, and proposals strictly from real data and notes (local or web).",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-report.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-report",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-report.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-research",
       "description": "Use for Senior High School research - Practical Research 1 (qualitative), Practical Research 2 (quantitative), and Strengthened SHS Research 1/2 electives. Explains at SHS level and checks the current DepEd curriculum.",
       "category": "Student",
@@ -520,6 +624,19 @@
       "icon": "/icons/skills/faber-research.svg",
       "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-research",
       "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-research.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-resume",
+      "description": "Web-only resume, CV, and cover letter tailor. Matches real experience to a target job post without inventing skills, dates, or achievements.",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-resume.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-resume",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-resume.zip",
       "tools": [
         "get_skill"
       ],
@@ -537,6 +654,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-schedule",
+      "description": "Web-only task prioritization and work schedule planner. Groups tasks into High/Medium/Low priority blocks with realistic deadlines.",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-schedule.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-schedule",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-schedule.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-seed",
       "description": "Snapshots, restores, diffs, anonymizes, and seeds local databases, application logs, and test fixtures using the faber-seed MCP server. ALWAYS ask the user if they want to save a seed file based on their request before writing files.",
       "category": "Databases",
@@ -546,6 +676,32 @@
       "zipUrl": null,
       "tools": [],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-sop",
+      "description": "Creates step-by-step Standard Operating Procedures (SOPs), onboarding guides, checklists, and internal wiki docs from workflows or existing files.",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-sop.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-sop",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-sop.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-spreadsheet",
+      "description": "Builds and explains Excel & Google Sheets formulas, cleans pasted CSV/table data, and summarizes real datasets without inventing missing values.",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-spreadsheet.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-spreadsheet",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-spreadsheet.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-sql",
@@ -647,6 +803,20 @@
       "tools": [
         "get_skill",
         "wind_cdn_snippet"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-work",
+      "description": "Entry point router for Faber Work — picks the right skill for resumes, work emails, meetings, reports, SOPs, interviews, spreadsheets, presentations, contracts, invoices, schedules, and government documents.",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-work.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-work",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-work.zip",
+      "tools": [
+        "get_skill",
+        "list_skills"
       ],
       "hasMcpServer": true
     },
@@ -1032,6 +1202,15 @@
       "scope": "web",
       "icon": "/icons/mcp/faber-wind.svg",
       "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-wind"
+    },
+    {
+      "name": "faber-work",
+      "version": "1.0.0",
+      "description": "Faber Work MCP server and 13 standalone skills for office and government documents: memos, special/office orders, endorsements, travel orders, resumes, emails, meeting minutes, reports, SOPs, interviews, spreadsheets, presentations, contracts, invoices, and schedules (local stdio + remote Streamable HTTP).",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/mcp/faber-work.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-work"
     }
   ]
 }

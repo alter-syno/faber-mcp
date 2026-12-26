@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: faber-work-mcp
+    runtime: docker
+    plan: free
+    dockerfilePath: ./mcp/faber-work/Dockerfile
+    dockerContext: ./mcp/faber-work
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "3462"
+      - key: ALLOWED_ORIGINS
+        value: "*"

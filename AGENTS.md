@@ -1,6 +1,6 @@
 # AGENTS.md — Faber MCP Guide for AI Coding Agents
 
-This file tells AI coding agents how the **Faber MCP** monorepo (**31 MCP servers**, **58 skills** — **46 web-accessible**, **12 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
+This file tells AI coding agents how the **Faber MCP** monorepo (**32 MCP servers**, **71 skills** — **59 web-accessible**, **12 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
 
 ---
 
@@ -17,7 +17,7 @@ faber-mcp/
 ├── gemini-extension.json   # Gemini CLI extension manifest
 ├── rules/
 │   └── AGENTS.md           # Runtime safety, confirm-first & skill-routing rules
-├── skills/                 # 58 bundled skills (46 web-accessible, 12 local-only)
+├── skills/                 # 71 bundled skills (59 web-accessible, 12 local-only)
 ├── server/                 # Remote Streamable HTTP gateway (Render: /mcp, /mcp/<skill>, /skills)
 ├── client/                 # Next.js + Bun + TS web library (https://fabermcp.vercel.app)
 ├── PROMPTS.md              # Ready-to-use prompt library across all MCP suites
@@ -25,12 +25,12 @@ faber-mcp/
 ├── icons/
 │   ├── logo.svg            # Faber MCP master logo (+ logo.png 256×256)
 │   └── agents/             # Supported AI agent badges
-└── mcp/                    # 31 self-contained TypeScript ESM MCP server packages
+└── mcp/                    # 32 self-contained TypeScript ESM MCP server packages
 ```
 
 ---
 
-## 2. MCP Server Packages (31)
+## 2. MCP Server Packages (32)
 
 | Group | Packages |
 | :--- | :--- |
@@ -39,7 +39,7 @@ faber-mcp/
 | **Architecture, Web, Dev & Deploy (7)** | `faber-mvc`, `faber-web`, `faber-wind`, `faber-utility`, `faber-documentation`, `faber-run-dev`, `faber-deploy` |
 | **Media, Email, Auth & API (5)** | `faber-cloudinary`, `faber-brevo`, `faber-mail`, `faber-auth`, `faber-api` |
 | **Local Runtime, Env & Workflow (8)** | `faber-env`, `faber-ports`, `faber-docker`, `faber-logs`, `faber-assets`, `faber-motion`, `faber-optimizer`, `faber-phase` |
-| **Education Suites (2)** | `faber-student` (8 skills: capstone, thesis, research, essay, activity, summarizer, explain, router), `faber-teacher` (6 skills: lesson-plan, grade, teacher-activity, attendance, check, router) |
+| **Education & Work Suites (3)** | `faber-student` (8 skills: capstone, thesis, research, essay, activity, summarizer, explain, router), `faber-teacher` (6 skills: lesson-plan, grade, teacher-activity, attendance, check, router), `faber-work` (13 skills: gov, resume, email-work, meeting, report, sop, interview, spreadsheet, present, contract, invoice, schedule, router) |
 
 ---
 
@@ -47,7 +47,7 @@ faber-mcp/
 
 - **Zero-config local discovery**: Auto-detect local stacks before asking users for paths or ports.
 - **Strict TypeScript ESM**: Source in `mcp/<server>/src/`, compiled output in `mcp/<server>/dist/`, smoke test in `src/test/smoke.ts`.
-- **Safe by default**: Confirm-first flags on risky/destructive actions; secret masking in `.env`, auth, and connection tools; strict path confinement and read-only source access in `faber-student` / `faber-teacher`.
+- **Safe by default**: Confirm-first flags on risky/destructive actions; secret masking in `.env`, auth, and connection tools; strict path confinement and read-only source access in `faber-student` / `faber-teacher` / `faber-work`.
 - **Consistent branding**: Every package keeps `mcp/<server>/icons/logo.svg` (`#111113` rounded square, `#27272A` border, `#F4F4F5` strokes, colored diamond spark).
 - **Web vs Local separation**: The 12 local-only skills (`faber-api`, `faber-docker`, `faber-env`, `faber-logs`, `faber-mail`, `faber-migrate`, `faber-nosql`, `faber-ports`, `faber-run-dev`, `faber-seed`, `faber-sql`, `secret-injector`) are never exposed on the remote web gateway (`server/`).
 

@@ -1,6 +1,6 @@
 # Faber MCP — Prompt Library
 
-Copy and paste these prompts into any MCP-compatible AI agent (Antigravity, Cursor, Claude Code, Codex, Gemini CLI, Windsurf, Copilot, Devin, OpenCode, etc.) to use all **28 Faber MCP servers** safely.
+Copy and paste these prompts into any MCP-compatible AI agent (Antigravity, Cursor, Claude Code, Codex, Gemini CLI, Windsurf, Copilot, Devin, OpenCode, etc.) to use all **32 Faber MCP servers** safely.
 
 ---
 
@@ -137,3 +137,18 @@ Copy and paste these prompts into any MCP-compatible AI agent (Antigravity, Curs
 - *"`/faber-teacher-activity` Create a 20-item quiz from my lesson notes and split it into Set A and Set B with matching answer keys."*
 - *"`/faber-attendance` Show a per-student attendance prompt list for this class roster, then generate a formal dated sheet."*
 - *"`/faber-check` Check these student worksheets against my answer key and ask me about any ambiguous answers."*
+
+## `faber-work` & Government Skills
+- *"`/faber-work` Help me pick the right skill for this office document or task."*
+- *"`/faber-gov` Draft a formal Memorandum (or Special Order / Endorsement / Travel Order / Accomplishment Report) with official routing placeholders."*
+- *"`/faber-resume` Tailor my resume and cover letter to this job posting without inventing experience."*
+- *"`/faber-email-work` Write a clear follow-up email with a direct subject line, ask, and deadline."*
+- *"`/faber-meeting` Turn these raw notes into structured minutes with decisions, owners, and due dates."*
+- *"`/faber-report` Summarize these updates into an executive report with status, risks, and next actions."*
+- *"`/faber-sop` Document this repeatable process as a numbered SOP with roles and edge cases."*
+- *"`/faber-interview` Run a mock interview for this role one question at a time with specific feedback."*
+- *"`/faber-spreadsheet` Give me the exact Excel/Sheets formulas and layout for this tracker."*
+- *"`/faber-present` Build a 10-slide presentation outline with speaker notes and layout suggestions."*
+- *"`/faber-contract` Review this agreement in plain English and flag risky clauses (not legal advice)."*
+- *"`/faber-invoice` Generate an itemized invoice or quotation in Markdown/PDF from my line items."*
+- *"`/faber-schedule` Build a realistic task timeline with milestones, dependencies, and buffers."*

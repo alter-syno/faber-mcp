@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.0.0 — 2026-12-26
+
+- **New MCP server & 13 standalone skills: `faber-work` (32 MCP servers, 71 skills total — 59 web / 12 local)**
+  - **`faber-work`** (router), **`faber-gov`** (Philippine & general government office documents — memorandums, special/office orders, endorsement/transmittal letters, travel orders, accomplishment reports, meeting minutes, notices, resolutions, with `[TO BE ASSIGNED]` / `[NEEDS VERIFICATION]` placeholders), **`faber-resume`**, **`faber-email-work`**, **`faber-meeting`**, **`faber-report`**, **`faber-sop`**, **`faber-interview`**, **`faber-spreadsheet`**, **`faber-present`**, **`faber-contract`** (with clear "not legal advice" notice), **`faber-invoice`**, and **`faber-schedule`**.
+  - Shared rules (`mcp/faber-work/shared/rules.md`) embedded into every standalone skill: facts & confidentiality, official templates first, human tone, interactive choices & prompted fields, and safe file handling.
+  - Dual-mode MCP server (`--mode=stdio` local + `--mode=http` Streamable HTTP) with tools: `build_gov_document`, `format_meeting_minutes`, `generate_invoice_md`, `build_task_schedule`, `export_work_docx`, `export_work_pdf`, plus `list_skills` and `get_skill`.
+  - Registered across `install.ps1`, `install.sh`, root `skills/`, remote gateway `server/` (**59 web-accessible skills**), `README.md`, `AGENTS.md`, `PROMPTS.md`, and `client/` web catalog (**https://fabermcp.vercel.app**).
+
 ## 3.9.1 — 2026-12-26
 
 - Added **`/faber-explain`** to the bundled `faber-student` MCP & skills pack (now **8** student skills, **58 total skills** / **46 web-accessible** / **12 local-only** / **31 MCP servers**).

@@ -82,6 +82,7 @@ $ServerCatalog = @(
     @{ Name = 'faber-motion';        Alias = 'motion';        Desc = 'Motion scanner: Framer/GSAP/Three.js or vanilla JS' }
     @{ Name = 'faber-student';       Alias = 'student';       Desc = 'Student toolkit: capstone, thesis, SHS research, essay & activity' }
     @{ Name = 'faber-teacher';       Alias = 'teacher';       Desc = 'Teacher toolkit: lesson plans, slides, grading, Set A/B, attendance & check' }
+    @{ Name = 'faber-work';          Alias = 'work';          Desc = 'Work & government toolkit: memos, SOPs, resumes, meetings, reports & invoices' }
 )
 
 $AllAgents = @(
