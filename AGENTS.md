@@ -1,6 +1,6 @@
 # AGENTS.md — Faber MCP Guide for AI Coding Agents
 
-This file tells AI coding agents how the **Faber MCP** monorepo (**29 MCP servers**, **44 skills**) is organized, how to make changes safely, and how to use the suite correctly.
+This file tells AI coding agents how the **Faber MCP** monorepo (**31 MCP servers**, **58 skills** — **46 web-accessible**, **12 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
 
 ---
 
@@ -12,23 +12,25 @@ faber-mcp/
 ├── install.sh              # Centralized, selectable installer (macOS / Linux)
 ├── configs/                # MCP JSON/TOML templates for all 14 supported agents
 ├── plugin.json             # Root Antigravity all-in-one plugin manifest
-├── .claude-plugin/         # Claude Code plugin manifest
+├── .claude-plugin/         # Claude Code / Claude Web plugin manifest
 ├── .cursor-plugin/         # Cursor plugin manifest
 ├── gemini-extension.json   # Gemini CLI extension manifest
 ├── rules/
 │   └── AGENTS.md           # Runtime safety, confirm-first & skill-routing rules
-├── skills/                 # 41 bundled skills (24 MCP skills + 10 workflow + 7 web builders)
-├── PROMPTS.md              # Ready-to-use prompt library covering all 28 MCP servers
+├── skills/                 # 58 bundled skills (46 web-accessible, 12 local-only)
+├── server/                 # Remote Streamable HTTP gateway (Render: /mcp, /mcp/<skill>, /skills)
+├── client/                 # Next.js + Bun + TS web library (https://fabermcp.vercel.app)
+├── PROMPTS.md              # Ready-to-use prompt library across all MCP suites
 ├── CHANGELOG.md            # Versioned release notes
 ├── icons/
-│   ├── logo.svg            # Faber MCP master logo
+│   ├── logo.svg            # Faber MCP master logo (+ logo.png 256×256)
 │   └── agents/             # Supported AI agent badges
-└── mcp/                    # 28 self-contained TypeScript ESM MCP server packages
+└── mcp/                    # 31 self-contained TypeScript ESM MCP server packages
 ```
 
 ---
 
-## 2. MCP Server Packages (29)
+## 2. MCP Server Packages (31)
 
 | Group | Packages |
 | :--- | :--- |
@@ -37,28 +39,30 @@ faber-mcp/
 | **Architecture, Web, Dev & Deploy (7)** | `faber-mvc`, `faber-web`, `faber-wind`, `faber-utility`, `faber-documentation`, `faber-run-dev`, `faber-deploy` |
 | **Media, Email, Auth & API (5)** | `faber-cloudinary`, `faber-brevo`, `faber-mail`, `faber-auth`, `faber-api` |
 | **Local Runtime, Env & Workflow (8)** | `faber-env`, `faber-ports`, `faber-docker`, `faber-logs`, `faber-assets`, `faber-motion`, `faber-optimizer`, `faber-phase` |
+| **Education Suites (2)** | `faber-student` (8 skills: capstone, thesis, research, essay, activity, summarizer, explain, router), `faber-teacher` (6 skills: lesson-plan, grade, teacher-activity, attendance, check, router) |
 
 ---
 
-## 3. Core Principles for Every Package
+## 3. Core Principles
 
-- **Zero-config local discovery**: Auto-detect local stacks (XAMPP, Laragon, WAMP, MAMP, Homebrew, Docker, standalone) before asking the user for paths or ports.
+- **Zero-config local discovery**: Auto-detect local stacks before asking users for paths or ports.
 - **Strict TypeScript ESM**: Source in `mcp/<server>/src/`, compiled output in `mcp/<server>/dist/`, smoke test in `src/test/smoke.ts`.
-- **Safe by default**: Confirm-first flags (`confirm: true`, `confirmExternal: true`, `userConfirmed: true`, `approved: true`, `confirmWrite: true`) on risky/destructive actions; secret masking in `.env`, auth, and connection tools.
-- **Consistent branding**: Every package keeps `mcp/<server>/icons/logo.svg` using the dark rounded square (`#111113`), border (`#27272A`), white strokes (`#F4F4F5`), and colored top-right diamond spark.
-- **Per-package skills**: Matching skills live in both root `skills/` and `mcp/<server>/skills/`.
+- **Safe by default**: Confirm-first flags on risky/destructive actions; secret masking in `.env`, auth, and connection tools; strict path confinement and read-only source access in `faber-student` / `faber-teacher`.
+- **Consistent branding**: Every package keeps `mcp/<server>/icons/logo.svg` (`#111113` rounded square, `#27272A` border, `#F4F4F5` strokes, colored diamond spark).
+- **Web vs Local separation**: The 12 local-only skills (`faber-api`, `faber-docker`, `faber-env`, `faber-logs`, `faber-mail`, `faber-migrate`, `faber-nosql`, `faber-ports`, `faber-run-dev`, `faber-seed`, `faber-sql`, `secret-injector`) are never exposed on the remote web gateway (`server/`).
 
 ---
 
 ## 4. Workflow When Editing This Repo
 
-1. Run `bun install` from the repo root when adding dependencies (Bun workspaces).
+1. Run `bun install` from the repo root when adding workspace dependencies.
 2. Build and smoke-test modified packages:
    ```bash
    bun --cwd mcp/<server> run build
    bun --cwd mcp/<server> run smoke
    ```
-3. When adding or updating a server:
+3. When adding or updating a server or skill:
    - Update `$ServerCatalog` in `install.ps1` and `ALL_SERVERS` / `server_desc()` / `resolve_servers()` in `install.sh`.
-   - Update `README.md`, `PROMPTS.md`, `AGENTS.md`, `rules/AGENTS.md`, `plugin.json`, and `CHANGELOG.md`.
+   - Mirror skills to root `skills/` and icons to `client/public/icons/`.
+   - Update `README.md`, `PROMPTS.md`, `AGENTS.md`, `CHANGELOG.md`, `server/src/test/smoke.ts`, `client/src/data/catalog.json`, and `client/src/Tests/Catalog.test.ts`.
 4. See [`rules/AGENTS.md`](./rules/AGENTS.md) for full runtime rules and [`PROMPTS.md`](./PROMPTS.md) for usage examples.

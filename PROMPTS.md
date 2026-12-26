@@ -119,3 +119,21 @@ Copy and paste these prompts into any MCP-compatible AI agent (Antigravity, Curs
 
 ### `faber-phase` (`/faber-phase`, 4 tools)
 - *"Split this implementation into token-safe phases with `phase_plan`, execute only Phase 1, and stop to ask me before continuing."*
+
+## `faber-student` & Education Skills
+- *"`/faber-student` Help me pick the right skill for my Grade 12 research paper."*
+- *"`/faber-capstone` Scan my project folder line by line, build `faber-docs/scan/manifest.md`, and generate `faber-docs/Prompt.md`."*
+- *"`/faber-thesis` Check alignment between my Title, Statement of the Problem, Methodology, and Conclusions."*
+- *"`/faber-research` Help me structure my Practical Research 2 paper for SY 2026-2027 (verify DepEd guidelines first)."*
+- *"`/faber-essay` Outline a 600-word Taglish position paper based on my own stand."*
+- *"`/faber-activity` Explain this math problem step by step and give me 3 practice questions."*
+- *"`/faber-summarizer` Summarize this story/PDF into TL;DR, key takeaways, definitions, and review questions."*
+- *"`/faber-explain` Teach me recursion step by step using a real-life analogy and check if I understand after each step."*
+
+## `faber-teacher`
+- *"`/faber-teacher` Help me choose the right tool for today's class."*
+- *"`/faber-lesson-plan` Build a 60-minute lesson plan and 10-slide presentation outline (ask my style, rubric, and syllabus first)."*
+- *"`/faber-grade` Compute weighted final grades from the CSV scores I paste (ask my grading weights first)."*
+- *"`/faber-teacher-activity` Create a 20-item quiz from my lesson notes and split it into Set A and Set B with matching answer keys."*
+- *"`/faber-attendance` Show a per-student attendance prompt list for this class roster, then generate a formal dated sheet."*
+- *"`/faber-check` Check these student worksheets against my answer key and ask me about any ambiguous answers."*
