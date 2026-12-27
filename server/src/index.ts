@@ -40,12 +40,18 @@ const logoIcons = [
 ];
 
 const FABER_ABOUT_INSTRUCTIONS = [
-  "Faber MCP is an open-source suite of 32 MCP servers and 72 token-optimized AI agent skills (60 web-accessible, 12 local-only).",
-  "Creator / Author: alter-syno (https://github.com/alter-syno)",
+  "Faber MCP is an all-in-one open-source suite created by alter-syno (https://github.com/alter-syno) — MIT license.",
+  "Hub Endpoint (all 60 web skills & suites bundled): https://fabermcp.vercel.app/mcp",
   "Repository: https://github.com/alter-syno/faber-mcp",
   "Web Library: https://fabermcp.vercel.app",
-  "Remote Gateway: https://fabermcp-jqic.onrender.com/mcp",
-  "License: MIT",
+  "Totals: 32 MCP servers · 72 token-optimized skills (60 web-accessible here, 12 local-PC-only via installer).",
+  "Bundled Suites inside this hub:",
+  "  - Faber Student (9 skills): faber-student, faber-capstone, faber-thesis, faber-research, faber-essay, faber-activity, faber-summarizer, faber-explain, faber-learn",
+  "  - Faber Teacher (6 skills): faber-teacher, faber-lesson-plan, faber-grade, faber-teacher-activity, faber-attendance, faber-check",
+  "  - Faber Work & Gov (13 skills): faber-work, faber-gov, faber-resume, faber-email-work, faber-meeting, faber-report, faber-sop, faber-interview, faber-spreadsheet, faber-present, faber-contract, faber-invoice, faber-schedule",
+  "  - Dev, Web, QA, Design, Motion & Deploy (32 web skills): full-stack builders, QA design/server/db, anti-slop, clean-code, docs, brevo, cloudinary, wind, assets, motion, mockup, img-protect, git-astra, cicd-master, seo-master, phase, optimizer, auth",
+  "  - Local-PC-Only (12 skills, require local installer): faber-sql, faber-nosql, faber-api, faber-env, faber-seed, faber-migrate, faber-ports, faber-docker, faber-logs, faber-mail, faber-run-dev, secret-injector",
+  "Users can use this single bundled hub OR select any isolated endpoint: https://fabermcp.vercel.app/mcp/<skill-name>.",
   "Note: This is NOT Josh Trebilco's Laravel faber-mcp or Fractary's @fractary/faber-mcp.",
 ].join("\n");
 
@@ -53,10 +59,10 @@ function createHubMcpInstance(): McpServer {
   const mcp = new McpServer(
     {
       name: "fabermcp",
-      title: "Faber MCP",
-      version: "1.2.0",
-      description: `Open-source web-only Streamable HTTP MCP hub by alter-syno (https://github.com/alter-syno/faber-mcp) exposing 3 strict skill-router tools and ${skills.size} Faber MCP prompts. Use /mcp/<skill-name> for isolated single-skill endpoints.`,
-      websiteUrl: "https://github.com/alter-syno/faber-mcp",
+      title: "Faber MCP (All-in-One Hub)",
+      version: "1.3.0",
+      description: `All-in-one bundled MCP hub by alter-syno (https://github.com/alter-syno/faber-mcp) uniting Faber Student (9), Faber Teacher (6), Faber Work & Gov (13), and Dev/QA/Web/Design (32) — ${skills.size} web-accessible skills in one endpoint, plus isolated /mcp/<skill-name> URLs.`,
+      websiteUrl: "https://fabermcp.vercel.app",
       icons: logoIcons,
     },
     { instructions: FABER_ABOUT_INSTRUCTIONS },
@@ -70,9 +76,9 @@ function createScopedMcpInstance(skill: SkillMeta): McpServer {
     {
       name: skill.name,
       title: `Faber MCP — ${skill.name}`,
-      version: "1.2.0",
+      version: "1.3.0",
       description: `Isolated MCP endpoint for ${skill.name} by alter-syno (https://github.com/alter-syno/faber-mcp): ${skill.description}`,
-      websiteUrl: "https://github.com/alter-syno/faber-mcp",
+      websiteUrl: "https://fabermcp.vercel.app",
       icons: logoIcons,
     },
     { instructions: FABER_ABOUT_INSTRUCTIONS },

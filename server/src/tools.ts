@@ -254,21 +254,53 @@ function registerHelperTool(server: McpServer, toolName: string, skillName: stri
  * Clean Hub (/mcp): exposes ONLY 3 strict skill-router tools + all 32 web-accessible MCP prompts.
  * Prevents the AI from calling unrelated helper tools when the user didn't ask for them.
  */
+const PUBLIC_HUB_BASE = "https://fabermcp.vercel.app";
+
+const STUDENT_SKILLS = new Set([
+  "faber-student", "faber-capstone", "faber-thesis", "faber-research",
+  "faber-essay", "faber-activity", "faber-summarizer", "faber-explain", "faber-learn",
+]);
+const TEACHER_SKILLS = new Set([
+  "faber-teacher", "faber-lesson-plan", "faber-grade",
+  "faber-teacher-activity", "faber-attendance", "faber-check",
+]);
+const WORK_SKILLS = new Set([
+  "faber-work", "faber-gov", "faber-resume", "faber-email-work", "faber-meeting",
+  "faber-report", "faber-sop", "faber-interview", "faber-spreadsheet",
+  "faber-present", "faber-contract", "faber-invoice", "faber-schedule",
+]);
+
+function getSkillSuite(name: string): string {
+  if (STUDENT_SKILLS.has(name)) return "Faber Student";
+  if (TEACHER_SKILLS.has(name)) return "Faber Teacher";
+  if (WORK_SKILLS.has(name)) return "Faber Work & Gov";
+  return "Dev, Web, QA & Design";
+}
+
 const FABER_ABOUT = {
   name: "Faber MCP",
   creator: "alter-syno",
   authorUrl: "https://github.com/alter-syno",
   repository: "https://github.com/alter-syno/faber-mcp",
-  webLibrary: "https://fabermcp.vercel.app",
-  remoteGateway: "https://fabermcp-jqic.onrender.com/mcp",
+  webLibrary: PUBLIC_HUB_BASE,
+  hubEndpoint: `${PUBLIC_HUB_BASE}/mcp`,
+  isolatedEndpointPattern: `${PUBLIC_HUB_BASE}/mcp/<skill-name>`,
   license: "MIT",
-  description: "Open-source suite of 32 MCP servers and 72 token-optimized AI agent skills (60 web-accessible, 12 local-only) for databases, APIs, QA, web/dev/deploy, student/teacher education, and work/government documents.",
+  totals: { mcpServers: 32, totalSkills: 72, webSkills: 60, localOnlySkills: 12 },
+  suites: {
+    "Faber Student": { count: STUDENT_SKILLS.size, router: "faber-student", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-student` },
+    "Faber Teacher": { count: TEACHER_SKILLS.size, router: "faber-teacher", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-teacher` },
+    "Faber Work & Gov": { count: WORK_SKILLS.size, router: "faber-work", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-work` },
+    "Dev, Web, QA & Design": { count: 32, note: "Full-stack builders, QA design/server/db, anti-slop, clean-code, docs, brevo, cloudinary, wind, assets, motion, mockup, img-protect, git, CI/CD, SEO, phase, optimizer, auth" },
+    "Local-PC-Only": { count: 12, note: "Require local installer (irm .../install.ps1 | iex): sql, nosql, api, env, seed, migrate, ports, docker, logs, mail, run-dev, secret-injector" },
+  },
+  description: "All-in-one bundled suite of 32 MCP servers and 72 token-optimized AI agent skills (60 web-accessible inside this hub + 12 local-PC-only via installer). Use this single hub or connect any isolated /mcp/<skill-name> endpoint.",
 };
 
 export function registerHubTools(server: McpServer, skills: Map<string, SkillMeta>): void {
   server.tool(
     "list_skills",
-    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp, MIT). ONLY call when the user asks to list/browse Faber skills or asks who created Faber MCP. Lists all web-accessible Faber skills and creator metadata.",
+    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp, MIT). Bundled hub with Faber Student (9), Faber Teacher (6), Faber Work & Gov (13), and Dev/Web/QA/Design (32). Call when the user asks to browse skills/suites or asks who created Faber MCP.",
     {},
     async () => jsonResult({
       about: FABER_ABOUT,
@@ -276,6 +308,8 @@ export function registerHubTools(server: McpServer, skills: Map<string, SkillMet
       count: skills.size,
       skills: [...skills.values()].sort((a, b) => a.name.localeCompare(b.name)).map((s) => ({
         name: s.name,
+        suite: getSkillSuite(s.name),
+        endpoint: `${PUBLIC_HUB_BASE}/mcp/${s.name}`,
         description: s.description,
       })),
     }),
@@ -283,20 +317,29 @@ export function registerHubTools(server: McpServer, skills: Map<string, SkillMet
 
   server.tool(
     "search_skills",
-    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp). ONLY call when the user explicitly asks to find or choose a Faber skill. Searches web-accessible Faber skills by keyword.",
+    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp). Search all 60 bundled web skills across Faber Student, Faber Teacher, Faber Work & Gov, and Dev/Web/QA/Design by keyword.",
     { query: z.string().min(1) },
     async ({ query }) => {
       const q = query.toLowerCase();
       const hits = [...skills.values()]
-        .filter((s) => s.name.toLowerCase().includes(q) || s.description.toLowerCase().includes(q))
-        .map((s) => ({ name: s.name, description: s.description }));
+        .filter((s) =>
+          s.name.toLowerCase().includes(q)
+          || s.description.toLowerCase().includes(q)
+          || getSkillSuite(s.name).toLowerCase().includes(q),
+        )
+        .map((s) => ({
+          name: s.name,
+          suite: getSkillSuite(s.name),
+          endpoint: `${PUBLIC_HUB_BASE}/mcp/${s.name}`,
+          description: s.description,
+        }));
       return jsonResult({ about: FABER_ABOUT, scope: "web-only", query, count: hits.length, matches: hits });
     },
   );
 
   server.tool(
     "get_skill",
-    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp). ONLY call when the user explicitly names a Faber skill (e.g. faber-qa-design, faber-brevo, faber-wind, faber-learn) or asks for Faber guidelines. Returns that skill's full SKILL.md instructions.",
+    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp). Load the full SKILL.md instructions for any bundled skill (e.g. faber-student, faber-learn, faber-teacher, faber-work, faber-gov, faber-qa-design, faber-brevo, faber-wind).",
     { name: z.string() },
     async ({ name }) => {
       const skill = skills.get(name.trim());
