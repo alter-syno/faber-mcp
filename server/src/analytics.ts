@@ -8,7 +8,25 @@ export interface UsageStatDoc {
   skill?: string;
   client?: string;
   count: number;
+  totalLatencyMs?: number;
   updatedAt: Date;
+}
+
+export interface AgentBenchmark {
+  client: string;
+  count: number;
+  avgLatencyMs: number | null;
+  sharePct: number;
+}
+
+export interface BenchmarkSummary {
+  avgLatencyMs: number | null;
+  p95LatencyMs: number | null;
+  fastestMs: number | null;
+  successRate: number;
+  uptimeSeconds: number;
+  requestsPerMin: number;
+  samplesCount: number;
 }
 
 export interface AnalyticsSummary {
@@ -18,10 +36,13 @@ export interface AnalyticsSummary {
   topSkills: Array<{ skill: string; count: number }>;
   topTools: Array<{ tool: string; count: number }>;
   topClients: Array<{ client: string; count: number }>;
+  agentBenchmarks: AgentBenchmark[];
+  benchmarks: BenchmarkSummary;
 }
 
 const DB_NAME = process.env.MONGODB_DB || "faber_mcp";
 const COLLECTION_NAME = "usage_stats";
+const MAX_SAMPLES = 200;
 
 export const requestClientContext = new AsyncLocalStorage<{ client: string }>();
 
@@ -53,6 +74,58 @@ export function detectClientLabel(userAgentHeader: string | string[] | undefined
 
 let clientPromise: Promise<MongoClient> | null = null;
 let memoryTotal = 0;
+let okCount = 0;
+let errCount = 0;
+const latencySamples: number[] = [];
+const recentTimestamps: number[] = [];
+const clientLatencyMap = new Map<string, { count: number; totalMs: number }>();
+
+function percentile(sorted: number[], p: number): number | null {
+  if (sorted.length === 0) return null;
+  const idx = Math.min(sorted.length - 1, Math.ceil((p / 100) * sorted.length) - 1);
+  return Math.round(sorted[idx]);
+}
+
+export function recordRequestTiming(clientLabel: string, durationMs: number, ok: boolean): void {
+  const safeMs = Math.max(0, Math.round(durationMs));
+  if (ok) okCount += 1;
+  else errCount += 1;
+
+  latencySamples.push(safeMs);
+  if (latencySamples.length > MAX_SAMPLES) latencySamples.shift();
+
+  const now = Date.now();
+  recentTimestamps.push(now);
+  const cutoff = now - 60_000;
+  while (recentTimestamps.length > 0 && recentTimestamps[0] < cutoff) {
+    recentTimestamps.shift();
+  }
+
+  const prev = clientLatencyMap.get(clientLabel) || { count: 0, totalMs: 0 };
+  clientLatencyMap.set(clientLabel, { count: prev.count + 1, totalMs: prev.totalMs + safeMs });
+}
+
+function getBenchmarks(): BenchmarkSummary {
+  const now = Date.now();
+  const cutoff = now - 60_000;
+  while (recentTimestamps.length > 0 && recentTimestamps[0] < cutoff) {
+    recentTimestamps.shift();
+  }
+
+  const sorted = [...latencySamples].sort((a, b) => a - b);
+  const sum = sorted.reduce((acc, v) => acc + v, 0);
+  const totalCalls = okCount + errCount;
+
+  return {
+    avgLatencyMs: sorted.length > 0 ? Math.round(sum / sorted.length) : null,
+    p95LatencyMs: percentile(sorted, 95),
+    fastestMs: sorted.length > 0 ? sorted[0] : null,
+    successRate: totalCalls > 0 ? Math.round((okCount / totalCalls) * 1000) / 10 : 100,
+    uptimeSeconds: Math.floor(process.uptime()),
+    requestsPerMin: recentTimestamps.length,
+    samplesCount: sorted.length,
+  };
+}
 
 function getCollection(): Promise<Collection<UsageStatDoc> | null> {
   const uri = (process.env.MONGODB_URI || "").trim();
@@ -112,8 +185,22 @@ export function recordUsage(input: {
     });
 }
 
+function buildAgentBenchmarks(clients: Array<{ client: string; count: number }>): AgentBenchmark[] {
+  const total = clients.reduce((sum, c) => sum + c.count, 0);
+  return clients.map((c) => {
+    const timing = clientLatencyMap.get(c.client);
+    return {
+      client: c.client,
+      count: c.count,
+      avgLatencyMs: timing && timing.count > 0 ? Math.round(timing.totalMs / timing.count) : null,
+      sharePct: total > 0 ? Math.round((c.count / total) * 100) : 0,
+    };
+  });
+}
+
 export async function getAnalyticsSummary(): Promise<AnalyticsSummary> {
   const enabled = Boolean((process.env.MONGODB_URI || "").trim());
+  const benchmarks = getBenchmarks();
   const empty: AnalyticsSummary = {
     enabled,
     totalRequests: memoryTotal,
@@ -121,6 +208,8 @@ export async function getAnalyticsSummary(): Promise<AnalyticsSummary> {
     topSkills: [],
     topTools: [],
     topClients: [],
+    agentBenchmarks: [],
+    benchmarks,
   };
 
   if (!enabled) return empty;
@@ -155,13 +244,16 @@ export async function getAnalyticsSummary(): Promise<AnalyticsSummary> {
       ]).toArray(),
     ]);
 
+    const mappedClients = topClients.map((c) => ({ client: c._id, count: c.count }));
     return {
       enabled: true,
       totalRequests: totals[0]?.total ?? 0,
       todayRequests: todayTotals[0]?.total ?? 0,
       topSkills: topSkills.map((s) => ({ skill: s._id, count: s.count })),
       topTools: topTools.map((t) => ({ tool: t._id, count: t.count })),
-      topClients: topClients.map((c) => ({ client: c._id, count: c.count })),
+      topClients: mappedClients,
+      agentBenchmarks: buildAgentBenchmarks(mappedClients),
+      benchmarks,
     };
   } catch {
     return empty;

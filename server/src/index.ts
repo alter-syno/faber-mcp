@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import { detectClientLabel, getAnalyticsSummary, requestClientContext } from "./analytics.js";
+import { detectClientLabel, getAnalyticsSummary, recordRequestTiming, requestClientContext } from "./analytics.js";
 import { applyCors, checkAuth, checkRateLimit } from "./auth.js";
 import { loadConfig } from "./config.js";
 import { loadAllSkills, LOCAL_ONLY_SKILLS, type SkillMeta } from "./skills.js";
@@ -237,6 +237,7 @@ const httpServer = http.createServer(async (req, res) => {
     return;
   }
 
+  const startedAt = performance.now();
   try {
     const clientLabel = detectClientLabel(req.headers["user-agent"]);
     const mcp = scopedSkill ? createScopedMcpInstance(scopedSkill) : createHubMcpInstance();
@@ -244,6 +245,7 @@ const httpServer = http.createServer(async (req, res) => {
       sessionIdGenerator: undefined,
     });
     res.on("close", () => {
+      recordRequestTiming(clientLabel, performance.now() - startedAt, res.statusCode < 400);
       transport.close().catch(() => {});
       mcp.close().catch(() => {});
     });
@@ -252,6 +254,7 @@ const httpServer = http.createServer(async (req, res) => {
       await transport.handleRequest(req, res);
     });
   } catch (err) {
+    recordRequestTiming(detectClientLabel(req.headers["user-agent"]), performance.now() - startedAt, false);
     if (!res.headersSent) {
       res.writeHead(500, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ error: err instanceof Error ? err.message : "Internal server error" }));
