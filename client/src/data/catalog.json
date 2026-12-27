@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-26T07:49:25.741Z",
+  "generatedAt": "2026-12-27T16:44:43.009Z",
   "hubUrl": "https://fabermcp-jqic.onrender.com/mcp",
   "skillsDirectoryUrl": "https://fabermcp-jqic.onrender.com/skills",
   "bundleZipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-web-skills.zip",
   "counts": {
-    "totalSkills": 71,
-    "webSkills": 59,
+    "totalSkills": 72,
+    "webSkills": 60,
     "localSkills": 12,
     "mcpServers": 32
   },
@@ -395,6 +395,19 @@
       "icon": "/icons/skills/faber-invoice.svg",
       "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-invoice",
       "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-invoice.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-learn",
+      "description": "Interactive deep-learning tutor for any topic. Fact-checks information from verified internet sources first, gives clear tailored examples plus real-life analogies, checks understanding step by step, and goes deeper into explanations and studies on request. Never invents facts or AI-generated imagery.",
+      "category": "Student",
+      "scope": "web",
+      "icon": "/icons/skills/faber-learn.svg",
+      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-learn",
+      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-learn.zip",
       "tools": [
         "get_skill"
       ],

@@ -129,6 +129,7 @@ Copy and paste these prompts into any MCP-compatible AI agent (Antigravity, Curs
 - *"`/faber-activity` Explain this math problem step by step and give me 3 practice questions."*
 - *"`/faber-summarizer` Summarize this story/PDF into TL;DR, key takeaways, definitions, and review questions."*
 - *"`/faber-explain` Teach me recursion step by step using a real-life analogy and check if I understand after each step."*
+- *"`/faber-learn` Teach me how HTTP caching works with a concrete example, a real-life analogy, verified sources, and ask if I understand before going deeper."*
 
 ## `faber-teacher`
 - *"`/faber-teacher` Help me choose the right tool for today's class."*

@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.0.1 — 2026-12-28
+
+- Added **`/faber-learn`** to the bundled `faber-student` MCP & skills pack (now **9** student skills, **72 total skills** / **60 web-accessible** / **12 local-only** / **32 MCP servers**).
+  - Interactive deep-learning tutor that fact-checks from verified internet sources first, gives clear tailored concrete examples plus real-life analogies, checks understanding step by step, and goes deeper into explanations and verified studies on request.
+  - Strictly avoids invented facts and AI-generated imagery presented as factual evidence.
+- Rebuilt `faber-student` skill zips and synced `server/` smoke test, `client/` catalog, docs, and local Zed/Antigravity skills.
+
 ## 4.0.0 — 2026-12-26
 
 - **New MCP server & 13 standalone skills: `faber-work` (32 MCP servers, 71 skills total — 59 web / 12 local)**
