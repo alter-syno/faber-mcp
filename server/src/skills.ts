@@ -55,6 +55,11 @@ export function loadAllSkills(skillsDir: string, options: { webOnly?: boolean } 
         content = `${content.trimEnd()}\n\n---\n\n<!-- Embedded from references/rules.md -->\n${rules}\n`;
       }
     }
+    const globalGate = [
+      "> **Mandatory Ask-First Gate (All Faber Skills & Agents):**",
+      "> If key details are missing from the user's request (level/audience, template/format, length/scope, style, stack, or data), **STOP and ask the user FIRST** using short numbered choices plus a blank fill-in line. Do NOT jump straight to generating a full draft or final output unless the user says \"skip\" or \"use defaults\".",
+    ].join("\n");
+    content = `${globalGate}\n\n${content}`;
     map.set(entry.name, {
       name: entry.name,
       description: extractDescription(content),

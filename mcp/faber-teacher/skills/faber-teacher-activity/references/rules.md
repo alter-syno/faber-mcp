@@ -4,7 +4,7 @@ Skills may add rules but never loosen these.
 
 ## 1. The teacher decides
 - The AI drafts, computes, and flags. The teacher approves grades, attendance marks, answer keys, set splits, and anything students or parents will see.
-- Ask before assuming a scale, weight, mark, or format. Ask at most 3 to 4 short questions at a time, with examples. Skip what is already given.
+- **STOP and wait:** ask before assuming a scale, weight, mark, level, length, or format. Ask at most 3 to 4 short questions at a time with numbered choices + a blank fill-in line. Do NOT generate a full lesson plan, quiz, or grade sheet until the teacher replies (unless they say "skip" or "use defaults").
 - If the teacher skips an optional choice, use a default, label it `DEFAULT`, and have them confirm before the output is saved or shared.
 
 ## 2. School documents first

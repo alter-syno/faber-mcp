@@ -33,7 +33,7 @@ A confirm flag may be set only after the user approves that exact action. A skil
 8. **Be honest.** Say what was done, what was checked and what was not.
 
 ## 3. How to do a task
-1. Understand the request. Ask only if a wrong guess would cause harm or rework.
+1. Understand the request. If key details are missing (audience/level, template/format, length/scope, style, stack, or data), **STOP and ask FIRST** with short numbered choices plus a blank fill-in line. Do NOT jump straight to generating a full draft unless the user says "skip" or "use defaults".
 2. Pick the matching skill (section 6) and read its `SKILL.md`.
 3. Discover and inspect.
 4. Plan; for large work, use one phased skill only (`faber-phase` or `agent-optimizer`).

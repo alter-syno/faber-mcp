@@ -19,13 +19,13 @@ Skills may add rules but never loosen these.
 Ask for the company, client, or agency template or style guide first. It overrides every default. Without one, label your structure `DEFAULT`.
 
 ## 4. Asking
-Ask only what is missing, at most 3 to 4 items at a time. Use the app's choice buttons if it has them; otherwise:
+**STOP and wait:** if key details are missing, ask FIRST before generating the full document (at most 3 to 4 items at a time). Use the app's choice buttons if it has them; otherwise:
 ```text
 Document type: [ Memo / Report / Other: ____ ]
 Tone: [ Formal / Neutral / Friendly ]
 Language: [ English / Filipino / Taglish ]
 ```
-If enough is known, draft first and list your assumptions. Confirm before anything is final, sent, or signed.
+Do NOT skip straight to a full draft unless the user says "skip" or "use defaults". Confirm before anything is final, sent, or signed.
 
 ## 5. Writing
 - Put the request, decision, or result in the first two lines.
