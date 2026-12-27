@@ -2,7 +2,12 @@ import { NextResponse } from "next/server";
 
 const PUBLIC_BASE = "https://fabermcp.vercel.app";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const accept = (req.headers.get("accept") || "").toLowerCase();
+  if (accept.includes("text/html") && !accept.includes("application/json")) {
+    return NextResponse.redirect(new URL("/health", PUBLIC_BASE), 302);
+  }
+
   const backend = (process.env.MCP_BACKEND_URL || "").replace(/\/$/, "");
   if (!backend) {
     return NextResponse.json(

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Faber MCP",
   },
   description:
-    "Browse 44 AI agent skills and 29 zero-config MCP servers for Antigravity, Claude Code, Cursor, Windsurf, Codex, Gemini CLI, and web chats. Zip web skills live from GitHub or connect isolated /mcp endpoints.",
+    "Browse 72 AI agent skills (60 web, 12 local) and 32 zero-config MCP servers created by alter-syno for Antigravity, Claude Code, Cursor, Windsurf, Codex, Gemini CLI, Zed, and web chats. Includes Faber Student, Faber Teacher, Faber Work & Gov, and live API health status.",
   keywords: [
     "Faber MCP",
     "MCP server",
@@ -42,8 +42,8 @@ export const metadata: Metadata = {
     "MongoDB MCP",
     "developer tools",
   ],
-  authors: [{ name: "Faber MCP", url: "https://github.com/alter-syno/faber-mcp" }],
-  creator: "Faber MCP",
+  authors: [{ name: "alter-syno", url: "https://github.com/alter-syno" }],
+  creator: "alter-syno",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   verification: { google: GOOGLE_VERIFICATION },
@@ -54,13 +54,13 @@ export const metadata: Metadata = {
     siteName: "Faber MCP",
     title: "Faber MCP — AI Skills & MCP Server Library",
     description:
-      "44 skills and 29 zero-config MCP servers for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
+      "72 skills and 32 zero-config MCP servers by alter-syno for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Faber MCP — AI Skills & MCP Server Library",
     description:
-      "44 skills and 29 MCP servers for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
+      "72 skills and 32 MCP servers by alter-syno for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
   },
 };
 
@@ -72,7 +72,7 @@ const jsonLd = {
       name: "Faber MCP",
       url: SITE_URL,
       description:
-        "Browse 44 AI agent skills and 29 zero-config MCP servers for local IDEs, CLIs, and web chats.",
+        "Browse 72 AI agent skills and 32 zero-config MCP servers by alter-syno for local IDEs, CLIs, and web chats.",
     },
     {
       "@type": "SoftwareApplication",
@@ -82,9 +82,10 @@ const jsonLd = {
       url: SITE_URL,
       codeRepository: "https://github.com/alter-syno/faber-mcp",
       license: "https://opensource.org/licenses/MIT",
+      author: { "@type": "Person", name: "alter-syno", url: "https://github.com/alter-syno" },
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       description:
-        "Open-source suite of 29 MCP servers and 44 AI coding skills with one-command local installer and remote Streamable HTTP gateway.",
+        "Open-source suite of 32 MCP servers and 72 AI agent skills (Faber Student, Faber Teacher, Faber Work & Gov, Dev/Web/QA/Design) with one-command local installer, /connect endpoint guide, and live /health status page.",
     },
   ],
 };
