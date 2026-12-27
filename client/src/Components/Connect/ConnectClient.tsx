@@ -83,7 +83,7 @@ export function ConnectClient({
         <header className="mb-8">
           <div className="mb-4 flex items-center gap-3">
             <img
-              src="/icons/logo.svg"
+              src="/logo.svg"
               alt="Faber MCP"
               width={40}
               height={40}
