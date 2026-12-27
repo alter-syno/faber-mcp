@@ -15,11 +15,13 @@ import {
   Globe,
   HardDrive,
   Loader2,
+  Menu,
   Moon,
   Search,
   Sparkles,
   Sun,
   Terminal,
+  X,
 } from "lucide-react";
 import { AgentIcon } from "@/Components/Common/AgentIcon";
 import { CopyButton } from "@/Components/Common/CopyButton";
@@ -58,6 +60,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
   const [elapsedSec, setElapsedSec] = useState(0);
   const [toast, setToast] = useState<ToastNotice | null>(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [page, setPage] = useState(1);
 
   const MOBILE_PAGE_SIZE = 5;
@@ -133,6 +136,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
         setSelectedSkill(null);
         setSelectedServer(null);
         setShowDownloadModal(false);
+        setMobileMenuOpen(false);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -379,8 +383,79 @@ export function LibraryClient({ data }: { data: CatalogData }) {
                 <Moon className="h-3.5 w-3.5" />
               )}
             </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text)] sm:hidden cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
           </div>
         </div>
+
+        <AnimatePresence initial={false}>
+          {mobileMenuOpen && (
+            <motion.nav
+              key="mobile-nav"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              aria-label="Mobile navigation"
+              className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg)] sm:hidden"
+            >
+              <div className="mx-auto grid max-w-6xl grid-cols-2 gap-1.5 px-4 py-3 text-xs font-medium text-[var(--text-secondary)]">
+                <a
+                  href="#library"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg px-3 py-2 transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text)]"
+                >
+                  Library
+                </a>
+                <a
+                  href="#local-agents"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg px-3 py-2 transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text)]"
+                >
+                  Local Install
+                </a>
+                <a
+                  href="#guides"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg px-3 py-2 transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text)]"
+                >
+                  Web Guides
+                </a>
+                <a
+                  href="/connect"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg px-3 py-2 transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text)]"
+                >
+                  Connect
+                </a>
+                <a
+                  href="/health"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-lg px-3 py-2 transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text)]"
+                >
+                  Health
+                </a>
+                <a
+                  href="https://github.com/alter-syno/faber-mcp"
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="inline-flex items-center gap-1 rounded-lg px-3 py-2 transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text)]"
+                >
+                  GitHub
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
       </header>
 
       <main id="top" className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
