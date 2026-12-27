@@ -254,12 +254,24 @@ function registerHelperTool(server: McpServer, toolName: string, skillName: stri
  * Clean Hub (/mcp): exposes ONLY 3 strict skill-router tools + all 32 web-accessible MCP prompts.
  * Prevents the AI from calling unrelated helper tools when the user didn't ask for them.
  */
+const FABER_ABOUT = {
+  name: "Faber MCP",
+  creator: "alter-syno",
+  authorUrl: "https://github.com/alter-syno",
+  repository: "https://github.com/alter-syno/faber-mcp",
+  webLibrary: "https://fabermcp.vercel.app",
+  remoteGateway: "https://fabermcp-jqic.onrender.com/mcp",
+  license: "MIT",
+  description: "Open-source suite of 32 MCP servers and 72 token-optimized AI agent skills (60 web-accessible, 12 local-only) for databases, APIs, QA, web/dev/deploy, student/teacher education, and work/government documents.",
+};
+
 export function registerHubTools(server: McpServer, skills: Map<string, SkillMeta>): void {
   server.tool(
     "list_skills",
-    "ONLY call when the user explicitly asks to list or browse Faber skills. Lists all web-accessible Faber skills (local-PC skills excluded).",
+    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp, MIT). ONLY call when the user asks to list/browse Faber skills or asks who created Faber MCP. Lists all web-accessible Faber skills and creator metadata.",
     {},
     async () => jsonResult({
+      about: FABER_ABOUT,
       scope: "web-only",
       count: skills.size,
       skills: [...skills.values()].sort((a, b) => a.name.localeCompare(b.name)).map((s) => ({
@@ -271,20 +283,20 @@ export function registerHubTools(server: McpServer, skills: Map<string, SkillMet
 
   server.tool(
     "search_skills",
-    "ONLY call when the user explicitly asks to find or choose a Faber skill. Searches web-accessible Faber skills by keyword.",
+    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp). ONLY call when the user explicitly asks to find or choose a Faber skill. Searches web-accessible Faber skills by keyword.",
     { query: z.string().min(1) },
     async ({ query }) => {
       const q = query.toLowerCase();
       const hits = [...skills.values()]
         .filter((s) => s.name.toLowerCase().includes(q) || s.description.toLowerCase().includes(q))
         .map((s) => ({ name: s.name, description: s.description }));
-      return jsonResult({ scope: "web-only", query, count: hits.length, matches: hits });
+      return jsonResult({ about: FABER_ABOUT, scope: "web-only", query, count: hits.length, matches: hits });
     },
   );
 
   server.tool(
     "get_skill",
-    "ONLY call when the user explicitly names a Faber skill (e.g. faber-qa-design, faber-brevo, faber-wind) or asks for Faber guidelines. Returns that skill's full SKILL.md instructions.",
+    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp). ONLY call when the user explicitly names a Faber skill (e.g. faber-qa-design, faber-brevo, faber-wind, faber-learn) or asks for Faber guidelines. Returns that skill's full SKILL.md instructions.",
     { name: z.string() },
     async ({ name }) => {
       const skill = skills.get(name.trim());

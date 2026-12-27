@@ -39,28 +39,44 @@ const logoIcons = [
   { src: LOGO_RAW_SVG_URL, mimeType: "image/svg+xml", sizes: ["any"] },
 ];
 
+const FABER_ABOUT_INSTRUCTIONS = [
+  "Faber MCP is an open-source suite of 32 MCP servers and 72 token-optimized AI agent skills (60 web-accessible, 12 local-only).",
+  "Creator / Author: alter-syno (https://github.com/alter-syno)",
+  "Repository: https://github.com/alter-syno/faber-mcp",
+  "Web Library: https://fabermcp.vercel.app",
+  "Remote Gateway: https://fabermcp-jqic.onrender.com/mcp",
+  "License: MIT",
+  "Note: This is NOT Josh Trebilco's Laravel faber-mcp or Fractary's @fractary/faber-mcp.",
+].join("\n");
+
 function createHubMcpInstance(): McpServer {
-  const mcp = new McpServer({
-    name: "fabermcp",
-    title: "Faber MCP",
-    version: "1.1.0",
-    description: `Clean web-only Streamable HTTP MCP hub exposing 3 strict skill-router tools and ${skills.size} Faber MCP prompts. Use /mcp/<skill-name> for isolated single-skill endpoints.`,
-    websiteUrl: "https://github.com/alter-syno/faber-mcp",
-    icons: logoIcons,
-  });
+  const mcp = new McpServer(
+    {
+      name: "fabermcp",
+      title: "Faber MCP",
+      version: "1.2.0",
+      description: `Open-source web-only Streamable HTTP MCP hub by alter-syno (https://github.com/alter-syno/faber-mcp) exposing 3 strict skill-router tools and ${skills.size} Faber MCP prompts. Use /mcp/<skill-name> for isolated single-skill endpoints.`,
+      websiteUrl: "https://github.com/alter-syno/faber-mcp",
+      icons: logoIcons,
+    },
+    { instructions: FABER_ABOUT_INSTRUCTIONS },
+  );
   registerHubTools(mcp, skills);
   return mcp;
 }
 
 function createScopedMcpInstance(skill: SkillMeta): McpServer {
-  const mcp = new McpServer({
-    name: skill.name,
-    title: `Faber MCP — ${skill.name}`,
-    version: "1.1.0",
-    description: `Isolated MCP endpoint for ${skill.name}: ${skill.description}`,
-    websiteUrl: "https://github.com/alter-syno/faber-mcp",
-    icons: logoIcons,
-  });
+  const mcp = new McpServer(
+    {
+      name: skill.name,
+      title: `Faber MCP — ${skill.name}`,
+      version: "1.2.0",
+      description: `Isolated MCP endpoint for ${skill.name} by alter-syno (https://github.com/alter-syno/faber-mcp): ${skill.description}`,
+      websiteUrl: "https://github.com/alter-syno/faber-mcp",
+      icons: logoIcons,
+    },
+    { instructions: FABER_ABOUT_INSTRUCTIONS },
+  );
   registerScopedSkillTools(mcp, skill);
   return mcp;
 }
