@@ -312,7 +312,7 @@ function Update-JsonConfig {
     $nodeScript = @'
 const fs = require('fs');
 const path = require('path');
-const payload = JSON.parse(Buffer.from(process.argv[1], 'base64').toString('utf8'));
+const payload = JSON.parse(Buffer.from(process.argv[2], 'base64').toString('utf8'));
 const { filePath, format, remove, servers, installDir, sqlEnv } = payload;
 
 function parseJsonc(raw) {
@@ -420,8 +420,17 @@ if (format === 'mcpServers' || format === 'cline') {
 
 fs.writeFileSync(filePath, JSON.stringify(data, null, 2) + '\n', 'utf8');
 '@
-    node -e $nodeScript $payloadB64
-    if ($LASTEXITCODE -ne 0) {
+    $tmpScript = Join-Path ([System.IO.Path]::GetTempPath()) ("faber-mcp-json-" + [guid]::NewGuid().ToString('N') + ".cjs")
+    try {
+        [System.IO.File]::WriteAllText($tmpScript, $nodeScript, (New-Object System.Text.UTF8Encoding($false)))
+        node $tmpScript $payloadB64
+        $nodeExit = $LASTEXITCODE
+    } finally {
+        if (Test-Path $tmpScript) {
+            Remove-Item -Path $tmpScript -Force -ErrorAction SilentlyContinue
+        }
+    }
+    if ($nodeExit -ne 0) {
         throw "Failed to update JSON config: $FilePath"
     }
     Write-Host "  Updated $FilePath" -ForegroundColor Green
