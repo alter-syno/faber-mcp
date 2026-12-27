@@ -21,7 +21,6 @@ const nextConfig: NextConfig = {
       { source: "/mcp", destination: `${MCP_BACKEND}/mcp` },
       { source: "/mcp/:path*", destination: `${MCP_BACKEND}/mcp/:path*` },
       { source: "/skills", destination: `${MCP_BACKEND}/skills` },
-      { source: "/health", destination: `${MCP_BACKEND}/health` },
     ];
   },
 };

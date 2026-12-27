@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { getAnalyticsSummary } from "./analytics.js";
 import { applyCors, checkAuth, checkRateLimit } from "./auth.js";
 import { loadConfig } from "./config.js";
 import { loadAllSkills, LOCAL_ONLY_SKILLS, type SkillMeta } from "./skills.js";
@@ -58,6 +59,7 @@ const FABER_ABOUT_INSTRUCTIONS = [
   "  - Windows: irm https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.ps1 | iex",
   "  - macOS/Linux: curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.sh | bash",
   "When formatting URLs for the user, write plain links cleanly (never wrap Markdown links inside backticks).",
+  "Privacy: Collects anonymous aggregate skill/tool call counts only — never prompts, outputs, usernames, emails, or IP addresses. Public status: https://fabermcp.vercel.app/health",
   "Note: This is NOT Josh Trebilco's Laravel faber-mcp or Fractary's @fractary/faber-mcp.",
 ].join("\n");
 
@@ -146,11 +148,12 @@ const httpServer = http.createServer(async (req, res) => {
   }
 
   if (url.pathname === "/" || url.pathname === "/health") {
+    const analytics = await getAnalyticsSummary();
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({
       status: "ok",
       name: "fabermcp",
-      version: "1.1.0",
+      version: "1.4.0",
       transport: "streamable-http",
       endpoint: `${config.publicUrl}/mcp`,
       skillsDirectory: `${config.publicUrl}/skills`,
@@ -162,6 +165,7 @@ const httpServer = http.createServer(async (req, res) => {
       skillsLoaded: skills.size,
       promptsCount: skills.size,
       hubToolsCount: 3,
+      analytics,
       excludedLocalSkills: [...LOCAL_ONLY_SKILLS].sort(),
       compatibleClients: [
         "Claude Web / Desktop / Code",

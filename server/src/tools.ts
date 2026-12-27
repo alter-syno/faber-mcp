@@ -1,5 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
+import { recordUsage } from "./analytics.js";
 import type { SkillMeta } from "./skills.js";
 
 function jsonResult(data: unknown) {
@@ -302,7 +303,9 @@ export function registerHubTools(server: McpServer, skills: Map<string, SkillMet
     "list_skills",
     "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp, MIT). Bundled hub with Faber Student (9), Faber Teacher (6), Faber Work & Gov (13), and Dev/Web/QA/Design (32). Call when the user asks to browse skills/suites or asks who created Faber MCP.",
     {},
-    async () => jsonResult({
+    async () => {
+      recordUsage({ endpoint: "/mcp", tool: "list_skills" });
+      return jsonResult({
       about: FABER_ABOUT,
       scope: "web-only",
       count: skills.size,
@@ -312,7 +315,8 @@ export function registerHubTools(server: McpServer, skills: Map<string, SkillMet
         endpoint: `${PUBLIC_HUB_BASE}/mcp/${s.name}`,
         description: s.description,
       })),
-    }),
+      });
+    },
   );
 
   server.tool(
@@ -320,6 +324,7 @@ export function registerHubTools(server: McpServer, skills: Map<string, SkillMet
     "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp). Search all 60 bundled web skills across Faber Student, Faber Teacher, Faber Work & Gov, and Dev/Web/QA/Design by keyword.",
     { query: z.string().min(1) },
     async ({ query }) => {
+      recordUsage({ endpoint: "/mcp", tool: "search_skills" });
       const q = query.toLowerCase();
       const hits = [...skills.values()]
         .filter((s) =>
@@ -342,7 +347,9 @@ export function registerHubTools(server: McpServer, skills: Map<string, SkillMet
     "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp). Load the full SKILL.md instructions for any bundled skill (e.g. faber-student, faber-learn, faber-teacher, faber-work, faber-gov, faber-qa-design, faber-brevo, faber-wind).",
     { name: z.string() },
     async ({ name }) => {
-      const skill = skills.get(name.trim());
+      const skillName = name.trim();
+      recordUsage({ endpoint: "/mcp", tool: "get_skill", skill: skillName });
+      const skill = skills.get(skillName);
       if (!skill) {
         return jsonResult({ error: `Skill '${name}' is not available on the web gateway. Call list_skills to see all ${skills.size} web-accessible skills.` });
       }
@@ -364,7 +371,10 @@ export function registerScopedSkillTools(server: McpServer, skill: SkillMeta): v
     "get_skill",
     `Load the full SKILL.md instructions for ${skill.name}.`,
     {},
-    async () => ({ content: [{ type: "text" as const, text: skill.content }] }),
+    async () => {
+      recordUsage({ endpoint: `/mcp/${skill.name}`, tool: "get_skill", skill: skill.name });
+      return { content: [{ type: "text" as const, text: skill.content }] };
+    },
   );
 
   for (const helper of SCOPED_HELPER_NAMES[skill.name] || []) {

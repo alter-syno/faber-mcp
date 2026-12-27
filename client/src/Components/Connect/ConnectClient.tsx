@@ -132,6 +132,12 @@ export function ConnectClient({
               className="h-9 px-4"
             />
           </div>
+          <p className="mt-2.5 text-[11px] text-[var(--text-secondary)]">
+            Privacy: Anonymous aggregate skill/tool call counts only — never prompts, outputs, usernames, or IP addresses.{" "}
+            <Link href="/health" className="underline underline-offset-2 hover:text-[var(--text)]">
+              View live API health
+            </Link>
+          </p>
         </section>
 
         <section className="mb-8 border-t border-[var(--border)] pt-7">
