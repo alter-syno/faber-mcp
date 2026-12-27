@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-27T16:52:39.563Z",
+  "generatedAt": "2026-12-27T19:17:37.869Z",
   "hubUrl": "https://fabermcp.vercel.app/mcp",
   "skillsDirectoryUrl": "https://fabermcp.vercel.app/skills",
   "bundleZipUrl": "https://fabermcp.vercel.app/downloads/faber-web-skills.zip",
   "counts": {
-    "totalSkills": 72,
-    "webSkills": 60,
+    "totalSkills": 73,
+    "webSkills": 61,
     "localSkills": 12,
     "mcpServers": 32
   },
@@ -421,6 +421,19 @@
       "icon": "/icons/skills/faber-lesson-plan.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-lesson-plan",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-lesson-plan.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-literal",
+      "description": "Forces direct, unvarnished, fact-checked responses with zero sugar-coating, zero flattery, and zero gatekeeping across web, local, CLI, and MCP agents. Acts like a strict, fair teacher who gives only verified facts and honest gaps.",
+      "category": "Workflow & Code",
+      "scope": "web",
+      "icon": "/icons/skills/faber-literal.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-literal",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-literal.zip",
       "tools": [
         "get_skill"
       ],

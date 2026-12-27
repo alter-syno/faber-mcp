@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.0.2 — 2026-12-28
+
+- Added **`/faber-literal`** standalone skill (**73 total skills: 61 web-accessible / 12 local-only, 32 MCP servers**).
+  - Works across all web, local, CLI, and MCP agents — forces direct, unvarnished, fact-checked responses with zero sugar-coating, zero flattery, and zero gatekeeping (strict, fair teacher tone).
+- Updated `server/` smoke test, `client/` catalog, OG image, metadata, and local Zed/Antigravity skills.
+
 ## 4.0.1 — 2026-12-28
 
 - Added **`/faber-learn`** to the bundled `faber-student` MCP & skills pack (now **9** student skills, **72 total skills** / **60 web-accessible** / **12 local-only** / **32 MCP servers**).
