@@ -44,7 +44,7 @@ export default function OpenGraphImage() {
           />
         </div>
         <div style={{ display: "flex", fontSize: 30, fontWeight: 700, letterSpacing: "-0.02em" }}>
-          Faber MCP
+          Faber MCP · by alter-syno
         </div>
       </div>
 
@@ -60,8 +60,8 @@ export default function OpenGraphImage() {
         >
           Skills &amp; MCP servers for every AI agent.
         </div>
-        <div style={{ fontSize: 28, color: "#b8b5ab", maxWidth: 860 }}>
-          44 local skills · 32 web-accessible skills · 29 zero-config MCP servers
+        <div style={{ fontSize: 28, color: "#b8b5ab", maxWidth: 900 }}>
+          72 skills · 60 web-accessible · 32 zero-config MCP servers
         </div>
       </div>
 
@@ -77,7 +77,7 @@ export default function OpenGraphImage() {
         }}
       >
         <div>fabermcp.vercel.app</div>
-        <div style={{ color: "#fda4af" }}>Antigravity · Claude · Cursor · Gemini · Codex</div>
+        <div style={{ color: "#fda4af" }}>Claude · ChatGPT · Gemini · Cursor · Zed · Antigravity</div>
       </div>
     </div>,
     { ...size },

@@ -79,10 +79,17 @@ const jsonLd = {
       name: "Faber MCP Library",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Windows, macOS, Linux, Web",
+      softwareVersion: "4.0.1",
       url: SITE_URL,
       codeRepository: "https://github.com/alter-syno/faber-mcp",
       license: "https://opensource.org/licenses/MIT",
-      author: { "@type": "Person", name: "alter-syno", url: "https://github.com/alter-syno" },
+      author: {
+        "@type": "Person",
+        name: "alter-syno",
+        url: "https://github.com/alter-syno",
+        sameAs: ["https://github.com/alter-syno"],
+      },
+      sameAs: ["https://github.com/alter-syno/faber-mcp"],
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       description:
         "Open-source suite of 32 MCP servers and 72 AI agent skills (Faber Student, Faber Teacher, Faber Work & Gov, Dev/Web/QA/Design) with one-command local installer, /connect endpoint guide, and live /health status page.",
