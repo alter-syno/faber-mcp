@@ -29,5 +29,18 @@
     "@types/pdfkit": "^0.17.2",
     "typescript": "^5.8.2"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-work#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git",
+    "directory": "mcp/faber-work"
+  },
+  "bugs": {
+    "url": "https://github.com/alter-syno/faber-mcp/issues"
+  }
 }

@@ -22,7 +22,17 @@
     "dev": "tsc --watch",
     "smoke": "node dist/test/smoke.js"
   },
-  "keywords": ["mcp", "nosql", "mongodb", "redis", "valkey", "kv", "json-db", "faber-nosql", "faber-mcp"],
+  "keywords": [
+    "mcp",
+    "nosql",
+    "mongodb",
+    "redis",
+    "valkey",
+    "kv",
+    "json-db",
+    "faber-nosql",
+    "faber-mcp"
+  ],
   "license": "MIT",
   "engines": {
     "node": ">=18.0.0"
@@ -35,5 +45,9 @@
   "devDependencies": {
     "@types/node": "^22.13.0",
     "typescript": "^5.8.2"
+  },
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
   }
 }

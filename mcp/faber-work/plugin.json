@@ -1,0 +1,16 @@
+{
+  "name": "faber-work",
+  "displayName": "Faber Work",
+  "version": "1.0.0",
+  "description": "Faber Work MCP server and 13 standalone skills for office, freelance, team, and government employee documents (local stdio + remote Streamable HTTP).",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-work#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git"
+  }
+}

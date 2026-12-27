@@ -1,0 +1,16 @@
+{
+  "name": "faber-student",
+  "displayName": "Faber Student",
+  "version": "1.0.0",
+  "description": "Faber Student MCP server and standalone skills pack for capstones, theses, SHS research, essays, and coursework (local stdio + remote Streamable HTTP).",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-student#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git"
+  }
+}

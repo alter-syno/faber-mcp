@@ -1,8 +1,8 @@
 {
   "name": "faber-mcp",
   "displayName": "Faber MCP",
-  "version": "3.6.2",
-  "description": "All-in-one suite of 29 zero-config local MCP servers and 44 token-optimized AI agent skills (SQL, NoSQL, API, Env, Seed, QA Design/Server/DB, Migrate, MVC, Cloudinary, Brevo, Wind, Clean Code, Run Dev, Deploy, Motion, Mockup, Img Protect, Phase, Docs, Optimizer, Anti-Slop, Web, Utility, Ports, Docker, Mail, Logs, Auth, Assets).",
+  "version": "4.0.1",
+  "description": "All-in-one suite of 32 zero-config local MCP servers and 72 token-optimized AI agent skills (60 web-accessible, 12 local-only) covering SQL, NoSQL, API, Env, Seed, QA Design/Server/DB, Migrate, MVC, Cloudinary, Brevo, Wind, Clean Code, Run Dev, Deploy, Motion, Mockup, Img Protect, Phase, Docs, Optimizer, Anti-Slop, Web, Utility, Ports, Docker, Mail, Logs, Auth, Assets, Student, Teacher, and Work/Government.",
   "logo": "icons/logo.svg",
   "author": {
     "name": "alter-syno",

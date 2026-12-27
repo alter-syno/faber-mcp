@@ -1,0 +1,16 @@
+{
+  "name": "faber-teacher",
+  "displayName": "Faber Teacher",
+  "version": "1.0.0",
+  "description": "Faber Teacher MCP server and standalone skills pack for lesson plans, presentations, grading, activities (Set A/B), attendance, and worksheet checking (local stdio + remote Streamable HTTP).",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-teacher#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git"
+  }
+}

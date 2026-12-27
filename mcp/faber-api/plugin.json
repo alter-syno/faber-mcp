@@ -4,9 +4,15 @@
   "version": "0.1.0",
   "description": "Local HTTP, REST & GraphQL MCP server and plugin for endpoint testing, route discovery, and response validation.",
   "logo": "icons/logo.svg",
-  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
   "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-api#readme",
-  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git"
+  },
   "suggestedPrompts": [
     "Discover the API routes in this project and test GET /api/health",
     "Send a POST /api/users request with sample JSON and verify the response",

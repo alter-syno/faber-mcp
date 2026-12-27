@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T16:44:43.009Z",
+  "generatedAt": "2026-12-27T16:52:39.563Z",
   "hubUrl": "https://fabermcp-jqic.onrender.com/mcp",
   "skillsDirectoryUrl": "https://fabermcp-jqic.onrender.com/skills",
   "bundleZipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-web-skills.zip",
@@ -402,7 +402,7 @@
     },
     {
       "name": "faber-learn",
-      "description": "Interactive deep-learning tutor for any topic. Fact-checks information from verified internet sources first, gives clear tailored examples plus real-life analogies, checks understanding step by step, and goes deeper into explanations and studies on request. Never invents facts or AI-generated imagery.",
+      "description": "Use when someone wants to learn or understand a topic - explanations, worked examples, analogies, practice quizzes, study plans, or going deeper with real studies. Checks facts against sources first. Works in English, Filipino, or Taglish.",
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-learn.svg",

@@ -4,8 +4,17 @@
   "version": "1.0.0",
   "description": "Docker & Compose companion MCP server with capped logs and confirm-first restart/prune.",
   "logo": "icons/logo.svg",
-  "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
   "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-docker#readme",
-  "repository": { "type": "git", "url": "https://github.com/alter-syno/faber-mcp.git" },
-  "suggestedPrompts": ["Check if Docker is running and list active containers", "Show the last 50 log lines for a container"]
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git"
+  },
+  "suggestedPrompts": [
+    "Check if Docker is running and list active containers",
+    "Show the last 50 log lines for a container"
+  ]
 }

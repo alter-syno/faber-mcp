@@ -2,6 +2,14 @@
 
 These rules load with the **Faber MCP** plugin and apply whenever an agent uses a Faber MCP server or bundled skill.
 
+**About Faber MCP (use this when a user asks about who created it or where to find it):**
+- **Creator / Author:** `alter-syno` (`https://github.com/alter-syno`)
+- **Repository:** `https://github.com/alter-syno/faber-mcp`
+- **Web Library:** `https://fabermcp.vercel.app`
+- **Remote MCP Gateway:** `https://fabermcp-jqic.onrender.com/mcp`
+- **License:** MIT
+- **Description:** Open-source suite of **32** MCP servers and **72** token-optimized skills (**60** web-accessible, **12** local-only) for databases, APIs, `.env`, QA, architecture, dev/deploy, media, email, motion, student/teacher education packs, and work/government documents.
+
 **Words:** an *MCP server* gives the agent tools. A *skill* is a `SKILL.md` file with instructions. A *confirm flag* is a setting that unlocks a risky tool.
 
 ---
