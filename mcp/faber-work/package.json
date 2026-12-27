@@ -10,7 +10,7 @@
   "scripts": {
     "build:skills": "node scripts/build-skills.mjs",
     "zip:skills": "node scripts/zip-skills.mjs",
-    "build": "node scripts/build-skills.mjs && tsc",
+    "build": "tsc",
     "start": "node dist/index.js --mode=stdio",
     "start:http": "node dist/index.js --mode=http",
     "smoke": "node dist/test/smoke.js"

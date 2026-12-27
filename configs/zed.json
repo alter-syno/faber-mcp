@@ -1,4 +1,4 @@
-﻿{
+{
   "context_servers": {
     "faber-sql": {
       "command": "node",
