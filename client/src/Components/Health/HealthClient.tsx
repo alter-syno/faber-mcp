@@ -32,6 +32,7 @@ interface HealthResponse {
 function getAgentIcon(label: string): { src: string; mono: boolean } | null {
   const l = label.toLowerCase();
   if (l.includes("claude")) return { src: "/icons/agents/claude-desktop.svg", mono: false };
+  if (l.includes("chatgpt") || l.includes("openai")) return { src: "/icons/agents/chatgpt.svg", mono: true };
   if (l.includes("gemini")) return { src: "/icons/agents/gemini.svg", mono: false };
   if (l.includes("cursor")) return { src: "/icons/agents/cursor-badge.svg", mono: false };
   if (l.includes("windsurf")) return { src: "/icons/agents/windsurf-badge.svg", mono: false };
