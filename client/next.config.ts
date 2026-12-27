@@ -1,8 +1,6 @@
 import type { NextConfig } from "next";
 
-const MCP_BACKEND = (
-  process.env.NEXT_PUBLIC_MCP_ORIGIN || "https://fabermcp-jqic.onrender.com"
-).replace(/\/$/, "");
+const MCP_BACKEND = (process.env.MCP_BACKEND_URL || "").replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -18,6 +16,7 @@ const nextConfig: NextConfig = {
     },
   },
   async rewrites() {
+    if (!MCP_BACKEND) return [];
     return [
       { source: "/mcp", destination: `${MCP_BACKEND}/mcp` },
       { source: "/mcp/:path*", destination: `${MCP_BACKEND}/mcp/:path*` },
