@@ -337,8 +337,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             <a href="/connect" className="hover:text-[var(--text)]">
               Connect
             </a>
-            <a href="/health" className="inline-flex items-center gap-1.5 hover:text-[var(--text)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+            <a href="/health" className="hover:text-[var(--text)]">
               Health
             </a>
             <a

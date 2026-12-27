@@ -1,8 +1,8 @@
 {
   "generatedAt": "2026-12-27T16:52:39.563Z",
-  "hubUrl": "https://fabermcp-jqic.onrender.com/mcp",
-  "skillsDirectoryUrl": "https://fabermcp-jqic.onrender.com/skills",
-  "bundleZipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-web-skills.zip",
+  "hubUrl": "https://fabermcp.vercel.app/mcp",
+  "skillsDirectoryUrl": "https://fabermcp.vercel.app/skills",
+  "bundleZipUrl": "https://fabermcp.vercel.app/downloads/faber-web-skills.zip",
   "counts": {
     "totalSkills": 72,
     "webSkills": 60,
@@ -16,8 +16,8 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/skills/agent-optimizer.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/agent-optimizer",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/agent-optimizer.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/agent-optimizer",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/agent-optimizer.zip",
       "tools": [
         "get_skill",
         "estimate_tokens"
@@ -30,8 +30,8 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/skills/anti-slop.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/anti-slop",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/anti-slop.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/anti-slop",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/anti-slop.zip",
       "tools": [
         "get_skill"
       ],
@@ -43,8 +43,8 @@
       "category": "Web Builders",
       "scope": "web",
       "icon": "/icons/skills/astro-web.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/astro-web",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/astro-web.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/astro-web",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/astro-web.zip",
       "tools": [
         "get_skill"
       ],
@@ -56,8 +56,8 @@
       "category": "Shipping & Ops",
       "scope": "web",
       "icon": "/icons/skills/cicd-master.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/cicd-master",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/cicd-master.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/cicd-master",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/cicd-master.zip",
       "tools": [
         "get_skill"
       ],
@@ -69,8 +69,8 @@
       "category": "Web Builders",
       "scope": "web",
       "icon": "/icons/skills/code-basic.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/code-basic",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/code-basic.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/code-basic",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/code-basic.zip",
       "tools": [
         "get_skill"
       ],
@@ -82,8 +82,8 @@
       "category": "Web Builders",
       "scope": "web",
       "icon": "/icons/skills/create-web.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/create-web",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/create-web.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/create-web",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/create-web.zip",
       "tools": [
         "get_skill"
       ],
@@ -95,8 +95,8 @@
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-activity.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-activity",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-activity.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-activity",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-activity.zip",
       "tools": [
         "get_skill"
       ],
@@ -119,8 +119,8 @@
       "category": "Design & Media",
       "scope": "web",
       "icon": "/icons/mcp/faber-assets.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-assets",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-assets.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-assets",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-assets.zip",
       "tools": [
         "get_skill",
         "svg_minify"
@@ -133,8 +133,8 @@
       "category": "Teacher",
       "scope": "web",
       "icon": "/icons/skills/faber-attendance.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-attendance",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-attendance.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-attendance",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-attendance.zip",
       "tools": [
         "get_skill"
       ],
@@ -146,8 +146,8 @@
       "category": "Shipping & Ops",
       "scope": "web",
       "icon": "/icons/mcp/faber-auth.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-auth",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-auth.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-auth",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-auth.zip",
       "tools": [
         "get_skill",
         "jwt_decode",
@@ -161,8 +161,8 @@
       "category": "Shipping & Ops",
       "scope": "web",
       "icon": "/icons/mcp/faber-brevo.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-brevo",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-brevo.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-brevo",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-brevo.zip",
       "tools": [
         "get_skill",
         "brevo_generate_template"
@@ -175,8 +175,8 @@
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-capstone.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-capstone",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-capstone.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-capstone",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-capstone.zip",
       "tools": [
         "get_skill"
       ],
@@ -188,8 +188,8 @@
       "category": "Teacher",
       "scope": "web",
       "icon": "/icons/skills/faber-check.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-check",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-check.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-check",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-check.zip",
       "tools": [
         "get_skill"
       ],
@@ -201,8 +201,8 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/mcp/faber-clean-code.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-clean-code",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-clean-code.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-clean-code",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-clean-code.zip",
       "tools": [
         "get_skill",
         "clean_format_text"
@@ -215,8 +215,8 @@
       "category": "Design & Media",
       "scope": "web",
       "icon": "/icons/mcp/faber-cloudinary.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-cloudinary",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-cloudinary.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-cloudinary",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-cloudinary.zip",
       "tools": [
         "get_skill"
       ],
@@ -228,8 +228,8 @@
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-contract.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-contract",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-contract.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-contract",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-contract.zip",
       "tools": [
         "get_skill"
       ],
@@ -241,8 +241,8 @@
       "category": "Shipping & Ops",
       "scope": "web",
       "icon": "/icons/mcp/faber-deploy.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-deploy",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-deploy.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-deploy",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-deploy.zip",
       "tools": [
         "get_skill"
       ],
@@ -265,8 +265,8 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/mcp/faber-documentation.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-documentation",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-documentation.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-documentation",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-documentation.zip",
       "tools": [
         "get_skill"
       ],
@@ -278,8 +278,8 @@
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-email-work.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-email-work",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-email-work.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-email-work",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-email-work.zip",
       "tools": [
         "get_skill"
       ],
@@ -302,8 +302,8 @@
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-essay.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-essay",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-essay.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-essay",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-essay.zip",
       "tools": [
         "get_skill"
       ],
@@ -315,8 +315,8 @@
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-explain.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-explain",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-explain.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-explain",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-explain.zip",
       "tools": [
         "get_skill"
       ],
@@ -328,8 +328,8 @@
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-gov.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-gov",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-gov.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-gov",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-gov.zip",
       "tools": [
         "get_skill"
       ],
@@ -341,8 +341,8 @@
       "category": "Teacher",
       "scope": "web",
       "icon": "/icons/skills/faber-grade.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-grade",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-grade.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-grade",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-grade.zip",
       "tools": [
         "get_skill"
       ],
@@ -354,8 +354,8 @@
       "category": "Design & Media",
       "scope": "web",
       "icon": "/icons/skills/faber-graphics.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-graphics",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-graphics.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-graphics",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-graphics.zip",
       "tools": [
         "get_skill"
       ],
@@ -367,8 +367,8 @@
       "category": "Design & Media",
       "scope": "web",
       "icon": "/icons/skills/faber-img-protect.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-img-protect",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-img-protect.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-img-protect",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-img-protect.zip",
       "tools": [
         "get_skill"
       ],
@@ -380,8 +380,8 @@
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-interview.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-interview",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-interview.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-interview",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-interview.zip",
       "tools": [
         "get_skill"
       ],
@@ -393,8 +393,8 @@
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-invoice.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-invoice",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-invoice.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-invoice",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-invoice.zip",
       "tools": [
         "get_skill"
       ],
@@ -406,8 +406,8 @@
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-learn.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-learn",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-learn.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-learn",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-learn.zip",
       "tools": [
         "get_skill"
       ],
@@ -419,8 +419,8 @@
       "category": "Teacher",
       "scope": "web",
       "icon": "/icons/skills/faber-lesson-plan.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-lesson-plan",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-lesson-plan.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-lesson-plan",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-lesson-plan.zip",
       "tools": [
         "get_skill"
       ],
@@ -454,8 +454,8 @@
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-meeting.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-meeting",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-meeting.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-meeting",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-meeting.zip",
       "tools": [
         "get_skill"
       ],
@@ -478,8 +478,8 @@
       "category": "Design & Media",
       "scope": "web",
       "icon": "/icons/skills/faber-mockup.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-mockup",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-mockup.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mockup",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-mockup.zip",
       "tools": [
         "get_skill"
       ],
@@ -491,8 +491,8 @@
       "category": "Design & Media",
       "scope": "web",
       "icon": "/icons/mcp/faber-motion.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-motion",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-motion.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-motion",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-motion.zip",
       "tools": [
         "get_skill"
       ],
@@ -504,8 +504,8 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/mcp/faber-mvc.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-mvc",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-mvc.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mvc",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-mvc.zip",
       "tools": [
         "get_skill"
       ],
@@ -528,8 +528,8 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/mcp/faber-phase.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-phase",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-phase.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-phase",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-phase.zip",
       "tools": [
         "get_skill",
         "estimate_tokens",
@@ -543,8 +543,8 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/skills/faber-plan.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-plan",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-plan.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-plan",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-plan.zip",
       "tools": [
         "get_skill"
       ],
@@ -567,8 +567,8 @@
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-present.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-present",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-present.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-present",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-present.zip",
       "tools": [
         "get_skill"
       ],
@@ -580,8 +580,8 @@
       "category": "QA & Review",
       "scope": "web",
       "icon": "/icons/mcp/faber-qa-database.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-qa-database",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-qa-database.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-qa-database",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-qa-database.zip",
       "tools": [
         "get_skill",
         "qa_checklists"
@@ -594,8 +594,8 @@
       "category": "QA & Review",
       "scope": "web",
       "icon": "/icons/mcp/faber-qa-design.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-qa-design",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-qa-design.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-qa-design",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-qa-design.zip",
       "tools": [
         "get_skill",
         "qa_checklists"
@@ -608,8 +608,8 @@
       "category": "QA & Review",
       "scope": "web",
       "icon": "/icons/mcp/faber-qa-server.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-qa-server",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-qa-server.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-qa-server",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-qa-server.zip",
       "tools": [
         "get_skill",
         "qa_checklists"
@@ -622,8 +622,8 @@
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-report.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-report",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-report.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-report",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-report.zip",
       "tools": [
         "get_skill"
       ],
@@ -635,8 +635,8 @@
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-research.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-research",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-research.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-research",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-research.zip",
       "tools": [
         "get_skill"
       ],
@@ -648,8 +648,8 @@
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-resume.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-resume",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-resume.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-resume",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-resume.zip",
       "tools": [
         "get_skill"
       ],
@@ -672,8 +672,8 @@
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-schedule.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-schedule",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-schedule.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-schedule",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-schedule.zip",
       "tools": [
         "get_skill"
       ],
@@ -696,8 +696,8 @@
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-sop.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-sop",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-sop.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-sop",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-sop.zip",
       "tools": [
         "get_skill"
       ],
@@ -709,8 +709,8 @@
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-spreadsheet.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-spreadsheet",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-spreadsheet.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-spreadsheet",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-spreadsheet.zip",
       "tools": [
         "get_skill"
       ],
@@ -733,8 +733,8 @@
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-student.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-student",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-student.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-student",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-student.zip",
       "tools": [
         "get_skill"
       ],
@@ -746,8 +746,8 @@
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-summarizer.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-summarizer",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-summarizer.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-summarizer",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-summarizer.zip",
       "tools": [
         "get_skill"
       ],
@@ -759,8 +759,8 @@
       "category": "Teacher",
       "scope": "web",
       "icon": "/icons/skills/faber-teacher.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-teacher",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-teacher.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-teacher",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-teacher.zip",
       "tools": [
         "get_skill"
       ],
@@ -772,8 +772,8 @@
       "category": "Teacher",
       "scope": "web",
       "icon": "/icons/skills/faber-teacher-activity.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-teacher-activity",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-teacher-activity.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-teacher-activity",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-teacher-activity.zip",
       "tools": [
         "get_skill"
       ],
@@ -785,8 +785,8 @@
       "category": "Student",
       "scope": "web",
       "icon": "/icons/skills/faber-thesis.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-thesis",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-thesis.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-thesis",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-thesis.zip",
       "tools": [
         "get_skill"
       ],
@@ -798,8 +798,8 @@
       "category": "Web Builders",
       "scope": "web",
       "icon": "/icons/skills/faber-web.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-web",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-web.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-web",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-web.zip",
       "tools": [
         "get_skill"
       ],
@@ -811,8 +811,8 @@
       "category": "Design & Media",
       "scope": "web",
       "icon": "/icons/mcp/faber-wind.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-wind",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-wind.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-wind",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-wind.zip",
       "tools": [
         "get_skill",
         "wind_cdn_snippet"
@@ -825,8 +825,8 @@
       "category": "Work",
       "scope": "web",
       "icon": "/icons/skills/faber-work.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-work",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/faber-work.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-work",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-work.zip",
       "tools": [
         "get_skill",
         "list_skills"
@@ -839,8 +839,8 @@
       "category": "Shipping & Ops",
       "scope": "web",
       "icon": "/icons/skills/git-astra.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/git-astra",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/git-astra.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/git-astra",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/git-astra.zip",
       "tools": [
         "get_skill"
       ],
@@ -852,8 +852,8 @@
       "category": "Web Builders",
       "scope": "web",
       "icon": "/icons/skills/machiato-web.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/machiato-web",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/machiato-web.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/machiato-web",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/machiato-web.zip",
       "tools": [
         "get_skill"
       ],
@@ -865,8 +865,8 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/skills/masterize-command.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/masterize-command",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/masterize-command.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/masterize-command",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/masterize-command.zip",
       "tools": [
         "get_skill"
       ],
@@ -878,8 +878,8 @@
       "category": "Web Builders",
       "scope": "web",
       "icon": "/icons/skills/nexus-web.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/nexus-web",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/nexus-web.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/nexus-web",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/nexus-web.zip",
       "tools": [
         "get_skill"
       ],
@@ -902,8 +902,8 @@
       "category": "Shipping & Ops",
       "scope": "web",
       "icon": "/icons/skills/seo-master.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/seo-master",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/seo-master.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/seo-master",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/seo-master.zip",
       "tools": [
         "get_skill"
       ],
@@ -915,8 +915,8 @@
       "category": "Web Builders",
       "scope": "web",
       "icon": "/icons/skills/solace-web.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/solace-web",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/solace-web.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/solace-web",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/solace-web.zip",
       "tools": [
         "get_skill"
       ],
@@ -928,8 +928,8 @@
       "category": "Web Builders",
       "scope": "web",
       "icon": "/icons/skills/velled-web.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/velled-web",
-      "zipUrl": "https://fabermcp-jqic.onrender.com/downloads/velled-web.zip",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/velled-web",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/velled-web.zip",
       "tools": [
         "get_skill"
       ],
@@ -944,7 +944,7 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/mcp/faber-anti-slop.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-anti-slop"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-anti-slop"
     },
     {
       "name": "faber-api",
@@ -962,7 +962,7 @@
       "category": "Design & Media",
       "scope": "web",
       "icon": "/icons/mcp/faber-assets.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-assets"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-assets"
     },
     {
       "name": "faber-auth",
@@ -971,7 +971,7 @@
       "category": "Shipping & Ops",
       "scope": "web",
       "icon": "/icons/mcp/faber-auth.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-auth"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-auth"
     },
     {
       "name": "faber-brevo",
@@ -980,7 +980,7 @@
       "category": "Shipping & Ops",
       "scope": "web",
       "icon": "/icons/mcp/faber-brevo.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-brevo"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-brevo"
     },
     {
       "name": "faber-clean-code",
@@ -989,7 +989,7 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/mcp/faber-clean-code.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-clean-code"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-clean-code"
     },
     {
       "name": "faber-cloudinary",
@@ -998,7 +998,7 @@
       "category": "Design & Media",
       "scope": "web",
       "icon": "/icons/mcp/faber-cloudinary.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-cloudinary"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-cloudinary"
     },
     {
       "name": "faber-deploy",
@@ -1007,7 +1007,7 @@
       "category": "Shipping & Ops",
       "scope": "web",
       "icon": "/icons/mcp/faber-deploy.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-deploy"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-deploy"
     },
     {
       "name": "faber-docker",
@@ -1025,7 +1025,7 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/mcp/faber-documentation.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-documentation"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-documentation"
     },
     {
       "name": "faber-env",
@@ -1070,7 +1070,7 @@
       "category": "Design & Media",
       "scope": "web",
       "icon": "/icons/mcp/faber-motion.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-motion"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-motion"
     },
     {
       "name": "faber-mvc",
@@ -1079,7 +1079,7 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/mcp/faber-mvc.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-mvc"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mvc"
     },
     {
       "name": "faber-nosql",
@@ -1097,7 +1097,7 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/mcp/faber-optimizer.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-optimizer"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-optimizer"
     },
     {
       "name": "faber-phase",
@@ -1106,7 +1106,7 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/mcp/faber-phase.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-phase"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-phase"
     },
     {
       "name": "faber-ports",
@@ -1124,7 +1124,7 @@
       "category": "QA & Review",
       "scope": "web",
       "icon": "/icons/mcp/faber-qa-database.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-qa-database"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-qa-database"
     },
     {
       "name": "faber-qa-design",
@@ -1133,7 +1133,7 @@
       "category": "QA & Review",
       "scope": "web",
       "icon": "/icons/mcp/faber-qa-design.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-qa-design"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-qa-design"
     },
     {
       "name": "faber-qa-server",
@@ -1142,7 +1142,7 @@
       "category": "QA & Review",
       "scope": "web",
       "icon": "/icons/mcp/faber-qa-server.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-qa-server"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-qa-server"
     },
     {
       "name": "faber-run-dev",
@@ -1178,7 +1178,7 @@
       "category": "Student",
       "scope": "web",
       "icon": "/icons/mcp/faber-student.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-student"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-student"
     },
     {
       "name": "faber-teacher",
@@ -1187,7 +1187,7 @@
       "category": "Teacher",
       "scope": "web",
       "icon": "/icons/mcp/faber-teacher.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-teacher"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-teacher"
     },
     {
       "name": "faber-utility",
@@ -1196,7 +1196,7 @@
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/mcp/faber-utility.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-utility"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-utility"
     },
     {
       "name": "faber-web",
@@ -1205,7 +1205,7 @@
       "category": "Web Builders",
       "scope": "web",
       "icon": "/icons/mcp/faber-web.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-web"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-web"
     },
     {
       "name": "faber-wind",
@@ -1214,7 +1214,7 @@
       "category": "Design & Media",
       "scope": "web",
       "icon": "/icons/mcp/faber-wind.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-wind"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-wind"
     },
     {
       "name": "faber-work",
@@ -1223,7 +1223,7 @@
       "category": "Work",
       "scope": "web",
       "icon": "/icons/mcp/faber-work.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-work"
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-work"
     }
   ]
 }

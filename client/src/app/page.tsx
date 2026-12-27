@@ -3,7 +3,7 @@ import { LibraryClient } from "@/Components/Library/LibraryClient";
 import type { CatalogData } from "@/Types/Catalog";
 
 const MCP_BASE = (
-  process.env.NEXT_PUBLIC_MCP_SERVER_URL || "https://fabermcp-jqic.onrender.com"
+  process.env.NEXT_PUBLIC_MCP_SERVER_URL || "https://fabermcp.vercel.app"
 ).replace(/\/+$/, "");
 
 export default function HomePage() {
