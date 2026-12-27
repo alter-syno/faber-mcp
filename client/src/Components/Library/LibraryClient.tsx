@@ -64,6 +64,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
   const [page, setPage] = useState(1);
 
   const MOBILE_PAGE_SIZE = 5;
+  const DESKTOP_PAGE_SIZE = 9;
 
   const toastTimerRef = useRef<number | null>(null);
   const marqueeTrackRef = useRef<HTMLDivElement | null>(null);
@@ -270,15 +271,12 @@ export function LibraryClient({ data }: { data: CatalogData }) {
     });
   }, [data.servers, tab, category, query]);
 
+  const pageSize = isMobile ? MOBILE_PAGE_SIZE : DESKTOP_PAGE_SIZE;
   const resultCount = tab === "servers" ? filteredServers.length : filteredSkills.length;
-  const totalPages = Math.max(1, Math.ceil(resultCount / MOBILE_PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(resultCount / pageSize));
   const safePage = Math.min(page, totalPages);
-  const visibleSkills = isMobile
-    ? filteredSkills.slice((safePage - 1) * MOBILE_PAGE_SIZE, safePage * MOBILE_PAGE_SIZE)
-    : filteredSkills;
-  const visibleServers = isMobile
-    ? filteredServers.slice((safePage - 1) * MOBILE_PAGE_SIZE, safePage * MOBILE_PAGE_SIZE)
-    : filteredServers;
+  const visibleSkills = filteredSkills.slice((safePage - 1) * pageSize, safePage * pageSize);
+  const visibleServers = filteredServers.slice((safePage - 1) * pageSize, safePage * pageSize);
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
@@ -785,7 +783,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             </div>
           )}
 
-          {isMobile && totalPages > 1 && (
+          {totalPages > 1 && (
             <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2.5 sm:hidden">
               <button
                 type="button"
@@ -856,7 +854,28 @@ export function LibraryClient({ data }: { data: CatalogData }) {
           </div>
 
           <div className="mt-6 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)]">
-            <div className="overflow-x-auto">
+            {/* Compact mobile list — keeps icon, name, CLI flag & config path */}
+            <div className="divide-y divide-[var(--border)] sm:hidden">
+              {ALL_AGENTS.map((a) => (
+                <div key={a.flag} className="px-3.5 py-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <AgentIcon src={a.icon} name={a.name} size={16} mono={a.mono} />
+                      <span className="truncate text-xs font-medium">{a.name}</span>
+                    </div>
+                    <code className="shrink-0 rounded bg-[var(--bg)] px-1.5 py-0.5 text-[10px]">
+                      {a.flag}
+                    </code>
+                  </div>
+                  <div className="mt-1 truncate pl-6 font-mono text-[10px] text-[var(--text-secondary)]">
+                    {a.config}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Full desktop table */}
+            <div className="hidden overflow-x-auto sm:block">
               <table className="w-full text-left text-xs">
                 <thead className="border-b border-[var(--border)] bg-[var(--bg-surface)] text-[var(--text-secondary)]">
                   <tr>

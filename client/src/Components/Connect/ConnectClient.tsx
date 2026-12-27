@@ -69,15 +69,23 @@ export function ConnectClient({
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Library</span>
           </Link>
-          <a
-            href="https://github.com/alter-syno/faber-mcp"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text)]"
-          >
-            <span>alter-syno/faber-mcp</span>
-            <ExternalLink className="h-3 w-3" />
-          </a>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/health"
+              className="text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text)]"
+            >
+              Health
+            </Link>
+            <a
+              href="https://github.com/alter-syno/faber-mcp"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text)]"
+            >
+              <span>alter-syno/faber-mcp</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
         </div>
 
         <header className="mb-8">
