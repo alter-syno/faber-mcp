@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { applyCors, checkAuth, checkRateLimit } from "./auth.js";
+import { renderMcpBrowserPage } from "./browserPage.js";
 import { loadConfig } from "./config.js";
 import { loadAllSkills, LOCAL_ONLY_SKILLS, type SkillMeta } from "./skills.js";
 import { getScopedToolNames, registerHubTools, registerScopedSkillTools } from "./tools.js";
@@ -198,6 +199,17 @@ const httpServer = http.createServer(async (req, res) => {
       }));
       return;
     }
+  }
+
+  const accept = (req.headers.accept || "").toLowerCase();
+  if (req.method === "GET" && accept.includes("text/html") && !accept.includes("text/event-stream")) {
+    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+    res.end(renderMcpBrowserPage({
+      endpointUrl: `https://fabermcp.vercel.app${url.pathname}`,
+      skill: scopedSkill,
+      totalSkills: skills.size,
+    }));
+    return;
   }
 
   if (!checkRateLimit(req, config)) {
