@@ -47,7 +47,14 @@ export function loadAllSkills(skillsDir: string, options: { webOnly?: boolean } 
     if (webOnly && LOCAL_ONLY_SKILLS.has(entry.name)) continue;
     const skillFile = path.join(skillsDir, entry.name, "SKILL.md");
     if (!existsSync(skillFile)) continue;
-    const content = readFileSync(skillFile, "utf8");
+    let content = readFileSync(skillFile, "utf8");
+    const rulesFile = path.join(skillsDir, entry.name, "references", "rules.md");
+    if (existsSync(rulesFile)) {
+      const rules = readFileSync(rulesFile, "utf8").trim();
+      if (rules) {
+        content = `${content.trimEnd()}\n\n---\n\n<!-- Embedded from references/rules.md -->\n${rules}\n`;
+      }
+    }
     map.set(entry.name, {
       name: entry.name,
       description: extractDescription(content),

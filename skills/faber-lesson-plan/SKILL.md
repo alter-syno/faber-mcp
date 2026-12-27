@@ -7,11 +7,15 @@ description: Use to create, review, or fix a lesson plan or daily lesson log, ou
 
 Read `references/rules.md` first.
 
-## Ask (only what is missing)
-- Lesson plan template, rubric, syllabus or curriculum guide
-- Subject, grade level, topic, minutes and number of sessions
-- Class context: size, available materials, what students can already do
-- Output: lesson plan, slides (how many, what style), or both; file format
+## Step 1 — Ask First (STOP AND WAIT)
+If any of the details below are missing from the user's message, **STOP and ask the user BEFORE writing the lesson plan or slides**. Do NOT jump ahead and generate a full `DEFAULT` plan unless the user says "skip" or "use defaults". Present short choices with a fill-in line:
+1. Lesson plan template, rubric, syllabus or curriculum guide (upload/paste or say "none — use DEFAULT")
+2. Subject, grade/year level, topic, and what students already know
+3. Session length (minutes) and number of sessions
+4. Class context: size, available devices/materials
+5. Output needed: lesson plan only, slides (how many, what style), or both; file format
+
+Ask only the missing items, keep it brief, and wait for the teacher's reply before generating.
 
 ## Build
 Use the school template. Without one, use this and label it `DEFAULT`:
