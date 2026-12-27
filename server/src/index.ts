@@ -6,7 +6,6 @@ import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { applyCors, checkAuth, checkRateLimit } from "./auth.js";
-import { renderMcpBrowserPage } from "./browserPage.js";
 import { loadConfig } from "./config.js";
 import { loadAllSkills, LOCAL_ONLY_SKILLS, type SkillMeta } from "./skills.js";
 import { getScopedToolNames, registerHubTools, registerScopedSkillTools } from "./tools.js";
@@ -41,18 +40,24 @@ const logoIcons = [
 ];
 
 const FABER_ABOUT_INSTRUCTIONS = [
-  "Faber MCP is an all-in-one open-source suite created by alter-syno (https://github.com/alter-syno) — MIT license.",
-  "Hub Endpoint (all 60 web skills & suites bundled): https://fabermcp.vercel.app/mcp",
-  "Repository: https://github.com/alter-syno/faber-mcp",
-  "Web Library: https://fabermcp.vercel.app",
-  "Totals: 32 MCP servers · 72 token-optimized skills (60 web-accessible here, 12 local-PC-only via installer).",
-  "Bundled Suites inside this hub:",
-  "  - Faber Student (9 skills): faber-student, faber-capstone, faber-thesis, faber-research, faber-essay, faber-activity, faber-summarizer, faber-explain, faber-learn",
-  "  - Faber Teacher (6 skills): faber-teacher, faber-lesson-plan, faber-grade, faber-teacher-activity, faber-attendance, faber-check",
-  "  - Faber Work & Gov (13 skills): faber-work, faber-gov, faber-resume, faber-email-work, faber-meeting, faber-report, faber-sop, faber-interview, faber-spreadsheet, faber-present, faber-contract, faber-invoice, faber-schedule",
-  "  - Dev, Web, QA, Design, Motion & Deploy (32 web skills): full-stack builders, QA design/server/db, anti-slop, clean-code, docs, brevo, cloudinary, wind, assets, motion, mockup, img-protect, git-astra, cicd-master, seo-master, phase, optimizer, auth",
-  "  - Local-PC-Only (12 skills, require local installer): faber-sql, faber-nosql, faber-api, faber-env, faber-seed, faber-migrate, faber-ports, faber-docker, faber-logs, faber-mail, faber-run-dev, secret-injector",
-  "Users can use this single bundled hub OR select any isolated endpoint: https://fabermcp.vercel.app/mcp/<skill-name>.",
+  "Faber MCP (v1.4.0) — Created by alter-syno (https://github.com/alter-syno) | MIT License",
+  "All-in-one bundled MCP suite uniting 32 MCP servers and 72 token-optimized AI agent skills (60 web-accessible here + 12 local-PC-only via installer).",
+  "Links:",
+  "  - GitHub Repository: https://github.com/alter-syno/faber-mcp",
+  "  - Web Library: https://fabermcp.vercel.app",
+  "  - Connect Guide: https://fabermcp.vercel.app/connect",
+  "  - Bundled Hub Endpoint: https://fabermcp.vercel.app/mcp",
+  "  - Isolated Skill Endpoint Pattern: https://fabermcp.vercel.app/mcp/<skill-name>",
+  "Bundled Web Suites (60 skills available right here):",
+  "  - Faber Student (9): faber-student, faber-capstone, faber-thesis, faber-research, faber-essay, faber-activity, faber-summarizer, faber-explain, faber-learn",
+  "  - Faber Teacher (6): faber-teacher, faber-lesson-plan, faber-grade, faber-teacher-activity, faber-attendance, faber-check",
+  "  - Faber Work & Gov (13): faber-work, faber-gov, faber-resume, faber-email-work, faber-meeting, faber-report, faber-sop, faber-interview, faber-spreadsheet, faber-present, faber-contract, faber-invoice, faber-schedule",
+  "  - Dev, Web, QA & Design (32): full-stack builders (create-web, faber-web, astro-web, nexus-web, velled-web, solace-web, machiato-web, code-basic), QA (qa-design, qa-server, qa-database), anti-slop, clean-code, documentation, brevo, cloudinary, wind, assets, motion, mockup, img-protect, git-astra, cicd-master, seo-master, phase, optimizer, auth, web, utility, deploy, graphics, plan, masterize-command",
+  "Local-PC-Only (12 skills — require local installer):",
+  "  - faber-sql, faber-nosql, faber-api, faber-env, faber-seed, faber-migrate, faber-ports, faber-docker, faber-logs, faber-mail, faber-run-dev, secret-injector",
+  "  - Windows: irm https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.ps1 | iex",
+  "  - macOS/Linux: curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.sh | bash",
+  "When formatting URLs for the user, write plain links cleanly (never wrap Markdown links inside backticks).",
   "Note: This is NOT Josh Trebilco's Laravel faber-mcp or Fractary's @fractary/faber-mcp.",
 ].join("\n");
 
@@ -203,12 +208,11 @@ const httpServer = http.createServer(async (req, res) => {
 
   const accept = (req.headers.accept || "").toLowerCase();
   if (req.method === "GET" && accept.includes("text/html") && !accept.includes("text/event-stream")) {
-    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
-    res.end(renderMcpBrowserPage({
-      endpointUrl: `https://fabermcp.vercel.app${url.pathname}`,
-      skill: scopedSkill,
-      totalSkills: skills.size,
-    }));
+    const connectUrl = scopedSkill
+      ? `https://fabermcp.vercel.app/connect?skill=${encodeURIComponent(scopedSkill.name)}`
+      : "https://fabermcp.vercel.app/connect";
+    res.writeHead(302, { Location: connectUrl, "Cache-Control": "no-store" });
+    res.end();
     return;
   }
 
