@@ -408,7 +408,7 @@ if (format === 'mcpServers' || format === 'cline') {
   data.context_servers = data.context_servers || {};
   for (const s of servers) {
     if (remove) delete data.context_servers[s];
-    else data.context_servers[s] = { command: { path: 'node', args: [entryFor(s)], env: envFor(s) } };
+    else data.context_servers[s] = { command: 'node', args: [entryFor(s)], env: envFor(s) };
   }
 } else if (format === 'continue') {
   const list = Array.isArray(data.mcpServers) ? data.mcpServers.filter((x) => !servers.includes(x.name)) : [];
