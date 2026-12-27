@@ -542,7 +542,10 @@ function Sync-AgentSkills {
     $skillDirs = Get-ChildItem -Path $srcSkills -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'SKILL.md') }
     $destRoots = @()
     if ($AgentTargets -contains 'claude-code') { $destRoots += (Join-Path $HOME '.claude\skills') }
-    if ($AgentTargets -contains 'codex')       { $destRoots += (Join-Path $HOME '.agents\skills') }
+    if (($AgentTargets -contains 'codex') -or ($AgentTargets -contains 'zed')) {
+        $destRoots += (Join-Path $HOME '.agents\skills')
+    }
+    $destRoots = $destRoots | Select-Object -Unique
     foreach ($root in $destRoots) {
         if ($DryRun) {
             $verb = if ($Remove) { 'Remove' } else { 'Copy' }
@@ -561,6 +564,23 @@ function Sync-AgentSkills {
         }
         $verb = if ($Remove) { 'Removed' } else { 'Synced' }
         Write-Host "  $verb $($skillDirs.Count) skill(s) in $root" -ForegroundColor Green
+    }
+    if ($AgentTargets -contains 'zed') {
+        $zedAgentsMd = Join-Path $env:APPDATA 'Zed\AGENTS.md'
+        $srcRules = Join-Path $InstallDir 'rules\AGENTS.md'
+        if ($Remove) {
+            if (-not $DryRun -and (Test-Path $zedAgentsMd)) {
+                Remove-Item -Path $zedAgentsMd -Force -ErrorAction SilentlyContinue
+            }
+        } elseif (Test-Path $srcRules) {
+            if ($DryRun) {
+                Write-Host "  [dry-run] Copy rules/AGENTS.md to $zedAgentsMd"
+            } else {
+                New-Item -ItemType Directory -Force -Path (Split-Path $zedAgentsMd -Parent) | Out-Null
+                Copy-Item -Path $srcRules -Destination $zedAgentsMd -Force
+                Write-Host "  Synced global instructions to $zedAgentsMd" -ForegroundColor Green
+            }
+        }
     }
 }
 

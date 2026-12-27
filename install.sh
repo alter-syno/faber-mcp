@@ -458,10 +458,14 @@ sync_agent_skills() {
   local src_skills="$INSTALL_DIR/skills"
   [[ -d "$src_skills" ]] || return 0
   local dest_roots=()
+  local add_agents_dir=false
+  local add_zed_rules=false
   for t in "${TARGETS[@]}"; do
     [[ "$t" == "claude-code" ]] && dest_roots+=("$HOME/.claude/skills")
-    [[ "$t" == "codex" ]] && dest_roots+=("$HOME/.agents/skills")
+    [[ "$t" == "codex" || "$t" == "zed" ]] && add_agents_dir=true
+    [[ "$t" == "zed" ]] && add_zed_rules=true
   done
+  [[ "$add_agents_dir" == true ]] && dest_roots+=("$HOME/.agents/skills")
   for root in "${dest_roots[@]+"${dest_roots[@]}"}"; do
     if [[ "$DRY_RUN" == true ]]; then
       echo "  [dry-run] Sync skills in $root (remove=$remove_flag)"
@@ -481,6 +485,20 @@ sync_agent_skills() {
     done
     echo "  Synced skills in $root"
   done
+  if [[ "$add_zed_rules" == true ]]; then
+    local zed_rules="$HOME/.config/zed/AGENTS.md"
+    if [[ "$remove_flag" == true ]]; then
+      [[ "$DRY_RUN" == true ]] || rm -f "$zed_rules"
+    elif [[ -f "$INSTALL_DIR/rules/AGENTS.md" ]]; then
+      if [[ "$DRY_RUN" == true ]]; then
+        echo "  [dry-run] Copy rules/AGENTS.md to $zed_rules"
+      else
+        mkdir -p "$(dirname "$zed_rules")"
+        cp "$INSTALL_DIR/rules/AGENTS.md" "$zed_rules"
+        echo "  Synced global instructions to $zed_rules"
+      fi
+    fi
+  fi
 }
 
 if [[ -z "$ACTION" ]]; then
