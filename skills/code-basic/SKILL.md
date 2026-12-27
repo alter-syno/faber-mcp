@@ -1,4 +1,4 @@
-﻿---
+---
 name: code-basic
 description: Builds a clean lightweight web app with HTML, vanilla JavaScript, plain CSS, Tailwind CDN or Bootstrap, optional vanilla PHP API, and SQLite, MySQL, PostgreSQL or MongoDB. Use when the user types /code-basic or wants a web app without a heavy framework.
 ---

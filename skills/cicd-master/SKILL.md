@@ -1,4 +1,4 @@
-﻿---
+---
 name: cicd-master
 description: Builds a complete, professional CI/CD setup with GitHub Actions and a dedicated CiCd folder (checks, tests, security scans, Docker, migrations, deploy, release, rollback). Use when the user types /cicd-master or asks about pipelines, automation or deployment.
 ---

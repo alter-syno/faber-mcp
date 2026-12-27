@@ -1,4 +1,4 @@
-﻿---
+---
 name: machiato-web
 description: Production-grade full-stack builder for the MachiatoWeb project (Next.js + Bun frontend, Spring Boot (Java) backend, Supabase auth, MongoDB). Use when the user types /machiato-web or asks to build, change, test, secure or deploy anything in MachiatoWeb.
 ---

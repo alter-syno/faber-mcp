@@ -1,4 +1,4 @@
-﻿---
+---
 name: solace-web
 description: Production-grade full-stack builder for the SolaceWeb project (Next.js + Bun frontend, ASP.NET Core (C#) backend, Supabase auth, MongoDB). Use when the user types /solace-web or asks to build, change, test, secure or deploy anything in SolaceWeb.
 ---

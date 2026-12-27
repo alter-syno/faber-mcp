@@ -1,4 +1,4 @@
-﻿---
+---
 name: astro-web
 description: Production-grade full-stack builder for the AstroWeb project (Next.js + Bun frontend, Rust (Axum) backend, Supabase auth, MongoDB). Use when the user types /astro-web or asks to build, change, test, secure or deploy anything in AstroWeb.
 ---

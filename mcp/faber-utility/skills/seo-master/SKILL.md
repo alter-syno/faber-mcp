@@ -1,4 +1,4 @@
-﻿---
+---
 name: seo-master
 description: Adds complete technical and on-page SEO to a web project (metadata, Google Search Console, JSON-LD, Open Graph images, sitemap, robots.txt, alt text). Use when the user types /seo-master or asks about SEO, ranking, social previews or discoverability.
 ---

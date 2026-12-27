@@ -1,4 +1,4 @@
-﻿---
+---
 name: agent-optimizer
 description: Optimizes AI agent token, context, and rate-limit usage by chopping large tasks into sequential phases, executing one phase at a time, and asking the user before proceeding to the next phase. Use when the user types /agent-optimizer or wants to prevent hitting agent limits on large tasks.
 ---

@@ -1,4 +1,4 @@
-﻿---
+---
 name: anti-slop
 description: Scans a codebase for AI-generated slop across code, functions, UI/design, and production hygiene, presents a structured audit report, and asks the user before fixing anything. Use when the user types /anti-slop or wants to clean up AI-generated code or UI.
 ---

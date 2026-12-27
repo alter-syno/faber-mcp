@@ -1,4 +1,4 @@
-﻿---
+---
 name: faber-web
 description: Production-grade full-stack builder for the FaberWeb project (Next.js + Bun frontend, Django (Python) backend, Supabase auth, MongoDB). Use when the user types /faber-web or asks to build, change, test, secure or deploy anything in FaberWeb.
 ---

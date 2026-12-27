@@ -1,4 +1,4 @@
-﻿---
+---
 name: git-astra
 description: Creates a professional, documented and secure Git and GitHub repository (branches, CI/CD, README, AGENTS.md, changelog, gitignore). Use when the user types /git-astra or asks to set up, publish or professionalize a repository.
 ---

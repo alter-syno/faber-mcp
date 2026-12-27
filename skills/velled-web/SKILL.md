@@ -1,4 +1,4 @@
-﻿---
+---
 name: velled-web
 description: Production-grade full-stack builder for the VelledWeb project (Next.js + Bun frontend, Laravel (PHP) backend, Supabase auth, MongoDB). Use when the user types /velled-web or asks to build, change, test, secure or deploy anything in VelledWeb.
 ---

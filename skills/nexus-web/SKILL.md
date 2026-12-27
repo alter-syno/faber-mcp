@@ -1,4 +1,4 @@
-﻿---
+---
 name: nexus-web
 description: Production-grade full-stack builder for the NexusWeb project (Next.js + Bun frontend, Express (TypeScript) backend, Supabase auth, MongoDB). Use when the user types /nexus-web or asks to build, change, test, secure or deploy anything in NexusWeb.
 ---

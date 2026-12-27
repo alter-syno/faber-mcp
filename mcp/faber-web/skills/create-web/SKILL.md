@@ -1,4 +1,4 @@
-﻿---
+---
 name: create-web
 description: Production-grade full-stack builder where the user chooses the frontend, backend, database and services. Writes implementation.plan.md and waits for approval before coding. Use when the user types /create-web or wants a web app with a custom stack.
 ---
