@@ -5,7 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import { getAnalyticsSummary } from "./analytics.js";
+import { detectClientLabel, getAnalyticsSummary, requestClientContext } from "./analytics.js";
 import { applyCors, checkAuth, checkRateLimit } from "./auth.js";
 import { loadConfig } from "./config.js";
 import { loadAllSkills, LOCAL_ONLY_SKILLS, type SkillMeta } from "./skills.js";
@@ -237,6 +237,7 @@ const httpServer = http.createServer(async (req, res) => {
   }
 
   try {
+    const clientLabel = detectClientLabel(req.headers["user-agent"]);
     const mcp = scopedSkill ? createScopedMcpInstance(scopedSkill) : createHubMcpInstance();
     const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
@@ -245,8 +246,10 @@ const httpServer = http.createServer(async (req, res) => {
       transport.close().catch(() => {});
       mcp.close().catch(() => {});
     });
-    await mcp.connect(transport);
-    await transport.handleRequest(req, res);
+    await requestClientContext.run({ client: clientLabel }, async () => {
+      await mcp.connect(transport);
+      await transport.handleRequest(req, res);
+    });
   } catch (err) {
     if (!res.headersSent) {
       res.writeHead(500, { "Content-Type": "application/json" });

@@ -52,6 +52,7 @@ export async function GET(req: Request) {
         todayRequests: 0,
         topSkills: [],
         topTools: [],
+        topClients: [],
       },
       privacyNote:
         "Anonymous aggregate skill/tool call counts only. Never stores prompts, outputs, usernames, emails, or IP addresses.",

@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { MongoClient, type Collection } from "mongodb";
 
 export interface UsageStatDoc {
@@ -5,6 +6,7 @@ export interface UsageStatDoc {
   endpoint: string;
   tool: string;
   skill?: string;
+  client?: string;
   count: number;
   updatedAt: Date;
 }
@@ -15,10 +17,39 @@ export interface AnalyticsSummary {
   todayRequests: number;
   topSkills: Array<{ skill: string; count: number }>;
   topTools: Array<{ tool: string; count: number }>;
+  topClients: Array<{ client: string; count: number }>;
 }
 
 const DB_NAME = process.env.MONGODB_DB || "faber_mcp";
 const COLLECTION_NAME = "usage_stats";
+
+export const requestClientContext = new AsyncLocalStorage<{ client: string }>();
+
+/**
+ * Maps User-Agent header to a coarse, anonymous AI agent/client label.
+ * Never stores the raw User-Agent string, IP address, or personal identifier.
+ */
+export function detectClientLabel(userAgentHeader: string | string[] | undefined): string {
+  const ua = (Array.isArray(userAgentHeader) ? userAgentHeader[0] : userAgentHeader || "").toLowerCase();
+  if (!ua) return "Unknown MCP Client";
+  if (ua.includes("claude")) return "Claude";
+  if (ua.includes("chatgpt") || ua.includes("openai")) return "ChatGPT";
+  if (ua.includes("gemini") || ua.includes("google")) return "Gemini";
+  if (ua.includes("cursor")) return "Cursor";
+  if (ua.includes("windsurf") || ua.includes("codeium")) return "Windsurf";
+  if (ua.includes("antigravity")) return "Antigravity";
+  if (ua.includes("zed")) return "Zed";
+  if (ua.includes("opencode")) return "OpenCode";
+  if (ua.includes("devin")) return "Devin";
+  if (ua.includes("copilot") || ua.includes("vscode")) return "VS Code Copilot";
+  if (ua.includes("n8n")) return "n8n";
+  if (ua.includes("zapier")) return "Zapier";
+  if (ua.includes("langchain")) return "LangChain";
+  if (ua.includes("curl")) return "curl";
+  if (ua.includes("node") || ua.includes("undici")) return "Node.js Client";
+  if (ua.includes("python")) return "Python Client";
+  return "Other MCP Client";
+}
 
 let clientPromise: Promise<MongoClient> | null = null;
 let memoryTotal = 0;
@@ -44,20 +75,23 @@ function getCollection(): Promise<Collection<UsageStatDoc> | null> {
 }
 
 /**
- * Records ONLY anonymous aggregate call counts (date, endpoint, tool, skill, count).
- * Never stores prompts, outputs, usernames, emails, IP addresses, or auth tokens.
+ * Records ONLY anonymous aggregate call counts (date, endpoint, tool, skill, client label, count).
+ * Never stores prompts, outputs, usernames, emails, IP addresses, raw User-Agents, or auth tokens.
  */
 export function recordUsage(input: {
   endpoint: string;
   tool: string;
   skill?: string;
+  client?: string;
 }): void {
   memoryTotal += 1;
   const date = new Date().toISOString().slice(0, 10);
+  const clientLabel = input.client || requestClientContext.getStore()?.client || "Unknown MCP Client";
   const filter: Record<string, string> = {
     date,
     endpoint: input.endpoint,
     tool: input.tool,
+    client: clientLabel,
     ...(input.skill ? { skill: input.skill } : {}),
   };
 
@@ -86,6 +120,7 @@ export async function getAnalyticsSummary(): Promise<AnalyticsSummary> {
     todayRequests: memoryTotal,
     topSkills: [],
     topTools: [],
+    topClients: [],
   };
 
   if (!enabled) return empty;
@@ -95,7 +130,7 @@ export async function getAnalyticsSummary(): Promise<AnalyticsSummary> {
     if (!col) return empty;
 
     const today = new Date().toISOString().slice(0, 10);
-    const [totals, todayTotals, topSkills, topTools] = await Promise.all([
+    const [totals, todayTotals, topSkills, topTools, topClients] = await Promise.all([
       col.aggregate<{ total: number }>([{ $group: { _id: null, total: { $sum: "$count" } } }]).toArray(),
       col.aggregate<{ total: number }>([
         { $match: { date: today } },
@@ -112,6 +147,12 @@ export async function getAnalyticsSummary(): Promise<AnalyticsSummary> {
         { $sort: { count: -1 } },
         { $limit: 10 },
       ]).toArray(),
+      col.aggregate<{ _id: string; count: number }>([
+        { $match: { client: { $exists: true, $ne: "" } } },
+        { $group: { _id: "$client", count: { $sum: "$count" } } },
+        { $sort: { count: -1 } },
+        { $limit: 10 },
+      ]).toArray(),
     ]);
 
     return {
@@ -120,6 +161,7 @@ export async function getAnalyticsSummary(): Promise<AnalyticsSummary> {
       todayRequests: todayTotals[0]?.total ?? 0,
       topSkills: topSkills.map((s) => ({ skill: s._id, count: s.count })),
       topTools: topTools.map((t) => ({ tool: t._id, count: t.count })),
+      topClients: topClients.map((c) => ({ client: c._id, count: c.count })),
     };
   } catch {
     return empty;
