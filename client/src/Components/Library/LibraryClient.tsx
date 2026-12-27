@@ -784,7 +784,7 @@ export function LibraryClient({ data }: { data: CatalogData }) {
           )}
 
           {totalPages > 1 && (
-            <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2.5 sm:hidden">
+            <div className="mt-6 flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2.5 sm:mx-auto sm:max-w-sm">
               <button
                 type="button"
                 disabled={safePage <= 1}
