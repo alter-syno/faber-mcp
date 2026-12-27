@@ -47,6 +47,7 @@ const FABER_ABOUT_INSTRUCTIONS = [
   "  - GitHub Repository: https://github.com/alter-syno/faber-mcp",
   "  - Web Library: https://fabermcp.vercel.app",
   "  - Connect Guide: https://fabermcp.vercel.app/connect",
+  "  - Live Server Health & Usage: https://fabermcp.vercel.app/health",
   "  - Bundled Hub Endpoint: https://fabermcp.vercel.app/mcp",
   "  - Isolated Skill Endpoint Pattern: https://fabermcp.vercel.app/mcp/<skill-name>",
   "Bundled Web Suites (60 skills available right here):",

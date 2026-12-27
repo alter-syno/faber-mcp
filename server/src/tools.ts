@@ -284,6 +284,8 @@ const FABER_ABOUT = {
   authorUrl: "https://github.com/alter-syno",
   repository: "https://github.com/alter-syno/faber-mcp",
   webLibrary: PUBLIC_HUB_BASE,
+  connectGuide: `${PUBLIC_HUB_BASE}/connect`,
+  healthPage: `${PUBLIC_HUB_BASE}/health`,
   hubEndpoint: `${PUBLIC_HUB_BASE}/mcp`,
   isolatedEndpointPattern: `${PUBLIC_HUB_BASE}/mcp/<skill-name>`,
   license: "MIT",
@@ -301,7 +303,7 @@ const FABER_ABOUT = {
 export function registerHubTools(server: McpServer, skills: Map<string, SkillMeta>): void {
   server.tool(
     "list_skills",
-    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp, MIT). Bundled hub with Faber Student (9), Faber Teacher (6), Faber Work & Gov (13), and Dev/Web/QA/Design (32). Call when the user asks to browse skills/suites or asks who created Faber MCP.",
+    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp, MIT). Bundled hub with Faber Student (9), Faber Teacher (6), Faber Work & Gov (13), and Dev/Web/QA/Design (32). Live health: https://fabermcp.vercel.app/health. Call when the user asks to browse skills/suites, server health, or who created Faber MCP.",
     {},
     async () => {
       recordUsage({ endpoint: "/mcp", tool: "list_skills" });

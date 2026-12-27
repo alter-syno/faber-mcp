@@ -5,7 +5,7 @@
 <h1 align="center">Faber MCP — Remote HTTPS Gateway (<code>server/</code>)</h1>
 
 <p align="center">
-  Expose <strong>32 web-accessible Faber skills</strong> and stateless tools over a single <strong>Streamable HTTP</strong> endpoint (<code>/mcp</code>) — works on <strong>Render (free HTTPS)</strong> <em>and</em> locally via <strong>Cloudflare Tunnel</strong>.
+  Expose <strong>60 web-accessible Faber skills</strong> across <strong>Faber Student (9)</strong>, <strong>Faber Teacher (6)</strong>, <strong>Faber Work &amp; Gov (13)</strong>, and <strong>Dev / Web / QA / Design (32)</strong> over a single <strong>Streamable HTTP</strong> endpoint (<code>/mcp</code>) — created by <strong>alter-syno</strong> (MIT).
   Local-PC skills that require your computer's folders, daemons, ports, Docker, or <code>.env</code> files are intentionally excluded.
 </p>
 
@@ -15,12 +15,18 @@
 
 | Endpoint | Purpose |
 | :--- | :--- |
-| `ALL /mcp` | Clean **hub** endpoint: **3 strict skill-router tools** (`list_skills`, `search_skills`, `get_skill`) + **32 MCP Prompts** |
-| `ALL /mcp/<skill-name>` | **Isolated per-skill** endpoint (e.g. `/mcp/faber-brevo`, `/mcp/faber-qa-design`) — exposes only that 1 skill, its prompt, and its matching helper tool (if any) |
-| `GET /skills` | JSON directory listing all 32 web-accessible per-skill MCP URLs |
+| `ALL /mcp` | All-in-one **hub** endpoint: **3 strict skill-router tools** (`list_skills`, `search_skills`, `get_skill`) + **60 MCP Prompts** (browser visits redirect to `https://fabermcp.vercel.app/connect`) |
+| `ALL /mcp/<skill-name>` | **Isolated per-skill** endpoint (e.g. `/mcp/faber-student`, `/mcp/faber-learn`, `/mcp/faber-gov`, `/mcp/faber-qa-design`) — exposes only that 1 skill, its prompt, and matching helper tool(s) |
+| `GET /skills` | JSON directory listing all 60 web-accessible per-skill MCP URLs |
 | `GET /logo.svg` / `GET /logo.png` / `GET /favicon.ico` | Public Faber MCP SVG & 256×256 PNG logo (also embedded in MCP `serverInfo.icons`) |
-| `GET /health` | Health check returning web-only skills loaded (`32`), `hubToolsCount: 3`, excluded local skills, logo URLs, and compatibility info |
+| `GET /health` | Health check returning web-only skills loaded (`60`), `hubToolsCount: 3`, anonymous aggregate `analytics`, excluded local skills, and compatibility info (public UI: `https://fabermcp.vercel.app/health`) |
 | `GET /.well-known/oauth-protected-resource` | OAuth/resource metadata discovery for web connectors |
+
+---
+
+## Privacy & Optional Anonymous Analytics
+
+When `MONGODB_URI` is configured on the server, Faber MCP stores **only anonymous aggregate counts** (`date`, `endpoint`, `tool`, `skill`, `count` via `$inc` upsert in `faber_mcp.usage_stats`). It **never** stores user prompts, messages, tool outputs, usernames, emails, IP addresses, or auth tokens. Live totals appear on `https://fabermcp.vercel.app/health`.
 
 ---
 
