@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, RefreshCw, ShieldCheck, XCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Globe, RefreshCw, ShieldCheck, XCircle } from "lucide-react";
+import { AgentIcon } from "@/Components/Common/AgentIcon";
 
 interface HealthResponse {
   status: string;
@@ -28,6 +29,24 @@ interface HealthResponse {
   };
 }
 
+function getAgentIcon(label: string): { src: string; mono: boolean } | null {
+  const l = label.toLowerCase();
+  if (l.includes("claude")) return { src: "/icons/agents/claude-desktop.svg", mono: false };
+  if (l.includes("gemini")) return { src: "/icons/agents/gemini.svg", mono: false };
+  if (l.includes("cursor")) return { src: "/icons/agents/cursor-badge.svg", mono: false };
+  if (l.includes("windsurf")) return { src: "/icons/agents/windsurf-badge.svg", mono: false };
+  if (l.includes("antigravity")) return { src: "/icons/agents/antigravity.svg", mono: false };
+  if (l.includes("zed")) return { src: "/icons/agents/zed.svg", mono: true };
+  if (l.includes("opencode")) return { src: "/icons/agents/opencode.svg", mono: true };
+  if (l.includes("devin")) return { src: "/icons/agents/devin.png", mono: false };
+  if (l.includes("copilot") || l.includes("vscode")) return { src: "/icons/agents/copilot.svg", mono: false };
+  if (l.includes("codex")) return { src: "/icons/agents/codex.svg", mono: false };
+  if (l.includes("cline")) return { src: "/icons/agents/cline.svg", mono: true };
+  if (l.includes("roo")) return { src: "/icons/agents/roo-code.png", mono: false };
+  if (l.includes("continue")) return { src: "/icons/agents/continue.png", mono: false };
+  return null;
+}
+
 function SkeletonLine({ className = "h-3.5 w-32" }: { className?: string }) {
   return (
     <span
@@ -42,15 +61,15 @@ function HealthSkeleton() {
     <div
       className="divide-y divide-[var(--border)] border-y border-[var(--border)]"
       role="status"
-      aria-label="Loading server health"
+      aria-label="Loading status"
     >
       {/* Status summary row */}
       <section className="flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <SkeletonLine className="h-5 w-5 rounded-full" />
           <div className="flex flex-col gap-2">
-            <SkeletonLine className="h-4 w-44 sm:w-52" />
-            <SkeletonLine className="h-3 w-56 sm:w-64" />
+            <SkeletonLine className="h-4 w-40 sm:w-48" />
+            <SkeletonLine className="h-3 w-52 sm:w-64" />
           </div>
         </div>
         <SkeletonLine className="h-3 w-28" />
@@ -66,11 +85,11 @@ function HealthSkeleton() {
         ))}
       </section>
 
-      {/* Gateway details */}
+      {/* Service info */}
       <section className="py-6">
-        <SkeletonLine className="mb-4 h-3 w-28" />
+        <SkeletonLine className="mb-4 h-3 w-24" />
         <div className="divide-y divide-[var(--border)]/60">
-          {Array.from({ length: 5 }).map((_, i) => (
+          {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="flex flex-col justify-between gap-2 py-2.5 sm:flex-row">
               <SkeletonLine className="h-3 w-32 sm:w-36" />
               <SkeletonLine className="h-3 w-44 sm:w-52" />
@@ -79,26 +98,51 @@ function HealthSkeleton() {
         </div>
       </section>
 
-      {/* Usage breakdown (Skills, Tools, Agents) */}
+      {/* Usage breakdown (Skills, Helpers, AI Apps with logo skeletons) */}
       <section className="grid grid-cols-1 gap-8 py-6 sm:grid-cols-3">
-        {Array.from({ length: 3 }).map((_, col) => (
-          <div key={col}>
-            <SkeletonLine className="mb-4 h-3 w-28" />
-            <div className="space-y-3">
-              {Array.from({ length: 3 }).map((__, row) => (
-                <div key={row} className="flex items-center justify-between gap-3">
-                  <SkeletonLine className="h-3 w-24 sm:w-28" />
-                  <SkeletonLine className="h-3 w-8" />
-                </div>
-              ))}
-            </div>
+        <div>
+          <SkeletonLine className="mb-4 h-3 w-28" />
+          <div className="space-y-3">
+            {Array.from({ length: 3 }).map((_, row) => (
+              <div key={row} className="flex items-center justify-between gap-3">
+                <SkeletonLine className="h-3 w-28" />
+                <SkeletonLine className="h-3 w-8" />
+              </div>
+            ))}
           </div>
-        ))}
+        </div>
+
+        <div>
+          <SkeletonLine className="mb-4 h-3 w-28" />
+          <div className="space-y-3">
+            {Array.from({ length: 3 }).map((_, row) => (
+              <div key={row} className="flex items-center justify-between gap-3">
+                <SkeletonLine className="h-3 w-24" />
+                <SkeletonLine className="h-3 w-8" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <SkeletonLine className="mb-4 h-3 w-32" />
+          <div className="space-y-3">
+            {Array.from({ length: 3 }).map((_, row) => (
+              <div key={row} className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <SkeletonLine className="h-4 w-4 shrink-0 rounded" />
+                  <SkeletonLine className="h-3 w-20" />
+                </div>
+                <SkeletonLine className="h-3 w-8" />
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* Supported clients */}
+      {/* Works with */}
       <section className="py-6">
-        <SkeletonLine className="mb-3 h-3 w-32" />
+        <SkeletonLine className="mb-3 h-3 w-24" />
         <div className="flex flex-col gap-2">
           <SkeletonLine className="h-3 w-48 sm:w-64" />
           <SkeletonLine className="h-3 w-56 sm:w-72" />
@@ -136,7 +180,7 @@ export default function HealthPage() {
         setData(json);
         setCheckedAt(new Date().toLocaleTimeString());
       })
-      .catch((err) => setError(err instanceof Error ? err.message : "Failed to load health"))
+      .catch((err) => setError(err instanceof Error ? err.message : "Could not check status"))
       .finally(() => setLoading(false));
   }, []);
 
@@ -165,7 +209,7 @@ export default function HealthPage() {
             className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text)] disabled:opacity-50 cursor-pointer"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-            <span>Refresh</span>
+            <span>Check Again</span>
           </button>
         </div>
 
@@ -179,17 +223,17 @@ export default function HealthPage() {
           />
           <div>
             <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
-              Server Health &amp; Usage
+              Service Status &amp; Usage
             </h1>
             <p className="text-xs text-[var(--text-secondary)]">
-              Live status for https://fabermcp.vercel.app/mcp
+              Check if Faber MCP is online and see how it&apos;s being used
               {loading && !checkedAt ? (
                 <>
                   {" · "}
                   <SkeletonLine className="h-2.5 w-20 align-middle" />
                 </>
               ) : checkedAt ? (
-                ` · Checked ${checkedAt}`
+                ` · Updated ${checkedAt}`
               ) : null}
             </p>
           </div>
@@ -198,7 +242,7 @@ export default function HealthPage() {
         {error && !loading && (
           <div className="flex items-center gap-2 border-y border-red-500/30 py-4 text-sm text-red-400">
             <XCircle className="h-4 w-4 shrink-0" />
-            <span>Unable to reach the MCP gateway ({error}).</span>
+            <span>Faber MCP is temporarily unreachable ({error}). Please try again in a moment.</span>
           </div>
         )}
 
@@ -216,10 +260,10 @@ export default function HealthPage() {
                 )}
                 <div>
                   <div className="text-base font-semibold">
-                    {ok ? "All Systems Operational" : `Status: ${data.status}`}
+                    {ok ? "Online & Ready" : `Status: ${data.status}`}
                   </div>
                   <div className="text-xs text-[var(--text-secondary)]">
-                    Faber MCP v{data.version} · {data.transport} · {data.webOnly ? "Web-only scope" : "Full scope"}
+                    Version {data.version} · Ready for web chats, desktop apps, and editors
                   </div>
                 </div>
               </div>
@@ -227,73 +271,69 @@ export default function HealthPage() {
                 href="/connect"
                 className="text-xs font-medium text-[var(--text-secondary)] underline underline-offset-4 hover:text-[var(--text)]"
               >
-                Open Connect Guide
+                How to connect
               </Link>
             </section>
 
-            {/* Key metrics — flat row */}
+            {/* Key metrics — plain English */}
             <section className="grid grid-cols-2 gap-x-6 gap-y-5 py-6 sm:grid-cols-4">
               <div>
-                <div className="text-xs text-[var(--text-secondary)]">Total Requests</div>
+                <div className="text-xs text-[var(--text-secondary)]">Total Uses</div>
                 <div className="mt-1 font-mono text-2xl font-semibold">
                   {data.analytics.totalRequests.toLocaleString()}
                 </div>
               </div>
               <div>
-                <div className="text-xs text-[var(--text-secondary)]">Today (UTC)</div>
+                <div className="text-xs text-[var(--text-secondary)]">Uses Today</div>
                 <div className="mt-1 font-mono text-2xl font-semibold">
                   {data.analytics.todayRequests.toLocaleString()}
                 </div>
               </div>
               <div>
-                <div className="text-xs text-[var(--text-secondary)]">Web Skills</div>
+                <div className="text-xs text-[var(--text-secondary)]">Ready-to-Use Skills</div>
                 <div className="mt-1 font-mono text-2xl font-semibold">{data.skillsLoaded}</div>
               </div>
               <div>
-                <div className="text-xs text-[var(--text-secondary)]">Hub Tools</div>
+                <div className="text-xs text-[var(--text-secondary)]">Built-in Helpers</div>
                 <div className="mt-1 font-mono text-2xl font-semibold">{data.hubToolsCount}</div>
               </div>
             </section>
 
-            {/* Gateway details table */}
+            {/* Service Info (plain English) */}
             <section className="py-6">
               <h2 className="mb-3 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
-                Gateway Details
+                Service Info
               </h2>
               <dl className="divide-y divide-[var(--border)]/60 text-sm">
                 <div className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row">
-                  <dt className="text-xs text-[var(--text-secondary)]">Bundled Hub URL</dt>
+                  <dt className="text-xs text-[var(--text-secondary)]">All-in-One Connection Link</dt>
                   <dd className="break-all font-mono text-xs">{data.endpoint}</dd>
                 </div>
                 <div className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row">
-                  <dt className="text-xs text-[var(--text-secondary)]">Isolated Skill Pattern</dt>
+                  <dt className="text-xs text-[var(--text-secondary)]">Single-Skill Link Format</dt>
                   <dd className="break-all font-mono text-xs">{data.endpoint}/&lt;skill-name&gt;</dd>
                 </div>
                 <div className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row">
-                  <dt className="text-xs text-[var(--text-secondary)]">MCP Prompts Exposed</dt>
-                  <dd className="font-mono text-xs">{data.promptsCount}</dd>
+                  <dt className="text-xs text-[var(--text-secondary)]">Account or Password Needed?</dt>
+                  <dd className="text-xs">{data.authRequired ? "Yes — access token required" : "No — free & open to connect"}</dd>
                 </div>
                 <div className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row">
-                  <dt className="text-xs text-[var(--text-secondary)]">Authentication</dt>
-                  <dd className="text-xs">{data.authRequired ? "Bearer token required" : "None (open public gateway)"}</dd>
-                </div>
-                <div className="flex flex-col justify-between gap-1 py-2.5 sm:flex-row">
-                  <dt className="text-xs text-[var(--text-secondary)]">Analytics Storage</dt>
+                  <dt className="text-xs text-[var(--text-secondary)]">Usage Counter</dt>
                   <dd className="text-xs">
-                    {data.analytics.enabled ? "MongoDB Atlas connected (aggregate counts)" : "Disabled / Standby"}
+                    {data.analytics.enabled ? "Active (counts only — no private chats saved)" : "Standby"}
                   </dd>
                 </div>
               </dl>
             </section>
 
-            {/* Usage breakdown: Skills, Tools, AI Agents */}
+            {/* Usage breakdown: Skills, Helpers, AI Apps with logos */}
             <section className="grid grid-cols-1 gap-8 py-6 sm:grid-cols-3">
               <div>
                 <h2 className="mb-3 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
-                  Most Used Skills
+                  Popular Skills
                 </h2>
                 {data.analytics.topSkills.length === 0 ? (
-                  <p className="text-xs text-[var(--text-secondary)]">No skill calls recorded yet.</p>
+                  <p className="text-xs text-[var(--text-secondary)]">No skill uses yet.</p>
                 ) : (
                   <ul className="divide-y divide-[var(--border)]/60 text-xs">
                     {data.analytics.topSkills.map((s) => (
@@ -308,10 +348,10 @@ export default function HealthPage() {
 
               <div>
                 <h2 className="mb-3 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
-                  Most Used Tools
+                  Popular Helpers
                 </h2>
                 {data.analytics.topTools.length === 0 ? (
-                  <p className="text-xs text-[var(--text-secondary)]">No tool calls recorded yet.</p>
+                  <p className="text-xs text-[var(--text-secondary)]">No helper uses yet.</p>
                 ) : (
                   <ul className="divide-y divide-[var(--border)]/60 text-xs">
                     {data.analytics.topTools.map((t) => (
@@ -326,28 +366,38 @@ export default function HealthPage() {
 
               <div>
                 <h2 className="mb-3 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
-                  Requests by AI Agent
+                  AI Apps Using This
                 </h2>
                 {topClients.length === 0 ? (
-                  <p className="text-xs text-[var(--text-secondary)]">No agent calls recorded yet.</p>
+                  <p className="text-xs text-[var(--text-secondary)]">No app visits recorded yet.</p>
                 ) : (
                   <ul className="divide-y divide-[var(--border)]/60 text-xs">
-                    {topClients.map((c) => (
-                      <li key={c.client} className="flex items-center justify-between gap-2 py-2">
-                        <span className="truncate">{c.client}</span>
-                        <span className="shrink-0 text-[var(--text-secondary)]">{c.count.toLocaleString()}</span>
-                      </li>
-                    ))}
+                    {topClients.map((c) => {
+                      const icon = getAgentIcon(c.client);
+                      return (
+                        <li key={c.client} className="flex items-center justify-between gap-2 py-2">
+                          <span className="flex min-w-0 items-center gap-2">
+                            {icon ? (
+                              <AgentIcon src={icon.src} name={c.client} size={15} mono={icon.mono} />
+                            ) : (
+                              <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
+                            )}
+                            <span className="truncate">{c.client}</span>
+                          </span>
+                          <span className="shrink-0 text-[var(--text-secondary)]">{c.count.toLocaleString()}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
               </div>
             </section>
 
-            {/* Compatible clients */}
+            {/* Works with */}
             {data.compatibleClients.length > 0 && (
               <section className="py-6">
                 <h2 className="mb-2.5 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
-                  Supported Clients
+                  Works With
                 </h2>
                 <ul className="space-y-1.5 text-xs text-[var(--text-secondary)]">
                   {data.compatibleClients.map((client) => (
@@ -360,7 +410,9 @@ export default function HealthPage() {
             {/* Privacy note */}
             <section className="flex items-start gap-2.5 py-6 text-xs text-[var(--text-secondary)]">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-              <p>{data.privacyNote}</p>
+              <p>
+                Privacy first: we only count how often skills, helpers, and AI apps connect — never your prompts, messages, answers, names, emails, or IP addresses.
+              </p>
             </section>
           </div>
         )}
