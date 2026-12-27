@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T19:17:37.869Z",
+  "generatedAt": "2026-12-27T19:24:10.539Z",
   "hubUrl": "https://fabermcp.vercel.app/mcp",
   "skillsDirectoryUrl": "https://fabermcp.vercel.app/skills",
   "bundleZipUrl": "https://fabermcp.vercel.app/downloads/faber-web-skills.zip",
@@ -428,7 +428,7 @@
     },
     {
       "name": "faber-literal",
-      "description": "Forces direct, unvarnished, fact-checked responses with zero sugar-coating, zero flattery, and zero gatekeeping across web, local, CLI, and MCP agents. Acts like a strict, fair teacher who gives only verified facts and honest gaps.",
+      "description": "Strict, fact-checked, zero-sugar-coating mode for important requests only — triggered by /faber-literal, \"tell me literally\", \"be brutally honest\", fact-checking, or high-stakes work (capstone, thesis, research, audits, contracts, government docs). Does NOT apply to casual chat or creative writing unless requested.",
       "category": "Workflow & Code",
       "scope": "web",
       "icon": "/icons/skills/faber-literal.svg",

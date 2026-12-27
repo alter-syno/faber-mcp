@@ -34,10 +34,10 @@
 
 ## Remote Web Gateway (Claude / ChatGPT / Gemini)
 
-Browse all **72 skills** and **32 MCP servers** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **60 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
+Browse all **73 skills** and **32 MCP servers** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **61 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
 
-- **Clean Hub (3 strict router tools + 60 MCP prompts):** `https://fabermcp.vercel.app/mcp`
-- **Isolated Per-Skill URLs:** `https://fabermcp.vercel.app/mcp/<skill-name>` (e.g. `/mcp/faber-student`, `/mcp/faber-teacher`, `/mcp/faber-work`, `/mcp/faber-learn`)
+- **All-in-One Hub (3 strict router tools + 61 MCP prompts):** `https://fabermcp.vercel.app/mcp`
+- **Isolated Per-Skill URLs:** `https://fabermcp.vercel.app/mcp/<skill-name>` (e.g. `/mcp/faber-student`, `/mcp/faber-teacher`, `/mcp/faber-work`, `/mcp/faber-learn`, `/mcp/faber-literal`)
 - **Connect Guide (browser page):** `https://fabermcp.vercel.app/connect`
 - **Live Server Health & Usage:** `https://fabermcp.vercel.app/health` *(anonymous aggregate skill/tool counts only — never prompts, outputs, usernames, or IPs)*
 - **Skills Directory (JSON):** `https://fabermcp.vercel.app/skills`
@@ -126,7 +126,7 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 
 ---
 
-## Skills, Rules & Prompts (72 Skills)
+## Skills, Rules & Prompts (73 Skills)
 
 Everything an AI agent (or human developer) needs lives centrally at the repo root and is automatically bundled into the **Antigravity plugin** (`~/.gemini/config/plugins/faber-mcp/skills/`) and synced to **Claude Code** (`~/.claude/skills/`) and **Codex** (`~/.agents/skills/`) by `install.ps1` / `install.sh`:
 
@@ -158,6 +158,7 @@ Everything an AI agent (or human developer) needs lives centrally at the repo ro
 | <img src="./skills/code-basic/logo.svg" alt="code-basic" width="28" height="28" /> | [`code-basic`](./skills/code-basic/SKILL.md) | Lightweight web apps with HTML, Vanilla JS, CSS/Tailwind/Bootstrap & PHP |
 | <img src="./skills/faber-mockup/logo.svg" alt="faber-mockup" width="28" height="28" /> | [`faber-mockup`](./skills/faber-mockup/SKILL.md) | Free, watermark-free stock images matched to person name/gender & product |
 | <img src="./skills/faber-img-protect/logo.svg" alt="faber-img-protect" width="28" height="28" /> | [`faber-img-protect`](./skills/faber-img-protect/SKILL.md) | One centralized utility making images non-clickable & download-deterrent |
+| <img src="./skills/faber-literal/logo.svg" alt="faber-literal" width="28" height="28" /> | [`faber-literal`](./skills/faber-literal/SKILL.md) | Selective strict fact-check mode (triggered by `"tell me literally"`, fact-checks, thesis/capstone, audits, contracts, gov docs) |
 
 ### Full-Stack Project Builder Skills (7)
 | Logo | Skill | Stack |
