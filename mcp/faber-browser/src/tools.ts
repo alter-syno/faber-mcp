@@ -174,6 +174,27 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
   );
 
   server.tool(
+    "browser_batch",
+    "Execute multiple browser actions continuously in ONE single fast MCP call (avoids repeated 'Connecting to Faber MCP' prompts and cuts latency 5x). Use this whenever doing 2+ steps (e.g., click Compose -> type To with pressEnter -> type Subject -> type Body -> snapshot). Allowed actions: click, type_text, press_key, shortcut, scroll, move_mouse, hover, copy_to_clipboard, paste_from_clipboard, get_page_snapshot, extract_text, navigate, open_tab, focus_tab, split_screen.",
+    {
+      steps: z
+        .array(
+          z.object({
+            action: z.string(),
+            params: z.record(z.unknown()).optional(),
+            delayMs: z.number().int().min(0).max(3000).optional(),
+          }),
+        )
+        .min(1)
+        .max(25),
+      stopOnError: z.boolean().optional(),
+      ...tokenField,
+    },
+    async ({ steps, stopOnError, pairingToken }) =>
+      run("batch", { steps, stopOnError: stopOnError !== false }, pairingToken),
+  );
+
+  server.tool(
     "browser_copy",
     "Copy explicit text, an element's text/value, or the current selection directly to the system clipboard.",
     {

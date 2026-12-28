@@ -12,13 +12,13 @@ Read `references/rules.md` first. Use the connected `faber-browser` MCP tools to
 - **Web Relay Mode (Claude Web / ChatGPT Web / Gemini Web):** add the **permanent MCP URL** once: `https://fabermcp.vercel.app/mcp` (all-in-one hub) or `https://fabermcp.vercel.app/mcp/faber-browser` (isolated). Switch the extension to **Web Relay (wss://)** and click **Connect**. When you regenerate your Pairing Token, just paste the new token into chat — **no need to recreate the MCP connector**.
 - **Local Mode (IDEs / CLIs):** keep **Local (127.0.0.1)** selected, copy the Pairing Token, set `FABER_BROWSER_TOKEN`, and click **Connect**.
 
-## Standard Action Loop
-1. If a tool returns `PAIRING_TOKEN_REQUIRED`, ask the user to paste their **Pairing Token** from the Faber Browser extension popup into chat, then pass it via `pairingToken` on every `browser_*` call.
-2. Call `browser_split_screen(enabled: true, tabId)` when working on a website alongside the AI chat tab so the user can watch the AI chat (left) and target site (right) side by side. Pass `enabled: false` to merge tabs back when done.
-3. Call `browser_list_tabs` or `browser_snapshot` **before** clicking or typing so you target exact `[ref]` IDs.
-4. `browser_click` uses **real trusted CDP mouse clicks** (works with Copy buttons, Clipboard API, dropdowns, React portals). For direct clipboard actions, use `browser_copy` and `browser_paste`.
-5. For risky/public actions (posting on social media, sending messages, submitting payments/orders, deleting items, or calling `browser_eval_js`), **STOP and ask the user for explicit confirmation first**.
-6. **MANDATORY Verify-Before-Done Scan:** After completing ANY multi-field task (email draft, form fill, post, checkout, settings change), **ALWAYS call `browser_screenshot` or `browser_snapshot`** to scan the actual page and confirm EVERY field (e.g., Gmail `To` recipient chip, `Subject`, `Body`) is actually filled and committed. For chip/tag inputs like Gmail `To`, pass `pressEnter: true` on `browser_type` so the recipient becomes a real chip. If anything is missing or blank, fix it first and re-scan before telling the user it is ready!
+## Standard Action Loop (Fast & Continuous)
+1. If a tool returns `PAIRING_TOKEN_REQUIRED`, ask the user for their **Pairing Token** from the Faber Browser extension popup once, then reuse it across calls.
+2. **Use `browser_batch` for 2+ sequential steps** (cuts `"Connecting to Faber MCP"` prompts and speeds up tasks 5×). Do NOT ask unnecessary questions between safe intermediate steps — execute the whole flow continuously, ending with `get_page_snapshot` to verify every field stuck.
+3. Call `browser_split_screen(enabled: true, tabId)` when working on a website alongside the AI chat tab so the user can watch live.
+4. For email/tag/recipient chips (like Gmail `To`), pass `pressEnter: true` inside `type_text`.
+5. Only pause for explicit confirmation before **irreversible** actions (clicking `Send` on an email, posting publicly, submitting payments/orders, deleting items, or calling `browser_eval_js`).
+6. **Verify-Before-Done:** Check the final snapshot/screenshot before claiming a draft or form is complete. If any field is blank, fix it immediately and re-verify!
 ## User Handoff Protocol (When You Cannot Do a Step)
 If you hit a **password field**, **Google/account sign-in** (`accounts.google.com`), **2FA/OTP prompt**, **CAPTCHA/anti-bot check**, **blocked domain**, **native browser/OS dialog**, or any `USER_ACTION_REQUIRED:` error:
 1. **STOP immediately** — do not retry, work around, or guess credentials.

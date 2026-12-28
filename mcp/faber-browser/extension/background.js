@@ -429,7 +429,7 @@ async function moveCursorSmooth(tabId, toX, toY, label = "", typing = false) {
     y: Math.max(24, toY - 120),
   };
   const dist = Math.hypot(toX - from.x, toY - from.y);
-  const steps = Math.min(18, Math.max(8, Math.round(dist / 36)));
+  const steps = Math.min(10, Math.max(6, Math.round(dist / 55)));
   // Subtle natural curved control point so motion feels like a real hand
   const midX = (from.x + toX) / 2;
   const midY = (from.y + toY) / 2;
@@ -466,7 +466,7 @@ async function moveCursorSmooth(tabId, toX, toY, label = "", typing = false) {
         .catch(() => {});
     }
     if (!isFinal) {
-      await new Promise((r) => setTimeout(r, 14));
+      await new Promise((r) => setTimeout(r, 9));
     }
   }
   lastCursorByTab.set(tabId, { x: toX, y: toY });
@@ -658,6 +658,26 @@ async function arrangeSplitScreen(targetTabId, enabled = true) {
 }
 
 async function executeCommand(action, params, settings) {
+  if (action === "batch") {
+    const steps = Array.isArray(params.steps) ? params.steps.slice(0, 25) : [];
+    const results = [];
+    for (let i = 0; i < steps.length; i++) {
+      const step = steps[i] || {};
+      const stepAction = String(step.action || "");
+      if (!stepAction || stepAction === "batch") continue;
+      if (step.delayMs > 0) {
+        await new Promise((r) => setTimeout(r, Math.min(3000, Number(step.delayMs))));
+      }
+      try {
+        const res = await executeCommand(stepAction, step.params || step, settings);
+        results.push({ index: i, action: stepAction, ok: true, result: res });
+      } catch (err) {
+        results.push({ index: i, action: stepAction, ok: false, error: String(err?.message || err) });
+        if (params.stopOnError !== false) break;
+      }
+    }
+    return { completed: results.length, total: steps.length, results };
+  }
   if (action === "list_tabs") {
     const tabs = await chrome.tabs.query({});
     return tabs.map((t) => ({

@@ -271,6 +271,26 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     text: z.string().optional(),
     ...tokenField,
   }, async ({ pairingToken, ...p }) => run("hover", p, pairingToken));
+  server.tool(
+    "browser_batch",
+    "Execute multiple browser actions continuously in ONE single fast MCP call (avoids repeated 'Connecting to Faber MCP' prompts). Use whenever doing 2+ steps in sequence (click, type_text, press_key, shortcut, scroll, get_page_snapshot, extract_text, navigate, split_screen, etc.).",
+    {
+      steps: z
+        .array(
+          z.object({
+            action: z.string(),
+            params: z.record(z.unknown()).optional(),
+            delayMs: z.number().int().min(0).max(3000).optional(),
+          }),
+        )
+        .min(1)
+        .max(25),
+      stopOnError: z.boolean().optional(),
+      ...tokenField,
+    },
+    async ({ pairingToken, steps, stopOnError }) =>
+      run("batch", { steps, stopOnError: stopOnError !== false }, pairingToken),
+  );
   server.tool("browser_copy", "Copy explicit text, an element's text/value, or the selection directly to the clipboard.", {
     tabId: z.number().int().optional(),
     text: z.string().optional(),

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Faber Browser — MCP Controller",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Connect your browser to Faber MCP AI agents in Local Mode (127.0.0.1) or Web Relay Mode (wss://) with zero debug-bar shift, real-time Bezier AI cursor, copy/paste, split-screen, and edge glow.",
   "permissions": [
     "tabs",
