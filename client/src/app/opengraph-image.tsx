@@ -60,8 +60,8 @@ export default function OpenGraphImage() {
         >
           Skills &amp; MCP servers for every AI agent.
         </div>
-        <div style={{ fontSize: 28, color: "#b8b5ab", maxWidth: 900 }}>
-          73 skills · 61 web-accessible · 32 zero-config MCP servers
+        <div style={{ fontSize: 28, color: "#b8b5ab", maxWidth: 920 }}>
+          133 skills · 121 web-accessible · 38 MCP &amp; suite packages
         </div>
       </div>
 

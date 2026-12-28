@@ -1,6 +1,6 @@
 # AGENTS.md — Faber MCP Guide for AI Coding Agents
 
-This file tells AI coding agents how the **Faber MCP** monorepo (**32 MCP servers**, **73 skills** — **61 web-accessible**, **12 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
+This file tells AI coding agents how the **Faber MCP** monorepo (**38 MCP & suite packages**, **133 skills** — **121 web-accessible**, **12 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
 
 ---
 
@@ -17,7 +17,7 @@ faber-mcp/
 ├── gemini-extension.json   # Gemini CLI extension manifest
 ├── rules/
 │   └── AGENTS.md           # Runtime safety, confirm-first & skill-routing rules
-├── skills/                 # 73 bundled skills (61 web-accessible, 12 local-only)
+├── skills/                 # 133 bundled skills (121 web-accessible, 12 local-only)
 ├── server/                 # Remote Streamable HTTP gateway (Render: /mcp, /mcp/<skill>, /skills)
 ├── client/                 # Next.js + Bun + TS web library (https://fabermcp.vercel.app)
 ├── PROMPTS.md              # Ready-to-use prompt library across all MCP suites
@@ -25,7 +25,7 @@ faber-mcp/
 ├── icons/
 │   ├── logo.svg            # Faber MCP master logo (+ logo.png 256×256)
 │   └── agents/             # Supported AI agent badges
-└── mcp/                    # 32 self-contained TypeScript ESM MCP server packages
+└── mcp/                    # 38 self-contained MCP & suite packages
 ```
 
 ---
@@ -39,7 +39,8 @@ faber-mcp/
 | **Architecture, Web, Dev & Deploy (7)** | `faber-mvc`, `faber-web`, `faber-wind`, `faber-utility`, `faber-documentation`, `faber-run-dev`, `faber-deploy` |
 | **Media, Email, Auth & API (5)** | `faber-cloudinary`, `faber-brevo`, `faber-mail`, `faber-auth`, `faber-api` |
 | **Local Runtime, Env & Workflow (8)** | `faber-env`, `faber-ports`, `faber-docker`, `faber-logs`, `faber-assets`, `faber-motion`, `faber-optimizer`, `faber-phase` |
-| **Education & Work Suites (3)** | `faber-student` (9 skills: capstone, thesis, research, essay, activity, summarizer, explain, learn, router), `faber-teacher` (6 skills: lesson-plan, grade, teacher-activity, attendance, check, router), `faber-work` (13 skills: gov, resume, email-work, meeting, report, sop, interview, spreadsheet, present, contract, invoice, schedule, router) |
+| **Education & Work Suites (3)** | `faber-student` (9), `faber-teacher` (6), `faber-work` (13 incl. `faber-gov`) |
+| **Everyday & Specialist Suites (6)** | `faber-finance` (10), `faber-creator` (10), `faber-legal-plain` (10), `faber-health-info` (10), `faber-accessibility` (10), `faber-translate` (10) |
 
 ---
 

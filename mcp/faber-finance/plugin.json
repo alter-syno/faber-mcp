@@ -1,0 +1,16 @@
+{
+  "name": "faber-finance",
+  "displayName": "Faber Finance",
+  "version": "1.0.0",
+  "description": "Everyday budgeting, freelance pricing, receipt cleanup, cashflow, savings, debt payoff, and PH tax basics (10 skills).",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-finance#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "faber-translate",
+  "version": "1.0.0",
+  "description": "Natural English, Filipino, Taglish, Bisaya, Ilocano translation, localization, tone shifting, proofreading, and glossaries (10 skills).",
+  "type": "module",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-translate#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git",
+    "directory": "mcp/faber-translate"
+  },
+  "bugs": {
+    "url": "https://github.com/alter-syno/faber-mcp/issues"
+  },
+  "license": "MIT"
+}

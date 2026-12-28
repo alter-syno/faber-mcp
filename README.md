@@ -34,9 +34,9 @@
 
 ## Remote Web Gateway (Claude / ChatGPT / Gemini)
 
-Browse all **73 skills** and **32 MCP servers** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **61 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
+Browse all **133 skills** and **38 MCP & suite packages** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **121 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
 
-- **All-in-One Hub (3 strict router tools + 61 MCP prompts):** `https://fabermcp.vercel.app/mcp`
+- **All-in-One Hub (3 strict router tools + 121 MCP prompts):** `https://fabermcp.vercel.app/mcp`
 - **Isolated Per-Skill URLs:** `https://fabermcp.vercel.app/mcp/<skill-name>` (e.g. `/mcp/faber-student`, `/mcp/faber-teacher`, `/mcp/faber-work`, `/mcp/faber-learn`, `/mcp/faber-literal`)
 - **Connect Guide (browser page):** `https://fabermcp.vercel.app/connect`
 - **Live Server Health & Usage:** `https://fabermcp.vercel.app/health` *(anonymous aggregate skill/tool counts only — never prompts, outputs, usernames, or IPs)*
@@ -123,10 +123,16 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-student/icons/logo.svg" alt="Faber Student" width="36" height="36" /> | **[`faber-student`](./mcp/faber-student/README.md)** | Ready (v1, 11 tools) | Student toolkit (capstone, thesis, SHS research, essay, activity, summarizer) with local stdio + remote HTTP modes, full code scan, Crossref citation check & `.docx`/`.pdf` export. |
 | <img src="./mcp/faber-teacher/icons/logo.svg" alt="Faber Teacher" width="36" height="36" /> | **[`faber-teacher`](./mcp/faber-teacher/README.md)** | Ready (v1, 11 tools) | Teacher toolkit (lesson plans, code examples, slides, weighted grading, Set A/B anti-cheat activities, formal attendance, worksheet checking). |
 | <img src="./mcp/faber-work/icons/logo.svg" alt="Faber Work" width="36" height="36" /> | **[`faber-work`](./mcp/faber-work/README.md)** | Ready (v1, 8 tools) | Work & government toolkit (13 standalone skills incl. `faber-gov` memos/orders/endorsements, resumes, emails, meetings, reports, SOPs, interviews, spreadsheets, decks, contracts, invoices & schedules) with `.docx`/`.pdf` export. |
+| <img src="./mcp/faber-finance/icons/logo.svg" alt="Faber Finance" width="36" height="36" /> | **[`faber-finance`](./mcp/faber-finance/README.md)** | Ready (10 skills) | Everyday budgeting, freelance pricing, receipt cleanup, cashflow, savings, debt payoff & PH tax basics *(not tax/financial advice)*. |
+| <img src="./mcp/faber-creator/icons/logo.svg" alt="Faber Creator" width="36" height="36" /> | **[`faber-creator`](./mcp/faber-creator/README.md)** | Ready (10 skills) | Video scripts, captions, human-voice editing, hooks, thumbnail briefs, newsletters, blogs, repurposing & content calendars. |
+| <img src="./mcp/faber-legal-plain/icons/logo.svg" alt="Faber Legal Plain" width="36" height="36" /> | **[`faber-legal-plain`](./mcp/faber-legal-plain/README.md)** | Ready (10 skills) | Plain-English breakdowns for leases, privacy notices, NDAs, refunds, complaints, ToS, employment rights, demands & incidents *(not legal advice)*. |
+| <img src="./mcp/faber-health-info/icons/logo.svg" alt="Faber Health Info" width="36" height="36" /> | **[`faber-health-info`](./mcp/faber-health-info/README.md)** | Ready (10 skills) | Fact-checked plain-language health literacy: lab terms, meal plans, workouts, sleep, symptom prep, labels, hydration, habits & first-aid info *(not medical advice)*. |
+| <img src="./mcp/faber-accessibility/icons/logo.svg" alt="Faber Accessibility" width="36" height="36" /> | **[`faber-accessibility`](./mcp/faber-accessibility/README.md)** | Ready (10 skills) | WCAG audits for contrast, keyboard nav, ARIA, screen readers, alt text, captions, forms & readable UI. |
+| <img src="./mcp/faber-translate/icons/logo.svg" alt="Faber Translate" width="36" height="36" /> | **[`faber-translate`](./mcp/faber-translate/README.md)** | Ready (10 skills) | Natural English, Filipino, Taglish, Bisaya & Ilocano translation, localization, proofreading, tone shifting, simplification & glossaries. |
 
 ---
 
-## Skills, Rules & Prompts (73 Skills)
+## Skills, Rules & Prompts (133 Skills)
 
 Everything an AI agent (or human developer) needs lives centrally at the repo root and is automatically bundled into the **Antigravity plugin** (`~/.gemini/config/plugins/faber-mcp/skills/`) and synced to **Claude Code** (`~/.claude/skills/`) and **Codex** (`~/.agents/skills/`) by `install.ps1` / `install.sh`:
 

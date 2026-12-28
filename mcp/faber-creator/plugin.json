@@ -1,0 +1,16 @@
+{
+  "name": "faber-creator",
+  "displayName": "Faber Creator",
+  "version": "1.0.0",
+  "description": "Video scripts, captions, human-voice editing, hooks, newsletters, blogs, repurposing, and content calendars (10 skills).",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-creator#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git"
+  }
+}

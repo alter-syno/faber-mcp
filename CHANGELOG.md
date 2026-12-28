@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.0.0 — 2026-12-28
+
+- **Added 6 new suites × 10 standalone skills = 60 new skills (38 MCP & suite packages · 133 total skills: 121 web / 12 local)**
+  - **`faber-finance`** (10): budget, PH tax basics, expense cleanup, pricing, savings, debt payoff, lean business plan, cashflow, receipt cleanup, router.
+  - **`faber-creator`** (10): scripts, captions, human-voice editing, hooks, thumbnail briefs, newsletters, blogs, repurposing, content calendar, router.
+  - **`faber-legal-plain`** (10): leases, privacy checks, complaints, NDAs, refunds, plain Terms, employment rights, demand letters, incident reports, router *(not legal advice)*.
+  - **`faber-health-info`** (10): lab/med explanations, meal plans, workouts, sleep, symptom prep, label reading, hydration, habits, first-aid info, router *(not medical advice)*.
+  - **`faber-accessibility`** (10): a11y audit, contrast, keyboard nav, ARIA, screen reader, alt text, captions, forms, readable UI, router.
+  - **`faber-translate`** (10): Taglish, Filipino, Bisaya, Ilocano, localize, proofread, tone shift, simplify, glossary, router.
+- Every skill is BOM-free, includes embedded `references/rules.md`, an interactive **STOP and wait** ask-first block, fact-checking rules, disclaimers where appropriate, and custom `#111113` SVG icons.
+- Updated `client/` catalog, Vitest tests, OG image, SEO metadata, `server/` smoke test, and all READMEs (`README.md`, `server/README.md`, `client/README.md`, `AGENTS.md`).
+
 ## 4.0.2 — 2026-12-28
 
 - Added **`/faber-literal`** standalone skill (**73 total skills: 61 web-accessible / 12 local-only, 32 MCP servers**).

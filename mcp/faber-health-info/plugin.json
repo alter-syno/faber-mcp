@@ -1,0 +1,16 @@
+{
+  "name": "faber-health-info",
+  "displayName": "Faber Health Info",
+  "version": "1.0.0",
+  "description": "Verified plain-language health literacy: lab terms, meal plans, workouts, sleep, labels, habits, and doctor prep (10 skills).",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-health-info#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git"
+  }
+}

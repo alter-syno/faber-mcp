@@ -289,15 +289,21 @@ const FABER_ABOUT = {
   hubEndpoint: `${PUBLIC_HUB_BASE}/mcp`,
   isolatedEndpointPattern: `${PUBLIC_HUB_BASE}/mcp/<skill-name>`,
   license: "MIT",
-  totals: { mcpServers: 32, totalSkills: 72, webSkills: 60, localOnlySkills: 12 },
+  totals: { mcpServers: 38, totalSkills: 133, webSkills: 121, localOnlySkills: 12 },
   suites: {
     "Faber Student": { count: STUDENT_SKILLS.size, router: "faber-student", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-student` },
     "Faber Teacher": { count: TEACHER_SKILLS.size, router: "faber-teacher", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-teacher` },
     "Faber Work & Gov": { count: WORK_SKILLS.size, router: "faber-work", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-work` },
-    "Dev, Web, QA & Design": { count: 32, note: "Full-stack builders, QA design/server/db, anti-slop, clean-code, docs, brevo, cloudinary, wind, assets, motion, mockup, img-protect, git, CI/CD, SEO, phase, optimizer, auth" },
+    "Faber Finance": { count: 10, router: "faber-finance", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-finance` },
+    "Faber Creator": { count: 10, router: "faber-creator", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-creator` },
+    "Faber Legal Plain": { count: 10, router: "faber-legal-plain", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-legal-plain` },
+    "Faber Health Info": { count: 10, router: "faber-health-info", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-health-info` },
+    "Faber Accessibility": { count: 10, router: "faber-accessibility", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-accessibility` },
+    "Faber Translate": { count: 10, router: "faber-translate", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-translate` },
+    "Dev, Web, QA & Design": { count: 33, note: "Full-stack builders, QA design/server/db, anti-slop, clean-code, docs, brevo, cloudinary, wind, assets, motion, mockup, img-protect, git, CI/CD, SEO, phase, optimizer, auth, faber-literal" },
     "Local-PC-Only": { count: 12, note: "Require local installer (irm .../install.ps1 | iex): sql, nosql, api, env, seed, migrate, ports, docker, logs, mail, run-dev, secret-injector" },
   },
-  description: "All-in-one bundled suite of 32 MCP servers and 72 token-optimized AI agent skills (60 web-accessible inside this hub + 12 local-PC-only via installer). Use this single hub or connect any isolated /mcp/<skill-name> endpoint.",
+  description: "All-in-one bundled suite of 38 MCP & suite packages and 133 token-optimized AI agent skills (121 web-accessible inside this hub + 12 local-PC-only via installer). Use this single hub or connect any isolated /mcp/<skill-name> endpoint.",
 };
 
 export function registerHubTools(server: McpServer, skills: Map<string, SkillMeta>): void {

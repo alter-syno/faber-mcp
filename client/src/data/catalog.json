@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-27T19:24:10.539Z",
+  "generatedAt": "2026-12-28T03:40:27.371Z",
   "hubUrl": "https://fabermcp.vercel.app/mcp",
   "skillsDirectoryUrl": "https://fabermcp.vercel.app/skills",
   "bundleZipUrl": "https://fabermcp.vercel.app/downloads/faber-web-skills.zip",
   "counts": {
-    "totalSkills": 73,
-    "webSkills": 61,
+    "totalSkills": 133,
+    "webSkills": 121,
     "localSkills": 12,
-    "mcpServers": 32
+    "mcpServers": 38
   },
   "skills": [
     {
@@ -90,6 +90,32 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-a11y",
+      "description": "Runs a full accessibility checklist across semantic HTML, ARIA, focus states, keyboard flow, contrast, and tap targets.",
+      "category": "Accessibility",
+      "scope": "web",
+      "icon": "/icons/skills/faber-a11y.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-a11y",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-a11y.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-accessibility",
+      "description": "Router for Faber Accessibility — picks the right WCAG audit, contrast, keyboard, ARIA, form, or caption skill.",
+      "category": "Accessibility",
+      "scope": "web",
+      "icon": "/icons/skills/faber-accessibility.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-accessibility",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-accessibility.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
+    },
+    {
       "name": "faber-activity",
       "description": "Use for homework, assignments, class activities, problem solving, quiz or exam review, and performance tasks. Teaches step by step and will not answer a live quiz or exam.",
       "category": "Student",
@@ -97,6 +123,19 @@
       "icon": "/icons/skills/faber-activity.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-activity",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-activity.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-alt-text",
+      "description": "Writes concise, accurate image alt text and identifies decorative images that should use alt=\"\".",
+      "category": "Accessibility",
+      "scope": "web",
+      "icon": "/icons/skills/faber-alt-text.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-alt-text",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-alt-text.zip",
       "tools": [
         "get_skill"
       ],
@@ -112,6 +151,19 @@
       "zipUrl": null,
       "tools": [],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-aria",
+      "description": "Reviews ARIA roles, states, and properties to remove redundant/broken ARIA and favor native semantic HTML.",
+      "category": "Accessibility",
+      "scope": "web",
+      "icon": "/icons/skills/faber-aria.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-aria",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-aria.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-assets",
@@ -156,6 +208,45 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-bisaya",
+      "description": "Translates between English/Filipino and natural Cebuano/Bisaya (flags regional wording differences honestly).",
+      "category": "Language",
+      "scope": "web",
+      "icon": "/icons/skills/faber-bisaya.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-bisaya",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-bisaya.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-biz-plan",
+      "description": "Drafts a lean, plain-English small-business plan covering offer, target customers, startup costs, and break-even checks.",
+      "category": "Finance",
+      "scope": "web",
+      "icon": "/icons/skills/faber-biz-plan.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-biz-plan",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-biz-plan.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-blog",
+      "description": "Outlines and drafts specific, factual blog posts free of fluff, fake stats, and generic AI intros.",
+      "category": "Creator",
+      "scope": "web",
+      "icon": "/icons/skills/faber-blog.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-blog",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-blog.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-brevo",
       "description": "Enforce Brevo for all project email services, inspect masked Brevo env keys, generate non-generic HTML email templates, and run strict Email QA against AI slop and emoji icons. Use when the user types /faber-brevo.",
       "category": "Shipping & Ops",
@@ -170,6 +261,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-budget",
+      "description": "Builds a realistic monthly or weekly budget around actual income, fixed bills, goals, and currency (PHP or global).",
+      "category": "Finance",
+      "scope": "web",
+      "icon": "/icons/skills/faber-budget.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-budget",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-budget.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-capstone",
       "description": "Use for capstone or software project work - title ideas, scanning the codebase, writing or reviewing chapters, system diagrams, Prompt.md handoff, consistency check, or mock defense.",
       "category": "Student",
@@ -177,6 +281,45 @@
       "icon": "/icons/skills/faber-capstone.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-capstone",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-capstone.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-caption",
+      "description": "Drafts platform-matched captions, threads, and relevant hashtags without cringe clichés or engagement-bait filler.",
+      "category": "Creator",
+      "scope": "web",
+      "icon": "/icons/skills/faber-caption.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-caption",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-caption.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-captions-a11y",
+      "description": "Checks video captions, transcripts, and audio descriptions for accuracy, readability, and speaker labels.",
+      "category": "Accessibility",
+      "scope": "web",
+      "icon": "/icons/skills/faber-captions-a11y.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-captions-a11y",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-captions-a11y.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-cashflow",
+      "description": "Builds a simple 4-to-12-week cashflow tracker separating receivables, payables, and buffer runway.",
+      "category": "Finance",
+      "scope": "web",
+      "icon": "/icons/skills/faber-cashflow.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-cashflow",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-cashflow.zip",
       "tools": [
         "get_skill"
       ],
@@ -223,6 +366,32 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-complaint",
+      "description": "Drafts calm, factual consumer, service, or formal complaint letters organized with dates, evidence, and requested resolution.",
+      "category": "Legal & Rights",
+      "scope": "web",
+      "icon": "/icons/skills/faber-complaint.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-complaint",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-complaint.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-content-cal",
+      "description": "Builds a realistic weekly or monthly content calendar matched to goals, capacity, and publishing cadence.",
+      "category": "Creator",
+      "scope": "web",
+      "icon": "/icons/skills/faber-content-cal.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-content-cal",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-content-cal.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-contract",
       "description": "Use to explain a contract, NDA, or job offer in plain language and flag clauses to ask about. Not legal advice.",
       "category": "Work",
@@ -230,6 +399,58 @@
       "icon": "/icons/skills/faber-contract.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-contract",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-contract.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-contrast",
+      "description": "Checks foreground/background color pairs against WCAG AA/AAA ratios and suggests accessible alternatives.",
+      "category": "Accessibility",
+      "scope": "web",
+      "icon": "/icons/skills/faber-contrast.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-contrast",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-contrast.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-creator",
+      "description": "Router for Faber Creator — picks the right script, caption, voice-editing, newsletter, blog, or content-calendar skill.",
+      "category": "Creator",
+      "scope": "web",
+      "icon": "/icons/skills/faber-creator.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-creator",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-creator.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-debt",
+      "description": "Compares avalanche vs. snowball debt payoff schedules using only the balances, rates, and minimums the user provides.",
+      "category": "Finance",
+      "scope": "web",
+      "icon": "/icons/skills/faber-debt.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-debt",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-debt.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-demand-letter",
+      "description": "Drafts a polite, factual pre-action demand letter template with placeholders for dates, amounts, and deadlines to review with counsel.",
+      "category": "Legal & Rights",
+      "scope": "web",
+      "icon": "/icons/skills/faber-demand-letter.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-demand-letter",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-demand-letter.zip",
       "tools": [
         "get_skill"
       ],
@@ -273,6 +494,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-edit-voice",
+      "description": "Rewrites stiff AI drafts to match the user’s real writing voice from a provided sample while preserving meaning.",
+      "category": "Creator",
+      "scope": "web",
+      "icon": "/icons/skills/faber-edit-voice.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-edit-voice",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-edit-voice.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-email-work",
       "description": "Use to draft, reply to, or polish work emails - requests, updates, follow-ups, apologies, escalations, announcements.",
       "category": "Work",
@@ -280,6 +514,19 @@
       "icon": "/icons/skills/faber-email-work.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-email-work",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-email-work.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-employment-rights",
+      "description": "Explains general employee/freelancer rights questions using verified labor sources (Philippines/user country; not legal advice).",
+      "category": "Legal & Rights",
+      "scope": "web",
+      "icon": "/icons/skills/faber-employment-rights.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-employment-rights",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-employment-rights.zip",
       "tools": [
         "get_skill"
       ],
@@ -310,6 +557,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-expense",
+      "description": "Cleans pasted expenses, GCash, or bank CSV entries into categorized monthly summaries with exact recomputed totals.",
+      "category": "Finance",
+      "scope": "web",
+      "icon": "/icons/skills/faber-expense.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-expense",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-expense.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-explain",
       "description": "Acts as a patient, plain-spoken teacher that explains any lesson, concept, formula, or question step by step using real-life analogies and concrete examples. Checks understanding interactively, fact-checks online, and asks when unsure.",
       "category": "Student",
@@ -317,6 +577,71 @@
       "icon": "/icons/skills/faber-explain.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-explain",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-explain.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-filipino",
+      "description": "Translates English into clear, natural Filipino (formal or conversational) preserving tone and intent.",
+      "category": "Language",
+      "scope": "web",
+      "icon": "/icons/skills/faber-filipino.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-filipino",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-filipino.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-finance",
+      "description": "Router for Faber Finance — picks the right money, budgeting, expense, pricing, cashflow, or PH tax-basics skill.",
+      "category": "Finance",
+      "scope": "web",
+      "icon": "/icons/skills/faber-finance.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-finance",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-finance.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-first-aid-info",
+      "description": "Summarizes verified basic first-aid steps from official sources (Red Cross/WHO) and clearly highlights when to call emergency services.",
+      "category": "Health Info",
+      "scope": "web",
+      "icon": "/icons/skills/faber-first-aid-info.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-first-aid-info",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-first-aid-info.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-form-a11y",
+      "description": "Audits form labels, required indicators, inline errors, autocomplete attributes, and error-announcement wiring.",
+      "category": "Accessibility",
+      "scope": "web",
+      "icon": "/icons/skills/faber-form-a11y.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-form-a11y",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-form-a11y.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-glossary",
+      "description": "Builds a consistent bilingual term list (term, translation, context, usage note) for teams or projects.",
+      "category": "Language",
+      "scope": "web",
+      "icon": "/icons/skills/faber-glossary.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-glossary",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-glossary.zip",
       "tools": [
         "get_skill"
       ],
@@ -362,6 +687,71 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-habit",
+      "description": "Breaks down one health or study habit into small, trackable daily cues, routines, and fallback rules.",
+      "category": "Health Info",
+      "scope": "web",
+      "icon": "/icons/skills/faber-habit.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-habit",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-habit.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-health-info",
+      "description": "Router for Faber Health Info — picks the right plain-language health literacy, meal, sleep, or habit skill (not medical advice).",
+      "category": "Health Info",
+      "scope": "web",
+      "icon": "/icons/skills/faber-health-info.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-health-info",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-health-info.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-hook",
+      "description": "Generates 5–10 concrete, curiosity-driven opening hooks tailored to topic, audience, and format.",
+      "category": "Creator",
+      "scope": "web",
+      "icon": "/icons/skills/faber-hook.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-hook",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-hook.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-hydration",
+      "description": "Plans simple daily hydration reminders adapted to activity, climate, and personal routine.",
+      "category": "Health Info",
+      "scope": "web",
+      "icon": "/icons/skills/faber-hydration.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-hydration",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-hydration.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-ilocano",
+      "description": "Translates between English/Filipino and natural Ilocano (marks uncertain idioms for native-speaker review).",
+      "category": "Language",
+      "scope": "web",
+      "icon": "/icons/skills/faber-ilocano.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-ilocano",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-ilocano.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-img-protect",
       "description": "Protect all asset and UI images from casual clicking, dragging, right-click saving, and selection by creating ONE centralized reusable utility file and applying it across all image elements in the codebase. Use when the user types /faber-img-protect.",
       "category": "Design & Media",
@@ -369,6 +759,19 @@
       "icon": "/icons/skills/faber-img-protect.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-img-protect",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-img-protect.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-incident-report",
+      "description": "Turns raw notes into a neutral, chronological workplace or school incident report separating facts from assumptions.",
+      "category": "Legal & Rights",
+      "scope": "web",
+      "icon": "/icons/skills/faber-incident-report.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-incident-report",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-incident-report.zip",
       "tools": [
         "get_skill"
       ],
@@ -401,6 +804,32 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-keyboard-nav",
+      "description": "Audits Tab order, focus traps, Escape dismissal, skip links, and keyboard-only usability in menus and modals.",
+      "category": "Accessibility",
+      "scope": "web",
+      "icon": "/icons/skills/faber-keyboard-nav.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-keyboard-nav",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-keyboard-nav.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-label-read",
+      "description": "Explains nutrition facts, serving sizes, and common food-label terms in plain language.",
+      "category": "Health Info",
+      "scope": "web",
+      "icon": "/icons/skills/faber-label-read.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-label-read",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-label-read.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-learn",
       "description": "Use when someone wants to learn or understand a topic - explanations, worked examples, analogies, practice quizzes, study plans, or going deeper with real studies. Checks facts against sources first. Works in English, Filipino, or Taglish.",
       "category": "Student",
@@ -412,6 +841,32 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-lease",
+      "description": "Explains rental, dorm, or commercial lease clauses in plain language and flags unusual deposits, fees, or exit terms.",
+      "category": "Legal & Rights",
+      "scope": "web",
+      "icon": "/icons/skills/faber-lease.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-lease",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-lease.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-legal-plain",
+      "description": "Router for Faber Legal Plain — picks the right plain-language contract, lease, privacy, refund, or complaint skill (not legal advice).",
+      "category": "Legal & Rights",
+      "scope": "web",
+      "icon": "/icons/skills/faber-legal-plain.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-legal-plain",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-legal-plain.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
     },
     {
       "name": "faber-lesson-plan",
@@ -440,6 +895,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-localize",
+      "description": "Adapts UI copy, dates, currency, and idioms to fit the target country and audience — not just literal words.",
+      "category": "Language",
+      "scope": "web",
+      "icon": "/icons/skills/faber-localize.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-localize",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-localize.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-logs",
       "description": "Discover, tail, filter, group repeated errors, and safely truncate local .log and .jsonl files using the faber-logs MCP server.",
       "category": "Local Runtime",
@@ -460,6 +928,32 @@
       "zipUrl": null,
       "tools": [],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-meal-plan",
+      "description": "Builds realistic, budget-friendly weekly meal plans using local ingredients, dietary preferences, and allergies.",
+      "category": "Health Info",
+      "scope": "web",
+      "icon": "/icons/skills/faber-meal-plan.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-meal-plan",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-meal-plan.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-med-explain",
+      "description": "Explains lab terms, medical words, or prescription labels in plain language using verified sources (WHO/DOH/NHS).",
+      "category": "Health Info",
+      "scope": "web",
+      "icon": "/icons/skills/faber-med-explain.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-med-explain",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-med-explain.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-meeting",
@@ -525,6 +1019,32 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-nda",
+      "description": "Summarizes non-disclosure agreements in plain English and highlights scope, duration, and overbroad obligations.",
+      "category": "Legal & Rights",
+      "scope": "web",
+      "icon": "/icons/skills/faber-nda.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-nda",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-nda.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-newsletter",
+      "description": "Structures concise, high-signal email newsletters with one core takeaway, scannable sections, and a clear CTA.",
+      "category": "Creator",
+      "scope": "web",
+      "icon": "/icons/skills/faber-newsletter.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-newsletter",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-newsletter.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-nosql",
       "description": "Inspects and manages local MongoDB, Redis/Valkey and other document or key-value stores (including Docker containers) through the faber-nosql MCP server. Use for collections, documents, schema sampling, aggregation pipelines, Redis keys, TTLs, queues, memory and slowlog. Don't use for SQL databases (faber-sql) or for seeding, snapshots and anonymizing (faber-seed).",
       "category": "Databases",
@@ -588,6 +1108,45 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-pricing",
+      "description": "Helps freelancers and small businesses price services or products using real costs, time, margin, and clear scope limits.",
+      "category": "Finance",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pricing.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pricing",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-pricing.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-privacy-check",
+      "description": "Audits a website or app privacy notice against basic transparency and data-privacy principles (incl. PH Data Privacy Act).",
+      "category": "Legal & Rights",
+      "scope": "web",
+      "icon": "/icons/skills/faber-privacy-check.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-privacy-check",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-privacy-check.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-proofread",
+      "description": "Fixes grammar, spelling, punctuation, and clarity while preserving the writer’s original meaning and voice.",
+      "category": "Language",
+      "scope": "web",
+      "icon": "/icons/skills/faber-proofread.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-proofread",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-proofread.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-qa-database",
       "description": "Strict SQL & NoSQL database QA audit checking relational integrity, foreign keys, NoSQL references, indexes, RLS policies (Supabase/Postgres), SQL injection safety, query optimization, migrations, and optional backup verification. Use when the user types /faber-qa-database.",
       "category": "QA & Review",
@@ -630,6 +1189,45 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-readable-ui",
+      "description": "Reviews font sizes, line height, line length, spacing, and reduced-motion support for comfortable reading.",
+      "category": "Accessibility",
+      "scope": "web",
+      "icon": "/icons/skills/faber-readable-ui.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-readable-ui",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-readable-ui.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-receipt-clean",
+      "description": "Normalizes messy receipt text or order lists into clean tables (date, merchant, item, category, amount, notes).",
+      "category": "Finance",
+      "scope": "web",
+      "icon": "/icons/skills/faber-receipt-clean.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-receipt-clean",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-receipt-clean.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-refund",
+      "description": "Structures clear refund, chargeback, or warranty dispute messages with receipts, timelines, and policy quotes.",
+      "category": "Legal & Rights",
+      "scope": "web",
+      "icon": "/icons/skills/faber-refund.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-refund",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-refund.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-report",
       "description": "Use for weekly or monthly updates, accomplishment reports, executive summaries, and proposals built from real data and notes.",
       "category": "Work",
@@ -637,6 +1235,19 @@
       "icon": "/icons/skills/faber-report.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-report",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-report.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-repurpose",
+      "description": "Turns one long video, thread, or article into tailored posts for multiple platforms without copy-paste repetition.",
+      "category": "Creator",
+      "scope": "web",
+      "icon": "/icons/skills/faber-repurpose.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-repurpose",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-repurpose.zip",
       "tools": [
         "get_skill"
       ],
@@ -680,6 +1291,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-savings",
+      "description": "Creates an emergency-fund or goal savings plan with realistic timelines and milestone checkpoints.",
+      "category": "Finance",
+      "scope": "web",
+      "icon": "/icons/skills/faber-savings.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-savings",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-savings.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-schedule",
       "description": "Use to prioritize tasks and plan a realistic day or week around deadlines and meetings.",
       "category": "Work",
@@ -687,6 +1311,32 @@
       "icon": "/icons/skills/faber-schedule.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-schedule",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-schedule.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-screen-reader",
+      "description": "Reviews heading hierarchy, landmarks, live regions, and announced button/link names for screen-reader clarity.",
+      "category": "Accessibility",
+      "scope": "web",
+      "icon": "/icons/skills/faber-screen-reader.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-screen-reader",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-screen-reader.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-script",
+      "description": "Writes tight YouTube, TikTok, or Reels scripts with clear hooks, beats, visual cues, and natural spoken pacing.",
+      "category": "Creator",
+      "scope": "web",
+      "icon": "/icons/skills/faber-script.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-script",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-script.zip",
       "tools": [
         "get_skill"
       ],
@@ -702,6 +1352,32 @@
       "zipUrl": null,
       "tools": [],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-simplify",
+      "description": "Rewrites dense technical, academic, or bureaucratic text into plain, easy-to-read sentences.",
+      "category": "Language",
+      "scope": "web",
+      "icon": "/icons/skills/faber-simplify.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-simplify",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-simplify.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-sleep",
+      "description": "Helps build practical wind-down and sleep-schedule routines grounded in verified sleep-hygiene guidance.",
+      "category": "Health Info",
+      "scope": "web",
+      "icon": "/icons/skills/faber-sleep.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-sleep",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-sleep.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-sop",
@@ -767,6 +1443,45 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-symptom-prep",
+      "description": "Organizes symptoms, dates, and questions into a clean checklist to bring to a doctor appointment (never diagnoses).",
+      "category": "Health Info",
+      "scope": "web",
+      "icon": "/icons/skills/faber-symptom-prep.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-symptom-prep",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-symptom-prep.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-taglish",
+      "description": "Translates or rewrites text into natural, everyday Taglish without awkward literal phrasing.",
+      "category": "Language",
+      "scope": "web",
+      "icon": "/icons/skills/faber-taglish.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-taglish",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-taglish.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-tax-ph",
+      "description": "Explains Philippine BIR, freelancer, and employee tax basics in plain language; verifies current rules online first (not a CPA).",
+      "category": "Finance",
+      "scope": "web",
+      "icon": "/icons/skills/faber-tax-ph.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-tax-ph",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-tax-ph.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-teacher",
       "description": "Entry point for teacher tasks when the right skill is unclear (lesson plans, slides, grades, quizzes and activities, attendance, checking worksheets). Routes to the matching faber skill.",
       "category": "Teacher",
@@ -793,6 +1508,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-terms-plain",
+      "description": "Translates long Terms of Service into short plain-language bullets covering data, renewals, cancellations, and liability.",
+      "category": "Legal & Rights",
+      "scope": "web",
+      "icon": "/icons/skills/faber-terms-plain.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-terms-plain",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-terms-plain.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-thesis",
       "description": "Use for college or graduate theses and dissertations in any field (business, education, nursing, social science, engineering, IT) - research questions, literature review, methodology, instruments, data analysis, review, or mock defense. Not for SHS research.",
       "category": "Student",
@@ -804,6 +1532,45 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-thumbnail-brief",
+      "description": "Plans a clear, readable thumbnail concept (text, subject, contrast, layout) before designing in Canva/Figma.",
+      "category": "Creator",
+      "scope": "web",
+      "icon": "/icons/skills/faber-thumbnail-brief.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-thumbnail-brief",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-thumbnail-brief.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-tone-shift",
+      "description": "Rewrites the same message in a chosen tone (formal, polite, casual, direct, or executive) without changing facts.",
+      "category": "Language",
+      "scope": "web",
+      "icon": "/icons/skills/faber-tone-shift.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-tone-shift",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-tone-shift.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-translate",
+      "description": "Router for Faber Translate — picks the right translation, PH language, localization, tone, or proofreading skill.",
+      "category": "Language",
+      "scope": "web",
+      "icon": "/icons/skills/faber-translate.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-translate",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-translate.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
     },
     {
       "name": "faber-web",
@@ -845,6 +1612,19 @@
         "list_skills"
       ],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-workout",
+      "description": "Creates beginner-friendly, realistic exercise schedules adapted to equipment, time, and physical limits.",
+      "category": "Health Info",
+      "scope": "web",
+      "icon": "/icons/skills/faber-workout.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-workout",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-workout.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "git-astra",
@@ -951,6 +1731,15 @@
   ],
   "servers": [
     {
+      "name": "faber-accessibility",
+      "version": "1.0.0",
+      "description": "WCAG-aligned accessibility audits for contrast, keyboard nav, ARIA, screen readers, alt text, forms, and captions (10 skills).",
+      "category": "Accessibility",
+      "scope": "web",
+      "icon": "/icons/mcp/faber-accessibility.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-accessibility"
+    },
+    {
       "name": "faber-anti-slop",
       "version": "1.0.0",
       "description": "MCP server for scanning codebases for AI-generated slop, debug leftovers, empty catches, TODOs, placeholder copy, and oversized files.",
@@ -1014,6 +1803,15 @@
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-cloudinary"
     },
     {
+      "name": "faber-creator",
+      "version": "1.0.0",
+      "description": "Video scripts, captions, human-voice editing, hooks, newsletters, blogs, repurposing, and content calendars (10 skills).",
+      "category": "Creator",
+      "scope": "web",
+      "icon": "/icons/mcp/faber-creator.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-creator"
+    },
+    {
       "name": "faber-deploy",
       "version": "1.0.0",
       "description": "Free-tier deployment planner & CLI helper MCP server — Vercel for web frameworks, Netlify for static HTML/CSS/JS, Render for servers (Docker only for non-JS backends). Always asks the user first before configuring deployment.",
@@ -1048,6 +1846,33 @@
       "scope": "local",
       "icon": "/icons/mcp/faber-env.svg",
       "mcpUrl": null
+    },
+    {
+      "name": "faber-finance",
+      "version": "1.0.0",
+      "description": "Everyday budgeting, freelance pricing, receipt cleanup, cashflow, savings, debt payoff, and PH tax basics (10 skills).",
+      "category": "Finance",
+      "scope": "web",
+      "icon": "/icons/mcp/faber-finance.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-finance"
+    },
+    {
+      "name": "faber-health-info",
+      "version": "1.0.0",
+      "description": "Verified plain-language health literacy: lab terms, meal plans, workouts, sleep, labels, habits, and doctor prep (10 skills).",
+      "category": "Health Info",
+      "scope": "web",
+      "icon": "/icons/mcp/faber-health-info.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-health-info"
+    },
+    {
+      "name": "faber-legal-plain",
+      "version": "1.0.0",
+      "description": "Plain-English breakdowns for leases, privacy policies, NDAs, refunds, complaints, terms, and workplace rights (10 skills).",
+      "category": "Legal & Rights",
+      "scope": "web",
+      "icon": "/icons/mcp/faber-legal-plain.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-legal-plain"
     },
     {
       "name": "faber-logs",
@@ -1201,6 +2026,15 @@
       "scope": "web",
       "icon": "/icons/mcp/faber-teacher.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-teacher"
+    },
+    {
+      "name": "faber-translate",
+      "version": "1.0.0",
+      "description": "Natural English, Filipino, Taglish, Bisaya, Ilocano translation, localization, tone shifting, proofreading, and glossaries (10 skills).",
+      "category": "Language",
+      "scope": "web",
+      "icon": "/icons/mcp/faber-translate.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-translate"
     },
     {
       "name": "faber-utility",

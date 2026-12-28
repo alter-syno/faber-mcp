@@ -1,0 +1,16 @@
+{
+  "name": "faber-legal-plain",
+  "displayName": "Faber Legal Plain",
+  "version": "1.0.0",
+  "description": "Plain-English breakdowns for leases, privacy policies, NDAs, refunds, complaints, terms, and workplace rights (10 skills).",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-legal-plain#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git"
+  }
+}

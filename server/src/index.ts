@@ -41,8 +41,8 @@ const logoIcons = [
 ];
 
 const FABER_ABOUT_INSTRUCTIONS = [
-  "Faber MCP (v1.4.0) — Created by alter-syno (https://github.com/alter-syno) | MIT License",
-  "All-in-one bundled MCP suite uniting 32 MCP servers and 72 token-optimized AI agent skills (60 web-accessible here + 12 local-PC-only via installer).",
+  "Faber MCP (v2.0.0) — Created by alter-syno (https://github.com/alter-syno) | MIT License",
+  "All-in-one bundled MCP suite uniting 38 MCP & suite packages and 133 token-optimized AI agent skills (121 web-accessible here + 12 local-PC-only via installer).",
   "Links:",
   "  - GitHub Repository: https://github.com/alter-syno/faber-mcp",
   "  - Web Library: https://fabermcp.vercel.app",
@@ -50,11 +50,10 @@ const FABER_ABOUT_INSTRUCTIONS = [
   "  - Live Server Health & Usage: https://fabermcp.vercel.app/health",
   "  - Bundled Hub Endpoint: https://fabermcp.vercel.app/mcp",
   "  - Isolated Skill Endpoint Pattern: https://fabermcp.vercel.app/mcp/<skill-name>",
-  "Bundled Web Suites (60 skills available right here):",
-  "  - Faber Student (9): faber-student, faber-capstone, faber-thesis, faber-research, faber-essay, faber-activity, faber-summarizer, faber-explain, faber-learn",
-  "  - Faber Teacher (6): faber-teacher, faber-lesson-plan, faber-grade, faber-teacher-activity, faber-attendance, faber-check",
-  "  - Faber Work & Gov (13): faber-work, faber-gov, faber-resume, faber-email-work, faber-meeting, faber-report, faber-sop, faber-interview, faber-spreadsheet, faber-present, faber-contract, faber-invoice, faber-schedule",
-  "  - Dev, Web, QA & Design (32): full-stack builders (create-web, faber-web, astro-web, nexus-web, velled-web, solace-web, machiato-web, code-basic), QA (qa-design, qa-server, qa-database), anti-slop, clean-code, documentation, brevo, cloudinary, wind, assets, motion, mockup, img-protect, git-astra, cicd-master, seo-master, phase, optimizer, auth, web, utility, deploy, graphics, plan, masterize-command",
+  "Bundled Web Suites (121 skills available right here):",
+  "  - Faber Student (9), Faber Teacher (6), Faber Work & Gov (13)",
+  "  - Faber Finance (10), Faber Creator (10), Faber Legal Plain (10), Faber Health Info (10), Faber Accessibility (10), Faber Translate (10)",
+  "  - Dev, Web, QA & Design (33, incl. /faber-literal)",
   "Local-PC-Only (12 skills — require local installer):",
   "  - faber-sql, faber-nosql, faber-api, faber-env, faber-seed, faber-migrate, faber-ports, faber-docker, faber-logs, faber-mail, faber-run-dev, secret-injector",
   "  - Windows: irm https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.ps1 | iex",

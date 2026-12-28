@@ -1,0 +1,20 @@
+{
+  "name": "faber-accessibility",
+  "version": "1.0.0",
+  "description": "WCAG-aligned accessibility audits for contrast, keyboard nav, ARIA, screen readers, alt text, forms, and captions (10 skills).",
+  "type": "module",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-accessibility#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git",
+    "directory": "mcp/faber-accessibility"
+  },
+  "bugs": {
+    "url": "https://github.com/alter-syno/faber-mcp/issues"
+  },
+  "license": "MIT"
+}

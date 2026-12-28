@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, BookOpen, Briefcase, Code2, ExternalLink, GraduationCap, Terminal } from "lucide-react";
+import { ArrowLeft, BookOpen, Briefcase, Code2, ExternalLink, GraduationCap, HeartPulse, Languages, Scale, Terminal, Accessibility, Video, Wallet } from "lucide-react";
 import { ALL_AGENTS, INSTALL_PS1, INSTALL_SH, type CatalogData } from "@/Types/Catalog";
 import { AgentIcon } from "@/Components/Common/AgentIcon";
 import { CopyButton } from "@/Components/Common/CopyButton";
@@ -48,11 +48,58 @@ export function ConnectClient({
       href: `${hubUrl}/faber-work`,
     },
     {
+      name: "Faber Finance",
+      count: catalog.skills.filter((s) => s.category === "Finance").length,
+      desc: "Budget, PH tax basics, expenses, pricing, savings, debt & cashflow",
+      icon: Wallet,
+      href: `${hubUrl}/faber-finance`,
+    },
+    {
+      name: "Faber Creator",
+      count: catalog.skills.filter((s) => s.category === "Creator").length,
+      desc: "Scripts, captions, voice editing, hooks, blogs, newsletters & calendars",
+      icon: Video,
+      href: `${hubUrl}/faber-creator`,
+    },
+    {
+      name: "Faber Legal Plain",
+      count: catalog.skills.filter((s) => s.category === "Legal & Rights").length,
+      desc: "Leases, privacy checks, NDAs, refunds, complaints & rights (not legal advice)",
+      icon: Scale,
+      href: `${hubUrl}/faber-legal-plain`,
+    },
+    {
+      name: "Faber Health Info",
+      count: catalog.skills.filter((s) => s.category === "Health Info").length,
+      desc: "Lab terms, meal plans, workouts, sleep, labels & doctor prep (not medical advice)",
+      icon: HeartPulse,
+      href: `${hubUrl}/faber-health-info`,
+    },
+    {
+      name: "Faber Accessibility",
+      count: catalog.skills.filter((s) => s.category === "Accessibility").length,
+      desc: "WCAG audits, contrast, keyboard nav, ARIA, alt text & accessible forms",
+      icon: Accessibility,
+      href: `${hubUrl}/faber-accessibility`,
+    },
+    {
+      name: "Faber Translate",
+      count: catalog.skills.filter((s) => s.category === "Language").length,
+      desc: "English, Filipino, Taglish, Bisaya, Ilocano, localize & proofreading",
+      icon: Languages,
+      href: `${hubUrl}/faber-translate`,
+    },
+    {
       name: "Dev, Web, QA & Design",
       count: catalog.skills.filter(
-        (s) => s.scope === "web" && !["Student", "Teacher", "Work"].includes(s.category),
+        (s) =>
+          s.scope === "web" &&
+          ![
+            "Student", "Teacher", "Work", "Finance", "Creator",
+            "Legal & Rights", "Health Info", "Accessibility", "Language",
+          ].includes(s.category),
       ).length,
-      desc: "Full-stack builders, QA design/server/db, anti-slop, brevo, wind & motion",
+      desc: "Full-stack builders, QA design/server/db, anti-slop, brevo, wind, motion & faber-literal",
       icon: Code2,
       href: hubUrl,
     },
