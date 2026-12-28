@@ -16,10 +16,12 @@ export class RemoteBrowserRelay {
   private readonly pending = new Map<string, PendingCall>();
   private readonly externalRelayUrl: string | null;
   private readonly externalRelayKey: string | null;
+  private readonly clientProxyUrl: string;
 
   constructor(private readonly timeoutMs = 20_000) {
     this.externalRelayUrl = (process.env.FABER_BROWSER_RELAY_URL || "").trim().replace(/\/+$/, "") || null;
     this.externalRelayKey = (process.env.FABER_BROWSER_RELAY_KEY || "").trim() || null;
+    this.clientProxyUrl = (process.env.FABER_BROWSER_PROXY_URL || "https://fabermcp.vercel.app/api/browser").trim().replace(/\/+$/, "");
     this.wss = new WebSocketServer({ noServer: true, maxPayload: 10 * 1024 * 1024 });
 
     this.wss.on("connection", (socket: WebSocket, _req: http.IncomingMessage, token: string) => {
@@ -96,6 +98,33 @@ export class RemoteBrowserRelay {
     return count;
   }
 
+  async checkConnected(token: string): Promise<boolean> {
+    const clean = token.trim();
+    if (clean.length < 16) return false;
+    // Check local WS map first
+    if (this.isConnected(clean)) return true;
+    // Otherwise check the Rust relay (via direct env URL or Vercel /api/browser proxy)
+    try {
+      const endpoint = this.externalRelayUrl
+        ? `${this.externalRelayUrl}/status?token=${encodeURIComponent(clean)}`
+        : null;
+      if (endpoint) {
+        const resp = await fetch(endpoint, { signal: AbortSignal.timeout(4000) });
+        const data = (await resp.json().catch(() => ({}))) as { connected?: boolean };
+        return Boolean(data.connected);
+      }
+      const cfgResp = await fetch(this.clientProxyUrl, { signal: AbortSignal.timeout(4000) });
+      const cfg = (await cfgResp.json().catch(() => ({}))) as { wsUrl?: string };
+      if (!cfg.wsUrl) return false;
+      const httpBase = cfg.wsUrl.replace(/^wss:/i, "https:").replace(/^ws:/i, "http:").replace(/\/ws\/browser\/?$/i, "");
+      const statusResp = await fetch(`${httpBase}/status?token=${encodeURIComponent(clean)}`, { signal: AbortSignal.timeout(4000) });
+      const data = (await statusResp.json().catch(() => ({}))) as { connected?: boolean };
+      return Boolean(data.connected);
+    } catch {
+      return false;
+    }
+  }
+
   async sendCommand(token: string, action: string, params: Record<string, unknown> = {}): Promise<unknown> {
     const clean = token.trim();
     if (!clean || clean.length < 16) {
@@ -104,7 +133,7 @@ export class RemoteBrowserRelay {
       );
     }
 
-    // If a dedicated Rust relay URL is configured, forward to it over fast HTTP
+    // 1. If a direct Rust relay URL is configured in env, call it directly
     if (this.externalRelayUrl) {
       const headers: Record<string, string> = { "Content-Type": "application/json" };
       if (this.externalRelayKey) headers["x-relay-key"] = this.externalRelayKey;
@@ -121,26 +150,41 @@ export class RemoteBrowserRelay {
       return data.result;
     }
 
+    // 2. If connected to this Node process's built-in WS, use it
     const ws = this.clients.get(clean);
-    if (!ws || ws.readyState !== WebSocket.OPEN) {
-      throw new Error("Faber Browser extension is not connected for this pairing token. Open the extension popup, choose Web Relay, and click Connect.");
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      const id = crypto.randomUUID();
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          this.pending.delete(id);
+          reject(new Error(`Timed out waiting for browser response to '${action}'.`));
+        }, this.timeoutMs);
+        this.pending.set(id, { resolve, reject, timer });
+        try {
+          ws.send(JSON.stringify({ id, action, params }));
+        } catch (err) {
+          clearTimeout(timer);
+          this.pending.delete(id);
+          reject(err instanceof Error ? err : new Error(String(err)));
+        }
+      });
     }
 
-    const id = crypto.randomUUID();
-    return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => {
-        this.pending.delete(id);
-        reject(new Error(`Timed out waiting for browser response to '${action}'.`));
-      }, this.timeoutMs);
-      this.pending.set(id, { resolve, reject, timer });
-      try {
-        ws.send(JSON.stringify({ id, action, params }));
-      } catch (err) {
-        clearTimeout(timer);
-        this.pending.delete(id);
-        reject(err instanceof Error ? err : new Error(String(err)));
-      }
+    // 3. Otherwise forward through the Vercel client proxy (/api/browser -> Rust relay)
+    const proxyResp = await fetch(this.clientProxyUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ token: clean, action, params, timeout_ms: this.timeoutMs }),
+      signal: AbortSignal.timeout(this.timeoutMs + 2000),
     });
+    const proxyData = (await proxyResp.json().catch(() => ({}))) as { ok?: boolean; result?: unknown; error?: string };
+    if (!proxyResp.ok || !proxyData.ok) {
+      throw new Error(
+        proxyData.error ||
+          "Faber Browser extension is not connected for this pairing token. Open the extension popup, choose Web Relay, and click Connect.",
+      );
+    }
+    return proxyData.result;
   }
 }
 
@@ -182,7 +226,7 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     async ({ pairingToken }) => {
       const tok = resolveToken(pairingToken);
       if (!tok) return jsonText({ connected: false, actionRequired: PAIRING_HINT });
-      return jsonText({ connected: tok.length >= 16 && relay.isConnected(tok) });
+      return jsonText({ connected: await relay.checkConnected(tok) });
     },
   );
   server.tool("browser_list_tabs", "List all open browser tabs.", { ...tokenField }, async ({ pairingToken }) => run("list_tabs", {}, pairingToken));
