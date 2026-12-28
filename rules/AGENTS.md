@@ -33,7 +33,7 @@ A confirm flag may be set only after the user approves that exact action. A skil
 8. **Be honest.** Say what was done, what was checked and what was not.
 
 ## 3. How to do a task
-1. Understand the request. If key details are missing (audience/level, template/format, length/scope, style, stack, or data), **STOP and ask FIRST** with short numbered choices plus a blank fill-in line. Do NOT jump straight to generating a full draft unless the user says "skip" or "use defaults".
+1. Understand the request. Whenever you have questions or key details are missing (audience/level, template/format, length/scope, style, stack, or data), **STOP and ask FIRST** before generating a full draft (unless the user says "skip" or "use defaults"). Use **interactive choice buttons / text-input widgets** when supported (Gemini, ChatGPT, Claude, IDEs), or short numbered choices plus a blank fill-in line (`____`) in plain chat.
 2. Pick the matching skill (section 6) and read its `SKILL.md`.
 3. Discover and inspect.
 4. Plan; for large work, use one phased skill only (`faber-phase` or `agent-optimizer`).

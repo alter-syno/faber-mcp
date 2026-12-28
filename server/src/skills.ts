@@ -56,8 +56,9 @@ export function loadAllSkills(skillsDir: string, options: { webOnly?: boolean } 
       }
     }
     const globalGate = [
-      "> **Mandatory Ask-First Gate (All Faber Skills & Agents):**",
-      "> If key details are missing from the user's request (level/audience, template/format, length/scope, style, stack, or data), **STOP and ask the user FIRST** using short numbered choices plus a blank fill-in line. Do NOT jump straight to generating a full draft or final output unless the user says \"skip\" or \"use defaults\".",
+      "> **Mandatory Interactive Ask-First Gate (All Faber Skills & Agents):**",
+      "> Whenever you have questions or key details are missing (level/audience, template/format, length/scope, style, stack, or data), **STOP and ask the user FIRST** before generating a full draft or final output (unless the user says \"skip\" or \"use defaults\").",
+      "> Use **interactive prompted choice buttons / text-input widgets** when supported (Gemini, ChatGPT, Claude, IDEs); otherwise format questions as short numbered choices plus a blank fill-in line (`____`).",
     ].join("\n");
     content = `${globalGate}\n\n${content}`;
     map.set(entry.name, {

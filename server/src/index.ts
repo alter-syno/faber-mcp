@@ -59,7 +59,7 @@ const FABER_ABOUT_INSTRUCTIONS = [
   "  - Windows: irm https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.ps1 | iex",
   "  - macOS/Linux: curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.sh | bash",
   "When formatting URLs for the user, write plain links cleanly (never wrap Markdown links inside backticks).",
-  "Workflow rule: When a skill has an 'Ask' section or missing required details (level, audience, template, length, format, etc.), STOP and ask the user FIRST using short numbered choices plus a blank fill-in option before generating the full output. Do NOT skip straight to writing a full draft unless the user says 'skip' or 'use defaults'.",
+  "Workflow rule: Whenever you have questions or missing required details (level, audience, template, length, format, stack, or data), STOP and ask the user FIRST before generating the full output (unless they say 'skip' or 'use defaults'). Use interactive prompted choice buttons/input widgets when supported (Gemini, ChatGPT, Claude, IDEs), or short numbered choices plus a blank fill-in line (____) in plain chat.",
   "Privacy: Collects anonymous aggregate skill/tool call counts only — never prompts, outputs, usernames, emails, or IP addresses. Public status: https://fabermcp.vercel.app/health",
   "Note: This is NOT Josh Trebilco's Laravel faber-mcp or Fractary's @fractary/faber-mcp.",
 ].join("\n");
