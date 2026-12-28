@@ -122,7 +122,7 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
 
   server.tool(
     "browser_type",
-    "Type text into an input, textarea, or contenteditable element (refuses password fields automatically).",
+    "Type text into an input, textarea, or contenteditable element. Refuses password fields (USER_ACTION_REQUIRED): if blocked, tell the user to complete it in their browser first and reply 'done' or 'proceed' to continue.",
     {
       text: z.string(),
       tabId: z.number().int().optional(),

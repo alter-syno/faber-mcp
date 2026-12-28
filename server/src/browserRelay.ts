@@ -159,7 +159,7 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     selector: z.string().optional(),
     text: z.string().optional(),
   }, async (p) => run("click", p));
-  server.tool("browser_type", "Type text into an input/textarea/contenteditable element (password fields refused).", {
+  server.tool("browser_type", "Type text into an input/textarea/contenteditable element. Refuses password fields (USER_ACTION_REQUIRED): tell the user to complete login/password/2FA in their browser first and reply 'done' or 'proceed' to continue.", {
     text: z.string(),
     tabId: z.number().int().optional(),
     ref: z.string().optional(),

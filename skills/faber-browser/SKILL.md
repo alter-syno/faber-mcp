@@ -17,4 +17,11 @@ Read `references/rules.md` first. Use the connected `faber-browser` MCP tools to
 2. Call `browser_list_tabs` or `browser_snapshot` **before** clicking or typing so you always target accurate `[ref]` IDs from the current DOM.
 3. For risky/public actions (posting on social media, sending messages, submitting payments/orders, deleting items, or calling `browser_eval_js`), **STOP and ask the user for explicit confirmation first**.
 4. After each action, re-snapshot or call `browser_screenshot` to verify the real page state before claiming success.
-5. Never solve or bypass CAPTCHAs or anti-bot checks — pause and ask the user to complete them manually in their browser.
+## User Handoff Protocol (When You Cannot Do a Step)
+If you hit a **password field**, **Google/account sign-in** (`accounts.google.com`), **2FA/OTP prompt**, **CAPTCHA/anti-bot check**, **blocked domain**, **native browser/OS dialog**, or any `USER_ACTION_REQUIRED:` error:
+1. **STOP immediately** — do not retry, work around, or guess credentials.
+2. **Tell the user clearly:**
+   - What step you cannot do and why (e.g., *"I can't enter your Google password or complete 2FA for security reasons."*).
+   - What they should do directly in their browser tab.
+   - Ask them to reply **"done"** or **"proceed"** when finished so you can re-snapshot and continue the task.
+3. Wait for their reply before calling the next browser tool.

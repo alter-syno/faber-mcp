@@ -201,7 +201,7 @@ async function resolveTab(tabId, blocklist, allowBlocked = false) {
     throw new Error("No active browser tab found.");
   }
   if (!allowBlocked && isUrlBlocked(tab.url, blocklist)) {
-    throw new Error(`Blocked URL for safety: ${tab.url}`);
+    throw new Error(`USER_ACTION_REQUIRED: This page is blocked for your safety (${tab.url}). Inform the user clearly that you cannot act on this page, ask them to complete the step directly in their browser first, and wait for them to reply 'done' or 'proceed' before continuing.`);
   }
   return tab;
 }
@@ -405,7 +405,7 @@ async function executeCommand(action, params, settings) {
         if (!el) el = document.activeElement;
         if (!el) return { typed: false, error: "No input element found." };
         if (el.getAttribute?.("type") === "password") {
-          return { typed: false, error: "Refusing to type into password fields automatically." };
+          return { typed: false, error: "USER_ACTION_REQUIRED: Cannot type into password fields. Inform the user to enter their password/login directly in the browser first, then reply 'done' or 'proceed' so you can continue." };
         }
         el.scrollIntoView?.({ behavior: "instant", block: "center" });
         el.focus?.();

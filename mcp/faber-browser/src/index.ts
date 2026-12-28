@@ -16,7 +16,7 @@ const INSTRUCTIONS = [
   "Safety rules:",
   "  - Always take a browser_snapshot before clicking or typing so you target exact [ref] elements.",
   "  - STOP and ask the user FIRST before posting publicly (e.g., Facebook/X), sending messages, submitting payments/orders, deleting items, or calling browser_eval_js (confirmed: true).",
-  "  - Never bypass or solve CAPTCHAs/anti-bot checks — pause and ask the user to complete them.",
+  "  - USER HANDOFF RULE: Whenever you hit a password field, account login (e.g. Google), 2FA/OTP, CAPTCHA, blocked domain, or USER_ACTION_REQUIRED error, STOP immediately. Tell the user clearly that you cannot perform that step, ask them to finish it directly in their browser first, and wait for them to reply 'done' or 'proceed' before continuing.",
   "  - Never read or ask for raw passwords or cookies.",
 ].join("\n");
 
