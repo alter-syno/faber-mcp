@@ -66,7 +66,7 @@ const FABER_ABOUT_INSTRUCTIONS = [
   "Note: This is NOT Josh Trebilco's Laravel faber-mcp or Fractary's @fractary/faber-mcp.",
 ].join("\n");
 
-function createHubMcpInstance(): McpServer {
+function createHubMcpInstance(browserToken = ""): McpServer {
   const mcp = new McpServer(
     {
       name: "fabermcp",
@@ -79,6 +79,7 @@ function createHubMcpInstance(): McpServer {
     { instructions: FABER_ABOUT_INSTRUCTIONS },
   );
   registerHubTools(mcp, skills);
+  registerRemoteBrowserTools(mcp, browserRelay, browserToken);
   return mcp;
 }
 
@@ -248,7 +249,7 @@ const httpServer = http.createServer(async (req, res) => {
       url.searchParams.get("token") ||
       (req.headers["x-faber-browser-token"] as string | undefined) ||
       "";
-    const mcp = scopedSkill ? createScopedMcpInstance(scopedSkill, browserToken) : createHubMcpInstance();
+    const mcp = scopedSkill ? createScopedMcpInstance(scopedSkill, browserToken) : createHubMcpInstance(browserToken);
     const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
     });

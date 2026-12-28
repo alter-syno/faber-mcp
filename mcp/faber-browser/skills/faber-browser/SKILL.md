@@ -9,7 +9,7 @@ Read `references/rules.md` first. Use the connected `faber-browser` MCP tools to
 
 ## Quick Setup (One-Time MCP URL)
 - **Install the extension (Chrome / Edge / Brave / Arc / Vivaldi):** open `chrome://extensions` → enable **Developer mode** → click **Load unpacked** → select `mcp/faber-browser/extension/`.
-- **Web Relay Mode (Claude Web / ChatGPT Web / Gemini Web):** add the **permanent MCP URL** once: `https://fabermcp-jqic.onrender.com/mcp/faber-browser`. Switch the extension to **Web Relay (wss://)** and click **Connect**. When you regenerate your Pairing Token, just paste the new token into chat — **no need to recreate the MCP connector**.
+- **Web Relay Mode (Claude Web / ChatGPT Web / Gemini Web):** add the **permanent MCP URL** once: `https://fabermcp.vercel.app/mcp` (all-in-one hub) or `https://fabermcp.vercel.app/mcp/faber-browser` (isolated). Switch the extension to **Web Relay (wss://)** and click **Connect**. When you regenerate your Pairing Token, just paste the new token into chat — **no need to recreate the MCP connector**.
 - **Local Mode (IDEs / CLIs):** keep **Local (127.0.0.1)** selected, copy the Pairing Token, set `FABER_BROWSER_TOKEN`, and click **Connect**.
 
 ## Standard Action Loop

@@ -305,7 +305,7 @@
       "category": "Automation",
       "scope": "web",
       "icon": "/icons/skills/faber-browser.svg",
-      "mcpUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-browser",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-browser",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-browser.zip",
       "tools": [
         "get_skill",

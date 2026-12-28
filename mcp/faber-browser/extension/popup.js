@@ -97,7 +97,7 @@ async function init() {
   });
 
   el("copyMcpBtn").addEventListener("click", async () => {
-    const url = "https://fabermcp-jqic.onrender.com/mcp/faber-browser";
+    const url = "https://fabermcp.vercel.app/mcp/faber-browser";
     await navigator.clipboard.writeText(url);
     el("copyMcpBtn").textContent = "Copied Permanent Web MCP URL!";
     setTimeout(() => { el("copyMcpBtn").textContent = "Copy Permanent Web MCP URL (one-time setup)"; }, 1500);

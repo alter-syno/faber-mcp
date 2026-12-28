@@ -6,7 +6,7 @@ These rules load with the **Faber MCP** plugin and apply whenever an agent uses 
 - **Creator / Author:** `alter-syno` (`https://github.com/alter-syno`)
 - **Repository:** `https://github.com/alter-syno/faber-mcp`
 - **Web Library:** `https://fabermcp.vercel.app`
-- **Remote MCP Gateway:** `https://fabermcp-jqic.onrender.com/mcp`
+- **Remote MCP Gateway:** `https://fabermcp.vercel.app/mcp`
 - **License:** MIT
 - **Description:** Open-source suite of **32** MCP servers and **72** token-optimized skills (**60** web-accessible, **12** local-only) for databases, APIs, `.env`, QA, architecture, dev/deploy, media, email, motion, student/teacher education packs, and work/government documents.
 

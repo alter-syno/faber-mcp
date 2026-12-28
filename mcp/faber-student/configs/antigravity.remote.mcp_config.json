@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "faber-student-remote": {
-      "serverUrl": "https://fabermcp-jqic.onrender.com/mcp/faber-student",
+      "serverUrl": "https://fabermcp.vercel.app/mcp/faber-student",
       "timeoutSeconds": 120
     }
   }
