@@ -3,7 +3,7 @@ const DEFAULT_SETTINGS = {
   paused: false,
   mode: "local", // "local" | "relay"
   localPort: 43110,
-  relayUrl: "wss://faberbrowserapi.onrender.com/ws/browser",
+  relayUrl: "https://fabermcp.vercel.app",
   pairingToken: "",
   autoSplit: true,
   confirmRisky: true,
@@ -145,10 +145,25 @@ async function setState(state, message) {
   }
 }
 
-function getTargetWsUrl(settings) {
+async function resolveRelayWsUrl(settings) {
+  const raw = (settings.relayUrl || DEFAULT_SETTINGS.relayUrl).trim().replace(/\/+$/, "");
+  // If user configured a direct ws:// or wss:// URL, use it as-is
+  if (/^wss?:\/\//i.test(raw)) {
+    return raw;
+  }
+  // Otherwise treat it as the Faber MCP client URL and fetch the env-configured WS relay dynamically
+  const resp = await fetch(`${raw}/api/browser-relay`, { cache: "no-store" });
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok || !data.wsUrl) {
+    throw new Error(data.error || `Relay config endpoint failed (${resp.status}).`);
+  }
+  return String(data.wsUrl).trim();
+}
+
+async function getTargetWsUrl(settings) {
   const base =
     settings.mode === "relay"
-      ? (settings.relayUrl || DEFAULT_SETTINGS.relayUrl).trim()
+      ? await resolveRelayWsUrl(settings)
       : `ws://127.0.0.1:${Number(settings.localPort) || 43110}/ws`;
   const sep = base.includes("?") ? "&" : "?";
   return `${base}${sep}token=${encodeURIComponent(settings.pairingToken)}&role=extension`;
@@ -216,7 +231,14 @@ async function connect() {
     return;
   }
 
-  const targetUrl = getTargetWsUrl(settings);
+  let targetUrl;
+  try {
+    targetUrl = await getTargetWsUrl(settings);
+  } catch (err) {
+    await setState("error", String(err?.message || err));
+    scheduleReconnect();
+    return;
+  }
   await setState("connecting", `Connecting (${settings.mode})...`);
 
   try {
