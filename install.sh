@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student faber-teacher faber-work faber-browser)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student faber-teacher faber-work faber-browser faber-finance faber-creator faber-legal-plain faber-health-info faber-accessibility faber-translate faber-studio faber-hardware faber-agri faber-pets faber-auto faber-food faber-realty faber-games faber-parent faber-nonprofit faber-music)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -146,6 +146,23 @@ server_desc() {
     faber-teacher)       echo "Teacher toolkit: lesson plans, slides, grading, Set A/B, attendance & check" ;;
     faber-work)          echo "Work & government toolkit: memos, SOPs, resumes, meetings, reports & invoices" ;;
     faber-browser)       echo "Browser controller MCP + MV3 extension (Chrome/Edge/Brave/Arc/Firefox notice)" ;;
+    faber-finance)       echo "Personal finance suite (10 skills): budget, pricing, cashflow, savings, debt & PH tax" ;;
+    faber-creator)       echo "Creator suite (10 skills): scripts, hooks, captions, thumbnails, blogs & calendars" ;;
+    faber-legal-plain)   echo "Plain-English legal suite (10 skills): leases, NDAs, ToS, privacy & complaints" ;;
+    faber-health-info)   echo "Health literacy suite (10 skills): meals, workouts, sleep, labels & symptom prep" ;;
+    faber-accessibility) echo "Accessibility suite (10 skills): WCAG contrast, keyboard, ARIA, forms & captions" ;;
+    faber-translate)     echo "Translation suite (10 skills): EN/FIL/Taglish/Bisaya/Ilocano, proofread & tone" ;;
+    faber-studio)        echo "Studio suite (11 skills): anti-slop image/music/SFX/video/3D prompts & brand kits" ;;
+    faber-hardware)      echo "Hardware suite (11 skills): PC build/diag, Arduino/ESP32, solar, UPS & 3D printing" ;;
+    faber-agri)          echo "Agriculture suite (11 skills): soil, hydro, IPM pests, drip, compost & farm yield" ;;
+    faber-pets)          echo "Pets suite (11 skills): vet prep, feeding, training, cats, aquariums & sitter sheets" ;;
+    faber-auto)          echo "Automotive suite (11 skills): car buying, OBD-II, tires, quotes, EVs & moto gear" ;;
+    faber-food)          echo "Food suite (11 skills): scaling, swaps, food safety, baking, costing & catering" ;;
+    faber-realty)        echo "Property suite (11 skills): house walks, BOQ, paint/tile, yield, mortgages & HOA" ;;
+    faber-games)         echo "Game dev suite (11 skills): GDD, balance math, Godot 4, Unity perf & Steam page" ;;
+    faber-parent)        echo "Parenting suite (11 skills): homework, screens, chores, safety, allowance & teens" ;;
+    faber-nonprofit)     echo "Nonprofit suite (11 skills): grants, donors, volunteers, impact reports & budgets" ;;
+    faber-music)         echo "Music suite (11 skills): chords, practice, mix checks, mastering, gigs & rollout" ;;
   esac
 }
 
@@ -192,6 +209,23 @@ resolve_servers() {
       31|teacher|faber-teacher)                 out+=(faber-teacher) ;;
       32|work|faber-work)                       out+=(faber-work) ;;
       33|browser|faber-browser)                 out+=(faber-browser) ;;
+      34|finance|faber-finance)                 out+=(faber-finance) ;;
+      35|creator|faber-creator)                 out+=(faber-creator) ;;
+      36|legal-plain|faber-legal-plain)         out+=(faber-legal-plain) ;;
+      37|health-info|faber-health-info)         out+=(faber-health-info) ;;
+      38|accessibility|a11y|faber-accessibility) out+=(faber-accessibility) ;;
+      39|translate|faber-translate)             out+=(faber-translate) ;;
+      40|studio|faber-studio)                   out+=(faber-studio) ;;
+      41|hardware|faber-hardware)               out+=(faber-hardware) ;;
+      42|agri|faber-agri)                       out+=(faber-agri) ;;
+      43|pets|faber-pets)                       out+=(faber-pets) ;;
+      44|auto|faber-auto)                       out+=(faber-auto) ;;
+      45|food|faber-food)                       out+=(faber-food) ;;
+      46|realty|faber-realty)                   out+=(faber-realty) ;;
+      47|games|faber-games)                     out+=(faber-games) ;;
+      48|parent|faber-parent)                   out+=(faber-parent) ;;
+      49|nonprofit|faber-nonprofit)             out+=(faber-nonprofit) ;;
+      50|music|faber-music)                     out+=(faber-music) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")

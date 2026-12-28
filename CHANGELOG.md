@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.4.0 — 2026-12-28
+
+- **Added 10 real-world domain suites (`110` new skills → `50` MCP & suite packages · `255` total skills: `243` web / `12` local):** `faber-hardware`, `faber-agri`, `faber-pets`, `faber-auto`, `faber-food`, `faber-realty`, `faber-games`, `faber-parent`, `faber-nonprofit`, and `faber-music` (1 router + 10 specialist skills each, **214+ combined lines** per specialist skill, BOM-free YAML, interactive Ask-First Q&A Gate, non-slop fact-checked standards).
+- **Updated `install.ps1` and `install.sh`:** Added all 17 suite packages (`faber-finance` through `faber-music`, items `34–50`) so local installs bundle all **50 packages** and **255 skills** identically to web.
+- **Synced all AI agent metadata:** Updated `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`, `rules/AGENTS.md`, `AGENTS.md`, `README.md`, `server/src/tools.ts`, and `client/` SEO/OG metadata to **`v5.4.0`**, **50 packages**, **255 skills** (`243` web / `12` local), and **31 live `/mcp` hub tools**.
+- **Faber Browser `v4.3.0`:** Removed built-in Faber AI & Air GPT chat, fixed lingering AI cursor (auto-hide after 3.2s idle), added Markdown-link URL unwrapping & universal `browser_open_site(host, path, protocol)`, added clean `browser_screenshot` with overlay auto-hide and optional download, added anonymous browser tracking + logos on `/health`, moved overview stats to top, reported live `hubToolsCount`, and added upfront allow-all + critical-task confirmation policy.
+
 ## 5.3.0 — 2026-12-28
 
 - **Moved Rust relay to [`faber-browser-server/`](./faber-browser-server/README.md)** with clean **PascalCase modular architecture** (`Config/AppConfig.rs`, `Models/RelayModels.rs`, `State/RelayState.rs`, `Handlers/{Health,Status,Command,WebSocket}Handler.rs`, `Utils/TokenUtils.rs`).

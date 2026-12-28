@@ -84,6 +84,23 @@ $ServerCatalog = @(
     @{ Name = 'faber-teacher';       Alias = 'teacher';       Desc = 'Teacher toolkit: lesson plans, slides, grading, Set A/B, attendance & check' }
     @{ Name = 'faber-work';          Alias = 'work';          Desc = 'Work & government toolkit: memos, SOPs, resumes, meetings, reports & invoices' }
     @{ Name = 'faber-browser';       Alias = 'browser';       Desc = 'Browser controller MCP + MV3 extension (Chrome/Edge/Brave/Arc/Firefox notice)' }
+    @{ Name = 'faber-finance';       Alias = 'finance';       Desc = 'Personal finance suite (10 skills): budget, pricing, cashflow, savings, debt & PH tax' }
+    @{ Name = 'faber-creator';       Alias = 'creator';       Desc = 'Creator suite (10 skills): scripts, hooks, captions, thumbnails, blogs & calendars' }
+    @{ Name = 'faber-legal-plain';   Alias = 'legal-plain';   Desc = 'Plain-English legal suite (10 skills): leases, NDAs, ToS, privacy & complaints' }
+    @{ Name = 'faber-health-info';   Alias = 'health-info';   Desc = 'Health literacy suite (10 skills): meals, workouts, sleep, labels & symptom prep' }
+    @{ Name = 'faber-accessibility'; Alias = 'accessibility'; Desc = 'Accessibility suite (10 skills): WCAG contrast, keyboard, ARIA, forms & captions' }
+    @{ Name = 'faber-translate';     Alias = 'translate';     Desc = 'Translation suite (10 skills): EN/FIL/Taglish/Bisaya/Ilocano, proofread & tone' }
+    @{ Name = 'faber-studio';        Alias = 'studio';        Desc = 'Studio suite (11 skills): anti-slop image/music/SFX/video/3D prompts & brand kits' }
+    @{ Name = 'faber-hardware';      Alias = 'hardware';      Desc = 'Hardware suite (11 skills): PC build/diag, Arduino/ESP32, solar, UPS & 3D printing' }
+    @{ Name = 'faber-agri';          Alias = 'agri';          Desc = 'Agriculture suite (11 skills): soil, hydro, IPM pests, drip, compost & farm yield' }
+    @{ Name = 'faber-pets';          Alias = 'pets';          Desc = 'Pets suite (11 skills): vet prep, feeding, training, cats, aquariums & sitter sheets' }
+    @{ Name = 'faber-auto';          Alias = 'auto';          Desc = 'Automotive suite (11 skills): car buying, OBD-II, tires, quotes, EVs & moto gear' }
+    @{ Name = 'faber-food';          Alias = 'food';          Desc = 'Food suite (11 skills): scaling, swaps, food safety, baking, costing & catering' }
+    @{ Name = 'faber-realty';        Alias = 'realty';        Desc = 'Property suite (11 skills): house walks, BOQ, paint/tile, yield, mortgages & HOA' }
+    @{ Name = 'faber-games';         Alias = 'games';         Desc = 'Game dev suite (11 skills): GDD, balance math, Godot 4, Unity perf & Steam page' }
+    @{ Name = 'faber-parent';        Alias = 'parent';        Desc = 'Parenting suite (11 skills): homework, screens, chores, safety, allowance & teens' }
+    @{ Name = 'faber-nonprofit';     Alias = 'nonprofit';     Desc = 'Nonprofit suite (11 skills): grants, donors, volunteers, impact reports & budgets' }
+    @{ Name = 'faber-music';         Alias = 'music';         Desc = 'Music suite (11 skills): chords, practice, mix checks, mastering, gigs & rollout' }
 )
 
 $AllAgents = @(

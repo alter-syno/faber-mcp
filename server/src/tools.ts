@@ -310,7 +310,7 @@ const FABER_ABOUT = {
 export function registerHubTools(server: McpServer, skills: Map<string, SkillMeta>): void {
   server.tool(
     "list_skills",
-    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp, MIT). Bundled hub with Faber Student (9), Faber Teacher (6), Faber Work & Gov (13), and Dev/Web/QA/Design (32). Live health: https://fabermcp.vercel.app/health. Call when the user asks to browse skills/suites, server health, or who created Faber MCP.",
+    `Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp, MIT). Lists all ${skills.size} web-accessible skills across Student, Teacher, Work & Gov, Finance, Creator, Legal Plain, Health Info, Accessibility, Translation, Studio, Hardware, Agri, Pets, Auto, Food, Realty, Games, Parent, Nonprofit, Music, Browser, and Dev/Web/QA/Design. Live health: https://fabermcp.vercel.app/health. Call when the user asks to browse skills/suites, server health, or who created Faber MCP.`,
     {},
     async () => {
       recordUsage({ endpoint: "/mcp", tool: "list_skills" });
