@@ -296,10 +296,8 @@ async function runPrompt(prompt) {
   sendBtn.dataset.mode = "stop";
 
   const MAX_STEPS = 8;
-  const loopMessages = chatHistory
-    .filter((m) => m.role === "user" || m.role === "assistant")
-    .slice(-10)
-    .map((m) => ({ role: m.role, content: m.content }));
+  // Isolate the current task loop so old unrelated tasks (e.g. previous Gmail prompts) NEVER pollute this task!
+  const loopMessages = [{ role: "user", content: prompt }];
 
   try {
     for (let step = 1; step <= MAX_STEPS; step++) {
@@ -351,7 +349,8 @@ async function runPrompt(prompt) {
         role: "user",
         content: `Action result: ${outcome.ok ? "OK" : "FAILED"} — ${outcome.note}. Continue the remaining steps or emit done if complete.`,
       });
-      await new Promise((r) => setTimeout(r, 420));
+      const waitMs = data.browserAction.action === "navigate" ? 1200 : 420;
+      await new Promise((r) => setTimeout(r, waitMs));
     }
     if (stopRequested) {
       chatHistory.push({ role: "step", content: "Stopped by user." });
