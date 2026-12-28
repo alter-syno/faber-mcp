@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.3.0 — 2026-12-28
+
+- **Moved Rust relay to [`server-rust/`](./server-rust/README.md)** with clean **PascalCase modular architecture** (`Config/AppConfig.rs`, `Models/RelayModels.rs`, `State/RelayState.rs`, `Handlers/{Health,Status,Command,WebSocket}Handler.rs`, `Utils/TokenUtils.rs`).
+- Updated root `.gitignore` (`target/`, `server-rust/target/`), `server/.env.example` (`FABER_BROWSER_RELAY_URL`, `FABER_BROWSER_RELAY_KEY`), `client/.env.example` (switched `NEXT_PUBLIC_MCP_SERVER_URL` to `https://fabermcp.vercel.app`), `server-rust/.env.example`, and all READMEs.
+- Fixed Chrome debugger infobar viewport-shift click bug & added breathing edge glow (`faber-browser` v1.4.0).
+
 ## 5.2.0 — 2026-12-28
 
 - **Added `faber-browser` dual-mode MCP server + custom Chromium MV3 extension (40 MCP & suite packages · 145 total skills: 133 web / 12 local)**

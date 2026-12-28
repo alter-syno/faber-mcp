@@ -17,7 +17,7 @@
 | :--- | :--- |
 | `ALL /mcp` | All-in-one **hub** endpoint: **3 strict skill-router tools** (`list_skills`, `search_skills`, `get_skill`) + **133 MCP Prompts** (browser visits redirect to `https://fabermcp.vercel.app/connect`) |
 | `ALL /mcp/<skill-name>` | **Isolated per-skill** endpoint (e.g. `/mcp/faber-browser?token=<PAIRING_CODE>`, `/mcp/faber-studio`, `/mcp/faber-finance`, `/mcp/faber-creator`, `/mcp/faber-legal-plain`, `/mcp/faber-health-info`, `/mcp/faber-accessibility`, `/mcp/faber-translate`, `/mcp/faber-literal`) — exposes only that 1 skill, its prompt, and matching helper tool(s) |
-| `WS /ws/browser?token=<PAIRING_CODE>` | Zero-storage in-memory **Web Relay** WebSocket for the custom Faber Browser MV3 extension |
+| `WS /ws/browser?token=<PAIRING_CODE>` | Built-in zero-storage **Web Relay** fallback (set `FABER_BROWSER_RELAY_URL` to offload to dedicated [`server-rust/`](../server-rust/README.md)) |
 | `GET /skills` | JSON directory listing all 133 web-accessible per-skill MCP URLs |
 | `GET /logo.svg` / `GET /logo.png` / `GET /favicon.ico` | Public Faber MCP SVG & 256×256 PNG logo (also embedded in MCP `serverInfo.icons`) |
 | `GET /health` | Health check returning web-only skills loaded (`133`), `hubToolsCount: 3`, anonymous aggregate `analytics` + live latency/uptime `benchmarks`, `agentBenchmarks`, excluded local skills, and compatibility info (public UI: `https://fabermcp.vercel.app/health`) |

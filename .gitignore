@@ -1,19 +1,25 @@
+# Dependencies & build outputs
 node_modules/
 dist/
+target/
+server-rust/target/
 *.log
 *.tsbuildinfo
 
+# Environment & secrets (keep .env.example tracked)
 .env
 .env.*
 !.env.example
+!.env.*.example
 
+# Generated exports
 exports/
 sql-files/
 
+# OS & editor files
 .DS_Store
 Thumbs.db
 desktop.ini
-
 .vscode/
 .idea/
 *.swp
