@@ -272,4 +272,114 @@ button { font-family: inherit; cursor: pointer; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.segmented-3 {
+  grid-template-columns: 1fr 1fr 0.85fr;
+}
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.chat-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+.chat-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(225, 29, 72, 0.7);
+}
+.chat-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.attach-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.attach-toggle input { accent-color: var(--accent); }
+.chat-messages {
+  max-height: 270px;
+  min-height: 160px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-right: 2px;
+}
+.chat-empty {
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: center;
+  margin: auto 8px;
+}
+.chat-bubble {
+  padding: 7px 9px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.chat-bubble.user {
+  align-self: flex-end;
+  background: var(--accent-soft);
+  color: var(--text);
+  border: 1px solid rgba(225, 29, 72, 0.25);
+  max-width: 86%;
+}
+.chat-bubble.assistant {
+  align-self: flex-start;
+  background: var(--bg-surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  max-width: 94%;
+}
+.chat-bubble.error {
+  align-self: stretch;
+  background: rgba(248, 113, 113, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  font-size: 11px;
+}
+.chat-form {
+  display: flex;
+  gap: 6px;
+}
+.chat-form input {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.btn-accent-inline {
+  background: var(--accent);
+  color: #ffffff;
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.btn-accent-inline:disabled { opacity: 0.55; cursor: not-allowed; }
+
 .last-action strong { color: var(--text-secondary); font-weight: 500; }

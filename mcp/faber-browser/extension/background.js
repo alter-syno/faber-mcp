@@ -190,6 +190,11 @@ function scheduleReconnect() {
 
 async function connect() {
   const settings = await getSettings();
+  if (settings.mode === "chat") {
+    await disconnect();
+    await setState("connected", "Faber AI ready");
+    return;
+  }
   if (!settings.enabled || settings.paused) {
     await disconnect();
     if (settings.paused) await setState("disconnected", "Paused by user");

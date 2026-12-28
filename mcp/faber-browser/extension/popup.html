@@ -15,7 +15,7 @@
         <div>
           <div class="title-row">
             <h1>Faber Browser</h1>
-            <span class="version">v2.2</span>
+            <span class="version">v2.5</span>
           </div>
           <p class="status-line">
             <span class="dot" id="statusDot"></span>
@@ -27,9 +27,10 @@
     </header>
 
     <section class="panel">
-      <div class="segmented" role="tablist" aria-label="Connection Mode">
+      <div class="segmented segmented-3" role="tablist" aria-label="Connection Mode">
         <button id="modeLocal" type="button" role="tab">Local IDE</button>
         <button id="modeRelay" type="button" role="tab">Web Relay</button>
+        <button id="modeChat" type="button" role="tab">Chat</button>
       </div>
 
       <div id="localFields" class="field">
@@ -43,56 +44,82 @@
       </div>
     </section>
 
-    <section class="panel">
-      <div class="row-between">
-        <label class="label" for="tokenInput">Pairing Token</label>
-        <button id="regenBtn" class="btn-link" type="button">Regenerate</button>
+    <!-- Faber AI Built-in Chat Mode -->
+    <section id="chatView" class="panel chat-panel hidden">
+      <div class="chat-header">
+        <span class="chat-brand"><span class="chat-dot"></span>Faber AI</span>
+        <div class="chat-actions">
+          <label class="attach-toggle" title="Include current webpage text">
+            <input id="attachPageToggle" type="checkbox" checked />
+            <span>Page</span>
+          </label>
+          <button id="clearChatBtn" class="btn-link" type="button">Clear</button>
+        </div>
       </div>
-      <div class="row">
-        <input id="tokenInput" type="text" readonly />
-        <button id="copyTokenBtn" class="btn-ghost" type="button">Copy</button>
+      <div id="chatMessages" class="chat-messages">
+        <div class="chat-empty">
+          Ask <strong>Faber AI</strong> anything about this page or any topic — no new tab needed.
+        </div>
       </div>
-      <button id="copyMcpBtn" class="btn-accent-soft" type="button">
-        Copy Permanent /mcp URL
-      </button>
-      <p class="hint">
-        Paste your token in chat once when the AI asks — no need to re-add the connector.
-      </p>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" placeholder="Ask Faber AI..." autocomplete="off" />
+        <button id="chatSendBtn" class="btn-accent-inline" type="submit">Send</button>
+      </form>
     </section>
 
-    <section class="panel toggles">
-      <label class="switch-row">
-        <div>
-          <span class="switch-title">Auto Split-Screen</span>
-          <span class="switch-sub">Opens target sites beside AI chat</span>
+    <!-- Relay / Local Controls -->
+    <div id="controlSections">
+      <section class="panel">
+        <div class="row-between">
+          <label class="label" for="tokenInput">Pairing Token</label>
+          <button id="regenBtn" class="btn-link" type="button">Regenerate</button>
         </div>
-        <input id="splitToggle" type="checkbox" checked />
-      </label>
-      <label class="switch-row">
-        <div>
-          <span class="switch-title">Pause AI Control</span>
-          <span class="switch-sub">Blocks all actions immediately</span>
+        <div class="row">
+          <input id="tokenInput" type="text" readonly />
+          <button id="copyTokenBtn" class="btn-ghost" type="button">Copy</button>
         </div>
-        <input id="pauseToggle" type="checkbox" />
-      </label>
-      <label class="switch-row">
-        <div>
-          <span class="switch-title">Confirm JS Eval</span>
-          <span class="switch-sub">Ask before running custom scripts</span>
-        </div>
-        <input id="confirmToggle" type="checkbox" checked />
-      </label>
-    </section>
+        <button id="copyMcpBtn" class="btn-accent-soft" type="button">
+          Copy Permanent /mcp URL
+        </button>
+        <p class="hint">
+          Paste your token in chat once when the AI asks — no need to re-add the connector.
+        </p>
+      </section>
 
-    <section class="panel">
-      <label class="label" for="blocklistInput">Protected Domains</label>
-      <textarea id="blocklistInput" rows="3" spellcheck="false"></textarea>
-    </section>
+      <section class="panel toggles">
+        <label class="switch-row">
+          <div>
+            <span class="switch-title">Auto Split-Screen</span>
+            <span class="switch-sub">Opens target sites beside AI chat</span>
+          </div>
+          <input id="splitToggle" type="checkbox" checked />
+        </label>
+        <label class="switch-row">
+          <div>
+            <span class="switch-title">Pause AI Control</span>
+            <span class="switch-sub">Blocks all actions immediately</span>
+          </div>
+          <input id="pauseToggle" type="checkbox" />
+        </label>
+        <label class="switch-row">
+          <div>
+            <span class="switch-title">Confirm JS Eval</span>
+            <span class="switch-sub">Ask before running custom scripts</span>
+          </div>
+          <input id="confirmToggle" type="checkbox" checked />
+        </label>
+      </section>
 
-    <footer class="footer">
-      <span class="last-action">Last: <strong id="lastAction">Idle</strong></span>
-      <button id="saveBtn" class="btn-ghost" type="button">Save</button>
-    </footer>
+      <section class="panel">
+        <label class="label" for="blocklistInput">Protected Domains</label>
+        <textarea id="blocklistInput" rows="3" spellcheck="false"></textarea>
+      </section>
+
+      <footer class="footer">
+        <span class="last-action">Last: <strong id="lastAction">Idle</strong></span>
+        <button id="saveBtn" class="btn-ghost" type="button">Save</button>
+      </footer>
+    </div>
 
     <script src="popup.js"></script>
   </body>
