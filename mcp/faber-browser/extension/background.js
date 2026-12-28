@@ -27,48 +27,13 @@ let lastAction = "None yet";
 let splitWindowId = null;
 let splitOriginWindowId = null;
 const lastCursorByTab = new Map();
-const attachedDebuggers = new Map(); // tabId -> { timer }
-
-async function ensureDebuggerAttached(tabId) {
-  const existing = attachedDebuggers.get(tabId);
-  if (existing) {
-    clearTimeout(existing.timer);
-    existing.timer = setTimeout(() => detachDebugger(tabId), 15_000);
-    return { tabId };
-  }
-  const target = { tabId };
-  await chrome.debugger.attach(target, "1.3");
-  // Wait briefly for Chrome's "started debugging" infobar to finish shifting the viewport
-  await new Promise((r) => setTimeout(r, 140));
-  const timer = setTimeout(() => detachDebugger(tabId), 15_000);
-  attachedDebuggers.set(tabId, { timer });
-  return target;
+// Zero-infobar mode: never attach chrome.debugger (eliminates Chrome's "started debugging [Cancel]" bar and viewport shift).
+async function ensureDebuggerAttached() {
+  throw new Error("DEBUGGER_DISABLED");
 }
-
-async function detachDebugger(tabId) {
-  const existing = attachedDebuggers.get(tabId);
-  if (existing) {
-    clearTimeout(existing.timer);
-    attachedDebuggers.delete(tabId);
-  }
-  try {
-    await chrome.debugger.detach({ tabId });
-  } catch {
-    // already detached
-  }
-}
-
-chrome.debugger.onDetach.addListener((source) => {
-  if (typeof source.tabId === "number") {
-    const existing = attachedDebuggers.get(source.tabId);
-    if (existing) clearTimeout(existing.timer);
-    attachedDebuggers.delete(source.tabId);
-  }
-});
-
-async function withDebugger(tabId, fn) {
-  const target = await ensureDebuggerAttached(tabId);
-  return fn(target);
+async function detachDebugger() {}
+async function withDebugger() {
+  throw new Error("DEBUGGER_DISABLED");
 }
 
 async function setEdgeGlow(tabId, active = true) {
@@ -813,14 +778,6 @@ async function executeCommand(action, params, settings) {
     await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {});
     await chrome.tabs.update(tab.id, { active: true }).catch(() => {});
     await flashTabIndicator(tab.id, "clicking");
-    // Attach debugger FIRST so Chrome's "started debugging" infobar shifts the viewport BEFORE measuring coordinates
-    let hasDebugger = false;
-    try {
-      await ensureDebuggerAttached(tab.id);
-      hasDebugger = true;
-    } catch {
-      hasDebugger = false;
-    }
     const targetRef = params.ref ? String(params.ref) : "";
     const targetSelector = params.selector ? String(params.selector) : "";
     const targetText = params.text ? String(params.text) : "";
@@ -844,42 +801,52 @@ async function executeCommand(action, params, settings) {
           node = node.parentElement;
           rect = node.getBoundingClientRect();
         }
-        const cx = Math.round(rect.left + rect.width / 2);
-        const cy = Math.round(rect.top + rect.height / 2);
-        if (rect.width < 4 || rect.height < 4 || (cx <= 2 && cy <= 2)) {
-          return { found: false, error: "Element is hidden or collapsed (0x0 rect); cannot click safely at (0,0)." };
-        }
         return {
           found: true,
           tag: el.tagName.toLowerCase(),
           text: (el.innerText || el.getAttribute("aria-label") || "").trim().slice(0, 80),
-          x: cx,
-          y: cy,
+          x: Math.round(rect.left + rect.width / 2),
+          y: Math.round(rect.top + rect.height / 2),
         };
       },
     });
     if (!info?.found) throw new Error(info?.error || "Click failed.");
-    try {
-      await trustedClickAt(tab.id, info.x, info.y, info.text.slice(0, 24) || "click");
-      return { clicked: true, mode: "cdp_trusted", tag: info.tag, text: info.text, x: info.x, y: info.y };
-    } catch {
-      await chrome.scripting.executeScript({
-        target: { tabId: tab.id },
-        args: [targetRef, targetSelector, targetText],
-        func: (ref, sel, txt) => {
-          let el = null;
-          if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
-          if (!el && sel) el = document.querySelector(sel);
-          if (!el && txt) {
-            const lower = txt.toLowerCase();
-            const candidates = Array.from(document.querySelectorAll("button, a, [role='button'], input[type='submit']"));
-            el = candidates.find((c) => (c.innerText || c.value || c.getAttribute("aria-label") || "").toLowerCase().includes(lower));
-          }
-          el?.click();
-        },
-      });
-      return { clicked: true, mode: "dom_fallback", tag: info.tag, text: info.text };
+    if (info.x > 2 || info.y > 2) {
+      await moveCursorSmooth(tab.id, info.x, info.y, info.text.slice(0, 24) || "click", false);
+      await updateVisualCursor(tab.id, info.x, info.y, { click: true, label: info.text.slice(0, 24) || "click" });
     }
+    // Always dispatch directly on the exact target element (zero infobar, never misses by even 1px)
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      args: [targetRef, targetSelector, targetText],
+      func: (ref, sel, txt) => {
+        let el = null;
+        if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
+        if (!el && sel) el = document.querySelector(sel);
+        if (!el && txt) {
+          const lower = txt.toLowerCase();
+          const candidates = Array.from(document.querySelectorAll("button, a, [role='button'], input[type='submit']"));
+          el = candidates.find((c) => (c.innerText || c.value || c.getAttribute("aria-label") || "").toLowerCase().includes(lower));
+        }
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const opts = {
+          bubbles: true,
+          cancelable: true,
+          view: window,
+          clientX: Math.round(rect.left + rect.width / 2),
+          clientY: Math.round(rect.top + rect.height / 2),
+          button: 0,
+        };
+        el.dispatchEvent(new PointerEvent("pointerdown", opts));
+        el.dispatchEvent(new MouseEvent("mousedown", opts));
+        el.focus?.();
+        el.dispatchEvent(new PointerEvent("pointerup", opts));
+        el.dispatchEvent(new MouseEvent("mouseup", opts));
+        el.click();
+      },
+    });
+    return { clicked: true, mode: "exact_element", tag: info.tag, text: info.text, x: info.x, y: info.y };
   }
 
   if (action === "move_mouse" || action === "hover") {
