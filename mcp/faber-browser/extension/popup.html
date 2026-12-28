@@ -36,7 +36,7 @@
       </div>
     </section>
 
-    <section class="card">
+  <section class="card">
       <div class="row-between">
         <label class="label" for="tokenInput">Pairing Token</label>
         <button id="regenBtn" class="btn-link" type="button">Regenerate</button>
@@ -45,10 +45,15 @@
         <input id="tokenInput" type="text" readonly />
         <button id="copyTokenBtn" class="btn-ghost" type="button">Copy</button>
       </div>
-      <button id="copyMcpBtn" class="btn-subtle" type="button">Copy Web MCP URL (Claude / ChatGPT / Gemini)</button>
+      <button id="copyMcpBtn" class="btn-subtle" type="button">Copy Permanent Web MCP URL (one-time setup)</button>
+      <p class="hint">Paste the Pairing Token in chat when the AI asks — no need to re-add the MCP connector.</p>
     </section>
 
     <section class="card">
+      <label class="switch-row">
+        <span>Auto Split-Screen (AI + Site)</span>
+        <input id="splitToggle" type="checkbox" checked />
+      </label>
       <label class="switch-row">
         <span>Pause AI Control</span>
         <input id="pauseToggle" type="checkbox" />

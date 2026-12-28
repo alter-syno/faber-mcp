@@ -5,6 +5,7 @@ const DEFAULT_SETTINGS = {
   localPort: 43110,
   relayUrl: "wss://fabermcp-jqic.onrender.com/ws/browser",
   pairingToken: "",
+  autoSplit: true,
   confirmRisky: true,
   blocklist: [
     "paypal.com",
@@ -23,6 +24,8 @@ let reconnectAttempt = 0;
 let connectionState = "disconnected"; // disconnected | connecting | connected | error
 let lastStatusMessage = "Disconnected";
 let lastAction = "None yet";
+let splitWindowId = null;
+let splitOriginWindowId = null;
 
 function generateToken() {
   const bytes = new Uint8Array(24);
@@ -248,6 +251,114 @@ async function flashTabIndicator(tabId, label) {
   }
 }
 
+async function withDebugger(tabId, fn) {
+  const target = { tabId };
+  let attached = false;
+  try {
+    await chrome.debugger.attach(target, "1.3");
+    attached = true;
+    return await fn(target);
+  } finally {
+    if (attached) {
+      try {
+        await chrome.debugger.detach(target);
+      } catch {
+        // ignore
+      }
+    }
+  }
+}
+
+async function trustedClickAt(tabId, x, y) {
+  await withDebugger(tabId, async (target) => {
+    await chrome.debugger.sendCommand(target, "Input.dispatchMouseEvent", {
+      type: "mouseMoved",
+      x,
+      y,
+    });
+    await chrome.debugger.sendCommand(target, "Input.dispatchMouseEvent", {
+      type: "mousePressed",
+      x,
+      y,
+      button: "left",
+      clickCount: 1,
+    });
+    await chrome.debugger.sendCommand(target, "Input.dispatchMouseEvent", {
+      type: "mouseReleased",
+      x,
+      y,
+      button: "left",
+      clickCount: 1,
+    });
+  });
+}
+
+async function arrangeSplitScreen(targetTabId, enabled = true) {
+  if (!enabled) {
+    if (splitWindowId !== null && splitOriginWindowId !== null) {
+      try {
+        const tabs = await chrome.tabs.query({ windowId: splitWindowId });
+        for (const t of tabs) {
+          if (typeof t.id === "number") {
+            await chrome.tabs.move(t.id, { windowId: splitOriginWindowId, index: -1 });
+          }
+        }
+        splitWindowId = null;
+        return { split: false, mergedIntoWindowId: splitOriginWindowId };
+      } catch {
+        splitWindowId = null;
+      }
+    }
+    return { split: false };
+  }
+
+  const targetTab = await chrome.tabs.get(targetTabId);
+  const allWindows = await chrome.windows.getAll({ populate: false });
+  const originWin = await chrome.windows.get(targetTab.windowId);
+  const screenLeft = typeof originWin.left === "number" ? originWin.left : 0;
+  const screenTop = typeof originWin.top === "number" ? originWin.top : 0;
+  const totalWidth = Math.max(960, originWin.width || 1280);
+  const totalHeight = Math.max(600, originWin.height || 800);
+  const halfWidth = Math.floor(totalWidth / 2);
+
+  // If already in a separate split window, just ensure positioning
+  if (splitWindowId && allWindows.some((w) => w.id === splitWindowId)) {
+    if (targetTab.windowId !== splitWindowId) {
+      await chrome.tabs.move(targetTab.id, { windowId: splitWindowId, index: -1 });
+    }
+    await chrome.windows.update(splitWindowId, { focused: true });
+    await chrome.tabs.update(targetTab.id, { active: true });
+    return { split: true, windowId: splitWindowId, tabId: targetTab.id };
+  }
+
+  // Only split if the target tab shares a window with another tab (e.g. AI chat + target site)
+  const siblingTabs = await chrome.tabs.query({ windowId: targetTab.windowId });
+  if (siblingTabs.length <= 1) {
+    return { split: false, reason: "Single tab window — no need to split." };
+  }
+
+  splitOriginWindowId = targetTab.windowId;
+  await chrome.windows.update(splitOriginWindowId, {
+    state: "normal",
+    left: screenLeft,
+    top: screenTop,
+    width: halfWidth,
+    height: totalHeight,
+  });
+
+  const newWin = await chrome.windows.create({
+    tabId: targetTab.id,
+    type: "normal",
+    focused: true,
+    left: screenLeft + halfWidth,
+    top: screenTop,
+    width: totalWidth - halfWidth,
+    height: totalHeight,
+  });
+  splitWindowId = newWin.id;
+  return { split: true, aiWindowId: splitOriginWindowId, siteWindowId: splitWindowId, tabId: targetTab.id };
+}
+
 async function executeCommand(action, params, settings) {
   if (action === "list_tabs") {
     const tabs = await chrome.tabs.query({});
@@ -366,11 +477,13 @@ async function executeCommand(action, params, settings) {
 
   if (action === "click") {
     const tab = await resolveTab(params.tabId, settings.blocklist);
+    await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {});
+    await chrome.tabs.update(tab.id, { active: true }).catch(() => {});
     await flashTabIndicator(tab.id, "clicking");
     const targetRef = params.ref ? String(params.ref) : "";
     const targetSelector = params.selector ? String(params.selector) : "";
     const targetText = params.text ? String(params.text) : "";
-    const [{ result }] = await chrome.scripting.executeScript({
+    const [{ result: info }] = await chrome.scripting.executeScript({
       target: { tabId: tab.id },
       args: [targetRef, targetSelector, targetText],
       func: (ref, sel, txt) => {
@@ -382,14 +495,123 @@ async function executeCommand(action, params, settings) {
           const candidates = Array.from(document.querySelectorAll("button, a, [role='button'], input[type='submit']"));
           el = candidates.find((c) => (c.innerText || c.value || c.getAttribute("aria-label") || "").toLowerCase().includes(lower));
         }
-        if (!el) return { clicked: false, error: "Element not found." };
+        if (!el) return { found: false, error: "Element not found." };
         el.scrollIntoView({ behavior: "instant", block: "center" });
-        el.click();
-        return { clicked: true, tag: el.tagName.toLowerCase(), text: (el.innerText || "").trim().slice(0, 80) };
+        const rect = el.getBoundingClientRect();
+        return {
+          found: true,
+          tag: el.tagName.toLowerCase(),
+          text: (el.innerText || el.getAttribute("aria-label") || "").trim().slice(0, 80),
+          x: Math.round(rect.left + rect.width / 2),
+          y: Math.round(rect.top + rect.height / 2),
+        };
       },
     });
-    if (!result?.clicked) throw new Error(result?.error || "Click failed.");
+    if (!info?.found) throw new Error(info?.error || "Click failed.");
+    try {
+      await trustedClickAt(tab.id, info.x, info.y);
+      return { clicked: true, mode: "cdp_trusted", tag: info.tag, text: info.text, x: info.x, y: info.y };
+    } catch {
+      await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        args: [targetRef, targetSelector, targetText],
+        func: (ref, sel, txt) => {
+          let el = null;
+          if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
+          if (!el && sel) el = document.querySelector(sel);
+          if (!el && txt) {
+            const lower = txt.toLowerCase();
+            const candidates = Array.from(document.querySelectorAll("button, a, [role='button'], input[type='submit']"));
+            el = candidates.find((c) => (c.innerText || c.value || c.getAttribute("aria-label") || "").toLowerCase().includes(lower));
+          }
+          el?.click();
+        },
+      });
+      return { clicked: true, mode: "dom_fallback", tag: info.tag, text: info.text };
+    }
+  }
+
+  if (action === "copy_to_clipboard") {
+    const tab = await resolveTab(params.tabId, settings.blocklist);
+    await flashTabIndicator(tab.id, "copying");
+    const [{ result }] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      args: [params.text !== undefined ? String(params.text) : null, params.selector || "", params.ref || ""],
+      func: async (explicitText, sel, ref) => {
+        let value = explicitText;
+        if (value === null) {
+          let el = null;
+          if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
+          if (!el && sel) el = document.querySelector(sel);
+          value = el ? (el.value ?? el.innerText ?? "").trim() : String(window.getSelection?.() || "");
+        }
+        try {
+          await navigator.clipboard.writeText(value);
+          return { copied: true, method: "clipboard_api", length: value.length, preview: value.slice(0, 120) };
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = value;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          ta.remove();
+          return { copied: ok, method: "exec_command", length: value.length, preview: value.slice(0, 120) };
+        }
+      },
+    });
+    if (!result?.copied) throw new Error("Failed to copy to clipboard.");
     return result;
+  }
+
+  if (action === "paste_from_clipboard") {
+    const tab = await resolveTab(params.tabId, settings.blocklist);
+    await flashTabIndicator(tab.id, "pasting");
+    const [{ result }] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      args: [params.ref || "", params.selector || "", Boolean(params.pressEnter)],
+      func: async (ref, sel, pressEnter) => {
+        let text = "";
+        try {
+          text = await navigator.clipboard.readText();
+        } catch (err) {
+          return { pasted: false, error: `Clipboard read blocked: ${err?.message || err}` };
+        }
+        let el = null;
+        if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
+        if (!el && sel) el = document.querySelector(sel);
+        if (!el) el = document.activeElement;
+        if (!el) return { pasted: false, error: "No target element to paste into." };
+        if (el.getAttribute?.("type") === "password") {
+          return { pasted: false, error: "USER_ACTION_REQUIRED: Cannot paste into password fields. Ask the user to paste directly." };
+        }
+        el.focus?.();
+        if (el.isContentEditable) {
+          document.execCommand("insertText", false, text);
+        } else if ("value" in el) {
+          const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+          const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
+          if (setter) setter.call(el, text);
+          else el.value = text;
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (pressEnter) {
+          el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
+          el.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
+        }
+        return { pasted: true, length: text.length };
+      },
+    });
+    if (!result?.pasted) throw new Error(result?.error || "Paste failed.");
+    return result;
+  }
+
+  if (action === "split_screen") {
+    const enabled = params.enabled !== false;
+    const tab = await resolveTab(params.tabId, settings.blocklist, true);
+    return arrangeSplitScreen(tab.id, enabled);
   }
 
   if (action === "type_text") {

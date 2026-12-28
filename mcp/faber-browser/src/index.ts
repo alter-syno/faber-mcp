@@ -14,6 +14,8 @@ const INSTRUCTIONS = [
   "Faber Browser (v1.0.0) — Created by alter-syno (https://github.com/alter-syno) | MIT License",
   "Controls your real Chromium browser via the custom Faber Browser MV3 extension in Local Mode (127.0.0.1) or Web Relay Mode (wss://).",
   "Safety rules:",
+  "  - If a tool returns PAIRING_TOKEN_REQUIRED, ask the user for their Pairing Token from the extension popup and pass it in `pairingToken` (no need to recreate the MCP connector).",
+  "  - Use browser_split_screen(enabled: true, tabId) when checking a website so the AI chat stays on the left and the target website opens side-by-side on the right.",
   "  - Always take a browser_snapshot before clicking or typing so you target exact [ref] elements.",
   "  - STOP and ask the user FIRST before posting publicly (e.g., Facebook/X), sending messages, submitting payments/orders, deleting items, or calling browser_eval_js (confirmed: true).",
   "  - USER HANDOFF RULE: Whenever you hit a password field, account login (e.g. Google), 2FA/OTP, CAPTCHA, blocked domain, or USER_ACTION_REQUIRED error, STOP immediately. Tell the user clearly that you cannot perform that step, ask them to finish it directly in their browser first, and wait for them to reply 'done' or 'proceed' before continuing.",

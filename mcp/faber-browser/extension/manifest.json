@@ -1,15 +1,17 @@
 {
   "manifest_version": 3,
   "name": "Faber Browser — MCP Controller",
-  "version": "1.0.0",
-  "description": "Connect your browser to Faber MCP AI agents in Local Mode (127.0.0.1) or Web Relay Mode (wss://) with pause, domain blocklist, and confirm-first safety.",
+  "version": "1.1.0",
+  "description": "Connect your browser to Faber MCP AI agents in Local Mode (127.0.0.1) or Web Relay Mode (wss://) with real CDP clicks, copy/paste, split-screen view, pause toggle, and domain blocklist.",
   "permissions": [
     "tabs",
     "activeTab",
     "scripting",
     "storage",
     "alarms",
-    "debugger"
+    "debugger",
+    "clipboardRead",
+    "clipboardWrite"
   ],
   "host_permissions": [
     "<all_urls>"

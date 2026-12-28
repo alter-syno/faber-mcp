@@ -21,6 +21,7 @@ function render(res) {
   el("relayUrl").value = settings.relayUrl || "wss://fabermcp-jqic.onrender.com/ws/browser";
   el("tokenInput").value = settings.pairingToken || "";
   el("pauseToggle").checked = Boolean(settings.paused);
+  el("splitToggle").checked = settings.autoSplit !== false;
   el("confirmToggle").checked = settings.confirmRisky !== false;
   el("blocklistInput").value = (settings.blocklist || []).join("\n");
 }
@@ -36,6 +37,7 @@ function collectSettings(override = {}) {
     localPort: Number(el("localPort").value) || 43110,
     relayUrl: el("relayUrl").value.trim() || "wss://fabermcp-jqic.onrender.com/ws/browser",
     paused: el("pauseToggle").checked,
+    autoSplit: el("splitToggle").checked,
     confirmRisky: el("confirmToggle").checked,
     blocklist,
     enabled: state?.settings?.enabled ?? false,
@@ -95,11 +97,10 @@ async function init() {
   });
 
   el("copyMcpBtn").addEventListener("click", async () => {
-    const token = el("tokenInput").value;
-    const url = `https://fabermcp-jqic.onrender.com/mcp/faber-browser?token=${encodeURIComponent(token)}`;
+    const url = "https://fabermcp-jqic.onrender.com/mcp/faber-browser";
     await navigator.clipboard.writeText(url);
-    el("copyMcpBtn").textContent = "Copied Web MCP URL!";
-    setTimeout(() => { el("copyMcpBtn").textContent = "Copy Web MCP URL (Claude / ChatGPT / Gemini)"; }, 1500);
+    el("copyMcpBtn").textContent = "Copied Permanent Web MCP URL!";
+    setTimeout(() => { el("copyMcpBtn").textContent = "Copy Permanent Web MCP URL (one-time setup)"; }, 1500);
   });
 
   setInterval(async () => {

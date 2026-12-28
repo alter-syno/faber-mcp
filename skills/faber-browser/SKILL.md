@@ -7,16 +7,18 @@ description: Controls your real Chromium browser (tabs, reading DOM snapshots, c
 
 Read `references/rules.md` first. Use the connected `faber-browser` MCP tools to inspect and interact with the user's real browser tabs safely.
 
-## Quick Setup
+## Quick Setup (One-Time MCP URL)
 - **Install the extension (Chrome / Edge / Brave / Arc / Vivaldi):** open `chrome://extensions` → enable **Developer mode** → click **Load unpacked** → select `mcp/faber-browser/extension/`.
+- **Web Relay Mode (Claude Web / ChatGPT Web / Gemini Web):** add the **permanent MCP URL** once: `https://fabermcp-jqic.onrender.com/mcp/faber-browser`. Switch the extension to **Web Relay (wss://)** and click **Connect**. When you regenerate your Pairing Token, just paste the new token into chat — **no need to recreate the MCP connector**.
 - **Local Mode (IDEs / CLIs):** keep **Local (127.0.0.1)** selected, copy the Pairing Token, set `FABER_BROWSER_TOKEN`, and click **Connect**.
-- **Web Relay Mode (Claude Web / ChatGPT Web / Gemini Web):** switch to **Web Relay (wss://)**, click **Connect**, then click **Copy Web MCP URL** and paste it as a custom MCP connector in your web AI app.
 
 ## Standard Action Loop
-1. Call `browser_status` first if unsure whether the extension is connected.
-2. Call `browser_list_tabs` or `browser_snapshot` **before** clicking or typing so you always target accurate `[ref]` IDs from the current DOM.
-3. For risky/public actions (posting on social media, sending messages, submitting payments/orders, deleting items, or calling `browser_eval_js`), **STOP and ask the user for explicit confirmation first**.
-4. After each action, re-snapshot or call `browser_screenshot` to verify the real page state before claiming success.
+1. If a tool returns `PAIRING_TOKEN_REQUIRED`, ask the user to paste their **Pairing Token** from the Faber Browser extension popup into chat, then pass it via `pairingToken` on every `browser_*` call.
+2. Call `browser_split_screen(enabled: true, tabId)` when working on a website alongside the AI chat tab so the user can watch the AI chat (left) and target site (right) side by side. Pass `enabled: false` to merge tabs back when done.
+3. Call `browser_list_tabs` or `browser_snapshot` **before** clicking or typing so you target exact `[ref]` IDs.
+4. `browser_click` uses **real trusted CDP mouse clicks** (works with Copy buttons, Clipboard API, dropdowns, React portals). For direct clipboard actions, use `browser_copy` and `browser_paste`.
+5. For risky/public actions (posting on social media, sending messages, submitting payments/orders, deleting items, or calling `browser_eval_js`), **STOP and ask the user for explicit confirmation first**.
+6. After each action, re-snapshot or call `browser_screenshot` to verify the real page state before claiming success.
 ## User Handoff Protocol (When You Cannot Do a Step)
 If you hit a **password field**, **Google/account sign-in** (`accounts.google.com`), **2FA/OTP prompt**, **CAPTCHA/anti-bot check**, **blocked domain**, **native browser/OS dialog**, or any `USER_ACTION_REQUIRED:` error:
 1. **STOP immediately** — do not retry, work around, or guess credentials.

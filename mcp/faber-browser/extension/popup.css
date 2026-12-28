@@ -133,6 +133,12 @@ button { cursor: pointer; font-family: inherit; }
   padding: 0;
   text-decoration: underline;
 }
+.hint {
+  margin: 5px 0 0;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--muted);
+}
 .footer {
   display: flex;
   justify-content: space-between;

@@ -95,7 +95,9 @@ export class RemoteBrowserRelay {
   async sendCommand(token: string, action: string, params: Record<string, unknown> = {}): Promise<unknown> {
     const clean = token.trim();
     if (!clean || clean.length < 16) {
-      throw new Error("Missing pairing token. Copy your Web MCP URL from the Faber Browser extension popup (?token=<PAIRING_CODE>).");
+      throw new Error(
+        "PAIRING_TOKEN_REQUIRED: Ask the user to copy and paste their Pairing Token from the Faber Browser extension popup into chat, then pass it in the `pairingToken` parameter (no need to recreate the MCP connector).",
+      );
     }
     const ws = this.clients.get(clean);
     if (!ws || ws.readyState !== WebSocket.OPEN) {
@@ -128,37 +130,79 @@ function errText(err: unknown) {
   return { isError: true, content: [{ type: "text" as const, text: err instanceof Error ? err.message : String(err) }] };
 }
 
-export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrowserRelay, token: string): void {
-  const run = async (action: string, params: Record<string, unknown>) => {
+const tokenField = {
+  pairingToken: z
+    .string()
+    .optional()
+    .describe("Pairing token from the Faber Browser extension popup. Ask the user for it in chat if not set on the MCP URL (no need to recreate the MCP connector)."),
+};
+
+const PAIRING_HINT =
+  "PAIRING_TOKEN_REQUIRED: Ask the user to copy and paste their Pairing Token from the Faber Browser extension popup into chat, then pass it in `pairingToken` on your browser_* tool calls.";
+
+export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrowserRelay, defaultToken: string): void {
+  const resolveToken = (override?: string) => (override || defaultToken || "").trim();
+
+  const run = async (action: string, params: Record<string, unknown>, tokenOverride?: string) => {
+    const tok = resolveToken(tokenOverride);
+    if (!tok) return errText(PAIRING_HINT);
     try {
-      return jsonText(await relay.sendCommand(token, action, params));
+      return jsonText(await relay.sendCommand(tok, action, params));
     } catch (err) {
       return errText(err);
     }
   };
 
-  server.tool("browser_status", "Check whether your Faber Browser extension is connected to the Web Relay.", {}, async () =>
-    jsonText({ connected: token.length >= 16 && relay.isConnected(token) }),
+  server.tool(
+    "browser_status",
+    "Check whether your Faber Browser extension is connected. If no pairingToken is configured, ask the user to paste it from the extension popup.",
+    { ...tokenField },
+    async ({ pairingToken }) => {
+      const tok = resolveToken(pairingToken);
+      if (!tok) return jsonText({ connected: false, actionRequired: PAIRING_HINT });
+      return jsonText({ connected: tok.length >= 16 && relay.isConnected(tok) });
+    },
   );
-  server.tool("browser_list_tabs", "List all open browser tabs.", {}, async () => run("list_tabs", {}));
-  server.tool("browser_open_tab", "Open a new browser tab.", { url: z.string().url(), active: z.boolean().optional() }, async (p) => run("open_tab", p));
-  server.tool("browser_close_tab", "Close a browser tab.", { tabId: z.number().int().optional() }, async (p) => run("close_tab", p));
-  server.tool("browser_focus_tab", "Switch focus to a browser tab.", { tabId: z.number().int() }, async (p) => run("focus_tab", p));
-  server.tool("browser_navigate", "Navigate a tab to an http/https URL.", { url: z.string().url(), tabId: z.number().int().optional() }, async (p) => run("navigate", p));
-  server.tool("browser_reload", "Reload a tab.", { tabId: z.number().int().optional(), bypassCache: z.boolean().optional() }, async (p) => run("reload", p));
-  server.tool("browser_go_back", "Go back in history.", { tabId: z.number().int().optional() }, async (p) => run("go_back", p));
-  server.tool("browser_go_forward", "Go forward in history.", { tabId: z.number().int().optional() }, async (p) => run("go_forward", p));
+  server.tool("browser_list_tabs", "List all open browser tabs.", { ...tokenField }, async ({ pairingToken }) => run("list_tabs", {}, pairingToken));
+  server.tool("browser_open_tab", "Open a new browser tab.", { url: z.string().url(), active: z.boolean().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("open_tab", p, pairingToken));
+  server.tool("browser_close_tab", "Close a browser tab.", { tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("close_tab", p, pairingToken));
+  server.tool("browser_focus_tab", "Switch focus to a browser tab.", { tabId: z.number().int(), ...tokenField }, async ({ pairingToken, ...p }) => run("focus_tab", p, pairingToken));
+  server.tool("browser_split_screen", "Split browser side-by-side (AI chat left, website right) so the user can watch live actions. Pass enabled: false to merge tabs back.", {
+    tabId: z.number().int().optional(),
+    enabled: z.boolean().optional(),
+    ...tokenField,
+  }, async ({ pairingToken, enabled, tabId }) => run("split_screen", { tabId, enabled: enabled !== false }, pairingToken));
+  server.tool("browser_navigate", "Navigate a tab to an http/https URL.", { url: z.string().url(), tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("navigate", p, pairingToken));
+  server.tool("browser_reload", "Reload a tab.", { tabId: z.number().int().optional(), bypassCache: z.boolean().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("reload", p, pairingToken));
+  server.tool("browser_go_back", "Go back in history.", { tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("go_back", p, pairingToken));
+  server.tool("browser_go_forward", "Go forward in history.", { tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("go_forward", p, pairingToken));
   server.tool("browser_snapshot", "Read a compact DOM/interactive snapshot with [ref] IDs.", {
     tabId: z.number().int().optional(),
     maxElements: z.number().int().min(20).max(200).optional(),
     maxTextChars: z.number().int().min(500).max(12000).optional(),
-  }, async (p) => run("get_page_snapshot", p));
-  server.tool("browser_click", "Click an element by ref, selector, or text. Ask the user FIRST before posting, sending messages, paying, or deleting.", {
+    ...tokenField,
+  }, async ({ pairingToken, ...p }) => run("get_page_snapshot", p, pairingToken));
+  server.tool("browser_click", "Click an element using a real trusted CDP mouse click (supports Copy buttons, Clipboard API, dropdowns). Falls back to DOM click. Ask FIRST before posting, sending messages, paying, or deleting.", {
     tabId: z.number().int().optional(),
     ref: z.string().optional(),
     selector: z.string().optional(),
     text: z.string().optional(),
-  }, async (p) => run("click", p));
+    ...tokenField,
+  }, async ({ pairingToken, ...p }) => run("click", p, pairingToken));
+  server.tool("browser_copy", "Copy explicit text, an element's text/value, or the selection directly to the clipboard.", {
+    tabId: z.number().int().optional(),
+    text: z.string().optional(),
+    ref: z.string().optional(),
+    selector: z.string().optional(),
+    ...tokenField,
+  }, async ({ pairingToken, ...p }) => run("copy_to_clipboard", p, pairingToken));
+  server.tool("browser_paste", "Paste the current clipboard text into the active/target element (refuses password fields).", {
+    tabId: z.number().int().optional(),
+    ref: z.string().optional(),
+    selector: z.string().optional(),
+    pressEnter: z.boolean().optional(),
+    ...tokenField,
+  }, async ({ pairingToken, ...p }) => run("paste_from_clipboard", p, pairingToken));
   server.tool("browser_type", "Type text into an input/textarea/contenteditable element. Refuses password fields (USER_ACTION_REQUIRED): tell the user to complete login/password/2FA in their browser first and reply 'done' or 'proceed' to continue.", {
     text: z.string(),
     tabId: z.number().int().optional(),
@@ -166,20 +210,25 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     selector: z.string().optional(),
     clear: z.boolean().optional(),
     pressEnter: z.boolean().optional(),
-  }, async (p) => run("type_text", p));
-  server.tool("browser_press_key", "Send a keyboard key event.", { key: z.string(), tabId: z.number().int().optional() }, async (p) => run("press_key", p));
-  server.tool("browser_scroll", "Scroll the page.", { tabId: z.number().int().optional(), dx: z.number().optional(), dy: z.number().optional() }, async (p) => run("scroll", p));
+    ...tokenField,
+  }, async ({ pairingToken, ...p }) => run("type_text", p, pairingToken));
+  server.tool("browser_press_key", "Send a keyboard key event.", { key: z.string(), tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("press_key", p, pairingToken));
+  server.tool("browser_scroll", "Scroll the page.", { tabId: z.number().int().optional(), dx: z.number().optional(), dy: z.number().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("scroll", p, pairingToken));
   server.tool("browser_extract_text", "Extract visible text from the page or selector.", {
     tabId: z.number().int().optional(),
     selector: z.string().optional(),
     maxChars: z.number().int().min(200).max(20000).optional(),
-  }, async (p) => run("extract_text", p));
+    ...tokenField,
+  }, async ({ pairingToken, ...p }) => run("extract_text", p, pairingToken));
   server.tool("browser_screenshot", "Capture a visible screenshot of the active tab.", {
     tabId: z.number().int().optional(),
     format: z.enum(["jpeg", "png"]).optional(),
-  }, async (p) => {
+    ...tokenField,
+  }, async ({ pairingToken, ...p }) => {
+    const tok = resolveToken(pairingToken);
+    if (!tok) return errText(PAIRING_HINT);
     try {
-      const result = (await relay.sendCommand(token, "screenshot", p)) as { tabId: number; title?: string; url?: string; dataUrl: string };
+      const result = (await relay.sendCommand(tok, "screenshot", p)) as { tabId: number; title?: string; url?: string; dataUrl: string };
       const match = /^data:(image\/[a-z]+);base64,(.+)$/.exec(result.dataUrl || "");
       if (!match) return jsonText(result);
       return {
@@ -196,5 +245,6 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     code: z.string(),
     tabId: z.number().int().optional(),
     confirmed: z.boolean().optional(),
-  }, async (p) => run("eval_js", p));
+    ...tokenField,
+  }, async ({ pairingToken, ...p }) => run("eval_js", p, pairingToken));
 }
