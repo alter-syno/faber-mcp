@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student faber-teacher faber-work)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student faber-teacher faber-work faber-browser)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -145,6 +145,7 @@ server_desc() {
     faber-student)       echo "Student toolkit: capstone, thesis, SHS research, essay & activity" ;;
     faber-teacher)       echo "Teacher toolkit: lesson plans, slides, grading, Set A/B, attendance & check" ;;
     faber-work)          echo "Work & government toolkit: memos, SOPs, resumes, meetings, reports & invoices" ;;
+    faber-browser)       echo "Browser controller MCP + MV3 extension (Chrome/Edge/Brave/Arc/Firefox notice)" ;;
   esac
 }
 
@@ -190,6 +191,7 @@ resolve_servers() {
       30|student|faber-student)                 out+=(faber-student) ;;
       31|teacher|faber-teacher)                 out+=(faber-teacher) ;;
       32|work|faber-work)                       out+=(faber-work) ;;
+      33|browser|faber-browser)                 out+=(faber-browser) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")
@@ -737,5 +739,93 @@ if [[ "$REMOVE" == true ]]; then
   echo "  Removed [$SERVERS_CSV] from selected agent config(s)."
 else
   echo "  Installed [$SERVERS_CSV]! Restart your AI agent to load the tools."
+fi
+
+install_browser_extension() {
+  local src_ext="$INSTALL_DIR/mcp/faber-browser/extension"
+  local dest_ext="$INSTALL_DIR/extensions/faber-browser"
+  [[ -d "$src_ext" ]] || { echo "  Warning: extension folder not found at $src_ext" >&2; return 0; }
+
+  local verb="Installed"
+  [[ -f "$dest_ext/manifest.json" || "$ACTION" == "update" ]] && verb="Updated"
+  mkdir -p "$dest_ext"
+  cp -rf "$src_ext/"* "$dest_ext/"
+
+  local ver
+  ver="$(grep -oE '"version"[[:space:]]*:[[:space:]]*"[^"]+"' "$dest_ext/manifest.json" | head -n1 | cut -d'"' -f4)"
+  echo ""
+  echo "  [Faber Browser Extension] $verb v${ver:-unknown} -> $dest_ext"
+
+  local names=() urls=() cmds=()
+  if [[ "$(uname -s)" == "Darwin" ]]; then
+    [[ -d "/Applications/Google Chrome.app" ]] && names+=("Google Chrome") && urls+=("chrome://extensions") && cmds+=("open -a 'Google Chrome'")
+    [[ -d "/Applications/Brave Browser.app" ]] && names+=("Brave") && urls+=("brave://extensions") && cmds+=("open -a 'Brave Browser'")
+    [[ -d "/Applications/Microsoft Edge.app" ]] && names+=("Microsoft Edge") && urls+=("edge://extensions") && cmds+=("open -a 'Microsoft Edge'")
+    [[ -d "/Applications/Vivaldi.app" ]] && names+=("Vivaldi") && urls+=("vivaldi://extensions") && cmds+=("open -a 'Vivaldi'")
+    [[ -d "/Applications/Firefox.app" ]] && names+=("Firefox") && urls+=("about:debugging#/runtime/this-firefox") && cmds+=("open -a 'Firefox'")
+  else
+    command -v google-chrome >/dev/null 2>&1 && names+=("Google Chrome") && urls+=("chrome://extensions") && cmds+=("google-chrome")
+    command -v chromium >/dev/null 2>&1 && names+=("Chromium") && urls+=("chrome://extensions") && cmds+=("chromium")
+    command -v brave-browser >/dev/null 2>&1 && names+=("Brave") && urls+=("brave://extensions") && cmds+=("brave-browser")
+    command -v microsoft-edge >/dev/null 2>&1 && names+=("Microsoft Edge") && urls+=("edge://extensions") && cmds+=("microsoft-edge")
+    command -v vivaldi >/dev/null 2>&1 && names+=("Vivaldi") && urls+=("vivaldi://extensions") && cmds+=("vivaldi")
+    command -v firefox >/dev/null 2>&1 && names+=("Firefox") && urls+=("about:debugging#/runtime/this-firefox") && cmds+=("firefox")
+  fi
+
+  if [[ ${#names[@]} -eq 0 ]]; then
+    echo "  Load unpacked folder in your Chromium browser: $dest_ext"
+    return 0
+  fi
+
+  local bchoice="1"
+  if [[ "$YES" != true ]]; then
+    echo "  Select browser(s) to open extensions page for load/reload (comma-separated, A=all, 0=skip):"
+    local idx=1
+    for nm in "${names[@]}"; do
+      if [[ "$nm" == "Firefox" ]]; then
+        echo "   $idx) $nm (temporary add-on via manifest.json)"
+      else
+        echo "   $idx) $nm (Developer mode -> Load unpacked / Reload)"
+      fi
+      idx=$((idx + 1))
+    done
+    echo "   A) Open ALL detected browsers"
+    echo "   0) Skip opening browser"
+    bchoice="$(prompt_read "  Browser choice [1]: " "1")"
+    [[ "$bchoice" == "0" ]] && return 0
+  fi
+
+  local open_all=false
+  [[ "$(echo "$bchoice" | tr '[:upper:]' '[:lower:]')" == "a" ]] && open_all=true
+  IFS=',' read -ra picked <<< "$bchoice"
+  for idx in "${!names[@]}"; do
+    local num=$((idx + 1))
+    local do_open=false
+    if [[ "$open_all" == true ]]; then
+      do_open=true
+    else
+      for p in "${picked[@]}"; do
+        [[ "$(echo "$p" | tr -d '[:space:]')" == "$num" ]] && do_open=true
+      done
+    fi
+    if [[ "$do_open" == true ]]; then
+      echo "  Opening ${names[$idx]} (${urls[$idx]}) -> $dest_ext"
+      eval "${cmds[$idx]} '${urls[$idx]}'" >/dev/null 2>&1 &
+    fi
+  done
+  if [[ "$(uname -s)" == "Darwin" ]]; then
+    open "$dest_ext" >/dev/null 2>&1 &
+  elif command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "$dest_ext" >/dev/null 2>&1 &
+  fi
+}
+
+if [[ "$REMOVE" == false ]]; then
+  for s in "${SELECTED_SERVERS[@]}"; do
+    if [[ "$s" == "faber-browser" ]]; then
+      install_browser_extension
+      break
+    fi
+  done
 fi
 echo ""

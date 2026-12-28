@@ -83,6 +83,7 @@ $ServerCatalog = @(
     @{ Name = 'faber-student';       Alias = 'student';       Desc = 'Student toolkit: capstone, thesis, SHS research, essay & activity' }
     @{ Name = 'faber-teacher';       Alias = 'teacher';       Desc = 'Teacher toolkit: lesson plans, slides, grading, Set A/B, attendance & check' }
     @{ Name = 'faber-work';          Alias = 'work';          Desc = 'Work & government toolkit: memos, SOPs, resumes, meetings, reports & invoices' }
+    @{ Name = 'faber-browser';       Alias = 'browser';       Desc = 'Browser controller MCP + MV3 extension (Chrome/Edge/Brave/Arc/Firefox notice)' }
 )
 
 $AllAgents = @(
@@ -831,5 +832,89 @@ if ($remove) {
     Write-Host "  Removed [$($selectedServers -join ', ')] from selected agent config(s)." -ForegroundColor Green
 } else {
     Write-Host "  Installed [$($selectedServers -join ', ')]! Restart your AI agent to load the tools." -ForegroundColor Green
+}
+
+# --- 7. Install / Update Faber Browser Extension automatically when selected ---
+function Get-DetectedBrowsers {
+    $candidates = @(
+        @{ Name = 'Google Chrome';   ExtUrl = 'chrome://extensions';  Paths = @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe", "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe") }
+        @{ Name = 'Brave';           ExtUrl = 'brave://extensions';   Paths = @("$env:ProgramFiles\BraveSoftware\Brave-Browser\Application\brave.exe", "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\Application\brave.exe") }
+        @{ Name = 'Microsoft Edge';  ExtUrl = 'edge://extensions';    Paths = @("${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe", "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe") }
+        @{ Name = 'Vivaldi';         ExtUrl = 'vivaldi://extensions'; Paths = @("$env:LOCALAPPDATA\Vivaldi\Application\vivaldi.exe", "$env:ProgramFiles\Vivaldi\Application\vivaldi.exe") }
+        @{ Name = 'Opera';           ExtUrl = 'opera://extensions';   Paths = @("$env:LOCALAPPDATA\Programs\Opera\opera.exe", "$env:LOCALAPPDATA\Programs\Opera GX\opera.exe") }
+        @{ Name = 'Firefox';         ExtUrl = 'about:debugging#/runtime/this-firefox'; Paths = @("$env:ProgramFiles\Mozilla Firefox\firefox.exe", "${env:ProgramFiles(x86)}\Mozilla Firefox\firefox.exe") }
+    )
+    $found = @()
+    foreach ($b in $candidates) {
+        $exe = $b.Paths | Where-Object { Test-Path $_ } | Select-Object -First 1
+        if ($exe) {
+            $found += @{ Name = $b.Name; ExtUrl = $b.ExtUrl; Exe = $exe }
+        }
+    }
+    return @($found)
+}
+
+function Install-FaberBrowserExtension {
+    param([switch]$IsUpdate)
+    $srcExt = Join-Path (Get-ServerPackageDir 'faber-browser') 'extension'
+    if (-not (Test-Path $srcExt)) {
+        Write-Warning "Faber Browser extension folder not found at $srcExt"
+        return
+    }
+    $destExt = Join-Path $InstallDir 'extensions\faber-browser'
+    $hadExisting = Test-Path (Join-Path $destExt 'manifest.json')
+    New-Item -ItemType Directory -Force -Path $destExt | Out-Null
+    Copy-Item -Path (Join-Path $srcExt '*') -Destination $destExt -Recurse -Force
+
+    $manifest = Get-Content (Join-Path $destExt 'manifest.json') -Raw | ConvertFrom-Json
+    $ver = $manifest.version
+    $verb = if ($IsUpdate -or $hadExisting) { 'Updated' } else { 'Installed' }
+    Write-Host ""
+    Write-Host "  [Faber Browser Extension] $verb v$ver -> $destExt" -ForegroundColor Cyan
+
+    $browsers = @(Get-DetectedBrowsers)
+    if ($browsers.Count -eq 0) {
+        Write-Host "  Load unpacked folder in your Chromium browser: $destExt" -ForegroundColor Gray
+        return
+    }
+
+    if (-not $Yes) {
+        Write-Host "  Select browser(s) to open extensions page for load/reload (comma-separated, or 0 to skip):" -ForegroundColor Cyan
+        for ($i = 0; $i -lt $browsers.Count; $i++) {
+            $note = if ($browsers[$i].Name -eq 'Firefox') { '(temporary add-on via manifest.json)' } else { '(Developer mode -> Load unpacked / Reload)' }
+            Write-Host ("   {0}) {1,-16} {2}" -f ($i + 1), $browsers[$i].Name, $note)
+        }
+        Write-Host "   A) Open ALL detected browsers"
+        Write-Host "   0) Skip opening browser"
+        $bc = Read-Choice "  Browser choice [1]" "1"
+        if ($bc.Trim() -eq '0') { return }
+        $chosen = @()
+        if ($bc.Trim().ToLower() -eq 'a') {
+            $chosen = $browsers
+        } else {
+            foreach ($tok in ($bc -split ',')) {
+                $idx = 0
+                if ([int]::TryParse($tok.Trim(), [ref]$idx) -and $idx -ge 1 -and $idx -le $browsers.Count) {
+                    $chosen += $browsers[$idx - 1]
+                }
+            }
+        }
+    } else {
+        $chosen = @($browsers[0])
+    }
+
+    foreach ($b in $chosen) {
+        if ($b.Name -eq 'Firefox') {
+            Write-Host "  Opening Firefox -> Load Temporary Add-on -> select $destExt\manifest.json" -ForegroundColor Yellow
+        } else {
+            Write-Host "  Opening $($b.Name) -> enable Developer mode -> Load unpacked / Reload: $destExt" -ForegroundColor Green
+        }
+        Start-Process -FilePath $b.Exe -ArgumentList $b.ExtUrl -ErrorAction SilentlyContinue
+    }
+    Start-Process -FilePath 'explorer.exe' -ArgumentList $destExt -ErrorAction SilentlyContinue
+}
+
+if (-not $remove -and ($selectedServers -contains 'faber-browser')) {
+    Install-FaberBrowserExtension -IsUpdate:($Action -eq 'update')
 }
 Write-Host ""

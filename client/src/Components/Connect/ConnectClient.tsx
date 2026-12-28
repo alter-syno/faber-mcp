@@ -242,6 +242,45 @@ export function ConnectClient({
         </section>
 
         <section className="mb-8 border-t border-[var(--border)] pt-7">
+          <h2 className="mb-3 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
+            Faber Browser Extension (Chrome, Brave, Edge, Vivaldi, Opera, Firefox)
+          </h2>
+          <p className="mb-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+            Install or update the custom Manifest V3 extension automatically when selecting{" "}
+            <code className="font-mono text-[var(--text)]">faber-browser</code> in the local installer — it copies the latest extension to{" "}
+            <code className="font-mono text-[var(--text)]">~/.faber-mcp/extensions/faber-browser</code>, detects your installed browsers, and opens the extensions page for 1-click load or reload.
+          </p>
+          <div className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 text-xs text-[var(--text-secondary)]">
+            <div>
+              <span className="font-semibold text-[var(--text)]">1. Chromium browsers (Chrome / Brave / Edge / Vivaldi / Opera / Arc):</span>{" "}
+              Open <code className="font-mono text-[var(--text)]">chrome://extensions</code> → enable{" "}
+              <strong className="text-[var(--text)]">Developer mode</strong> → click{" "}
+              <strong className="text-[var(--text)]">Load unpacked</strong> and choose{" "}
+              <code className="font-mono text-[var(--text)]">~/.faber-mcp/extensions/faber-browser</code>.
+            </div>
+            <div>
+              <span className="font-semibold text-[var(--text)]">2. Firefox:</span>{" "}
+              Open <code className="font-mono text-[var(--text)]">about:debugging#/runtime/this-firefox</code> →{" "}
+              <strong className="text-[var(--text)]">Load Temporary Add-on</strong> → pick{" "}
+              <code className="font-mono text-[var(--text)]">manifest.json</code> inside that folder.
+            </div>
+            <div>
+              <span className="font-semibold text-[var(--text)]">3. Updating:</span>{" "}
+              Re-run <code className="font-mono text-[var(--text)]">install.ps1</code> or{" "}
+              <code className="font-mono text-[var(--text)]">install.sh</code> and choose{" "}
+              <strong className="text-[var(--text)]">Update</strong> for <code className="font-mono text-[var(--text)]">faber-browser</code>, then click{" "}
+              <strong className="text-[var(--text)]">Reload</strong> in your browser&apos;s extensions page.
+            </div>
+            <div>
+              <span className="font-semibold text-[var(--text)]">4. Connect Web AI Chats:</span>{" "}
+              Switch the popup to <strong className="text-[var(--text)]">Web Relay</strong> (default:{" "}
+              <code className="font-mono text-[var(--text)]">https://fabermcp.vercel.app/api/browser</code>), click{" "}
+              <strong className="text-[var(--text)]">Connect</strong>, and paste your Pairing Token into chat when asked.
+            </div>
+          </div>
+        </section>
+
+        <section className="mb-8 border-t border-[var(--border)] pt-7">
           <h2 className="mb-4 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
             Supported AI Agents
           </h2>
