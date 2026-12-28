@@ -30,6 +30,7 @@ interface BrowserHealth {
   fastestMs: number | null;
   samplesCount: number;
   topActions: Array<{ action: string; count: number }>;
+  topBrowsers: Array<{ browser: string; count: number; sharePct: number }>;
 }
 
 interface HealthResponse {
@@ -125,7 +126,44 @@ function HealthSkeleton() {
         <SkeletonLine className="h-3 w-20" />
       </section>
 
-      {/* Usage + Speed compact grid */}
+      {/* AI Agents Ranking (first!) */}
+      <section className="py-4 sm:py-5">
+        <SkeletonLine className="mb-3 h-3 w-36" />
+        <div className="space-y-3">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="space-y-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <SkeletonLine className="h-3 w-5" />
+                  <SkeletonLine className="h-4 w-4 shrink-0 rounded" />
+                  <SkeletonLine className="h-3 w-20" />
+                </div>
+                <SkeletonLine className="h-3 w-20" />
+              </div>
+              <SkeletonLine className="h-1.5 w-full rounded-full" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* MCP Rankings (Top Skills & Top Helpers) */}
+      <section className="grid grid-cols-2 gap-x-5 gap-y-4 py-4 sm:py-5">
+        {Array.from({ length: 2 }).map((_, col) => (
+          <div key={col}>
+            <SkeletonLine className="mb-3 h-3 w-24" />
+            <div className="space-y-2.5">
+              {Array.from({ length: 3 }).map((__, row) => (
+                <div key={row} className="flex items-center justify-between gap-2">
+                  <SkeletonLine className="h-3 w-20 sm:w-28" />
+                  <SkeletonLine className="h-3 w-6" />
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* Usage compact grid */}
       <section className="grid grid-cols-2 gap-x-4 gap-y-4 py-4 sm:grid-cols-4 sm:py-5">
         {Array.from({ length: 4 }).map((_, i) => (
           <div key={i} className="flex flex-col gap-1.5">
@@ -149,7 +187,7 @@ function HealthSkeleton() {
         <SkeletonLine className="mt-3 h-3 w-52 sm:w-72" />
       </section>
 
-      {/* Faber Browser Relay */}
+      {/* Faber Browser Relay + Browsers Used */}
       <section className="py-4 sm:py-5">
         <div className="mb-3 flex items-center justify-between gap-2">
           <SkeletonLine className="h-3 w-36" />
@@ -164,42 +202,18 @@ function HealthSkeleton() {
           ))}
         </div>
         <SkeletonLine className="mt-3 h-3 w-56 sm:w-80" />
-      </section>
-
-      {/* AI Apps Using This (with logo + share bar skeletons) */}
-      <section className="py-4 sm:py-5">
-        <SkeletonLine className="mb-3 h-3 w-32" />
-        <div className="space-y-3">
-          {Array.from({ length: 3 }).map((_, i) => (
+        <div className="mt-3 space-y-2.5 border-t border-[var(--border)]/60 pt-3">
+          <SkeletonLine className="h-3 w-24" />
+          {Array.from({ length: 2 }).map((_, i) => (
             <div key={i} className="space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <SkeletonLine className="h-4 w-4 shrink-0 rounded" />
-                  <SkeletonLine className="h-3 w-20" />
-                </div>
-                <SkeletonLine className="h-3 w-20" />
+                <SkeletonLine className="h-3 w-16" />
+                <SkeletonLine className="h-3 w-14" />
               </div>
               <SkeletonLine className="h-1.5 w-full rounded-full" />
             </div>
           ))}
         </div>
-      </section>
-
-      {/* Popular Skills & Helpers */}
-      <section className="grid grid-cols-2 gap-x-5 gap-y-4 py-4 sm:py-5">
-        {Array.from({ length: 2 }).map((_, col) => (
-          <div key={col}>
-            <SkeletonLine className="mb-3 h-3 w-24" />
-            <div className="space-y-2.5">
-              {Array.from({ length: 3 }).map((__, row) => (
-                <div key={row} className="flex items-center justify-between gap-2">
-                  <SkeletonLine className="h-3 w-20 sm:w-28" />
-                  <SkeletonLine className="h-3 w-6" />
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
       </section>
 
       {/* Service Info */}
@@ -350,7 +364,99 @@ export function HealthClient() {
               </Link>
             </section>
 
-            {/* Usage totals — compact 2x2 mobile, 4-col desktop */}
+            {/* 1. AI Agents Ranking — shown FIRST */}
+            <section className="py-4 sm:py-5">
+              <h2 className="mb-3 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
+                AI Agents Ranking
+              </h2>
+              {agentList.length === 0 ? (
+                <p className="text-xs text-[var(--text-secondary)]">No app visits recorded yet.</p>
+              ) : (
+                <ul className="space-y-3">
+                  {agentList.map((a, idx) => {
+                    const icon = getAgentIcon(a.client);
+                    return (
+                      <li key={a.client} className="space-y-1.5">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="flex min-w-0 items-center gap-2">
+                            <span className="w-4 shrink-0 font-mono text-[11px] text-[var(--text-secondary)]">
+                              #{idx + 1}
+                            </span>
+                            {icon ? (
+                              <AgentIcon src={icon.src} name={a.client} size={15} mono={icon.mono} />
+                            ) : (
+                              <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
+                            )}
+                            <span className="truncate font-medium">{a.client}</span>
+                          </span>
+                          <span className="shrink-0 font-mono text-[11px] text-[var(--text-secondary)]">
+                            {a.avgLatencyMs != null ? `${a.avgLatencyMs} ms · ` : ""}
+                            {a.sharePct}% · {a.count.toLocaleString()}
+                          </span>
+                        </div>
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface)]">
+                          <div
+                            className="h-full rounded-full bg-[var(--text)]/70 transition-all duration-500"
+                            style={{ width: `${Math.max(4, a.sharePct)}%` }}
+                          />
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </section>
+
+            {/* 2. MCP Rankings (Top Skills & Top Helpers) */}
+            <section className="grid grid-cols-2 gap-x-5 gap-y-4 py-4 sm:py-5">
+              <div className="min-w-0">
+                <h2 className="mb-2.5 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
+                  Top MCP Skills
+                </h2>
+                {data.analytics.topSkills.length === 0 ? (
+                  <p className="text-xs text-[var(--text-secondary)]">None yet.</p>
+                ) : (
+                  <ul className="divide-y divide-[var(--border)]/60 text-xs">
+                    {data.analytics.topSkills.slice(0, 5).map((s, idx) => (
+                      <li key={s.skill} className="flex items-center justify-between gap-2 py-1.5">
+                        <span className="flex min-w-0 items-center gap-1.5">
+                          <span className="shrink-0 font-mono text-[10px] text-[var(--text-secondary)]">
+                            #{idx + 1}
+                          </span>
+                          <span className="truncate font-mono">{s.skill}</span>
+                        </span>
+                        <span className="shrink-0 text-[var(--text-secondary)]">{s.count.toLocaleString()}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="min-w-0">
+                <h2 className="mb-2.5 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
+                  Top MCP Helpers
+                </h2>
+                {data.analytics.topTools.length === 0 ? (
+                  <p className="text-xs text-[var(--text-secondary)]">None yet.</p>
+                ) : (
+                  <ul className="divide-y divide-[var(--border)]/60 text-xs">
+                    {data.analytics.topTools.slice(0, 5).map((t, idx) => (
+                      <li key={t.tool} className="flex items-center justify-between gap-2 py-1.5">
+                        <span className="flex min-w-0 items-center gap-1.5">
+                          <span className="shrink-0 font-mono text-[10px] text-[var(--text-secondary)]">
+                            #{idx + 1}
+                          </span>
+                          <span className="truncate font-mono">{t.tool}</span>
+                        </span>
+                        <span className="shrink-0 text-[var(--text-secondary)]">{t.count.toLocaleString()}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
+
+            {/* 3. Usage totals — compact 2x2 mobile, 4-col desktop */}
             <section className="grid grid-cols-2 gap-x-4 gap-y-4 py-4 sm:grid-cols-4 sm:py-5">
               <div>
                 <div className="text-xs text-[var(--text-secondary)]">Total Uses</div>
@@ -374,7 +480,7 @@ export function HealthClient() {
               </div>
             </section>
 
-            {/* Speed & Reliability benchmarks */}
+            {/* 4. Speed & Reliability benchmarks */}
             <section className="py-4 sm:py-5">
               <h2 className="mb-3 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
                 Speed &amp; Reliability
@@ -415,7 +521,7 @@ export function HealthClient() {
               )}
             </section>
 
-            {/* Faber Browser Relay metrics — backend URL never exposed */}
+            {/* 5. Faber Browser Relay metrics + Browsers Used — backend URL never exposed */}
             {data.browser && (
               <section className="py-4 sm:py-5">
                 <div className="mb-3 flex items-center justify-between gap-2">
@@ -475,6 +581,36 @@ export function HealthClient() {
                   {` · ${data.browser.totalConnections.toLocaleString()} sessions`}
                   {data.browser.zeroStorage ? " · Zero storage" : ""}
                 </p>
+                {data.browser.topBrowsers && data.browser.topBrowsers.length > 0 && (
+                  <div className="mt-3 border-t border-[var(--border)]/60 pt-3">
+                    <div className="mb-2.5 text-[11px] font-medium text-[var(--text-secondary)]">
+                      Browsers Used
+                    </div>
+                    <ul className="space-y-2.5">
+                      {data.browser.topBrowsers.map((br, idx) => (
+                        <li key={br.browser} className="space-y-1">
+                          <div className="flex items-center justify-between gap-2 text-xs">
+                            <span className="flex items-center gap-1.5 font-medium">
+                              <span className="w-4 font-mono text-[10px] text-[var(--text-secondary)]">
+                                #{idx + 1}
+                              </span>
+                              <span>{br.browser}</span>
+                            </span>
+                            <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+                              {br.sharePct}% · {br.count.toLocaleString()}
+                            </span>
+                          </div>
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface)]">
+                            <div
+                              className="h-full rounded-full bg-[var(--text)]/60 transition-all duration-500"
+                              style={{ width: `${Math.max(4, br.sharePct)}%` }}
+                            />
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
                 {data.browser.topActions.length > 0 && (
                   <div className="mt-3 pt-3 border-t border-[var(--border)]/60">
                     <div className="mb-2 text-[11px] font-medium text-[var(--text-secondary)]">
@@ -497,85 +633,6 @@ export function HealthClient() {
                 )}
               </section>
             )}
-
-            {/* AI Apps Using This — compact share bars + logos + avg reply speed */}
-            <section className="py-4 sm:py-5">
-              <h2 className="mb-3 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
-                AI Apps Using This
-              </h2>
-              {agentList.length === 0 ? (
-                <p className="text-xs text-[var(--text-secondary)]">No app visits recorded yet.</p>
-              ) : (
-                <ul className="space-y-3">
-                  {agentList.map((a) => {
-                    const icon = getAgentIcon(a.client);
-                    return (
-                      <li key={a.client} className="space-y-1.5">
-                        <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="flex min-w-0 items-center gap-2">
-                            {icon ? (
-                              <AgentIcon src={icon.src} name={a.client} size={15} mono={icon.mono} />
-                            ) : (
-                              <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
-                            )}
-                            <span className="truncate font-medium">{a.client}</span>
-                          </span>
-                          <span className="shrink-0 font-mono text-[11px] text-[var(--text-secondary)]">
-                            {a.avgLatencyMs != null ? `${a.avgLatencyMs} ms · ` : ""}
-                            {a.sharePct}% · {a.count.toLocaleString()}
-                          </span>
-                        </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-surface)]">
-                          <div
-                            className="h-full rounded-full bg-[var(--text)]/70 transition-all duration-500"
-                            style={{ width: `${Math.max(4, a.sharePct)}%` }}
-                          />
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </section>
-
-            {/* Popular Skills & Helpers — side by side even on mobile */}
-            <section className="grid grid-cols-2 gap-x-5 gap-y-4 py-4 sm:py-5">
-              <div className="min-w-0">
-                <h2 className="mb-2.5 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
-                  Top Skills
-                </h2>
-                {data.analytics.topSkills.length === 0 ? (
-                  <p className="text-xs text-[var(--text-secondary)]">None yet.</p>
-                ) : (
-                  <ul className="divide-y divide-[var(--border)]/60 text-xs">
-                    {data.analytics.topSkills.slice(0, 5).map((s) => (
-                      <li key={s.skill} className="flex items-center justify-between gap-2 py-1.5">
-                        <span className="truncate font-mono">{s.skill}</span>
-                        <span className="shrink-0 text-[var(--text-secondary)]">{s.count.toLocaleString()}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-
-              <div className="min-w-0">
-                <h2 className="mb-2.5 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
-                  Top Helpers
-                </h2>
-                {data.analytics.topTools.length === 0 ? (
-                  <p className="text-xs text-[var(--text-secondary)]">None yet.</p>
-                ) : (
-                  <ul className="divide-y divide-[var(--border)]/60 text-xs">
-                    {data.analytics.topTools.slice(0, 5).map((t) => (
-                      <li key={t.tool} className="flex items-center justify-between gap-2 py-1.5">
-                        <span className="truncate font-mono">{t.tool}</span>
-                        <span className="shrink-0 text-[var(--text-secondary)]">{t.count.toLocaleString()}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </section>
 
             {/* Compact Service Info */}
             <section className="py-4 sm:py-5">

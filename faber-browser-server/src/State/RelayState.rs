@@ -1,4 +1,4 @@
-use crate::models::{ActionCount, BrowserMetrics};
+use crate::models::{ActionCount, BrowserCount, BrowserMetrics};
 use axum::extract::ws::Message;
 use serde_json::Value;
 use std::{
@@ -32,6 +32,7 @@ pub struct RelayMetrics {
     timed_out_commands: AtomicU64,
     latency_samples: Mutex<VecDeque<u64>>,
     action_counts: RwLock<HashMap<String, u64>>,
+    browser_counts: RwLock<HashMap<String, u64>>,
 }
 
 impl Default for RelayMetrics {
@@ -45,13 +46,44 @@ impl Default for RelayMetrics {
             timed_out_commands: AtomicU64::new(0),
             latency_samples: Mutex::new(VecDeque::with_capacity(MAX_LATENCY_SAMPLES)),
             action_counts: RwLock::new(HashMap::new()),
+            browser_counts: RwLock::new(HashMap::new()),
         }
     }
+}
+
+fn normalize_browser_label(raw: &str) -> String {
+    let lower = raw.trim().to_lowercase();
+    if lower.contains("brave") {
+        "Brave"
+    } else if lower.contains("edg") || lower.contains("edge") {
+        "Edge"
+    } else if lower.contains("opr") || lower.contains("opera") {
+        "Opera"
+    } else if lower.contains("vivaldi") {
+        "Vivaldi"
+    } else if lower.contains("firefox") {
+        "Firefox"
+    } else if lower.contains("arc") {
+        "Arc"
+    } else if lower.contains("chrome") || lower.contains("chromium") {
+        "Chrome"
+    } else if lower.contains("safari") {
+        "Safari"
+    } else {
+        "Other"
+    }
+    .to_string()
 }
 
 impl RelayMetrics {
     pub fn record_connection(&self) {
         self.total_connections.fetch_add(1, Ordering::Relaxed);
+    }
+
+    pub async fn record_browser(&self, raw: &str) {
+        let label = normalize_browser_label(raw);
+        let mut counts = self.browser_counts.write().await;
+        *counts.entry(label).or_insert(0) += 1;
     }
 
     pub async fn record_command(&self, action: &str, latency_ms: u64, outcome: CommandOutcome) {
@@ -125,6 +157,24 @@ impl RelayMetrics {
         actions.sort_by(|a, b| b.count.cmp(&a.count).then_with(|| a.action.cmp(&b.action)));
         actions.truncate(10);
 
+        let browser_map = self.browser_counts.read().await;
+        let browser_total: u64 = browser_map.values().sum();
+        let mut top_browsers: Vec<BrowserCount> = browser_map
+            .iter()
+            .map(|(k, v)| BrowserCount {
+                browser: k.clone(),
+                count: *v,
+                share_pct: if browser_total > 0 {
+                    ((*v as f64 / browser_total as f64) * 100.0).round() as u64
+                } else {
+                    0
+                },
+            })
+            .collect();
+        drop(browser_map);
+        top_browsers.sort_by(|a, b| b.count.cmp(&a.count).then_with(|| a.browser.cmp(&b.browser)));
+        top_browsers.truncate(8);
+
         BrowserMetrics {
             uptime_seconds: self.started_at.elapsed().as_secs(),
             total_connections: self.total_connections.load(Ordering::Relaxed),
@@ -138,6 +188,7 @@ impl RelayMetrics {
             fastest_ms,
             samples_count,
             top_actions: actions,
+            top_browsers,
         }
     }
 }

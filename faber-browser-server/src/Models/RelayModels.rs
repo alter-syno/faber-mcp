@@ -4,6 +4,7 @@ use serde_json::Value;
 #[derive(Deserialize)]
 pub struct WsQuery {
     pub token: Option<String>,
+    pub browser: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -27,6 +28,13 @@ pub struct ActionCount {
 }
 
 #[derive(Serialize, Clone)]
+pub struct BrowserCount {
+    pub browser: String,
+    pub count: u64,
+    pub share_pct: u64,
+}
+
+#[derive(Serialize, Clone)]
 pub struct BrowserMetrics {
     pub uptime_seconds: u64,
     pub total_connections: u64,
@@ -40,6 +48,7 @@ pub struct BrowserMetrics {
     pub fastest_ms: Option<u64>,
     pub samples_count: usize,
     pub top_actions: Vec<ActionCount>,
+    pub top_browsers: Vec<BrowserCount>,
 }
 
 #[derive(Serialize)]
@@ -60,4 +69,5 @@ pub struct ExtensionMessage {
     pub ok: Option<bool>,
     pub result: Option<Value>,
     pub error: Option<String>,
+    pub browser: Option<String>,
 }

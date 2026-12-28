@@ -133,8 +133,32 @@ async function getTargetWsUrl(settings) {
     settings.mode === "relay"
       ? await resolveRelayWsUrl(settings)
       : `ws://127.0.0.1:${Number(settings.localPort) || 43110}/ws`;
+async function detectBrowserName() {
+  try {
+    if (navigator.brave && typeof navigator.brave.isBrave === "function") {
+      if (await navigator.brave.isBrave()) return "Brave";
+    }
+  } catch {
+    // ignore
+  }
+  const brands = (navigator.userAgentData && Array.isArray(navigator.userAgentData.brands))
+    ? navigator.userAgentData.brands.map((b) => String(b.brand || "").toLowerCase()).join(" ")
+    : "";
+  const ua = String(navigator.userAgent || "").toLowerCase();
+  if (brands.includes("brave") || ua.includes("brave")) return "Brave";
+  if (brands.includes("edge") || ua.includes("edg/")) return "Edge";
+  if (brands.includes("opera") || ua.includes("opr/") || ua.includes("opera")) return "Opera";
+  if (ua.includes("vivaldi")) return "Vivaldi";
+  if (ua.includes("firefox")) return "Firefox";
+  if (ua.includes("arc")) return "Arc";
+  if (brands.includes("chrome") || ua.includes("chrome")) return "Chrome";
+  if (ua.includes("safari")) return "Safari";
+  return "Other";
+}
+
   const sep = base.includes("?") ? "&" : "?";
-  return `${base}${sep}token=${encodeURIComponent(settings.pairingToken)}&role=extension`;
+  const browser = await detectBrowserName();
+  return `${base}${sep}token=${encodeURIComponent(settings.pairingToken)}&role=extension&browser=${encodeURIComponent(browser)}`;
 }
 
 function normalizeUrl(raw) {
@@ -264,7 +288,8 @@ async function connect() {
     reconnectAttempt = 0;
     await setState("connected", `Connected (${settings.mode})`);
     try {
-      ws.send(JSON.stringify({ type: "hello", role: "extension", version: "1.0.0" }));
+      const browser = await detectBrowserName();
+      ws.send(JSON.stringify({ type: "hello", role: "extension", version: "4.2.0", browser }));
     } catch {
       // ignore
     }

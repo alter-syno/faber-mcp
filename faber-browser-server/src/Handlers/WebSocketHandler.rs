@@ -4,7 +4,7 @@ use axum::{
         ws::{Message, WebSocket, WebSocketUpgrade},
         Query, State,
     },
-    http::StatusCode,
+    http::{HeaderMap, StatusCode},
     response::IntoResponse,
 };
 use futures_util::{SinkExt, StreamExt};
@@ -15,23 +15,44 @@ use tokio::sync::mpsc;
 pub async fn ws_upgrade(
     ws: WebSocketUpgrade,
     Query(q): Query<WsQuery>,
+    headers: HeaderMap,
     State(state): State<RelayState>,
 ) -> impl IntoResponse {
     let token = q.token.unwrap_or_default().trim().to_string();
     if !is_valid_token(&token) {
         return (StatusCode::UNAUTHORIZED, "Missing or invalid pairing token").into_response();
     }
+    let query_browser = q
+        .browser
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty());
+    let ua_browser = headers
+        .get("user-agent")
+        .and_then(|v| v.to_str().ok())
+        .map(|s| s.to_string());
+    let initial_browser = query_browser.or(ua_browser);
+    let has_explicit_browser = initial_browser.is_some();
+
     ws.max_message_size(10 * 1024 * 1024)
-        .on_upgrade(move |socket| handle_socket(socket, token, state))
+        .on_upgrade(move |socket| handle_socket(socket, token, initial_browser, has_explicit_browser, state))
         .into_response()
 }
 
-async fn handle_socket(socket: WebSocket, token: String, state: RelayState) {
+async fn handle_socket(
+    socket: WebSocket,
+    token: String,
+    initial_browser: Option<String>,
+    mut browser_recorded: bool,
+    state: RelayState,
+) {
     let (mut ws_tx, mut ws_rx) = socket.split();
     let (tx, mut rx) = mpsc::unbounded_channel::<Message>();
 
     state.clients.write().await.insert(token.clone(), tx.clone());
     state.metrics.record_connection();
+    if let Some(ref b) = initial_browser {
+        state.metrics.record_browser(b).await;
+    }
 
     let writer = tokio::spawn(async move {
         while let Some(msg) = rx.recv().await {
@@ -65,7 +86,18 @@ async fn handle_socket(socket: WebSocket, token: String, state: RelayState) {
         let Ok(parsed) = serde_json::from_str::<ExtensionMessage>(&text) else {
             continue;
         };
-        if matches!(parsed.msg_type.as_deref(), Some("hello" | "pong")) {
+        if matches!(parsed.msg_type.as_deref(), Some("hello")) {
+            if !browser_recorded {
+                if let Some(ref b) = parsed.browser {
+                    if !b.trim().is_empty() {
+                        state.metrics.record_browser(b).await;
+                        browser_recorded = true;
+                    }
+                }
+            }
+            continue;
+        }
+        if matches!(parsed.msg_type.as_deref(), Some("pong")) {
             continue;
         }
         let Some(id) = parsed.id else {

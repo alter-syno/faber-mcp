@@ -35,6 +35,7 @@ interface SanitizedBrowserHealth {
   fastestMs: number | null;
   samplesCount: number;
   topActions: Array<{ action: string; count: number }>;
+  topBrowsers: Array<{ browser: string; count: number; sharePct: number }>;
 }
 
 async function fetchBrowserHealth(): Promise<SanitizedBrowserHealth> {
@@ -58,6 +59,7 @@ async function fetchBrowserHealth(): Promise<SanitizedBrowserHealth> {
       fastestMs: null,
       samplesCount: 0,
       topActions: [],
+      topBrowsers: [],
     };
   }
 
@@ -87,6 +89,7 @@ async function fetchBrowserHealth(): Promise<SanitizedBrowserHealth> {
         fastestMs: null,
         samplesCount: 0,
         topActions: [],
+        topBrowsers: [],
       };
     }
 
@@ -103,6 +106,18 @@ async function fetchBrowserHealth(): Promise<SanitizedBrowserHealth> {
         };
       })
       .filter((item) => item.action.length > 0 && item.count > 0);
+    const rawBrowsers = Array.isArray(m.top_browsers) ? m.top_browsers : [];
+    const topBrowsers = rawBrowsers
+      .slice(0, 8)
+      .map((item) => {
+        const rec = (item ?? {}) as Record<string, unknown>;
+        return {
+          browser: typeof rec.browser === "string" ? rec.browser : "",
+          count: typeof rec.count === "number" ? rec.count : 0,
+          sharePct: typeof rec.share_pct === "number" ? rec.share_pct : 0,
+        };
+      })
+      .filter((item) => item.browser.length > 0 && item.count > 0);
 
     // Expose only anonymous aggregate metrics — NEVER leak the relay backend URL.
     return {
@@ -123,6 +138,7 @@ async function fetchBrowserHealth(): Promise<SanitizedBrowserHealth> {
       fastestMs: typeof m.fastest_ms === "number" ? m.fastest_ms : null,
       samplesCount: typeof m.samples_count === "number" ? m.samples_count : 0,
       topActions,
+      topBrowsers,
     };
   } catch {
     return {
@@ -143,6 +159,7 @@ async function fetchBrowserHealth(): Promise<SanitizedBrowserHealth> {
       fastestMs: null,
       samplesCount: 0,
       topActions: [],
+      topBrowsers: [],
     };
   }
 }
