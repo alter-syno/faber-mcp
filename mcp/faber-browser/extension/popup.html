@@ -20,7 +20,7 @@
         <div class="brand-text">
           <div class="brand-row">
             <h1>Faber Browser</h1>
-            <span class="ver">3.5.1</span>
+            <span class="ver">4.0</span>
           </div>
           <span class="status-text" id="statusLine">
             <span class="dot" id="statusDot"></span>
@@ -31,39 +31,11 @@
       <button id="toggleBtn" class="btn-solid" type="button">Connect</button>
     </header>
 
-    <nav class="tabs" role="tablist" aria-label="Mode">
+    <nav class="tabs tabs-2" role="tablist" aria-label="Mode">
       <button id="modeLocal" type="button" role="tab">Local IDE</button>
       <button id="modeRelay" type="button" role="tab">Web Relay</button>
-      <button id="modeChat" type="button" role="tab">Faber AI</button>
     </nav>
 
-    <!-- Chat Mode -->
-    <main id="chatView" class="chat-view hidden">
-      <div class="chat-meta">
-        <div class="model-switch" role="group" aria-label="AI Model">
-          <button id="modelFaberBtn" type="button" class="active">Faber AI</button>
-          <button id="modelAirBtn" type="button">Air GPT</button>
-        </div>
-        <div class="chat-meta-actions">
-          <span class="chat-step" id="chatStepStatus">Ready</span>
-          <label class="inline-check" title="Send current page context and interactive elements">
-            <input id="attachPageToggle" type="checkbox" checked />
-            <span>Page</span>
-          </label>
-          <button id="clearChatBtn" class="link-btn" type="button">Clear</button>
-        </div>
-      </div>
-
-      <div id="chatMessages" class="chat-log" aria-live="polite"></div>
-
-      <form id="chatForm" class="chat-composer" novalidate>
-        <input id="chatInput" type="text" placeholder="Tell Faber AI what to do on this page..." autocomplete="off" />
-        <button id="chatSendBtn" class="btn-solid" type="submit">Run</button>
-      </form>
-      <p id="chatError" class="field-error hidden"></p>
-    </main>
-
-    <!-- Local / Relay Mode -->
     <main id="controlSections" class="controls">
       <div id="localFields" class="group">
         <label class="field-label" for="localPort">Local Bridge Port</label>
