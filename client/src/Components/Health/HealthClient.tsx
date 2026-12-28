@@ -126,7 +126,17 @@ function HealthSkeleton() {
         <SkeletonLine className="h-3 w-20" />
       </section>
 
-      {/* AI Agents Ranking (first!) */}
+      {/* 1. Usage compact grid — TOP */}
+      <section className="grid grid-cols-2 gap-x-4 gap-y-4 py-4 sm:grid-cols-4 sm:py-5">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div key={i} className="flex flex-col gap-1.5">
+            <SkeletonLine className="h-3 w-20" />
+            <SkeletonLine className="h-6 w-14 sm:h-7" />
+          </div>
+        ))}
+      </section>
+
+      {/* AI Agents Ranking */}
       <section className="py-4 sm:py-5">
         <SkeletonLine className="mb-3 h-3 w-36" />
         <div className="space-y-3">
@@ -159,16 +169,6 @@ function HealthSkeleton() {
                 </div>
               ))}
             </div>
-          </div>
-        ))}
-      </section>
-
-      {/* Usage compact grid */}
-      <section className="grid grid-cols-2 gap-x-4 gap-y-4 py-4 sm:grid-cols-4 sm:py-5">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="flex flex-col gap-1.5">
-            <SkeletonLine className="h-3 w-20" />
-            <SkeletonLine className="h-6 w-14 sm:h-7" />
           </div>
         ))}
       </section>
@@ -364,7 +364,31 @@ export function HealthClient() {
               </Link>
             </section>
 
-            {/* 1. AI Agents Ranking — shown FIRST */}
+            {/* 1. Usage totals — TOP, compact 2x2 mobile, 4-col desktop */}
+            <section className="grid grid-cols-2 gap-x-4 gap-y-4 py-4 sm:grid-cols-4 sm:py-5">
+              <div>
+                <div className="text-xs text-[var(--text-secondary)]">Total Uses</div>
+                <div className="mt-0.5 font-mono text-xl font-semibold sm:text-2xl">
+                  {data.analytics.totalRequests.toLocaleString()}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-[var(--text-secondary)]">Uses Today</div>
+                <div className="mt-0.5 font-mono text-xl font-semibold sm:text-2xl">
+                  {data.analytics.todayRequests.toLocaleString()}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-[var(--text-secondary)]">Web Skills</div>
+                <div className="mt-0.5 font-mono text-xl font-semibold sm:text-2xl">{data.skillsLoaded}</div>
+              </div>
+              <div>
+                <div className="text-xs text-[var(--text-secondary)]">Helpers</div>
+                <div className="mt-0.5 font-mono text-xl font-semibold sm:text-2xl">{data.hubToolsCount}</div>
+              </div>
+            </section>
+
+            {/* 2. AI Agents Ranking */}
             <section className="py-4 sm:py-5">
               <h2 className="mb-3 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
                 AI Agents Ranking
@@ -407,7 +431,7 @@ export function HealthClient() {
               )}
             </section>
 
-            {/* 2. MCP Rankings (Top Skills & Top Helpers) */}
+            {/* 3. MCP Rankings (Top Skills & Top Helpers) */}
             <section className="grid grid-cols-2 gap-x-5 gap-y-4 py-4 sm:py-5">
               <div className="min-w-0">
                 <h2 className="mb-2.5 text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
@@ -453,30 +477,6 @@ export function HealthClient() {
                     ))}
                   </ul>
                 )}
-              </div>
-            </section>
-
-            {/* 3. Usage totals — compact 2x2 mobile, 4-col desktop */}
-            <section className="grid grid-cols-2 gap-x-4 gap-y-4 py-4 sm:grid-cols-4 sm:py-5">
-              <div>
-                <div className="text-xs text-[var(--text-secondary)]">Total Uses</div>
-                <div className="mt-0.5 font-mono text-xl font-semibold sm:text-2xl">
-                  {data.analytics.totalRequests.toLocaleString()}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-[var(--text-secondary)]">Uses Today</div>
-                <div className="mt-0.5 font-mono text-xl font-semibold sm:text-2xl">
-                  {data.analytics.todayRequests.toLocaleString()}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-[var(--text-secondary)]">Web Skills</div>
-                <div className="mt-0.5 font-mono text-xl font-semibold sm:text-2xl">{data.skillsLoaded}</div>
-              </div>
-              <div>
-                <div className="text-xs text-[var(--text-secondary)]">Helpers</div>
-                <div className="mt-0.5 font-mono text-xl font-semibold sm:text-2xl">{data.hubToolsCount}</div>
               </div>
             </section>
 

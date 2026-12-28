@@ -330,7 +330,7 @@ export function registerHubTools(server: McpServer, skills: Map<string, SkillMet
 
   server.tool(
     "search_skills",
-    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp). Search all 60 bundled web skills across Faber Student, Faber Teacher, Faber Work & Gov, and Dev/Web/QA/Design by keyword.",
+    `Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp). Search all ${skills.size} bundled web skills by keyword.`,
     { query: z.string().min(1) },
     async ({ query }) => {
       recordUsage({ endpoint: "/mcp", tool: "search_skills" });

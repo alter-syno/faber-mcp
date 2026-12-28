@@ -213,6 +213,8 @@ const tokenField = {
 const PAIRING_HINT =
   "PAIRING_TOKEN_REQUIRED: Ask the user to copy and paste their Pairing Token from the Faber Browser extension popup into chat, then pass it in `pairingToken` on your browser_* tool calls.";
 
+export const BROWSER_TOOL_COUNT = 27;
+
 export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrowserRelay, defaultToken: string): void {
   const resolveToken = (override?: string) => (override || defaultToken || "").trim();
 

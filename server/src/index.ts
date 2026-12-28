@@ -7,7 +7,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { detectClientLabel, getAnalyticsSummary, recordRequestTiming, requestClientContext } from "./analytics.js";
 import { applyCors, checkAuth, checkRateLimit } from "./auth.js";
-import { registerRemoteBrowserTools, RemoteBrowserRelay } from "./browserRelay.js";
+import { BROWSER_TOOL_COUNT, registerRemoteBrowserTools, RemoteBrowserRelay } from "./browserRelay.js";
 import { loadConfig } from "./config.js";
 import { loadAllSkills, LOCAL_ONLY_SKILLS, type SkillMeta } from "./skills.js";
 import { getScopedToolNames, registerHubTools, registerScopedSkillTools } from "./tools.js";
@@ -171,7 +171,7 @@ const httpServer = http.createServer(async (req, res) => {
       webOnly: true,
       skillsLoaded: skills.size,
       promptsCount: skills.size,
-      hubToolsCount: 3,
+      hubToolsCount: 3 + BROWSER_TOOL_COUNT,
       analytics,
       excludedLocalSkills: [...LOCAL_ONLY_SKILLS].sort(),
       compatibleClients: [
