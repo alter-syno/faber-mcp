@@ -349,6 +349,15 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
       return errText(err);
     }
   });
+  server.tool("browser_download", "Download any asset or file (image, SVG, canvas, PDF, ZIP, video, audio, or link URL) to the user's Downloads folder.", {
+    tabId: z.number().int().optional(),
+    url: z.string().optional(),
+    ref: z.string().optional(),
+    selector: z.string().optional(),
+    filename: z.string().optional(),
+    saveAs: z.boolean().optional(),
+    ...tokenField,
+  }, async ({ pairingToken, ...p }) => run("download", p, pairingToken));
   server.tool("browser_extract_text", "Extract visible text from the page or selector.", {
     tabId: z.number().int().optional(),
     selector: z.string().optional(),

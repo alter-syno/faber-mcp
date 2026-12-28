@@ -316,6 +316,22 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
   );
 
   server.tool(
+    "browser_download",
+    "Download an asset or file (image, SVG, canvas, PDF, ZIP, video, audio, or any link URL) directly to the user's Downloads folder. Pass a direct url, or an element ref/selector.",
+    {
+      tabId: z.number().int().optional(),
+      url: z.string().optional(),
+      ref: z.string().optional(),
+      selector: z.string().optional(),
+      filename: z.string().optional(),
+      saveAs: z.boolean().optional(),
+      ...tokenField,
+    },
+    async ({ tabId, url, ref, selector, filename, saveAs, pairingToken }) =>
+      run("download", { tabId, url, ref, selector, filename, saveAs }, pairingToken),
+  );
+
+  server.tool(
     "browser_extract_text",
     "Extract visible text from the page or a specific CSS selector.",
     {

@@ -1403,6 +1403,81 @@ async function executeCommand(action, params, settings) {
     };
   }
 
+  if (action === "download") {
+    const tab = await resolveTab(params.tabId, settings.blocklist);
+    await flashTabIndicator(tab.id, "downloading");
+    let downloadUrl = params.url ? String(params.url).trim() : "";
+    let suggestedName = params.filename ? String(params.filename).trim() : "";
+
+    // Sanitize optional filename (prevent path traversal / absolute paths)
+    if (suggestedName) {
+      suggestedName = suggestedName.replace(/^[\\/]+/, "").replace(/\.\.[\\/]+/g, "").replace(/[<>:"|?*]/g, "_").slice(0, 180);
+    }
+
+    if (!downloadUrl) {
+      const [{ result: info }] = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        args: [params.ref || "", params.selector || ""],
+        func: (ref, sel) => {
+          let el = null;
+          if (ref) {
+            el =
+              document.querySelector(`[data-faber-img-ref="${CSS.escape(ref)}"]`) ||
+              document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
+          }
+          if (!el && sel) el = document.querySelector(sel);
+          if (!el) return { found: false, error: "Element not found for download. Pass a valid url, ref, or selector." };
+          const tag = el.tagName.toLowerCase();
+          if (tag === "a") return { found: true, url: el.href || el.getAttribute("href") || "", name: el.getAttribute("download") || "" };
+          if (tag === "img") return { found: true, url: el.currentSrc || el.getAttribute("src") || "", name: (el.getAttribute("alt") || "").trim() };
+          if (tag === "video" || tag === "audio" || tag === "source") {
+            return { found: true, url: el.currentSrc || el.getAttribute("src") || el.querySelector("source")?.src || "", name: "" };
+          }
+          if (tag === "svg") {
+            const markup = new XMLSerializer().serializeToString(el);
+            const b64 = btoa(unescape(encodeURIComponent(markup)));
+            return { found: true, url: `data:image/svg+xml;base64,${b64}`, name: "graphic.svg" };
+          }
+          if (tag === "canvas") {
+            try {
+              return { found: true, url: el.toDataURL("image/png"), name: "canvas.png" };
+            } catch {
+              return { found: false, error: "Canvas is cross-origin tainted and cannot be exported directly." };
+            }
+          }
+          const bg = getComputedStyle(el).backgroundImage || "";
+          const m = /url\(["']?([^"')]+)["']?\)/.exec(bg);
+          if (m && m[1]) return { found: true, url: m[1], name: "" };
+          return { found: false, error: `Element <${tag}> does not have a downloadable URL.` };
+        },
+      });
+      if (!info?.found || !info?.url) throw new Error(info?.error || "Could not resolve downloadable URL.");
+      downloadUrl = info.url;
+      if (!suggestedName && info.name) {
+        suggestedName = String(info.name).replace(/^[\\/]+/, "").replace(/\.\.[\\/]+/g, "").replace(/[<>:"|?*]/g, "_").slice(0, 120);
+      }
+    }
+
+    if (!/^(https?:|data:|blob:)/i.test(downloadUrl)) {
+      throw new Error(`Unsupported download URL scheme: ${downloadUrl.slice(0, 32)}`);
+    }
+
+    const opts = {
+      url: downloadUrl,
+      saveAs: Boolean(params.saveAs),
+      conflictAction: "uniquify",
+    };
+    if (suggestedName) opts.filename = suggestedName;
+
+    const downloadId = await chrome.downloads.download(opts);
+    return {
+      started: true,
+      downloadId,
+      filename: suggestedName || "(browser default)",
+      url: downloadUrl.startsWith("data:") ? `${downloadUrl.slice(0, 48)}...[data-url]` : downloadUrl,
+    };
+  }
+
   if (action === "extract_text") {
     const tab = await resolveTab(params.tabId, settings.blocklist);
     const selector = params.selector ? String(params.selector) : "body";
