@@ -18,7 +18,7 @@ function render(res) {
   el("relayFields").classList.toggle("hidden", !isRelay);
 
   el("localPort").value = settings.localPort || 43110;
-  el("relayUrl").value = settings.relayUrl || "wss://fabermcp-jqic.onrender.com/ws/browser";
+  el("relayUrl").value = settings.relayUrl || "wss://faberbrowserapi.onrender.com/ws/browser";
   el("tokenInput").value = settings.pairingToken || "";
   el("pauseToggle").checked = Boolean(settings.paused);
   el("splitToggle").checked = settings.autoSplit !== false;
@@ -35,7 +35,7 @@ function collectSettings(override = {}) {
   return {
     mode,
     localPort: Number(el("localPort").value) || 43110,
-    relayUrl: el("relayUrl").value.trim() || "wss://fabermcp-jqic.onrender.com/ws/browser",
+    relayUrl: el("relayUrl").value.trim() || "wss://faberbrowserapi.onrender.com/ws/browser",
     paused: el("pauseToggle").checked,
     autoSplit: el("splitToggle").checked,
     confirmRisky: el("confirmToggle").checked,

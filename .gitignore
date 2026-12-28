@@ -2,7 +2,7 @@
 node_modules/
 dist/
 target/
-server-rust/target/
+faber-browser-server/target/
 *.log
 *.tsbuildinfo
 

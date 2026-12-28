@@ -19,7 +19,7 @@ faber-mcp/
 │   └── AGENTS.md           # Runtime safety, confirm-first & skill-routing rules
 ├── skills/                 # 145 bundled skills (133 web-accessible, 12 local-only)
 ├── server/                 # Remote Streamable HTTP gateway (/mcp, /mcp/<skill>, /skills)
-├── server-rust/            # Dedicated Rust/Axum WebSocket relay for Faber Browser
+├── faber-browser-server/            # Dedicated Rust/Axum WebSocket relay for Faber Browser
 ├── client/                 # Next.js + Bun + TS web library (https://fabermcp.vercel.app)
 ├── PROMPTS.md              # Ready-to-use prompt library across all MCP suites
 ├── CHANGELOG.md            # Versioned release notes

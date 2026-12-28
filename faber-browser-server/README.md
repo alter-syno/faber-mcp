@@ -2,7 +2,7 @@
   <img src="../icons/logo.svg" alt="Faber Browser Relay" width="56" height="56" />
 </p>
 
-<h1 align="center">Faber Browser Relay (<code>server-rust/</code>)</h1>
+<h1 align="center">Faber Browser Relay (<code>faber-browser-server/</code>)</h1>
 
 <p align="center">
   Ultra-fast, zero-storage <strong>Rust + Axum + Tokio</strong> WebSocket &amp; HTTP relay powering remote browser control for <strong>Faber Browser</strong> (Chrome, Edge, Brave, Arc, Vivaldi) via <code>https://fabermcp.vercel.app/mcp</code>.
@@ -13,7 +13,7 @@
 ## Architecture (PascalCase Modular Layout)
 
 ```text
-server-rust/
+faber-browser-server/
 ├── Cargo.toml
 ├── Dockerfile
 ├── render.yaml
@@ -48,7 +48,7 @@ server-rust/
 
 1. Render Dashboard → **New → Web Service → `alter-syno/faber-mcp`**
 2. Set:
-   - **Root Directory:** `server-rust`
+   - **Root Directory:** `faber-browser-server`
    - **Runtime:** `Docker`
    - **Health Check Path:** `/health`
 3. Environment variables:
@@ -66,6 +66,6 @@ Strictly **zero storage**: commands, DOM snapshots, screenshots, and pairing tok
 ## Local Run
 
 ```bash
-cd server-rust
+cd faber-browser-server
 cargo run --release
 ```

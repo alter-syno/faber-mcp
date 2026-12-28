@@ -3,7 +3,7 @@ const DEFAULT_SETTINGS = {
   paused: false,
   mode: "local", // "local" | "relay"
   localPort: 43110,
-  relayUrl: "wss://fabermcp-jqic.onrender.com/ws/browser",
+  relayUrl: "wss://faberbrowserapi.onrender.com/ws/browser",
   pairingToken: "",
   autoSplit: true,
   confirmRisky: true,
