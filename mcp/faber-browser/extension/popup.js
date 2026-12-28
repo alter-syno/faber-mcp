@@ -149,7 +149,16 @@ function renderChat() {
   for (const m of chatHistory) {
     const div = document.createElement("div");
     div.className = `msg ${m.role}`;
-    div.textContent = m.content;
+    if (m.role === "loading") {
+      const gem = document.createElement("span");
+      gem.className = "loading-diamond";
+      const txt = document.createElement("span");
+      txt.textContent = m.content;
+      div.appendChild(gem);
+      div.appendChild(txt);
+    } else {
+      div.textContent = m.content;
+    }
     box.appendChild(div);
   }
   box.scrollTop = box.scrollHeight;
@@ -160,182 +169,51 @@ async function saveChatHistory() {
 }
 
 async function captureCompactSnapshot() {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab?.id || !/^https?:/i.test(tab.url || "")) return undefined;
-  try {
-    const [{ result }] = await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      func: () => {
-        document.querySelectorAll("[data-faber-ai-ref]").forEach((n) => n.removeAttribute("data-faber-ai-ref"));
-        const isVis = (node) => {
-          const r = node.getBoundingClientRect();
-          const s = getComputedStyle(node);
-          return r.width >= 6 && r.height >= 6 && s.visibility !== "hidden" && s.display !== "none";
-        };
-        const sel = "a, button, input, textarea, select, [role='button'], [role='textbox'], [contenteditable='true']";
-        const seen = new Set();
-        const collected = [];
-        const addNode = (node) => {
-          if (collected.length >= 85 || seen.has(node) || !isVis(node)) return;
-          seen.add(node);
-          collected.push(node);
-        };
-        // 1. Prioritize open dialogs/modals FIRST (so Gmail Compose To/Subject/Body/Send are ALWAYS captured!)
-        for (const dlg of Array.from(document.querySelectorAll("[role='dialog'], dialog, .nH.Hd"))) {
-          for (const node of Array.from(dlg.querySelectorAll(sel))) addNode(node);
-        }
-        // 2. Then prioritize inputs/textareas/editable fields anywhere on the page
-        for (const node of Array.from(document.querySelectorAll("input, textarea, select, [role='textbox'], [contenteditable='true']"))) {
-          addNode(node);
-        }
-        // 3. Finally fill remaining slots with visible buttons/links
-        for (const node of Array.from(document.querySelectorAll("button, [role='button'], a"))) {
-          addNode(node);
-        }
-        const elements = [];
-        for (const node of collected) {
-          const ref = `e${elements.length + 1}`;
-          node.setAttribute("data-faber-ai-ref", ref);
-          const tag = node.tagName.toLowerCase();
-          const value = tag === "input" || tag === "textarea"
-            ? (node.getAttribute("type") === "password" ? "[hidden]" : String(node.value || "").slice(0, 60))
-            : (node.isContentEditable ? String(node.innerText || "").trim().slice(0, 60) : undefined);
-          elements.push({
-            ref,
-            tag,
-            type: node.getAttribute("type") || undefined,
-            ariaLabel: (node.getAttribute("aria-label") || "").slice(0, 60) || undefined,
-            placeholder: (node.getAttribute("placeholder") || "").slice(0, 50) || undefined,
-            text: (node.innerText || "").replace(/\s+/g, " ").trim().slice(0, 60) || undefined,
-            value,
-          });
-        }
-        return {
-          title: document.title || "",
-          url: location.href || "",
-          textExcerpt: (document.body?.innerText || "").replace(/\s+/g, " ").trim().slice(0, 2200),
-          elements,
-        };
-      },
-    });
-    return result;
-  } catch {
-    return undefined;
-  }
+  const res = await send({ type: "run_local_action", action: "get_page_snapshot", params: { maxElements: 85, maxTextChars: 2400 } });
+  if (res?.ok && res.result) return res.result;
+  return undefined;
 }
 
 async function executeAgentAction(actionObj) {
   const action = String(actionObj?.action || "");
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab?.id) return { ok: false, note: "No active tab." };
+  if (!action) return { ok: false, note: "Missing action." };
 
   const confirmRisky = state?.settings?.confirmRisky !== false;
-
-  if (action === "navigate" && typeof actionObj.url === "string" && /^https?:\/\//i.test(actionObj.url)) {
-    await chrome.tabs.update(tab.id, { url: actionObj.url });
-    return { ok: true, note: `Navigated to ${actionObj.url}` };
-  }
-  if (action === "go_back") {
-    await chrome.tabs.goBack(tab.id);
-    return { ok: true, note: "Went back" };
-  }
-  if (action === "go_forward") {
-    await chrome.tabs.goForward(tab.id);
-    return { ok: true, note: "Went forward" };
-  }
-  if (action === "reload") {
-    await chrome.tabs.reload(tab.id);
-    return { ok: true, note: "Reloaded page" };
-  }
-  if (action === "scroll") {
-    const dy = Number(actionObj.dy) || 600;
-    await chrome.scripting.executeScript({ target: { tabId: tab.id }, args: [dy], func: (o) => window.scrollBy({ top: o, behavior: "smooth" }) });
-    return { ok: true, note: `Scrolled ${dy}px` };
-  }
-  if (action === "download" && typeof actionObj.url === "string" && /^(https?:|data:)/i.test(actionObj.url)) {
-    const opts = { url: actionObj.url, conflictAction: "uniquify", saveAs: false };
-    if (actionObj.filename) opts.filename = String(actionObj.filename).replace(/^[\\/]+/, "").replace(/[<>:"|?*]/g, "_").slice(0, 120);
-    await chrome.downloads.download(opts);
-    return { ok: true, note: "Download started" };
-  }
-  if (action === "download_first_image") {
-    const [{ result: imgUrl }] = await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      func: () => {
-        const imgs = Array.from(document.querySelectorAll("img"))
-          .map((i) => ({ src: i.currentSrc || i.src || "", area: i.getBoundingClientRect().width * i.getBoundingClientRect().height }))
-          .filter((i) => i.area >= 6000 && /^(https?:|data:)/i.test(i.src))
-          .sort((a, b) => b.area - a.area);
-        return imgs[0]?.src || "";
-      },
-    });
-    if (!imgUrl) return { ok: false, note: "No large image found on page." };
-    await chrome.downloads.download({ url: imgUrl, conflictAction: "uniquify", saveAs: false });
-    return { ok: true, note: "Downloaded top image" };
-  }
   if (action === "click") {
-    const targetRef = actionObj.ref ? String(actionObj.ref) : "";
     const targetText = actionObj.text ? String(actionObj.text) : "";
     if (confirmRisky && RISKY_TEXT_RE.test(targetText)) {
-      const ok = await showConfirm("Confirm Action", `Faber AI wants to click "${targetText}". Continue?`, "Click");
+      const ok = await showConfirm("Confirm Action", `Continue clicking "${targetText}"?`, "Click");
       if (!ok) return { ok: false, aborted: true, note: "Cancelled by user." };
     }
-    const [{ result }] = await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      args: [targetRef, targetText, confirmRisky],
-      func: (ref, txt) => {
-        let node = ref ? document.querySelector(`[data-faber-ai-ref="${CSS.escape(ref)}"]`) : null;
-        if (!node && txt) {
-          const low = txt.toLowerCase();
-          node = Array.from(document.querySelectorAll("button, a, [role='button'], input[type='submit']"))
-            .find((c) => (c.innerText || c.value || c.getAttribute("aria-label") || "").toLowerCase().includes(low));
-        }
-        if (!node) return { ok: false, label: "" };
-        const label = (node.innerText || node.getAttribute("aria-label") || txt || "element").trim().slice(0, 40);
-        node.scrollIntoView({ behavior: "instant", block: "center" });
-        node.focus?.();
-        node.click();
-        return { ok: true, label };
-      },
-    });
-    return { ok: Boolean(result?.ok), note: result?.ok ? `Clicked "${result.label}"` : `Target not found (${targetRef || targetText})` };
   }
-  if (action === "type_text") {
-    const targetRef = actionObj.ref ? String(actionObj.ref) : "";
-    const text = String(actionObj.text || "");
-    const pressEnter = Boolean(actionObj.pressEnter);
-    const [{ result }] = await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      args: [targetRef, text, pressEnter],
-      func: (ref, txt, enter) => {
-        const node = ref ? document.querySelector(`[data-faber-ai-ref="${CSS.escape(ref)}"]`) : null;
-        if (!node) return { ok: false, error: `Ref ${ref} not found.` };
-        if (node.getAttribute?.("type") === "password") {
-          return { ok: false, error: "Password field blocked — enter it manually." };
-        }
-        node.scrollIntoView({ behavior: "instant", block: "center" });
-        node.focus();
-        if (node.isContentEditable) {
-          document.execCommand("selectAll", false, null);
-          document.execCommand("insertText", false, txt);
-        } else if ("value" in node) {
-          const proto = node.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-          const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
-          if (setter) setter.call(node, txt);
-          else node.value = txt;
-          node.dispatchEvent(new Event("input", { bubbles: true }));
-          node.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-        if (enter) {
-          node.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
-          node.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
-        }
-        return { ok: true };
-      },
-    });
-    return { ok: Boolean(result?.ok), note: result?.ok ? `Typed "${text.slice(0, 28)}"${pressEnter ? " + Enter" : ""}` : (result?.error || "Typing failed.") };
+
+  // Handle convenience helper for top image download directly using real engine
+  if (action === "download_first_image") {
+    const imgRes = await send({ type: "run_local_action", action: "list_images", params: { maxImages: 10 } });
+    const first = imgRes?.result?.images?.find((i) => i.src && i.src !== "inline-svg" && i.src !== "canvas" && (i.width * i.height >= 4000));
+    if (!first?.ref) return { ok: false, note: "No large image found on page." };
+    const dl = await send({ type: "run_local_action", action: "download", params: { ref: first.ref } });
+    return { ok: Boolean(dl?.ok), note: dl?.ok ? `Downloaded ${first.alt || first.ref}` : (dl?.error || "Download failed.") };
   }
-  return { ok: false, note: `Unsupported action: ${action}` };
+
+  // Map every other action directly through background.js's REAL executeCommand() engine
+  // (gives Faber AI & Air GPT the EXACT same rose-crimson Bezier cursor, HUD pill, edge glow, keyboard shortcuts, and image reading!)
+  const { action: _ignored, ...params } = actionObj;
+  const res = await send({ type: "run_local_action", action, params });
+  if (!res?.ok) {
+    return { ok: false, note: res?.error || `${action} failed.` };
+  }
+  const r = res.result || {};
+  if (action === "click") return { ok: true, note: `Clicked "${r.text || params.text || params.ref || "element"}"` };
+  if (action === "type_text") return { ok: true, note: `Typed "${String(r.valueAfter || params.text || "").slice(0, 40)}"` };
+  if (action === "navigate") return { ok: true, note: `Navigated to ${params.url}` };
+  if (action === "scroll") return { ok: true, note: `Scrolled ${params.dy || 500}px` };
+  if (action === "press_key" || action === "shortcut") return { ok: true, note: `Pressed ${params.shortcut || params.key}` };
+  if (action === "move_mouse" || action === "hover") return { ok: true, note: `Moved cursor to ${r.label || params.ref || params.text}` };
+  if (action === "list_images") return { ok: true, note: `Found ${r.count ?? 0} images` };
+  if (action === "read_image") return { ok: true, note: `Inspected image (${r.mimeType || "image"})` };
+  if (action === "download") return { ok: true, note: `Downloaded ${r.filename || "asset"}` };
+  return { ok: true, note: `Completed ${action}` };
 }
 
 async function handleChatSubmit(e) {
@@ -365,7 +243,11 @@ async function handleChatSubmit(e) {
 
   try {
     for (let step = 1; step <= MAX_STEPS; step++) {
-      stepLabel.textContent = `${step}/${MAX_STEPS}...`;
+      stepLabel.textContent = `${step}/${MAX_STEPS} · Generating...`;
+      const loadingBubble = { role: "loading", content: `Generating response (step ${step}/${MAX_STEPS})...` };
+      chatHistory.push(loadingBubble);
+      renderChat();
+
       const pageContext = el("attachPageToggle").checked ? await captureCompactSnapshot() : undefined;
 
       const resp = await fetch(CHAT_API_URL, {
@@ -373,9 +255,11 @@ async function handleChatSubmit(e) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: loopMessages, pageContext, step, provider: activeProvider }),
       });
+      // Remove loading bubble
+      chatHistory = chatHistory.filter((m) => m !== loadingBubble);
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok || !data.reply) {
-        chatHistory.push({ role: "error", content: data.error || "Faber AI could not respond." });
+        chatHistory.push({ role: "error", content: data.error || "Could not generate response." });
         break;
       }
 

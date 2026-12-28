@@ -780,8 +780,23 @@ async function executeCommand(action, params, settings) {
         document.querySelectorAll("[data-faber-ref]").forEach((n) => n.removeAttribute("data-faber-ref"));
         window.__faberRefGen = (window.__faberRefGen || 0) + 1;
         const gen = window.__faberRefGen;
-        const selector = "a, button, input, textarea, select, [role='button'], [role='link'], [contenteditable='true']";
-        const nodes = Array.from(document.querySelectorAll(selector)).filter(isVisible).slice(0, limit);
+        const selector = "a, button, input, textarea, select, [role='button'], [role='link'], [role='textbox'], [contenteditable='true']";
+        const seen = new Set();
+        const collected = [];
+        const addEl = (n) => {
+          if (collected.length >= limit || seen.has(n) || !isVisible(n)) return;
+          seen.add(n);
+          collected.push(n);
+        };
+        // Prioritize open dialogs/compose modals FIRST so Gmail To/Subject/Body/Send are never truncated
+        for (const dlg of Array.from(document.querySelectorAll("[role='dialog'], dialog, .nH.Hd"))) {
+          for (const n of Array.from(dlg.querySelectorAll(selector))) addEl(n);
+        }
+        // Then editable inputs anywhere
+        for (const n of Array.from(document.querySelectorAll("input, textarea, select, [role='textbox'], [contenteditable='true']"))) addEl(n);
+        // Then remaining visible controls
+        for (const n of Array.from(document.querySelectorAll(selector))) addEl(n);
+        const nodes = collected;
         const elements = nodes.map((el, idx) => {
           const ref = `g${gen}f${idx + 1}`;
           el.setAttribute("data-faber-ref", ref);
@@ -1539,6 +1554,21 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
       const updated = await getSettings();
       if (updated.enabled && !updated.paused) connect();
       sendResponse({ settings: updated, connectionState, lastStatusMessage, lastAction });
+      return;
+    }
+    if (msg.type === "run_local_action") {
+      const settings = await getSettings();
+      if (settings.paused) {
+        sendResponse({ ok: false, error: "Faber Browser is paused by the user." });
+        return;
+      }
+      lastAction = String(msg.action || "action");
+      try {
+        const result = await executeCommand(msg.action, msg.params || {}, settings);
+        sendResponse({ ok: true, result });
+      } catch (err) {
+        sendResponse({ ok: false, error: String(err?.message || err) });
+      }
       return;
     }
     if (msg.type === "regenerate_token") {
