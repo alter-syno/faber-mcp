@@ -353,27 +353,33 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
 
   server.tool(
     "browser_screenshot",
-    "Capture a visible screenshot of the active tab.",
+    "Capture a clean screenshot of the active tab (auto-hides AI cursor/glow during capture) and return the actual image so the AI can view, analyze, or generate code/designs from it. Set download: true to also save it to the user's Downloads folder.",
     {
       tabId: z.number().int().optional(),
       format: z.enum(["jpeg", "png"]).optional(),
+      quality: z.number().int().min(40).max(100).optional(),
+      download: z.boolean().optional(),
+      filename: z.string().optional(),
       ...tokenField,
     },
-    async ({ tabId, format, pairingToken }) => {
+    async ({ tabId, format, quality, download, filename, pairingToken }) => {
       const tok = resolveToken(pairingToken);
       if (!tok) return errorResult(PAIRING_HINT);
       try {
-        const result = (await relay.sendCommand(tok, "screenshot", { tabId, format })) as {
+        const result = (await relay.sendCommand(tok, "screenshot", { tabId, format, quality, download, filename })) as {
           tabId: number;
           url?: string;
           title?: string;
+          downloaded?: boolean;
+          filename?: string | null;
           dataUrl: string;
         };
         const match = /^data:(image\/[a-z]+);base64,(.+)$/.exec(result.dataUrl || "");
         if (!match) return jsonResult(result);
+        const savedNote = result.downloaded && result.filename ? ` (saved as ${result.filename})` : "";
         return {
           content: [
-            { type: "text" as const, text: `Screenshot of ${result.title || result.url || `tab ${result.tabId}`}` },
+            { type: "text" as const, text: `Screenshot of ${result.title || result.url || `tab ${result.tabId}`}${savedNote}` },
             { type: "image" as const, mimeType: match[1], data: match[2] },
           ],
         };

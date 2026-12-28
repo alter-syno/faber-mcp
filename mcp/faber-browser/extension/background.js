@@ -843,11 +843,80 @@ async function executeCommand(action, params, settings) {
   if (action === "screenshot") {
     const tab = await resolveTab(params.tabId, settings.blocklist);
     await chrome.tabs.update(tab.id, { active: true });
+    // Let Chrome finish painting after tab switch & temporarily hide AI overlays for a clean capture
+    try {
+      await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: () => {
+          const cur = document.getElementById("__faber_ai_cursor__");
+          const glow = document.getElementById("__faber_edge_glow__");
+          if (cur) cur.dataset.prevOpacity = cur.style.opacity || "1";
+          if (cur) cur.style.opacity = "0";
+          if (glow) glow.dataset.prevOpacity = glow.style.opacity || "0";
+          if (glow) glow.style.opacity = "0";
+        },
+      });
+    } catch {
+      // ignore on restricted pages
+    }
+    await new Promise((r) => setTimeout(r, 120));
+    const fmt = params.format === "png" || params.download ? "png" : "jpeg";
+    const quality = fmt === "png" ? undefined : Math.min(100, Math.max(40, Number(params.quality) || 80));
     const dataUrl = await chrome.tabs.captureVisibleTab(tab.windowId, {
-      format: params.format === "png" ? "png" : "jpeg",
-      quality: params.format === "png" ? undefined : 75,
+      format: fmt,
+      quality,
     });
-    return { tabId: tab.id, url: tab.url, title: tab.title, dataUrl };
+    try {
+      await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: () => {
+          const cur = document.getElementById("__faber_ai_cursor__");
+          const glow = document.getElementById("__faber_edge_glow__");
+          if (cur && cur.dataset.prevOpacity != null) {
+            cur.style.opacity = cur.dataset.prevOpacity;
+            delete cur.dataset.prevOpacity;
+          }
+          if (glow && glow.dataset.prevOpacity != null) {
+            glow.style.opacity = glow.dataset.prevOpacity;
+            delete glow.dataset.prevOpacity;
+          }
+        },
+      });
+    } catch {
+      // ignore
+    }
+
+    let downloaded = false;
+    let savedFilename = null;
+    if (params.download && dataUrl) {
+      const slug = String(tab.title || "page")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 40) || "page";
+      const ext = fmt === "png" ? "png" : "jpg";
+      savedFilename = String(params.filename || `faber-screenshot-${slug}-${Date.now()}.${ext}`)
+        .replace(/[<>:"/\\|?*]+/g, "-");
+      try {
+        await chrome.downloads.download({
+          url: dataUrl,
+          filename: savedFilename,
+          saveAs: false,
+        });
+        downloaded = true;
+      } catch {
+        // leave downloaded = false; still return image to AI
+      }
+    }
+    return {
+      tabId: tab.id,
+      url: tab.url,
+      title: tab.title,
+      format: fmt,
+      downloaded,
+      filename: savedFilename,
+      dataUrl,
+    };
   }
 
   if (action === "get_page_snapshot") {
