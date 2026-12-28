@@ -459,12 +459,52 @@ async function updateVisualCursor(tabId, x, y, options = {}) {
 }
 
 async function moveCursorSmooth(tabId, toX, toY, label = "", typing = false) {
-  const from = lastCursorByTab.get(tabId) || { x: Math.max(20, toX - 150), y: Math.max(20, toY - 70) };
+  const from = lastCursorByTab.get(tabId) || {
+    x: Math.max(24, toX - 220),
+    y: Math.max(24, toY - 120),
+  };
+  const dist = Math.hypot(toX - from.x, toY - from.y);
+  const steps = Math.min(18, Math.max(8, Math.round(dist / 36)));
+  // Subtle natural curved control point so motion feels like a real hand
+  const midX = (from.x + toX) / 2;
+  const midY = (from.y + toY) / 2;
+  const arcOffset = Math.min(48, dist * 0.14) * (toX >= from.x ? -1 : 1);
+  const ctrlX = midX + arcOffset * 0.4;
+  const ctrlY = midY + arcOffset;
+
+  let cdpTarget = null;
+  try {
+    cdpTarget = await ensureDebuggerAttached(tabId);
+  } catch {
+    cdpTarget = null;
+  }
+
+  for (let i = 1; i <= steps; i++) {
+    const rawT = i / steps;
+    // Cubic ease-in-out
+    const t = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+    const inv = 1 - t;
+    const x = Math.round(inv * inv * from.x + 2 * inv * t * ctrlX + t * t * toX);
+    const y = Math.round(inv * inv * from.y + 2 * inv * t * ctrlY + t * t * toY);
+    const isFinal = i === steps;
+    await updateVisualCursor(tabId, x, y, {
+      label: isFinal ? label : "",
+      typing: isFinal && typing,
+    });
+    if (cdpTarget) {
+      await chrome.debugger
+        .sendCommand(cdpTarget, "Input.dispatchMouseEvent", {
+          type: "mouseMoved",
+          x,
+          y,
+        })
+        .catch(() => {});
+    }
+    if (!isFinal) {
+      await new Promise((r) => setTimeout(r, 14));
+    }
+  }
   lastCursorByTab.set(tabId, { x: toX, y: toY });
-  await updateVisualCursor(tabId, from.x, from.y, { label, typing });
-  await new Promise((r) => setTimeout(r, 20));
-  await updateVisualCursor(tabId, toX, toY, { label, typing });
-  await new Promise((r) => setTimeout(r, 140));
 }
 
 const KEY_DEFS = {
@@ -798,13 +838,23 @@ async function executeCommand(action, params, settings) {
         }
         if (!el) return { found: false, error: "Element not found." };
         el.scrollIntoView({ behavior: "instant", block: "center" });
-        const rect = el.getBoundingClientRect();
+        let node = el;
+        let rect = el.getBoundingClientRect();
+        while ((rect.width < 4 || rect.height < 4) && node.parentElement && node.parentElement !== document.body) {
+          node = node.parentElement;
+          rect = node.getBoundingClientRect();
+        }
+        const cx = Math.round(rect.left + rect.width / 2);
+        const cy = Math.round(rect.top + rect.height / 2);
+        if (rect.width < 4 || rect.height < 4 || (cx <= 2 && cy <= 2)) {
+          return { found: false, error: "Element is hidden or collapsed (0x0 rect); cannot click safely at (0,0)." };
+        }
         return {
           found: true,
           tag: el.tagName.toLowerCase(),
           text: (el.innerText || el.getAttribute("aria-label") || "").trim().slice(0, 80),
-          x: Math.round(rect.left + rect.width / 2),
-          y: Math.round(rect.top + rect.height / 2),
+          x: cx,
+          y: cy,
         };
       },
     });
@@ -991,11 +1041,21 @@ async function executeCommand(action, params, settings) {
           return { found: false, error: "USER_ACTION_REQUIRED: Cannot type into password fields. Inform the user to enter their password/login directly in the browser first, then reply 'done' or 'proceed' so you can continue." };
         }
         el.scrollIntoView?.({ behavior: "instant", block: "center" });
-        const rect = el.getBoundingClientRect();
+        let node = el;
+        let rect = el.getBoundingClientRect();
+        while ((rect.width < 4 || rect.height < 4) && node.parentElement && node.parentElement !== document.body) {
+          node = node.parentElement;
+          rect = node.getBoundingClientRect();
+        }
+        const tx = Math.round(rect.left + Math.min(rect.width * 0.5, 160));
+        const ty = Math.round(rect.top + rect.height / 2);
+        if (rect.width < 4 || rect.height < 4 || (tx <= 2 && ty <= 2)) {
+          return { found: false, error: "Input element is hidden or collapsed (0x0 rect). Click its visible container label (e.g. 'Recipients') first." };
+        }
         return {
           found: true,
-          x: Math.round(rect.left + Math.min(rect.width * 0.5, 160)),
-          y: Math.round(rect.top + rect.height / 2),
+          x: tx,
+          y: ty,
           label: el.getAttribute("placeholder") || el.getAttribute("aria-label") || "typing",
         };
       },
