@@ -4,21 +4,19 @@ description: Writes tight YouTube, TikTok, or Reels scripts with clear hooks, be
 ---
 
 # Faber Script
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Verify all claims, quotes, stats, and platform policies before publishing. Avoid invented numbers or fake testimonials.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Platform & length: [ TikTok/Reels 30–60s / YouTube Short / YouTube 5–12m / Podcast ]
+Topic & core takeaway (1 sentence): ____
+Audience & vibe: [ Casual/funny / Direct teacher / Storytelling / Review ]
+CTA at the end: [ Follow / Comment / Link / None ]
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Format
+Use a crisp 2-column or beat-labeled script:
+- **[0:00–0:03] Hook** (spoken line + **VISUAL:** cue — start *inside* the tension or result, never "Hey guys welcome back!").
+- **Body Beats** (short spoken sentences; ~130–150 words/minute pacing; include B-roll/on-screen text cues).
+- **Payoff + One Clear CTA** (tie back to the opening hook).
+Note estimated read time based on actual word count.

@@ -4,21 +4,14 @@ description: Checks foreground/background color pairs against WCAG AA/AAA ratios
 ---
 
 # Faber Contrast
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Verify final compliance with real screen readers, keyboard testing, and automated audits (e.g. axe/Lighthouse).
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Color pairs (hex/rgb, e.g. #888888 on #141413): ____
+Element type: [ Normal text / Large text (≥18pt or 14pt bold) / UI border or icon ]
+Theme: [ Dark / Light / Both ]
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Output
+Compute exact **relative luminance & contrast ratio** (show math clearly; never eyeball hex codes!). Mark `Pass AA / Pass AAA / Fail` and suggest the **closest brand-matching passing hex** for every failing pair.

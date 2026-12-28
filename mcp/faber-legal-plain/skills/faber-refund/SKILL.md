@@ -4,21 +4,17 @@ description: Structures clear refund, chargeback, or warranty dispute messages w
 ---
 
 # Faber Refund
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Plain-language educational info ONLY — NOT legal advice and does not create an attorney-client relationship.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Platform / store: [ Shopee / Lazada / Direct shop / SaaS / Bank card / Airline ]
+Order #, purchase date, amount paid: ____
+Problem (not delivered / defective / wrong item / double charged / unauthorized): ____
+Store's reply so far (if any): ____
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Output
+1. **Short Evidence Checklist:** exact screenshots/receipts to prepare before submitting.
+2. **Escalation Message** (concise, factual, quoting the seller's own policy or platform deadline — leave `[QUOTE POLICY LINE]` if not provided).
+3. Remind user never to post full card numbers or OTPs in disputes.

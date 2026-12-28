@@ -3,22 +3,14 @@ name: faber-aria
 description: Reviews ARIA roles, states, and properties to remove redundant/broken ARIA and favor native semantic HTML.
 ---
 
-# Faber Aria
+# Faber ARIA
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
+## First Rule of ARIA
+Never use ARIA when a native HTML element works (`<div role="button">` → `<button>`).
 
-> **Important:** Verify final compliance with real screen readers, keyboard testing, and automated audits (e.g. axe/Lighthouse).
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
-```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
-```
-
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Check
+- Remove redundant roles (`<nav role="navigation">`, `<button role="button">`).
+- Verify dynamic state attributes actually toggle: `aria-expanded`, `aria-controls`, `aria-selected`, `aria-pressed`, `aria-invalid`.
+- Ensure `aria-labelledby` / `aria-describedby` point to **existing unique IDs**.
+- Catch missing accessible names on icon-only buttons (`aria-label`) and hidden decorative icons (`aria-hidden="true"`).

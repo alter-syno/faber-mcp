@@ -4,21 +4,17 @@ description: Breaks down one health or study habit into small, trackable daily c
 ---
 
 # Faber Habit
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** General educational information ONLY — NOT medical advice, diagnosis, or treatment. Always consult a licensed healthcare professional.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+One habit to build (or break): ____
+Biggest obstacle right now: ____
+Best realistic time of day: ____
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Output (Practical Plan)
+1. **Cue → Tiny Action → Reward** (make day 1 doable in under 2–5 minutes).
+2. **Minimum Viable Day** (fallback version for busy/tired days so streaks don't collapse).
+3. **Environment Tweaks** (remove 1 friction point or add 1 visible cue).
+4. **7-day simple check-in tracker** (checkboxes).

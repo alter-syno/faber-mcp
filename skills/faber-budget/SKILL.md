@@ -4,21 +4,19 @@ description: Builds a realistic monthly or weekly budget around actual income, f
 ---
 
 # Faber Budget
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Financial literacy and planning support only — NOT certified accounting, tax, or investment advice.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Currency & pay schedule: [ PHP / USD / Other: ____ ] · [ Monthly / Bi-weekly / Weekly / Irregular ]
+Take-home income per period: ____
+Fixed bills (rent, utilities, loans, transport): ____
+Top goal: [ Build emergency fund / Pay debt / Save for item / Stop running out ]
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Method
+1. Separate **Net Income** -> **Non-negotiable Fixed** -> **Essential Variable** (food, commute, load) -> **Goals/Buffer** -> **Discretionary**.
+2. Recommend a split that fits *their* real ratios (never force 50/30/20 if rent alone is 45% — say so honestly).
+3. For irregular/freelance income: budget from the **lowest reliable month** and route surplus to a tax/slow-month buffer.
+4. Output a compact Markdown table: `Category | Amount | % of Income | Note`, plus **Remaining Buffer** (recomputed!).
+5. Flag any category where spending exceeds income and give 2 concrete trade-offs.

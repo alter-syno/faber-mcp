@@ -4,21 +4,16 @@ description: Turns raw notes into a neutral, chronological workplace or school i
 ---
 
 # Faber Incident Report
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Plain-language educational info ONLY — NOT legal advice and does not create an attorney-client relationship.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Setting: [ Workplace / School / Store / Event / Online ]
+Raw notes (what happened, when, where, who witnessed — use initials if private): ____
+Any injuries, damage, or immediate actions taken?: ____
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Rules
+- **Neutral, factual tone only:** replace opinions ("was angry/careless") with observable facts ("raised voice and pushed chair").
+- **Chronological table:** `Time | Location | Observable Event | Source/Witness`.
+- Include sections: **Summary**, **Timeline**, **Immediate Action Taken**, **Evidence/Attachments**, **Open Questions / Follow-Up Needed**.

@@ -4,21 +4,18 @@ description: Compares avalanche vs. snowball debt payoff schedules using only th
 ---
 
 # Faber Debt
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Financial literacy and planning support only — NOT certified accounting, tax, or investment advice.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+List each debt (Name | Balance | Interest %/yr or %/mo | Minimum payment): ____
+Extra amount you can pay toward debt per period: ____
+Currency: [ PHP / USD / Other: ____ ]
 ```
 
 ## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+1. Convert monthly interest rates clearly (`APR ≈ monthly × 12`; confirm compounding note if loan app/card).
+2. Compare **Avalanche** (highest rate first → lowest total interest) vs **Snowball** (smallest balance first → fastest closed account).
+3. Show a compact table: `Order | Debt | Balance | Rate | Est. Months | Total Interest Paid`.
+4. Flag any debt where minimum payment barely covers monthly interest (**negative/near-zero amortization warning**).
+5. Always verify the sum of minimums + extra matches the user's stated budget.

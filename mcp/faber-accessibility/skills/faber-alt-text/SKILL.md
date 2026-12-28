@@ -4,21 +4,16 @@ description: Writes concise, accurate image alt text and identifies decorative i
 ---
 
 # Faber Alt Text
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Verify final compliance with real screen readers, keyboard testing, and automated audits (e.g. axe/Lighthouse).
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Image(s) or JSX/HTML to audit: ____
+Purpose of each image: [ Informative / Functional link or button / Decorative / Chart or diagram ]
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Rules
+- **Decorative images:** `alt=""` (never omit `alt` attribute completely).
+- **Informative images:** describe *what matters in context* in ≤125 chars — skip "Image of..." / "Photo of...".
+- **Functional icons/links:** describe the **action**, not the graphic (e.g., `alt="Close menu"`, not `alt="X icon"`).
+- **Charts/diagrams:** short `alt` summary + detailed text/table nearby.

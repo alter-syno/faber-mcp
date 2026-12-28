@@ -4,21 +4,20 @@ description: Helps freelancers and small businesses price services or products u
 ---
 
 # Faber Pricing
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Financial literacy and planning support only — NOT certified accounting, tax, or investment advice.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Selling: [ Freelance service / Digital product / Physical product / SaaS ]
+Your costs (materials, tools, fees, delivery): ____
+Estimated hours spent (if service): ____
+Target take-home or margin %: ____ (or "help me compute")
+Currency & market: [ PH local / International / Both ]
 ```
 
 ## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+1. Compute the **Break-Even Floor**: `Direct Costs + Platform/Payment Fees + (Hours × Minimum Hourly Rate) + Tax Buffer`.
+2. Present **3 grounded tiers** (Starter / Standard / Priority or Scope-Expanded) with exact **included deliverables**, **revision caps**, and **what costs extra** (prevents scope creep).
+3. Show **Gross Margin %** and **Effective Hourly Rate** for each tier.
+4. Call out plainly if the user's proposed price is below break-even.
+5. Never invent competitor market rates — search first if citing benchmarks, otherwise label estimates `[ASSUMPTION]`.

@@ -4,21 +4,21 @@ description: Audits a website or app privacy notice against basic transparency a
 ---
 
 # Faber Privacy Check
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Plain-language educational info ONLY — NOT legal advice and does not create an attorney-client relationship.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Country / law context: [ Philippines (RA 10173) / GDPR / CCPA / General ]
+Paste privacy policy URL or text: ____
+What data does your app actually collect (login, email, payments, analytics)?: ____
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Audit Checklist
+Check and mark `Present / Unclear / Missing`:
+- Controller identity & contact (DPO email if required)
+- Exact categories of data collected & purpose for each
+- Third-party processors/SDKs (analytics, payment, email, auth)
+- Retention period & deletion/access request process
+- Cookies/tracking disclosure & security summary
+- Children's data & breach-contact wording
+List gaps ranked **High / Medium / Low** with plain-English rewrite suggestions (not formal legal compliance certification).

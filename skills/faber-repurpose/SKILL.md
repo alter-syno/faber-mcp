@@ -4,21 +4,16 @@ description: Turns one long video, thread, or article into tailored posts for mu
 ---
 
 # Faber Repurpose
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Verify all claims, quotes, stats, and platform policies before publishing. Avoid invented numbers or fake testimonials.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Source content (paste text/transcript or summarize): ____
+Target platforms: [ TikTok/Reels / X thread / LinkedIn / Instagram carousel / Newsletter ]
+Language / tone: ____
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Rules
+- Pull **distinct angles** from the source — don't paste the same paragraph onto 4 platforms.
+- Respect each platform's native format (carousel = 1 short slide per frame; X thread = punchy 1-idea posts; LinkedIn = concrete story + takeaway).
+- Preserve all original facts accurately; flag any unclear quotes `[CONFIRM QUOTE]`.

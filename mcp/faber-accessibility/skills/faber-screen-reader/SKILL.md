@@ -4,21 +4,11 @@ description: Reviews heading hierarchy, landmarks, live regions, and announced b
 ---
 
 # Faber Screen Reader
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Verify final compliance with real screen readers, keyboard testing, and automated audits (e.g. axe/Lighthouse).
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
-```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
-```
-
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Check
+- **Landmarks:** `<header>`, `<nav aria-label="...">`, `<main>`, `<footer>` — unique labels when repeated.
+- **Headings:** one `<h1>`, no skipped levels purely for font size.
+- **Link/Button Text:** replace vague "Click here" / "Read more" with specific text (e.g., "Read privacy policy").
+- **Live Updates:** toasts, zip progress, form summaries use `role="status"` / `aria-live="polite"` (or `role="alert"` for urgent errors).
+- Output exact **what a screen reader will announce** before vs after your fix.

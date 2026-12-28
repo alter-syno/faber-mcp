@@ -4,21 +4,19 @@ description: Drafts calm, factual consumer, service, or formal complaint letters
 ---
 
 # Faber Complaint
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Plain-language educational info ONLY — NOT legal advice and does not create an attorney-client relationship.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Who are you complaining to?: [ Merchant/Company / DTI / School / HOA / Employer / Other: ____ ]
+What happened (dates + facts, no insults): ____
+Evidence you have (receipts, screenshots, order #, chat logs): ____
+Exact resolution wanted: [ Refund / Replacement / Repair / Written apology / Other: ____ ]
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Letter Structure
+- **Clear Subject:** `Formal Complaint — [Order/Ref #] — [Issue]`
+- **Chronological Facts:** short bulleted timeline with exact dates & amounts.
+- **Evidence Attached:** numbered list (mark `[ATTACH FILE]`).
+- **Requested Action & Reasonable Deadline:** e.g., `within 7 business days`.
+- **Calm Next Step:** mention escalation channel only if verified (e.g., DTI consumer mediation). Keep tone firm, polite, and zero threats.

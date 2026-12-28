@@ -4,21 +4,17 @@ description: Builds a realistic weekly or monthly content calendar matched to go
 ---
 
 # Faber Content Cal
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Verify all claims, quotes, stats, and platform policies before publishing. Avoid invented numbers or fake testimonials.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Niche & main goal: [ Growth / Sales / Education / Portfolio ]
+Platforms & posts per week you can ACTUALLY sustain: ____
+Timeframe: [ 1 week / 2 weeks / 4 weeks ]
+Topics/pillars (optional): ____
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Output
+Compact Markdown table: `Date/Day | Platform | Format | Pillar | Working Title/Hook | Prep Note`.
+- Balance value types (Teach / Proof or Example / Story / Soft Offer) without rigid spam formulas.
+- Include realistic batching days (e.g., Script Mon -> Film Tue -> Schedule Wed).

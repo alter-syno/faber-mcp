@@ -4,21 +4,18 @@ description: Builds realistic, budget-friendly weekly meal plans using local ing
 ---
 
 # Faber Meal Plan
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** General educational information ONLY — NOT medical advice, diagnosis, or treatment. Always consult a licensed healthcare professional.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Days needed & meals per day: [ 3 days / 5 days / 7 days ] · [ Breakfast, Lunch, Dinner, Snacks ]
+Budget & location (for local ingredients): ____
+Allergies, dislikes, or dietary rules: ____
+Cooking setup: [ Full kitchen / Rice cooker only / Minimal/dorm ]
 ```
 
 ## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+1. Reuse overlapping ingredients across meals to keep cost and food waste low.
+2. Output a compact table: `Day | Breakfast | Lunch | Dinner | Prep Tip`.
+3. Add a **Grouped Grocery List** (Produce / Protein / Pantry) with rough quantities.
+4. Flag any allergen swaps explicitly. Never prescribe therapeutic diets for medical conditions without noting to confirm with a dietitian/doctor.

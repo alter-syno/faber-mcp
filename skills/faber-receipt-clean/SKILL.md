@@ -4,21 +4,17 @@ description: Normalizes messy receipt text or order lists into clean tables (dat
 ---
 
 # Faber Receipt Clean
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Financial literacy and planning support only — NOT certified accounting, tax, or investment advice.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Paste raw receipt OCR/text or order lines (mask card digits/addresses): ____
+Output format: [ Markdown table / CSV / Google Sheets paste ]
+Track VAT or tax separately?: [ Yes / No ]
 ```
 
 ## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+1. Extract verbatim: `Date | Merchant | Item/Qty | Subtotal | Tax/Fee | Total | Category | Notes`.
+2. Verify `Subtotal + Tax/Fee - Discount === Line Total`; flag mismatches `[MATH MISMATCH]` instead of silently fixing them.
+3. Mark blurry/missing OCR fields `[UNREADABLE]` — never guess digits.
+4. Provide grand total + per-category sums at the bottom.

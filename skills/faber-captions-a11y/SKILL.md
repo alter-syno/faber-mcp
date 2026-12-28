@@ -4,21 +4,10 @@ description: Checks video captions, transcripts, and audio descriptions for accu
 ---
 
 # Faber Captions A11y
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Verify final compliance with real screen readers, keyboard testing, and automated audits (e.g. axe/Lighthouse).
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
-```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
-```
-
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Check
+- Captions synced accurately (check names, acronyms, technical terms, numbers — auto-captions frequently garble them).
+- Max **2 lines**, readable speed (~15–20 chars/sec), clear **speaker labels** when >1 speaker.
+- Include meaningful non-speech audio cues (`[applause]`, `[error beep]`).
+- For audio-only/podcasts: provide a clean, scannable **transcript**.

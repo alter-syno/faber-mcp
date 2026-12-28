@@ -4,21 +4,18 @@ description: Outlines and drafts specific, factual blog posts free of fluff, fak
 ---
 
 # Faber Blog
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Verify all claims, quotes, stats, and platform policies before publishing. Avoid invented numbers or fake testimonials.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Topic & main point: ____
+Target reader & reading level: ____
+Word count: [ ~600 / ~1,000 / ~1,500 / Custom: ____ ]
+First draft or outline first?: [ Outline first (recommended) / Full draft ]
 ```
 
 ## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+1. Search & verify any factual claim, law, or statistic before drafting; keep a clean source list with links.
+2. Outline with **specific H2/H3 headings** that promise concrete value (never "Introduction" or "Final Thoughts").
+3. Open with the problem or answer in the first 2 sentences. Use real examples, tables, or code where helpful.
+4. Keep paragraphs 2–4 lines max; end with a clear takeaway or next step.

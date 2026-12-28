@@ -4,21 +4,15 @@ description: Drafts a polite, factual pre-action demand letter template with pla
 ---
 
 # Faber Demand Letter
+Read `references/rules.md`. Always state: *"Template only — have a lawyer review before sending."*
 
-Read `references/rules.md` first.
-
-> **Important:** Plain-language educational info ONLY — NOT legal advice and does not create an attorney-client relationship.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Issue: [ Unpaid invoice / Deposit not returned / Breach of agreement / Property damage / Other: ____ ]
+Amount or action owed (exact, with breakdown): ____
+Key dates & prior follow-ups: ____
+Response deadline desired (e.g., 10 business days): ____
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Structure
+Clean formal letter with placeholders (`[SENDER FULL NAME]`, `[RECIPIENT]`, `[DATE]`): Background facts -> Exact amount/action owed (itemized table) -> Prior attempts -> Clear deadline & payment/delivery instructions -> Neutral note that unresolved matters may be referred to mediation/appropriate forum.

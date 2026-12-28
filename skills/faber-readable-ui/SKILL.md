@@ -3,22 +3,11 @@ name: faber-readable-ui
 description: Reviews font sizes, line height, line length, spacing, and reduced-motion support for comfortable reading.
 ---
 
-# Faber Readable Ui
+# Faber Readable UI
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Verify final compliance with real screen readers, keyboard testing, and automated audits (e.g. axe/Lighthouse).
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
-```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
-```
-
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Check
+- Body text ≥`16px` (avoid tiny `10–11px` for real content), line-height `1.5–1.7`, prose width `≤65–75ch`.
+- Avoid justified text walls and all-caps paragraphs.
+- Respect `@media (prefers-reduced-motion: reduce)` — pause auto-playing carousels/marquees and drop parallax/bounce.
+- Ensure text zoom to **200%** doesn't clip or overlap containers.

@@ -4,21 +4,18 @@ description: Runs a full accessibility checklist across semantic HTML, ARIA, foc
 ---
 
 # Faber A11y
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Verify final compliance with real screen readers, keyboard testing, and automated audits (e.g. axe/Lighthouse).
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Code/page to audit (paste HTML/JSX/CSS or describe UI): ____
+Stack: [ Plain HTML / React/Next.js / Vue / Svelte / Mobile ]
+Target level: [ WCAG 2.2 AA (default) / AAA ]
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Audit Order (Highest Impact First)
+1. **Keyboard & Focus:** reachable with Tab, visible focus ring, no traps, Escape closes modals/menus.
+2. **Names & Semantics:** real `<button>`/`<a>`, labeled inputs, single logical heading hierarchy (`h1`→`h2`→`h3`).
+3. **Color & Contrast:** text ≥4.5:1 (≥3:1 large text/UI), never rely on color *alone* for status.
+4. **Media & Motion:** meaningful `alt`, captions, `prefers-reduced-motion`, tap targets ≥24×24px (44×44px mobile ideal).
+Output ranked table + drop-in code fixes.

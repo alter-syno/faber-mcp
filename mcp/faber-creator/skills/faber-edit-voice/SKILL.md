@@ -4,21 +4,17 @@ description: Rewrites stiff AI drafts to match the user’s real writing voice f
 ---
 
 # Faber Edit Voice
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Verify all claims, quotes, stats, and platform policies before publishing. Avoid invented numbers or fake testimonials.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Draft to rewrite: ____
+Your writing sample (1–2 paragraphs of how you actually write): ____
+Keep exact facts/length?: [ Yes / Tighten it / Make it warmer ]
 ```
 
 ## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+1. Briefly note **3 voice traits** observed in their sample (sentence length, word choice, punctuation, formality).
+2. Rewrite the draft keeping **100% of the original facts** — do not invent new claims or drop key details.
+3. Strip AI tells (em-dash spam, "Furthermore", "In conclusion", triple-adjective lists).
+4. List 2–3 key edits made so the user can confirm nothing important shifted.

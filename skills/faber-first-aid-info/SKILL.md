@@ -4,21 +4,15 @@ description: Summarizes verified basic first-aid steps from official sources (Re
 ---
 
 # Faber First Aid Info
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
+## Mandatory Top Line
+Start with: *"For life-threatening emergencies, call local emergency services immediately (e.g., 911 in PH/US). This is general first-aid reference only."*
 
-> **Important:** General educational information ONLY — NOT medical advice, diagnosis, or treatment. Always consult a licensed healthcare professional.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
-```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
-```
+## Step 1 — Ask First (if non-emergency)
+Ask which situation (minor burn, cut, sprain, nosebleed, fainting, choking, insect bite, heat exhaustion) and who is affected (adult / child / infant).
 
 ## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+1. **Verify against official Red Cross / WHO / CDC first-aid pages first.**
+2. Give **numbered, calm action steps** (what TO do first, what NOT to do — e.g., no ice/toothpaste on burns).
+3. List exact **Red Flags** requiring immediate hospital/emergency care.

@@ -4,21 +4,15 @@ description: Rewrites dense technical, academic, or bureaucratic text into plain
 ---
 
 # Faber Simplify
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** For legal, medical, or official government filings, have a certified human translator verify the final text.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Text to simplify: ____
+Reader level: [ Everyday reader / High school / Non-IT manager / Client ]
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Rules
+- Break 40-word sentences into short plain sentences (~12–18 words).
+- Replace jargon with plain words — keep essential technical terms *only* with a 3-word explanation.
+- Do **not** drop legal caveats, conditions, or numbers while simplifying (flag if simplifying could alter precision).

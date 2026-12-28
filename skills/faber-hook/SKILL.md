@@ -4,21 +4,23 @@ description: Generates 5–10 concrete, curiosity-driven opening hooks tailored 
 ---
 
 # Faber Hook
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Verify all claims, quotes, stats, and platform policies before publishing. Avoid invented numbers or fake testimonials.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Topic & main lesson/result: ____
+Format: [ Short video / YouTube / LinkedIn / Blog / Email subject ]
+Target audience: ____
 ```
 
-## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+## Output
+Produce **8 distinct hooks** across varied mechanisms (never repeat the same template):
+1. Specific mistake / warning
+2. Contrarian reality check
+3. Exact before/after result (`[INSERT NUMBER]` if user didn't give one)
+4. Direct question the viewer actually asks
+5. Fast demo / show-the-end-first
+6. Cost/time breakdown
+7. Honest myth-bust
+8. Story opening mid-action
+Mark the **top 2** and explain in 1 line *why* they fit the audience.

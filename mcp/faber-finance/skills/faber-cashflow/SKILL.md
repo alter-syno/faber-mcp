@@ -4,21 +4,18 @@ description: Builds a simple 4-to-12-week cashflow tracker separating receivable
 ---
 
 # Faber Cashflow
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Financial literacy and planning support only — NOT certified accounting, tax, or investment advice.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Starting cash on hand: ____
+Horizon: [ 4 weeks / 8 weeks / 12 weeks ]
+Expected incoming payments (Source | Amount | Expected Date | Certain/Pending): ____
+Fixed outgoing bills (Item | Amount | Due Date): ____
 ```
 
 ## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+1. Compute week-by-week: `Opening + Confirmed Inflows - Outflows = Closing`. Keep **Pending/Unconfirmed** inflows in a separate column so the user never spends money that hasn't arrived.
+2. Flag **negative-balance or thin-buffer weeks** clearly at the top.
+3. Show **Cash Runway** (weeks covered at current burn if zero new inflows arrive).
+4. Recommend exact timing shifts (invoice earlier, split milestone billing, negotiate due date) tied to the flagged weeks.

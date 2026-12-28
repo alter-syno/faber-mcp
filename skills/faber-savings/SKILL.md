@@ -4,21 +4,19 @@ description: Creates an emergency-fund or goal savings plan with realistic timel
 ---
 
 # Faber Savings
+Read `references/rules.md`.
 
-Read `references/rules.md` first.
-
-> **Important:** Financial literacy and planning support only — NOT certified accounting, tax, or investment advice.
-
-## Step 1 — Ask First (STOP AND WAIT)
-If key details are missing from the user's message, **STOP and ask FIRST** before generating the full output (unless they say "skip" or "use defaults"). Use interactive buttons/fields when available, or clean choices + a blank fill-in line:
+## Step 1 — Ask First (STOP and wait)
 ```text
-Goal / specific request: ____
-Context / audience / constraints: ____
-Preferred format: [ Short bullets / Table / Step-by-step / Template ]
-Language: [ English / Filipino / Taglish ]
+Goal: [ Emergency fund / Tuition / Gadget or purchase / Travel / House or car / Custom: ____ ]
+Target amount (or monthly essential expenses if emergency fund): ____
+Current saved: ____
+Can save per month (or per cutoff): ____
+Target deadline (optional): ____
 ```
 
 ## Workflow
-1. **Verify facts first:** When citing rules, rates, standards, idioms, or official guidelines, check an authoritative source and link it. Mark unknowns `[NEEDS VERIFICATION]`.
-2. **Deliver specific output:** Tailor every line strictly to what the user provided. Never invent numbers, names, quotes, or examples presented as real data.
-3. **Clear summary & next step:** End with one concrete action or question for the user to confirm before finalizing.
+1. Emergency fund sizing: show **3-month** and **6-month** essential-expense targets (distinct from total spending).
+2. Calculate exact **Months/Paydays to Goal**: `ceil((Target - Current) / PerPeriodContribution)`. Show what changes if they add or cut a fixed amount.
+3. Break into **4 milestones** (25% / 50% / 75% / 100%) with target dates.
+4. Note liquidity rule plainly (keep emergency funds accessible, not locked in volatile assets). Do not recommend specific investment tickers.
