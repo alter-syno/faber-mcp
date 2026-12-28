@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.0.1 — 2026-12-28
+
+- Synced all **60 enhanced skills** and shared rules (`references/rules.md`) across `faber-finance`, `faber-creator`, `faber-legal-plain`, `faber-health-info`, `faber-accessibility`, and `faber-translate` from `faber-skills-enhanced (1)` (BOM-free YAML verified).
+- Refreshed `client/src/data/catalog.json` descriptions and `PROMPTS.md` examples for the 6 everyday/specialist suites.
+
 ## 5.0.0 — 2026-12-28
 
 - **Added 6 new suites × 10 standalone skills = 60 new skills (38 MCP & suite packages · 133 total skills: 121 web / 12 local)**

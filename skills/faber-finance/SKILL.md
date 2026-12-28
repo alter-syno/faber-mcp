@@ -1,27 +1,22 @@
 ---
 name: faber-finance
-description: Router for Faber Finance — picks the right money, budgeting, expense, pricing, cashflow, or PH tax-basics skill.
+description: Router for Faber Finance — picks the right money, budgeting, expense, pricing, cashflow, or PH tax-basics skill. Use when the request is in this area but the specific task is unclear.
 ---
 
-# Faber Finance (Router)
+# Faber Finance: router
 
-Read `references/rules.md` first. Pick one skill and hand over:
+Read `references/rules.md` first. Pick one skill and hand over. Do not do the task here.
 
-| Task | Skill |
-| :--- | :--- |
-| Builds a realistic monthly or weekly budget around actual income, fixed bills, goals, and currency (PHP or global) | `faber-budget` |
-| Explains Philippine BIR, freelancer, and employee tax basics in plain language; verifies current rules online first (not a CPA) | `faber-tax-ph` |
-| Cleans pasted expenses, GCash, or bank CSV entries into categorized monthly summaries with exact recomputed totals | `faber-expense` |
-| Helps freelancers and small businesses price services or products using real costs, time, margin, and clear scope limits | `faber-pricing` |
-| Creates an emergency-fund or goal savings plan with realistic timelines and milestone checkpoints | `faber-savings` |
-| Compares avalanche vs | `faber-debt` |
-| Drafts a lean, plain-English small-business plan covering offer, target customers, startup costs, and break-even checks | `faber-biz-plan` |
-| Builds a simple 4-to-12-week cashflow tracker separating receivables, payables, and buffer runway | `faber-cashflow` |
-| Normalizes messy receipt text or order lists into clean tables (date, merchant, item, category, amount, notes) | `faber-receipt-clean` |
+| The user asks about | Skill |
+|---|---|
+| budget, salary planning, running out of money | `faber-budget` |
+| BIR, 8% tax, freelancer tax, ITR, Form 2316 | `faber-tax-ph` |
+| track expenses, GCash or bank CSV, where did my money go | `faber-expense` |
+| how much to charge, rate, quote, markup | `faber-pricing` |
+| emergency fund, save for a goal | `faber-savings` |
+| pay off debt, loans, credit card, avalanche or snowball | `faber-debt` |
+| business plan, small business, break-even | `faber-biz-plan` |
+| cashflow, runway, will I have enough cash | `faber-cashflow` |
+| clean up receipts, OCR text to table | `faber-receipt-clean` |
 
-## Step 1 — Ask First (STOP AND WAIT)
-If the task is unclear, ask using short choices + a fill-in line before proceeding:
-```text
-What do you need help with?: ____
-Preferred language / tone: [ English / Filipino / Taglish ]
-```
+If the request matches a row, go straight there. If unclear, ask one question: "What do you need to finish?" For two tasks, do them one at a time. If the skill is not installed, say so and help using the rules.

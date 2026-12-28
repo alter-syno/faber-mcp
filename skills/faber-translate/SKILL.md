@@ -1,27 +1,22 @@
 ---
 name: faber-translate
-description: Router for Faber Translate — picks the right translation, PH language, localization, tone, or proofreading skill.
+description: Router for Faber Translate — picks the right translation, PH language, localization, tone, or proofreading skill. Use when the request is in this area but the specific task is unclear.
 ---
 
-# Faber Translate (Router)
+# Faber Translate: router
 
-Read `references/rules.md` first. Pick one skill and hand over:
+Read `references/rules.md` first. Pick one skill and hand over. Do not do the task here.
 
-| Task | Skill |
-| :--- | :--- |
-| Translates or rewrites text into natural, everyday Taglish without awkward literal phrasing | `faber-taglish` |
-| Translates English into clear, natural Filipino (formal or conversational) preserving tone and intent | `faber-filipino` |
-| Translates between English/Filipino and natural Cebuano/Bisaya (flags regional wording differences honestly) | `faber-bisaya` |
-| Translates between English/Filipino and natural Ilocano (marks uncertain idioms for native-speaker review) | `faber-ilocano` |
-| Adapts UI copy, dates, currency, and idioms to fit the target country and audience — not just literal words | `faber-localize` |
-| Fixes grammar, spelling, punctuation, and clarity while preserving the writer’s original meaning and voice | `faber-proofread` |
-| Rewrites the same message in a chosen tone (formal, polite, casual, direct, or executive) without changing facts | `faber-tone-shift` |
-| Rewrites dense technical, academic, or bureaucratic text into plain, easy-to-read sentences | `faber-simplify` |
-| Builds a consistent bilingual term list (term, translation, context, usage note) for teams or projects | `faber-glossary` |
+| The user asks about | Skill |
+|---|---|
+| Taglish, mix English and Tagalog, make it sound casual | `faber-taglish` |
+| translate to or from Filipino or Tagalog | `faber-filipino` |
+| Bisaya, Cebuano, Binisaya | `faber-bisaya` |
+| Ilocano or Ilokano translation | `faber-ilocano` |
+| localize an app, UI strings, adapt for a country | `faber-localize` |
+| proofread, grammar check, fix my writing | `faber-proofread` |
+| make it formal, polite, shorter, friendlier | `faber-tone-shift` |
+| explain simply, plain language, too technical | `faber-simplify` |
+| glossary, term list, consistent terminology | `faber-glossary` |
 
-## Step 1 — Ask First (STOP AND WAIT)
-If the task is unclear, ask using short choices + a fill-in line before proceeding:
-```text
-What do you need help with?: ____
-Preferred language / tone: [ English / Filipino / Taglish ]
-```
+If the request matches a row, go straight there. If unclear, ask one question: "What do you need to finish?" For two tasks, do them one at a time. If the skill is not installed, say so and help using the rules.

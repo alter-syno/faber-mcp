@@ -1,27 +1,24 @@
 ---
 name: faber-health-info
-description: Router for Faber Health Info — picks the right plain-language health literacy, meal, sleep, or habit skill (not medical advice).
+description: Router for Faber Health Info — picks the right plain-language health literacy, meal, sleep, or habit skill (not medical advice). Use when the request is in this area but the specific task is unclear.
 ---
 
-# Faber Health Info (Router)
+# Faber Health Info: router
 
-Read `references/rules.md` first. Pick one skill and hand over:
+Read `references/rules.md` first. Pick one skill and hand over. Do not do the task here.
 
-| Task | Skill |
-| :--- | :--- |
-| Explains lab terms, medical words, or prescription labels in plain language using verified sources (WHO/DOH/NHS) | `faber-med-explain` |
-| Builds realistic, budget-friendly weekly meal plans using local ingredients, dietary preferences, and allergies | `faber-meal-plan` |
-| Creates beginner-friendly, realistic exercise schedules adapted to equipment, time, and physical limits | `faber-workout` |
-| Helps build practical wind-down and sleep-schedule routines grounded in verified sleep-hygiene guidance | `faber-sleep` |
-| Organizes symptoms, dates, and questions into a clean checklist to bring to a doctor appointment (never diagnoses) | `faber-symptom-prep` |
-| Explains nutrition facts, serving sizes, and common food-label terms in plain language | `faber-label-read` |
-| Plans simple daily hydration reminders adapted to activity, climate, and personal routine | `faber-hydration` |
-| Breaks down one health or study habit into small, trackable daily cues, routines, and fallback rules | `faber-habit` |
-| Summarizes verified basic first-aid steps from official sources (Red Cross/WHO) and clearly highlights when to call emergency services | `faber-first-aid-info` |
+Check for an emergency before routing (rules, Emergencies first).
 
-## Step 1 — Ask First (STOP AND WAIT)
-If the task is unclear, ask using short choices + a fill-in line before proceeding:
-```text
-What do you need help with?: ____
-Preferred language / tone: [ English / Filipino / Taglish ]
-```
+| The user asks about | Skill |
+|---|---|
+| lab result, medical term, prescription label | `faber-med-explain` |
+| meal plan, grocery list, budget meals | `faber-meal-plan` |
+| exercise plan, home workout, gym routine | `faber-workout` |
+| can't sleep, sleep schedule, shift work | `faber-sleep` |
+| prepare for a doctor visit | `faber-symptom-prep` |
+| nutrition label, ingredients, food label | `faber-label-read` |
+| drink more water, hydration schedule | `faber-hydration` |
+| build or break a habit | `faber-habit` |
+| first aid, burn, cut, choking, fainting | `faber-first-aid-info` |
+
+If the request matches a row, go straight there. If unclear, ask one question: "What do you need to finish?" For two tasks, do them one at a time. If the skill is not installed, say so and help using the rules.

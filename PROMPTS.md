@@ -132,6 +132,15 @@ Copy and paste these prompts into any MCP-compatible AI agent (Antigravity, Curs
 - *"`/faber-learn` Teach me how HTTP caching works with a concrete example, a real-life analogy, verified sources, and ask if I understand before going deeper."*
 - *"`/faber-literal` Review my plan/code with zero sugar-coating — give me only verified facts, what's wrong, and the exact fix."*
 
+## Everyday & Specialist Suites (60 Skills)
+- *"`/faber-finance` Build a realistic PHP monthly budget from my income and fixed bills."*
+- *"`/faber-tax-ph` Compare 8% flat vs graduated income tax basics for a PH freelancer (verify current BIR rules first)."*
+- *"`/faber-creator` Write a tight 45-second TikTok script with hook, beats, and visual cues."*
+- *"`/faber-legal-plain` Explain this rental lease in plain English and flag unusual clauses (not legal advice)."*
+- *"`/faber-health-info` Explain this lab term in plain language using WHO/DOH/NHS sources (not medical advice)."*
+- *"`/faber-accessibility` Audit this JSX component for WCAG 2.2 AA contrast, keyboard nav, and ARIA issues."*
+- *"`/faber-translate` Convert this English product copy into natural Taglish without awkward literal phrasing."*
+
 ## `faber-teacher`
 - *"`/faber-teacher` Help me choose the right tool for today's class."*
 - *"`/faber-lesson-plan` Build a 60-minute lesson plan and 10-slide presentation outline (ask my style, rubric, and syllabus first)."*

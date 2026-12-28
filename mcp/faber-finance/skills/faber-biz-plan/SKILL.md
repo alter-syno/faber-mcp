@@ -1,12 +1,12 @@
 ---
 name: faber-biz-plan
-description: Drafts a lean, plain-English small-business plan covering offer, target customers, startup costs, and break-even checks.
+description: Drafts a lean, plain-English small-business plan covering offer, target customers, startup costs, and break-even checks. Use for business plan, small business, break-even.
 ---
 
 # Faber Biz Plan
 Read `references/rules.md`.
 
-## Step 1 — Ask First (STOP and wait)
+## Step 1: ask only what is missing, then wait
 ```text
 Business idea & what you sell: ____
 Target customer & location (online/local): ____
@@ -22,3 +22,13 @@ Monthly fixed costs (rent, internet, ads, salaries): ____
 4. **Break-Even Point:** `Fixed Monthly Costs / Contribution Margin = Units/Clients Needed per Month`. State plainly if unrealistic for capacity.
 5. **First 30 Days:** 5 concrete validation/sales actions (no vague "run social media marketing").
 6. **Top 3 Risks + Mitigation:** honest operational/demand risks.
+
+## Watch for
+- If margin is zero or negative there is no break-even
+- Name permits to check (DTI or SEC, barangay, mayor's permit, BIR) and verify them
+
+## Done when
+One page with break-even and a first test of demand.
+
+## Optional apps
+If connected, you may offer: drive or sheets (cost notes). See `references/rules.md`.

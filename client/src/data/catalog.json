@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T03:40:27.371Z",
+  "generatedAt": "2026-12-28T03:58:32.064Z",
   "hubUrl": "https://fabermcp.vercel.app/mcp",
   "skillsDirectoryUrl": "https://fabermcp.vercel.app/skills",
   "bundleZipUrl": "https://fabermcp.vercel.app/downloads/faber-web-skills.zip",
@@ -91,7 +91,7 @@
     },
     {
       "name": "faber-a11y",
-      "description": "Runs a full accessibility checklist across semantic HTML, ARIA, focus states, keyboard flow, contrast, and tap targets.",
+      "description": "Runs a full accessibility checklist across semantic HTML, ARIA, focus states, keyboard flow, contrast, and tap targets. Use for full accessibility audit, WCAG check, 'is my page accessible'.",
       "category": "Accessibility",
       "scope": "web",
       "icon": "/icons/skills/faber-a11y.svg",
@@ -104,7 +104,7 @@
     },
     {
       "name": "faber-accessibility",
-      "description": "Router for Faber Accessibility — picks the right WCAG audit, contrast, keyboard, ARIA, form, or caption skill.",
+      "description": "Router for Faber Accessibility — picks the right WCAG audit, contrast, keyboard, ARIA, form, or caption skill. Use when the request is in this area but the specific task is unclear.",
       "category": "Accessibility",
       "scope": "web",
       "icon": "/icons/skills/faber-accessibility.svg",
@@ -130,7 +130,7 @@
     },
     {
       "name": "faber-alt-text",
-      "description": "Writes concise, accurate image alt text and identifies decorative images that should use alt=\"\".",
+      "description": "Writes concise, accurate image alt text and identifies decorative images that should use alt=\"\". Use for alt text, image descriptions, decorative images.",
       "category": "Accessibility",
       "scope": "web",
       "icon": "/icons/skills/faber-alt-text.svg",
@@ -154,7 +154,7 @@
     },
     {
       "name": "faber-aria",
-      "description": "Reviews ARIA roles, states, and properties to remove redundant/broken ARIA and favor native semantic HTML.",
+      "description": "Reviews ARIA roles, states, and properties to remove redundant/broken ARIA and favor native semantic HTML. Use for ARIA roles and attributes, custom widgets.",
       "category": "Accessibility",
       "scope": "web",
       "icon": "/icons/skills/faber-aria.svg",
@@ -209,7 +209,7 @@
     },
     {
       "name": "faber-bisaya",
-      "description": "Translates between English/Filipino and natural Cebuano/Bisaya (flags regional wording differences honestly).",
+      "description": "Translates between English/Filipino and natural Cebuano/Bisaya (flags regional wording differences honestly). Use for Bisaya, Cebuano, Binisaya.",
       "category": "Language",
       "scope": "web",
       "icon": "/icons/skills/faber-bisaya.svg",
@@ -222,7 +222,7 @@
     },
     {
       "name": "faber-biz-plan",
-      "description": "Drafts a lean, plain-English small-business plan covering offer, target customers, startup costs, and break-even checks.",
+      "description": "Drafts a lean, plain-English small-business plan covering offer, target customers, startup costs, and break-even checks. Use for business plan, small business, break-even.",
       "category": "Finance",
       "scope": "web",
       "icon": "/icons/skills/faber-biz-plan.svg",
@@ -235,7 +235,7 @@
     },
     {
       "name": "faber-blog",
-      "description": "Outlines and drafts specific, factual blog posts free of fluff, fake stats, and generic AI intros.",
+      "description": "Outlines and drafts specific, factual blog posts free of fluff, fake stats, and generic AI intros. Use for blog post or outline.",
       "category": "Creator",
       "scope": "web",
       "icon": "/icons/skills/faber-blog.svg",
@@ -262,7 +262,7 @@
     },
     {
       "name": "faber-budget",
-      "description": "Builds a realistic monthly or weekly budget around actual income, fixed bills, goals, and currency (PHP or global).",
+      "description": "Builds a realistic monthly or weekly budget around actual income, fixed bills, goals, and currency (PHP or global). Use for budget, salary planning, running out of money.",
       "category": "Finance",
       "scope": "web",
       "icon": "/icons/skills/faber-budget.svg",
@@ -288,7 +288,7 @@
     },
     {
       "name": "faber-caption",
-      "description": "Drafts platform-matched captions, threads, and relevant hashtags without cringe clichés or engagement-bait filler.",
+      "description": "Drafts platform-matched captions, threads, and relevant hashtags without cringe clichés or engagement-bait filler. Use for caption, hashtags, thread.",
       "category": "Creator",
       "scope": "web",
       "icon": "/icons/skills/faber-caption.svg",
@@ -301,7 +301,7 @@
     },
     {
       "name": "faber-captions-a11y",
-      "description": "Checks video captions, transcripts, and audio descriptions for accuracy, readability, and speaker labels.",
+      "description": "Checks video captions, transcripts, and audio descriptions for accuracy, readability, and speaker labels. Use for captions, subtitles, transcripts, audio description.",
       "category": "Accessibility",
       "scope": "web",
       "icon": "/icons/skills/faber-captions-a11y.svg",
@@ -314,7 +314,7 @@
     },
     {
       "name": "faber-cashflow",
-      "description": "Builds a simple 4-to-12-week cashflow tracker separating receivables, payables, and buffer runway.",
+      "description": "Builds a simple 4-to-12-week cashflow tracker separating receivables, payables, and buffer runway. Use for cashflow, runway, will I have enough cash.",
       "category": "Finance",
       "scope": "web",
       "icon": "/icons/skills/faber-cashflow.svg",
@@ -367,7 +367,7 @@
     },
     {
       "name": "faber-complaint",
-      "description": "Drafts calm, factual consumer, service, or formal complaint letters organized with dates, evidence, and requested resolution.",
+      "description": "Drafts calm, factual consumer, service, or formal complaint letters organized with dates, evidence, and requested resolution. Use for complaint letter, report a company.",
       "category": "Legal & Rights",
       "scope": "web",
       "icon": "/icons/skills/faber-complaint.svg",
@@ -380,7 +380,7 @@
     },
     {
       "name": "faber-content-cal",
-      "description": "Builds a realistic weekly or monthly content calendar matched to goals, capacity, and publishing cadence.",
+      "description": "Builds a realistic weekly or monthly content calendar matched to goals, capacity, and publishing cadence. Use for content calendar, posting schedule.",
       "category": "Creator",
       "scope": "web",
       "icon": "/icons/skills/faber-content-cal.svg",
@@ -406,7 +406,7 @@
     },
     {
       "name": "faber-contrast",
-      "description": "Checks foreground/background color pairs against WCAG AA/AAA ratios and suggests accessible alternatives.",
+      "description": "Checks foreground/background color pairs against WCAG AA/AAA ratios and suggests accessible alternatives. Use for color contrast, readable colors, hex pair checks.",
       "category": "Accessibility",
       "scope": "web",
       "icon": "/icons/skills/faber-contrast.svg",
@@ -419,7 +419,7 @@
     },
     {
       "name": "faber-creator",
-      "description": "Router for Faber Creator — picks the right script, caption, voice-editing, newsletter, blog, or content-calendar skill.",
+      "description": "Router for Faber Creator — picks the right script, caption, voice-editing, newsletter, blog, or content-calendar skill. Use when the request is in this area but the specific task is unclear.",
       "category": "Creator",
       "scope": "web",
       "icon": "/icons/skills/faber-creator.svg",
@@ -432,7 +432,7 @@
     },
     {
       "name": "faber-debt",
-      "description": "Compares avalanche vs. snowball debt payoff schedules using only the balances, rates, and minimums the user provides.",
+      "description": "Compares avalanche vs. snowball debt payoff schedules using only the balances, rates, and minimums the user provides. Use for pay off debt, loans, credit card, avalanche or snowball.",
       "category": "Finance",
       "scope": "web",
       "icon": "/icons/skills/faber-debt.svg",
@@ -445,7 +445,7 @@
     },
     {
       "name": "faber-demand-letter",
-      "description": "Drafts a polite, factual pre-action demand letter template with placeholders for dates, amounts, and deadlines to review with counsel.",
+      "description": "Drafts a polite, factual pre-action demand letter template with placeholders for dates, amounts, and deadlines to review with counsel. Use for demand letter, collect unpaid money.",
       "category": "Legal & Rights",
       "scope": "web",
       "icon": "/icons/skills/faber-demand-letter.svg",
@@ -495,7 +495,7 @@
     },
     {
       "name": "faber-edit-voice",
-      "description": "Rewrites stiff AI drafts to match the user’s real writing voice from a provided sample while preserving meaning.",
+      "description": "Rewrites stiff AI drafts to match the user’s real writing voice from a provided sample while preserving meaning. Use for make this sound like me, less robotic.",
       "category": "Creator",
       "scope": "web",
       "icon": "/icons/skills/faber-edit-voice.svg",
@@ -521,7 +521,7 @@
     },
     {
       "name": "faber-employment-rights",
-      "description": "Explains general employee/freelancer rights questions using verified labor sources (Philippines/user country; not legal advice).",
+      "description": "Explains general employee/freelancer rights questions using verified labor sources (Philippines/user country; not legal advice). Use for labor rights, final pay, 13th month, overtime, termination.",
       "category": "Legal & Rights",
       "scope": "web",
       "icon": "/icons/skills/faber-employment-rights.svg",
@@ -558,7 +558,7 @@
     },
     {
       "name": "faber-expense",
-      "description": "Cleans pasted expenses, GCash, or bank CSV entries into categorized monthly summaries with exact recomputed totals.",
+      "description": "Cleans pasted expenses, GCash, or bank CSV entries into categorized monthly summaries with exact recomputed totals. Use for track expenses, GCash or bank CSV, where did my money go.",
       "category": "Finance",
       "scope": "web",
       "icon": "/icons/skills/faber-expense.svg",
@@ -584,7 +584,7 @@
     },
     {
       "name": "faber-filipino",
-      "description": "Translates English into clear, natural Filipino (formal or conversational) preserving tone and intent.",
+      "description": "Translates English into clear, natural Filipino (formal or conversational) preserving tone and intent. Use for translate to or from Filipino or Tagalog.",
       "category": "Language",
       "scope": "web",
       "icon": "/icons/skills/faber-filipino.svg",
@@ -597,7 +597,7 @@
     },
     {
       "name": "faber-finance",
-      "description": "Router for Faber Finance — picks the right money, budgeting, expense, pricing, cashflow, or PH tax-basics skill.",
+      "description": "Router for Faber Finance — picks the right money, budgeting, expense, pricing, cashflow, or PH tax-basics skill. Use when the request is in this area but the specific task is unclear.",
       "category": "Finance",
       "scope": "web",
       "icon": "/icons/skills/faber-finance.svg",
@@ -610,7 +610,7 @@
     },
     {
       "name": "faber-first-aid-info",
-      "description": "Summarizes verified basic first-aid steps from official sources (Red Cross/WHO) and clearly highlights when to call emergency services.",
+      "description": "Summarizes verified basic first-aid steps from official sources (Red Cross/WHO) and clearly highlights when to call emergency services. Use for first aid, burn, cut, choking, fainting.",
       "category": "Health Info",
       "scope": "web",
       "icon": "/icons/skills/faber-first-aid-info.svg",
@@ -623,7 +623,7 @@
     },
     {
       "name": "faber-form-a11y",
-      "description": "Audits form labels, required indicators, inline errors, autocomplete attributes, and error-announcement wiring.",
+      "description": "Audits form labels, required indicators, inline errors, autocomplete attributes, and error-announcement wiring. Use for accessible forms, labels, validation errors.",
       "category": "Accessibility",
       "scope": "web",
       "icon": "/icons/skills/faber-form-a11y.svg",
@@ -636,7 +636,7 @@
     },
     {
       "name": "faber-glossary",
-      "description": "Builds a consistent bilingual term list (term, translation, context, usage note) for teams or projects.",
+      "description": "Builds a consistent bilingual term list (term, translation, context, usage note) for teams or projects. Use for glossary, term list, consistent terminology.",
       "category": "Language",
       "scope": "web",
       "icon": "/icons/skills/faber-glossary.svg",
@@ -688,7 +688,7 @@
     },
     {
       "name": "faber-habit",
-      "description": "Breaks down one health or study habit into small, trackable daily cues, routines, and fallback rules.",
+      "description": "Breaks down one health or study habit into small, trackable daily cues, routines, and fallback rules. Use for build or break a habit.",
       "category": "Health Info",
       "scope": "web",
       "icon": "/icons/skills/faber-habit.svg",
@@ -701,7 +701,7 @@
     },
     {
       "name": "faber-health-info",
-      "description": "Router for Faber Health Info — picks the right plain-language health literacy, meal, sleep, or habit skill (not medical advice).",
+      "description": "Router for Faber Health Info — picks the right plain-language health literacy, meal, sleep, or habit skill (not medical advice). Use when the request is in this area but the specific task is unclear.",
       "category": "Health Info",
       "scope": "web",
       "icon": "/icons/skills/faber-health-info.svg",
@@ -714,7 +714,7 @@
     },
     {
       "name": "faber-hook",
-      "description": "Generates 5–10 concrete, curiosity-driven opening hooks tailored to topic, audience, and format.",
+      "description": "Generates 5–10 concrete, curiosity-driven opening hooks tailored to topic, audience, and format. Use for hooks, opening lines, titles.",
       "category": "Creator",
       "scope": "web",
       "icon": "/icons/skills/faber-hook.svg",
@@ -727,7 +727,7 @@
     },
     {
       "name": "faber-hydration",
-      "description": "Plans simple daily hydration reminders adapted to activity, climate, and personal routine.",
+      "description": "Plans simple daily hydration reminders adapted to activity, climate, and personal routine. Use for drink more water, hydration schedule.",
       "category": "Health Info",
       "scope": "web",
       "icon": "/icons/skills/faber-hydration.svg",
@@ -740,7 +740,7 @@
     },
     {
       "name": "faber-ilocano",
-      "description": "Translates between English/Filipino and natural Ilocano (marks uncertain idioms for native-speaker review).",
+      "description": "Translates between English/Filipino and natural Ilocano (marks uncertain idioms for native-speaker review). Use for Ilocano or Ilokano translation.",
       "category": "Language",
       "scope": "web",
       "icon": "/icons/skills/faber-ilocano.svg",
@@ -766,7 +766,7 @@
     },
     {
       "name": "faber-incident-report",
-      "description": "Turns raw notes into a neutral, chronological workplace or school incident report separating facts from assumptions.",
+      "description": "Turns raw notes into a neutral, chronological workplace or school incident report separating facts from assumptions. Use for incident report, what happened.",
       "category": "Legal & Rights",
       "scope": "web",
       "icon": "/icons/skills/faber-incident-report.svg",
@@ -805,7 +805,7 @@
     },
     {
       "name": "faber-keyboard-nav",
-      "description": "Audits Tab order, focus traps, Escape dismissal, skip links, and keyboard-only usability in menus and modals.",
+      "description": "Audits Tab order, focus traps, Escape dismissal, skip links, and keyboard-only usability in menus and modals. Use for tab order, focus trap, keyboard-only use, modal or menu focus.",
       "category": "Accessibility",
       "scope": "web",
       "icon": "/icons/skills/faber-keyboard-nav.svg",
@@ -818,7 +818,7 @@
     },
     {
       "name": "faber-label-read",
-      "description": "Explains nutrition facts, serving sizes, and common food-label terms in plain language.",
+      "description": "Explains nutrition facts, serving sizes, and common food-label terms in plain language. Use for nutrition label, ingredients, food label.",
       "category": "Health Info",
       "scope": "web",
       "icon": "/icons/skills/faber-label-read.svg",
@@ -844,7 +844,7 @@
     },
     {
       "name": "faber-lease",
-      "description": "Explains rental, dorm, or commercial lease clauses in plain language and flags unusual deposits, fees, or exit terms.",
+      "description": "Explains rental, dorm, or commercial lease clauses in plain language and flags unusual deposits, fees, or exit terms. Use for rental or lease contract, deposit, landlord.",
       "category": "Legal & Rights",
       "scope": "web",
       "icon": "/icons/skills/faber-lease.svg",
@@ -857,7 +857,7 @@
     },
     {
       "name": "faber-legal-plain",
-      "description": "Router for Faber Legal Plain — picks the right plain-language contract, lease, privacy, refund, or complaint skill (not legal advice).",
+      "description": "Router for Faber Legal Plain — picks the right plain-language contract, lease, privacy, refund, or complaint skill (not legal advice). Use when the request is in this area but the specific task is unclear.",
       "category": "Legal & Rights",
       "scope": "web",
       "icon": "/icons/skills/faber-legal-plain.svg",
@@ -896,7 +896,7 @@
     },
     {
       "name": "faber-localize",
-      "description": "Adapts UI copy, dates, currency, and idioms to fit the target country and audience — not just literal words.",
+      "description": "Adapts UI copy, dates, currency, and idioms to fit the target country and audience — not just literal words. Use for localize an app, UI strings, adapt for a country.",
       "category": "Language",
       "scope": "web",
       "icon": "/icons/skills/faber-localize.svg",
@@ -931,7 +931,7 @@
     },
     {
       "name": "faber-meal-plan",
-      "description": "Builds realistic, budget-friendly weekly meal plans using local ingredients, dietary preferences, and allergies.",
+      "description": "Builds realistic, budget-friendly weekly meal plans using local ingredients, dietary preferences, and allergies. Use for meal plan, grocery list, budget meals.",
       "category": "Health Info",
       "scope": "web",
       "icon": "/icons/skills/faber-meal-plan.svg",
@@ -944,7 +944,7 @@
     },
     {
       "name": "faber-med-explain",
-      "description": "Explains lab terms, medical words, or prescription labels in plain language using verified sources (WHO/DOH/NHS).",
+      "description": "Explains lab terms, medical words, or prescription labels in plain language using verified sources (WHO/DOH/NHS). Use for lab result, medical term, prescription label.",
       "category": "Health Info",
       "scope": "web",
       "icon": "/icons/skills/faber-med-explain.svg",
@@ -1020,7 +1020,7 @@
     },
     {
       "name": "faber-nda",
-      "description": "Summarizes non-disclosure agreements in plain English and highlights scope, duration, and overbroad obligations.",
+      "description": "Summarizes non-disclosure agreements in plain English and highlights scope, duration, and overbroad obligations. Use for NDA, confidentiality agreement.",
       "category": "Legal & Rights",
       "scope": "web",
       "icon": "/icons/skills/faber-nda.svg",
@@ -1033,7 +1033,7 @@
     },
     {
       "name": "faber-newsletter",
-      "description": "Structures concise, high-signal email newsletters with one core takeaway, scannable sections, and a clear CTA.",
+      "description": "Structures concise, high-signal email newsletters with one core takeaway, scannable sections, and a clear CTA. Use for newsletter, email to subscribers.",
       "category": "Creator",
       "scope": "web",
       "icon": "/icons/skills/faber-newsletter.svg",
@@ -1109,7 +1109,7 @@
     },
     {
       "name": "faber-pricing",
-      "description": "Helps freelancers and small businesses price services or products using real costs, time, margin, and clear scope limits.",
+      "description": "Helps freelancers and small businesses price services or products using real costs, time, margin, and clear scope limits. Use for how much to charge, rate, quote, markup.",
       "category": "Finance",
       "scope": "web",
       "icon": "/icons/skills/faber-pricing.svg",
@@ -1122,7 +1122,7 @@
     },
     {
       "name": "faber-privacy-check",
-      "description": "Audits a website or app privacy notice against basic transparency and data-privacy principles (incl. PH Data Privacy Act).",
+      "description": "Audits a website or app privacy notice against basic transparency and data-privacy principles (incl. PH Data Privacy Act). Use for privacy policy review, Data Privacy Act, GDPR.",
       "category": "Legal & Rights",
       "scope": "web",
       "icon": "/icons/skills/faber-privacy-check.svg",
@@ -1135,7 +1135,7 @@
     },
     {
       "name": "faber-proofread",
-      "description": "Fixes grammar, spelling, punctuation, and clarity while preserving the writer’s original meaning and voice.",
+      "description": "Fixes grammar, spelling, punctuation, and clarity while preserving the writer’s original meaning and voice. Use for proofread, grammar check, fix my writing.",
       "category": "Language",
       "scope": "web",
       "icon": "/icons/skills/faber-proofread.svg",
@@ -1190,7 +1190,7 @@
     },
     {
       "name": "faber-readable-ui",
-      "description": "Reviews font sizes, line height, line length, spacing, and reduced-motion support for comfortable reading.",
+      "description": "Reviews font sizes, line height, line length, spacing, and reduced-motion support for comfortable reading. Use for font size, spacing, readability, reduced motion.",
       "category": "Accessibility",
       "scope": "web",
       "icon": "/icons/skills/faber-readable-ui.svg",
@@ -1203,7 +1203,7 @@
     },
     {
       "name": "faber-receipt-clean",
-      "description": "Normalizes messy receipt text or order lists into clean tables (date, merchant, item, category, amount, notes).",
+      "description": "Normalizes messy receipt text or order lists into clean tables (date, merchant, item, category, amount, notes). Use for clean up receipts, OCR text to table.",
       "category": "Finance",
       "scope": "web",
       "icon": "/icons/skills/faber-receipt-clean.svg",
@@ -1216,7 +1216,7 @@
     },
     {
       "name": "faber-refund",
-      "description": "Structures clear refund, chargeback, or warranty dispute messages with receipts, timelines, and policy quotes.",
+      "description": "Structures clear refund, chargeback, or warranty dispute messages with receipts, timelines, and policy quotes. Use for refund, return, warranty, chargeback.",
       "category": "Legal & Rights",
       "scope": "web",
       "icon": "/icons/skills/faber-refund.svg",
@@ -1242,7 +1242,7 @@
     },
     {
       "name": "faber-repurpose",
-      "description": "Turns one long video, thread, or article into tailored posts for multiple platforms without copy-paste repetition.",
+      "description": "Turns one long video, thread, or article into tailored posts for multiple platforms without copy-paste repetition. Use for repurpose, turn a video or article into posts.",
       "category": "Creator",
       "scope": "web",
       "icon": "/icons/skills/faber-repurpose.svg",
@@ -1292,7 +1292,7 @@
     },
     {
       "name": "faber-savings",
-      "description": "Creates an emergency-fund or goal savings plan with realistic timelines and milestone checkpoints.",
+      "description": "Creates an emergency-fund or goal savings plan with realistic timelines and milestone checkpoints. Use for emergency fund, save for a goal.",
       "category": "Finance",
       "scope": "web",
       "icon": "/icons/skills/faber-savings.svg",
@@ -1318,7 +1318,7 @@
     },
     {
       "name": "faber-screen-reader",
-      "description": "Reviews heading hierarchy, landmarks, live regions, and announced button/link names for screen-reader clarity.",
+      "description": "Reviews heading hierarchy, landmarks, live regions, and announced button/link names for screen-reader clarity. Use for screen reader output, headings, landmarks, live regions.",
       "category": "Accessibility",
       "scope": "web",
       "icon": "/icons/skills/faber-screen-reader.svg",
@@ -1331,7 +1331,7 @@
     },
     {
       "name": "faber-script",
-      "description": "Writes tight YouTube, TikTok, or Reels scripts with clear hooks, beats, visual cues, and natural spoken pacing.",
+      "description": "Writes tight YouTube, TikTok, or Reels scripts with clear hooks, beats, visual cues, and natural spoken pacing. Use for video script, TikTok, Reels, YouTube, podcast.",
       "category": "Creator",
       "scope": "web",
       "icon": "/icons/skills/faber-script.svg",
@@ -1355,7 +1355,7 @@
     },
     {
       "name": "faber-simplify",
-      "description": "Rewrites dense technical, academic, or bureaucratic text into plain, easy-to-read sentences.",
+      "description": "Rewrites dense technical, academic, or bureaucratic text into plain, easy-to-read sentences. Use for explain simply, plain language, too technical.",
       "category": "Language",
       "scope": "web",
       "icon": "/icons/skills/faber-simplify.svg",
@@ -1368,7 +1368,7 @@
     },
     {
       "name": "faber-sleep",
-      "description": "Helps build practical wind-down and sleep-schedule routines grounded in verified sleep-hygiene guidance.",
+      "description": "Helps build practical wind-down and sleep-schedule routines grounded in verified sleep-hygiene guidance. Use for can't sleep, sleep schedule, shift work.",
       "category": "Health Info",
       "scope": "web",
       "icon": "/icons/skills/faber-sleep.svg",
@@ -1444,7 +1444,7 @@
     },
     {
       "name": "faber-symptom-prep",
-      "description": "Organizes symptoms, dates, and questions into a clean checklist to bring to a doctor appointment (never diagnoses).",
+      "description": "Organizes symptoms, dates, and questions into a clean checklist to bring to a doctor appointment (never diagnoses). Use for prepare for a doctor visit.",
       "category": "Health Info",
       "scope": "web",
       "icon": "/icons/skills/faber-symptom-prep.svg",
@@ -1457,7 +1457,7 @@
     },
     {
       "name": "faber-taglish",
-      "description": "Translates or rewrites text into natural, everyday Taglish without awkward literal phrasing.",
+      "description": "Translates or rewrites text into natural, everyday Taglish without awkward literal phrasing. Use for Taglish, mix English and Tagalog, make it sound casual.",
       "category": "Language",
       "scope": "web",
       "icon": "/icons/skills/faber-taglish.svg",
@@ -1470,7 +1470,7 @@
     },
     {
       "name": "faber-tax-ph",
-      "description": "Explains Philippine BIR, freelancer, and employee tax basics in plain language; verifies current rules online first (not a CPA).",
+      "description": "Explains Philippine BIR, freelancer, and employee tax basics in plain language; verifies current rules online first (not a CPA). Use for BIR, 8% tax, freelancer tax, ITR, Form 2316.",
       "category": "Finance",
       "scope": "web",
       "icon": "/icons/skills/faber-tax-ph.svg",
@@ -1509,7 +1509,7 @@
     },
     {
       "name": "faber-terms-plain",
-      "description": "Translates long Terms of Service into short plain-language bullets covering data, renewals, cancellations, and liability.",
+      "description": "Translates long Terms of Service into short plain-language bullets covering data, renewals, cancellations, and liability. Use for terms of service, what am I agreeing to.",
       "category": "Legal & Rights",
       "scope": "web",
       "icon": "/icons/skills/faber-terms-plain.svg",
@@ -1535,7 +1535,7 @@
     },
     {
       "name": "faber-thumbnail-brief",
-      "description": "Plans a clear, readable thumbnail concept (text, subject, contrast, layout) before designing in Canva/Figma.",
+      "description": "Plans a clear, readable thumbnail concept (text, subject, contrast, layout) before designing in Canva/Figma. Use for thumbnail idea or layout.",
       "category": "Creator",
       "scope": "web",
       "icon": "/icons/skills/faber-thumbnail-brief.svg",
@@ -1548,7 +1548,7 @@
     },
     {
       "name": "faber-tone-shift",
-      "description": "Rewrites the same message in a chosen tone (formal, polite, casual, direct, or executive) without changing facts.",
+      "description": "Rewrites the same message in a chosen tone (formal, polite, casual, direct, or executive) without changing facts. Use for make it formal, polite, shorter, friendlier.",
       "category": "Language",
       "scope": "web",
       "icon": "/icons/skills/faber-tone-shift.svg",
@@ -1561,7 +1561,7 @@
     },
     {
       "name": "faber-translate",
-      "description": "Router for Faber Translate — picks the right translation, PH language, localization, tone, or proofreading skill.",
+      "description": "Router for Faber Translate — picks the right translation, PH language, localization, tone, or proofreading skill. Use when the request is in this area but the specific task is unclear.",
       "category": "Language",
       "scope": "web",
       "icon": "/icons/skills/faber-translate.svg",
@@ -1615,7 +1615,7 @@
     },
     {
       "name": "faber-workout",
-      "description": "Creates beginner-friendly, realistic exercise schedules adapted to equipment, time, and physical limits.",
+      "description": "Creates beginner-friendly, realistic exercise schedules adapted to equipment, time, and physical limits. Use for exercise plan, home workout, gym routine.",
       "category": "Health Info",
       "scope": "web",
       "icon": "/icons/skills/faber-workout.svg",

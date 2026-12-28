@@ -1,27 +1,22 @@
 ---
 name: faber-creator
-description: Router for Faber Creator — picks the right script, caption, voice-editing, newsletter, blog, or content-calendar skill.
+description: Router for Faber Creator — picks the right script, caption, voice-editing, newsletter, blog, or content-calendar skill. Use when the request is in this area but the specific task is unclear.
 ---
 
-# Faber Creator (Router)
+# Faber Creator: router
 
-Read `references/rules.md` first. Pick one skill and hand over:
+Read `references/rules.md` first. Pick one skill and hand over. Do not do the task here.
 
-| Task | Skill |
-| :--- | :--- |
-| Writes tight YouTube, TikTok, or Reels scripts with clear hooks, beats, visual cues, and natural spoken pacing | `faber-script` |
-| Drafts platform-matched captions, threads, and relevant hashtags without cringe clichés or engagement-bait filler | `faber-caption` |
-| Rewrites stiff AI drafts to match the user’s real writing voice from a provided sample while preserving meaning | `faber-edit-voice` |
-| Generates 5–10 concrete, curiosity-driven opening hooks tailored to topic, audience, and format | `faber-hook` |
-| Plans a clear, readable thumbnail concept (text, subject, contrast, layout) before designing in Canva/Figma | `faber-thumbnail-brief` |
-| Structures concise, high-signal email newsletters with one core takeaway, scannable sections, and a clear CTA | `faber-newsletter` |
-| Outlines and drafts specific, factual blog posts free of fluff, fake stats, and generic AI intros | `faber-blog` |
-| Turns one long video, thread, or article into tailored posts for multiple platforms without copy-paste repetition | `faber-repurpose` |
-| Builds a realistic weekly or monthly content calendar matched to goals, capacity, and publishing cadence | `faber-content-cal` |
+| The user asks about | Skill |
+|---|---|
+| video script, TikTok, Reels, YouTube, podcast | `faber-script` |
+| caption, hashtags, thread | `faber-caption` |
+| make this sound like me, less robotic | `faber-edit-voice` |
+| hooks, opening lines, titles | `faber-hook` |
+| thumbnail idea or layout | `faber-thumbnail-brief` |
+| newsletter, email to subscribers | `faber-newsletter` |
+| blog post or outline | `faber-blog` |
+| repurpose, turn a video or article into posts | `faber-repurpose` |
+| content calendar, posting schedule | `faber-content-cal` |
 
-## Step 1 — Ask First (STOP AND WAIT)
-If the task is unclear, ask using short choices + a fill-in line before proceeding:
-```text
-What do you need help with?: ____
-Preferred language / tone: [ English / Filipino / Taglish ]
-```
+If the request matches a row, go straight there. If unclear, ask one question: "What do you need to finish?" For two tasks, do them one at a time. If the skill is not installed, say so and help using the rules.
