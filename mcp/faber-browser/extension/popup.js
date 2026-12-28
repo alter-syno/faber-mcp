@@ -136,6 +136,8 @@ function send(msg) {
   return new Promise((resolve) => chrome.runtime.sendMessage(msg, resolve));
 }
 
+let editingIndex = -1;
+
 function renderChat() {
   const box = el("chatMessages");
   box.innerHTML = "";
@@ -146,7 +148,57 @@ function renderChat() {
     box.appendChild(empty);
     return;
   }
-  for (const m of chatHistory) {
+  chatHistory.forEach((m, idx) => {
+    if (m.role === "user") {
+      const wrap = document.createElement("div");
+      wrap.className = "msg-wrap";
+      if (editingIndex === idx) {
+        const form = document.createElement("form");
+        form.className = "msg-edit-form";
+        const ta = document.createElement("textarea");
+        ta.rows = 2;
+        ta.value = m.content;
+        const actions = document.createElement("div");
+        actions.className = "msg-edit-actions";
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "btn-outline";
+        cancelBtn.textContent = "Cancel";
+        cancelBtn.onclick = () => { editingIndex = -1; renderChat(); };
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "submit";
+        saveBtn.className = "btn-solid";
+        saveBtn.textContent = "Save & Resend";
+        actions.append(cancelBtn, saveBtn);
+        form.append(ta, actions);
+        form.onsubmit = async (ev) => {
+          ev.preventDefault();
+          const updated = ta.value.trim();
+          if (!updated) return;
+          editingIndex = -1;
+          chatHistory = chatHistory.slice(0, idx);
+          await saveChatHistory();
+          el("chatInput").value = updated;
+          await runPrompt(updated);
+        };
+        wrap.appendChild(form);
+        box.appendChild(wrap);
+        setTimeout(() => ta.focus(), 0);
+        return;
+      }
+      const div = document.createElement("div");
+      div.className = "msg user";
+      div.textContent = m.content;
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "msg-edit-btn";
+      editBtn.textContent = "Edit & resend";
+      editBtn.onclick = () => { editingIndex = idx; renderChat(); };
+      wrap.append(div, editBtn);
+      box.appendChild(wrap);
+      return;
+    }
+
     const div = document.createElement("div");
     div.className = `msg ${m.role}`;
     if (m.role === "loading") {
@@ -160,12 +212,13 @@ function renderChat() {
       div.textContent = m.content;
     }
     box.appendChild(div);
-  }
+  });
   box.scrollTop = box.scrollHeight;
 }
 
 async function saveChatHistory() {
-  await chrome.storage.local.set({ faberAiChatHistory: chatHistory.slice(-30) });
+  const clean = chatHistory.filter((m) => m.role !== "loading").slice(-30);
+  await chrome.storage.local.set({ faberAiChatHistory: clean });
 }
 
 async function captureCompactSnapshot() {
@@ -216,13 +269,10 @@ async function executeAgentAction(actionObj) {
   return { ok: true, note: `Completed ${action}` };
 }
 
-async function handleChatSubmit(e) {
-  e.preventDefault();
+async function runPrompt(prompt) {
   const input = el("chatInput");
   const sendBtn = el("chatSendBtn");
   const stepLabel = el("chatStepStatus");
-  const prompt = input.value.trim();
-
   if (!prompt) {
     setFieldError("chatInput", "chatError", "Enter a message or task first.");
     return;
@@ -231,8 +281,10 @@ async function handleChatSubmit(e) {
   if (sendBtn.disabled) return;
 
   input.value = "";
+  await chrome.storage.local.remove("faberAiDraft");
   chatHistory.push({ role: "user", content: prompt });
   renderChat();
+  await saveChatHistory();
   sendBtn.disabled = true;
 
   const MAX_STEPS = 8;
@@ -255,17 +307,18 @@ async function handleChatSubmit(e) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: loopMessages, pageContext, step, provider: activeProvider }),
       });
-      // Remove loading bubble
       chatHistory = chatHistory.filter((m) => m !== loadingBubble);
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok || !data.reply) {
         chatHistory.push({ role: "error", content: data.error || "Could not generate response." });
+        await saveChatHistory();
         break;
       }
 
       chatHistory.push({ role: "assistant", content: data.reply });
       loopMessages.push({ role: "assistant", content: data.reply });
       renderChat();
+      await saveChatHistory();
 
       if (!data.browserAction || data.done) {
         break;
@@ -277,17 +330,20 @@ async function handleChatSubmit(e) {
         content: `${step}/${MAX_STEPS} · ${outcome.note}`,
       });
       renderChat();
+      await saveChatHistory();
       if (outcome.aborted) break;
 
       loopMessages.push({
         role: "user",
         content: `Action result: ${outcome.ok ? "OK" : "FAILED"} — ${outcome.note}. Continue the remaining steps or emit done if complete.`,
       });
-      await new Promise((r) => setTimeout(r, 450));
+      await new Promise((r) => setTimeout(r, 420));
     }
   } catch {
-    chatHistory.push({ role: "error", content: "Network error reaching Faber AI." });
+    chatHistory.push({ role: "error", content: "Network error reaching AI." });
+    await saveChatHistory();
   } finally {
+    chatHistory = chatHistory.filter((m) => m.role !== "loading");
     sendBtn.disabled = false;
     stepLabel.textContent = "Ready";
     renderChat();
@@ -295,9 +351,18 @@ async function handleChatSubmit(e) {
   }
 }
 
+async function handleChatSubmit(e) {
+  e.preventDefault();
+  await runPrompt(el("chatInput").value.trim());
+}
+
 async function init() {
-  const saved = await chrome.storage.local.get(["faberAiChatHistory", "faberAiProvider"]);
+  const saved = await chrome.storage.local.get(["faberAiChatHistory", "faberAiProvider", "faberAiDraft"]);
   if (Array.isArray(saved.faberAiChatHistory)) chatHistory = saved.faberAiChatHistory;
+  if (typeof saved.faberAiDraft === "string") el("chatInput").value = saved.faberAiDraft;
+  el("chatInput").addEventListener("input", (ev) => {
+    chrome.storage.local.set({ faberAiDraft: ev.target.value });
+  });
   if (saved.faberAiProvider === "faber-ai" || saved.faberAiProvider === "air-gpt") {
     activeProvider = saved.faberAiProvider;
   }
