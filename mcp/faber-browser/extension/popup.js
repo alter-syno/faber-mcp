@@ -120,6 +120,24 @@ async function runLocalChatAction(actionObj) {
 
   if (action === "navigate" && typeof actionObj.url === "string" && /^https?:\/\//i.test(actionObj.url)) {
     await chrome.tabs.update(tab.id, { url: actionObj.url });
+  } else if (action === "download" && typeof actionObj.url === "string" && /^(https?:|data:)/i.test(actionObj.url)) {
+    const opts = { url: actionObj.url, conflictAction: "uniquify", saveAs: false };
+    if (actionObj.filename) opts.filename = String(actionObj.filename).replace(/^[\\/]+/, "").replace(/[<>:"|?*]/g, "_").slice(0, 120);
+    await chrome.downloads.download(opts);
+  } else if (action === "download_first_image") {
+    const [{ result: imgUrl }] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: () => {
+        const imgs = Array.from(document.querySelectorAll("img"))
+          .map((img) => ({ src: img.currentSrc || img.src || "", area: img.getBoundingClientRect().width * img.getBoundingClientRect().height }))
+          .filter((i) => i.area >= 6000 && /^(https?:|data:)/i.test(i.src))
+          .sort((a, b) => b.area - a.area);
+        return imgs[0]?.src || "";
+      },
+    });
+    if (imgUrl) {
+      await chrome.downloads.download({ url: imgUrl, conflictAction: "uniquify", saveAs: false });
+    }
   } else if (action === "go_back") {
     await chrome.tabs.goBack(tab.id);
   } else if (action === "go_forward") {

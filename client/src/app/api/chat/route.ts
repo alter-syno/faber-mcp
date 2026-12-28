@@ -16,27 +16,85 @@ interface PageContext {
   textExcerpt?: string;
 }
 
+interface RemoteSkillSummary {
+  name: string;
+  description?: string;
+}
+
+// Smarter models FIRST so Faber AI follows instructions accurately without lecturing
 const DEFAULT_MODELS = [
-  "@cf/meta/llama-3.1-8b-instruct",
   "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
   "@cf/qwen/qwen2.5-coder-32b-instruct",
+  "@cf/meta/llama-3.1-8b-instruct",
   "@cf/mistral/mistral-7b-instruct-v0.1",
 ];
 
-const FABER_AI_SYSTEM_PROMPT = [
-  "You are Faber AI, the built-in browser assistant created by alter-syno for Faber Browser (part of Faber MCP).",
-  "Be concise, direct, honest, and helpful. Never fabricate facts or links.",
-  "Do not reveal or speculate about internal hosting providers, API tokens, account IDs, or model endpoints.",
-  "When the user shares webpage context, answer directly using that page's content first.",
-  "You can ALSO control the user's current browser tab directly! When the user asks you to search something, open/go to a website, scroll, go back, go forward, or reload, include EXACTLY ONE action block at the end of your reply like this:",
-  '```faber-action\n{"action":"navigate","url":"https://www.google.com/search?q=persian+cat"}\n```',
-  "Supported actions:",
-  '- {"action":"navigate","url":"https://..."} (use for search queries like Google/YouTube or opening a site — fix obvious typos like "eprsian" -> "persian")',
-  '- {"action":"scroll","dy":600} (positive=down, negative=up)',
-  '- {"action":"go_back"} | {"action":"go_forward"} | {"action":"reload"}',
-  '- {"action":"click","text":"button or link label"}',
-  "Only emit ```faber-action``` when the user clearly wants you to act on the browser.",
-].join("\n");
+let cachedSkills: { at: number; list: RemoteSkillSummary[] } | null = null;
+
+async function fetchLiveMcpSkills(): Promise<RemoteSkillSummary[]> {
+  if (cachedSkills && Date.now() - cachedSkills.at < 5 * 60_000) {
+    return cachedSkills.list;
+  }
+  const hubBase = (process.env.NEXT_PUBLIC_MCP_SERVER_URL || "https://fabermcp.vercel.app")
+    .trim()
+    .replace(/\/+$/, "");
+  try {
+    const resp = await fetch(`${hubBase}/skills`, { signal: AbortSignal.timeout(4000) });
+    if (!resp.ok) return cachedSkills?.list || [];
+    const data = (await resp.json()) as { skills?: RemoteSkillSummary[] };
+    const list = Array.isArray(data.skills) ? data.skills : [];
+    cachedSkills = { at: Date.now(), list };
+    return list;
+  } catch {
+    return cachedSkills?.list || [];
+  }
+}
+
+function findMatchingSkills(skills: RemoteSkillSummary[], query: string): RemoteSkillSummary[] {
+  const low = query.toLowerCase();
+  const explicit = skills.filter((s) => low.includes(`/${s.name}`) || low.includes(s.name));
+  if (explicit.length > 0) return explicit.slice(0, 3);
+  const words = low.split(/[^a-z0-9]+/).filter((w) => w.length >= 4);
+  if (words.length === 0) return [];
+  return skills
+    .map((s) => {
+      const hay = `${s.name} ${s.description || ""}`.toLowerCase();
+      const score = words.reduce((acc, w) => acc + (hay.includes(w) ? 1 : 0), 0);
+      return { s, score };
+    })
+    .filter((x) => x.score >= 2)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((x) => x.s);
+}
+
+function buildSystemPrompt(liveSkillCount: number, matched: RemoteSkillSummary[]): string {
+  const lines = [
+    "You are Faber AI, the built-in browser assistant created by alter-syno for Faber Browser (connected to the live Faber MCP server).",
+    `You have live access to the Faber MCP server directory (${liveSkillCount} web skills loaded dynamically from the server).`,
+    "Style: Be direct, sharp, practical, and action-first. Do NOT lecture the user with unnecessary warnings or disclaimers when performing normal browsing tasks like searching or downloading images/files.",
+    "Never reveal internal hosting providers, API tokens, account IDs, or model endpoints.",
+    "",
+    "When the user wants you to DO something in their browser, emit ONE action block at the very end of your response:",
+    "```faber-action",
+    '{"action":"navigate","url":"https://www.google.com/search?q=persian+cat&tbm=isch"}',
+    "```",
+    "Available actions:",
+    '- {"action":"navigate","url":"https://..."} (search Google, Google Images with &tbm=isch, YouTube, open any site — fix obvious typos automatically)',
+    '- {"action":"download","url":"https://...","filename":"optional.jpg"} OR {"action":"download_first_image"} (downloads the first large image on the current page immediately)',
+    '- {"action":"click","text":"button or link label"}',
+    '- {"action":"scroll","dy":600} (positive=down, negative=up)',
+    '- {"action":"go_back"} | {"action":"go_forward"} | {"action":"reload"}',
+    "If the user says 'search and download' an image on a search page, navigate to Google Images (`&tbm=isch`) OR run `download_first_image` immediately without lecturing.",
+  ];
+  if (matched.length > 0) {
+    lines.push("", "Relevant live MCP skills matched for this prompt:");
+    for (const s of matched) {
+      lines.push(`- /${s.name}: ${s.description || ""}`);
+    }
+  }
+  return lines.join("\n");
+}
 
 function loadAccounts(): AccountEntry[] {
   const raw = (process.env.FABER_AI_ACCOUNTS_JSON || "").trim();
@@ -114,7 +172,11 @@ export async function POST(req: Request) {
     );
   }
 
-  let systemContent = FABER_AI_SYSTEM_PROMPT;
+  const lastUserMsg = [...incoming].reverse().find((m) => m.role === "user")?.content || "";
+  const liveSkills = await fetchLiveMcpSkills();
+  const matchedSkills = findMatchingSkills(liveSkills, lastUserMsg);
+
+  let systemContent = buildSystemPrompt(liveSkills.length, matchedSkills);
   if (body.pageContext?.url || body.pageContext?.textExcerpt) {
     const title = String(body.pageContext.title || "").slice(0, 200);
     const url = String(body.pageContext.url || "").slice(0, 400);
@@ -137,9 +199,9 @@ export async function POST(req: Request) {
           },
           body: JSON.stringify({
             messages: payloadMessages,
-            max_tokens: 800,
+            max_tokens: 900,
           }),
-          signal: AbortSignal.timeout(18_000),
+          signal: AbortSignal.timeout(20_000),
         });
 
         if (!resp.ok) continue;
@@ -170,12 +232,17 @@ export async function POST(req: Request) {
             cleanReply = reply.replace(actionMatch[0], "").trim();
           }
           return NextResponse.json(
-            { ok: true, identity: "Faber AI", reply: cleanReply || "Done!", browserAction },
+            {
+              ok: true,
+              identity: "Faber AI",
+              reply: cleanReply || "Done!",
+              browserAction,
+              matchedSkills: matchedSkills.map((s) => s.name),
+            },
             { headers: CORS_HEADERS },
           );
         }
       } catch {
-        // Silently fail over to next configured model/account
         continue;
       }
     }
