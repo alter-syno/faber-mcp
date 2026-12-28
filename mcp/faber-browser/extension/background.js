@@ -3,7 +3,7 @@ const DEFAULT_SETTINGS = {
   paused: false,
   mode: "local", // "local" | "relay"
   localPort: 43110,
-  relayUrl: "https://fabermcp.vercel.app",
+  relayUrl: "https://fabermcp.vercel.app/api/browser",
   pairingToken: "",
   autoSplit: true,
   confirmRisky: true,
@@ -151,8 +151,11 @@ async function resolveRelayWsUrl(settings) {
   if (/^wss?:\/\//i.test(raw)) {
     return raw;
   }
-  // Otherwise treat it as the Faber MCP client URL and fetch the env-configured WS relay dynamically
-  const resp = await fetch(`${raw}/api/browser-relay`, { cache: "no-store" });
+  // Accept either https://fabermcp.vercel.app/api/browser or base https://fabermcp.vercel.app
+  const configEndpoint = /\/api\/browser(?:-relay)?$/i.test(raw)
+    ? raw
+    : `${raw}/api/browser`;
+  const resp = await fetch(configEndpoint, { cache: "no-store" });
   const data = await resp.json().catch(() => ({}));
   if (!resp.ok || !data.wsUrl) {
     throw new Error(data.error || `Relay config endpoint failed (${resp.status}).`);

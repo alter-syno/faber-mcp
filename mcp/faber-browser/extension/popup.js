@@ -18,7 +18,7 @@ function render(res) {
   el("relayFields").classList.toggle("hidden", !isRelay);
 
   el("localPort").value = settings.localPort || 43110;
-  el("relayUrl").value = settings.relayUrl || "https://fabermcp.vercel.app";
+  el("relayUrl").value = settings.relayUrl || "https://fabermcp.vercel.app/api/browser";
   el("tokenInput").value = settings.pairingToken || "";
   el("pauseToggle").checked = Boolean(settings.paused);
   el("splitToggle").checked = settings.autoSplit !== false;
@@ -35,7 +35,7 @@ function collectSettings(override = {}) {
   return {
     mode,
     localPort: Number(el("localPort").value) || 43110,
-    relayUrl: el("relayUrl").value.trim() || "https://fabermcp.vercel.app",
+    relayUrl: el("relayUrl").value.trim() || "https://fabermcp.vercel.app/api/browser",
     paused: el("pauseToggle").checked,
     autoSplit: el("splitToggle").checked,
     confirmRisky: el("confirmToggle").checked,

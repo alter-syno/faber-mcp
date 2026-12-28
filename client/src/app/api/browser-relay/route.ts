@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 
-export const dynamic = "force-dynamic";
-
 export async function GET() {
   const wsUrl = (process.env.FABER_BROWSER_WS_URL || "").trim();
   if (!wsUrl) {
