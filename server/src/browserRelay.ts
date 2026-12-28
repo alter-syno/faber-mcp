@@ -228,7 +228,8 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     pressEnter: z.boolean().optional(),
     ...tokenField,
   }, async ({ pairingToken, ...p }) => run("type_text", p, pairingToken));
-  server.tool("browser_press_key", "Send a keyboard key event.", { key: z.string(), tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("press_key", p, pairingToken));
+  server.tool("browser_press_key", "Send a real trusted CDP keyboard key or shortcut (e.g. Enter, Escape, Tab, ArrowDown, Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+Enter) with a live keycap badge.", { key: z.string(), tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("press_key", p, pairingToken));
+  server.tool("browser_shortcut", "Fire a keyboard shortcut combo via real trusted CDP events (e.g. Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+Z, Ctrl+Enter, Alt+Left).", { shortcut: z.string(), tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("shortcut", p, pairingToken));
   server.tool("browser_scroll", "Scroll the page.", { tabId: z.number().int().optional(), dx: z.number().optional(), dy: z.number().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("scroll", p, pairingToken));
   server.tool("browser_extract_text", "Extract visible text from the page or selector.", {
     tabId: z.number().int().optional(),

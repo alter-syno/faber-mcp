@@ -219,9 +219,16 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
 
   server.tool(
     "browser_press_key",
-    "Send a keyboard key event (e.g. Enter, Escape, Tab, ArrowDown) to the active element.",
+    "Send a real trusted CDP keyboard key or modifier shortcut (e.g. Enter, Escape, Tab, ArrowDown, Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+Z, Shift+Tab, Ctrl+Enter) with a live keycap badge near the AI cursor.",
     { key: z.string(), tabId: z.number().int().optional(), ...tokenField },
     async ({ key, tabId, pairingToken }) => run("press_key", { key, tabId }, pairingToken),
+  );
+
+  server.tool(
+    "browser_shortcut",
+    "Fire a keyboard shortcut combo via real trusted CDP events (e.g. Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+X, Ctrl+Z, Ctrl+Shift+Z, Ctrl+Enter, Alt+Left, Escape).",
+    { shortcut: z.string(), tabId: z.number().int().optional(), ...tokenField },
+    async ({ shortcut, tabId, pairingToken }) => run("shortcut", { shortcut, tabId }, pairingToken),
   );
 
   server.tool(

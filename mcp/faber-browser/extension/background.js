@@ -274,8 +274,8 @@ async function updateVisualCursor(tabId, x, y, options = {}) {
   try {
     await chrome.scripting.executeScript({
       target: { tabId },
-      args: [x, y, Boolean(options.click), String(options.label || "")],
-      func: (px, py, isClick, label) => {
+      args: [x, y, Boolean(options.click), String(options.label || ""), Boolean(options.typing)],
+      func: (px, py, isClick, label, isTyping) => {
         const id = "__faber_ai_cursor__";
         let el = document.getElementById(id);
         if (!el) {
@@ -287,44 +287,73 @@ async function updateVisualCursor(tabId, x, y, options = {}) {
             top: "0px",
             zIndex: "2147483647",
             pointerEvents: "none",
+            willChange: "transform",
             transform: `translate3d(${px}px, ${py}px, 0)`,
-            transition: "transform 180ms cubic-bezier(0.22, 1, 0.36, 1)",
+            transition: "transform 130ms cubic-bezier(0.22, 1, 0.36, 1)",
           });
-          el.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="filter:drop-shadow(0 2px 6px rgba(0,0,0,0.45))"><path d="M5 3l14 8.5-6.2 1.7L9.8 19 5 3z" fill="#22c55e" stroke="#111113" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="__faber_ai_cursor_label__" style="margin-left:14px;margin-top:-12px;display:inline-block;background:#111113;color:#f4f4f5;border:1px solid #22c55e;border-radius:999px;padding:1px 7px;font:500 10px system-ui,sans-serif;white-space:nowrap;opacity:0;transition:opacity 160ms ease"></span>`;
+          el.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="filter:drop-shadow(0 2px 6px rgba(0,0,0,0.45))"><path d="M5 3l14 8.5-6.2 1.7L9.8 19 5 3z" fill="#22c55e" stroke="#111113" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="__faber_ai_cursor_label__" style="margin-left:14px;margin-top:-12px;display:inline-block;background:#111113;color:#f4f4f5;border:1px solid #22c55e;border-radius:999px;padding:1px 7px;font:500 10px system-ui,sans-serif;white-space:nowrap;opacity:0;transition:opacity 120ms ease"></span>`;
           document.documentElement.appendChild(el);
         }
+        // Subtle trail dot along path
+        const prevX = Number(el.dataset.x || px);
+        const prevY = Number(el.dataset.y || py);
+        if (Math.hypot(px - prevX, py - prevY) > 18) {
+          const trail = document.createElement("div");
+          Object.assign(trail.style, {
+            position: "fixed",
+            left: `${(prevX + px) / 2 - 3}px`,
+            top: `${(prevY + py) / 2 - 3}px`,
+            width: "6px",
+            height: "6px",
+            borderRadius: "999px",
+            background: "rgba(34,197,94,0.45)",
+            pointerEvents: "none",
+            zIndex: "2147483645",
+            transition: "opacity 240ms ease, transform 240ms ease",
+          });
+          document.documentElement.appendChild(trail);
+          requestAnimationFrame(() => {
+            trail.style.opacity = "0";
+            trail.style.transform = "scale(0.3)";
+          });
+          setTimeout(() => trail.remove(), 260);
+        }
+        el.dataset.x = String(px);
+        el.dataset.y = String(py);
         el.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+
         const lbl = document.getElementById("__faber_ai_cursor_label__");
         if (lbl) {
           if (label) {
             lbl.textContent = label;
             lbl.style.opacity = "1";
+            lbl.style.borderColor = isTyping ? "#38bdf8" : "#22c55e";
           } else {
             lbl.style.opacity = "0";
           }
         }
-        if (isClick) {
+        if (isClick || isTyping) {
           const ripple = document.createElement("div");
           Object.assign(ripple.style, {
             position: "fixed",
-            left: `${px - 10}px`,
-            top: `${py - 10}px`,
-            width: "20px",
-            height: "20px",
+            left: `${px - 9}px`,
+            top: `${py - 9}px`,
+            width: "18px",
+            height: "18px",
             borderRadius: "999px",
-            border: "2px solid #22c55e",
+            border: `2px solid ${isTyping ? "#38bdf8" : "#22c55e"}`,
             pointerEvents: "none",
             zIndex: "2147483646",
-            transform: "scale(0.5)",
-            opacity: "0.95",
-            transition: "transform 340ms ease-out, opacity 340ms ease-out",
+            transform: "scale(0.55)",
+            opacity: "0.9",
+            transition: "transform 280ms ease-out, opacity 280ms ease-out",
           });
           document.documentElement.appendChild(ripple);
           requestAnimationFrame(() => {
-            ripple.style.transform = "scale(2.1)";
+            ripple.style.transform = isTyping ? "scale(1.6)" : "scale(2.0)";
             ripple.style.opacity = "0";
           });
-          setTimeout(() => ripple.remove(), 380);
+          setTimeout(() => ripple.remove(), 310);
         }
       },
     });
@@ -333,13 +362,95 @@ async function updateVisualCursor(tabId, x, y, options = {}) {
   }
 }
 
-async function moveCursorSmooth(tabId, toX, toY, label = "") {
-  const from = lastCursorByTab.get(tabId) || { x: Math.max(20, toX - 180), y: Math.max(20, toY - 90) };
+async function moveCursorSmooth(tabId, toX, toY, label = "", typing = false) {
+  const from = lastCursorByTab.get(tabId) || { x: Math.max(20, toX - 150), y: Math.max(20, toY - 70) };
   lastCursorByTab.set(tabId, { x: toX, y: toY });
-  await updateVisualCursor(tabId, from.x, from.y, { label });
-  await new Promise((r) => setTimeout(r, 30));
-  await updateVisualCursor(tabId, toX, toY, { label });
-  await new Promise((r) => setTimeout(r, 200));
+  await updateVisualCursor(tabId, from.x, from.y, { label, typing });
+  await new Promise((r) => setTimeout(r, 20));
+  await updateVisualCursor(tabId, toX, toY, { label, typing });
+  await new Promise((r) => setTimeout(r, 140));
+}
+
+const KEY_DEFS = {
+  enter: { key: "Enter", code: "Enter", vk: 13 },
+  return: { key: "Enter", code: "Enter", vk: 13 },
+  tab: { key: "Tab", code: "Tab", vk: 9 },
+  escape: { key: "Escape", code: "Escape", vk: 27 },
+  esc: { key: "Escape", code: "Escape", vk: 27 },
+  backspace: { key: "Backspace", code: "Backspace", vk: 8 },
+  delete: { key: "Delete", code: "Delete", vk: 46 },
+  del: { key: "Delete", code: "Delete", vk: 46 },
+  space: { key: " ", code: "Space", vk: 32 },
+  arrowup: { key: "ArrowUp", code: "ArrowUp", vk: 38 },
+  up: { key: "ArrowUp", code: "ArrowUp", vk: 38 },
+  arrowdown: { key: "ArrowDown", code: "ArrowDown", vk: 40 },
+  down: { key: "ArrowDown", code: "ArrowDown", vk: 40 },
+  arrowleft: { key: "ArrowLeft", code: "ArrowLeft", vk: 37 },
+  left: { key: "ArrowLeft", code: "ArrowLeft", vk: 37 },
+  arrowright: { key: "ArrowRight", code: "ArrowRight", vk: 39 },
+  right: { key: "ArrowRight", code: "ArrowRight", vk: 39 },
+  home: { key: "Home", code: "Home", vk: 36 },
+  end: { key: "End", code: "End", vk: 35 },
+  pageup: { key: "PageUp", code: "PageUp", vk: 33 },
+  pagedown: { key: "PageDown", code: "PageDown", vk: 34 },
+};
+
+function parseShortcut(raw) {
+  const parts = String(raw || "Enter").split("+").map((p) => p.trim()).filter(Boolean);
+  let modifiers = 0;
+  let mainPart = parts[parts.length - 1] || "Enter";
+  for (let i = 0; i < parts.length - 1; i++) {
+    const mod = parts[i].toLowerCase();
+    if (mod === "alt" || mod === "option") modifiers |= 1;
+    else if (mod === "ctrl" || mod === "control") modifiers |= 2;
+    else if (mod === "meta" || mod === "cmd" || mod === "command" || mod === "win") modifiers |= 4;
+    else if (mod === "shift") modifiers |= 8;
+  }
+  const lower = mainPart.toLowerCase();
+  if (KEY_DEFS[lower]) return { ...KEY_DEFS[lower], modifiers, label: parts.join(" + ") };
+  if (/^[a-z]$/i.test(mainPart)) {
+    const upper = mainPart.toUpperCase();
+    return {
+      key: modifiers & 8 ? upper : lower,
+      code: `Key${upper}`,
+      vk: upper.charCodeAt(0),
+      modifiers,
+      label: parts.join(" + "),
+    };
+  }
+  if (/^[0-9]$/.test(mainPart)) {
+    return { key: mainPart, code: `Digit${mainPart}`, vk: mainPart.charCodeAt(0), modifiers, label: parts.join(" + ") };
+  }
+  return { key: mainPart, code: mainPart, vk: 0, modifiers, label: parts.join(" + ") };
+}
+
+async function showKeyBadge(tabId, text) {
+  const pos = lastCursorByTab.get(tabId) || { x: 40, y: 40 };
+  await updateVisualCursor(tabId, pos.x, pos.y, { label: `⌨ ${text}`, typing: true });
+}
+
+async function dispatchShortcut(tabId, rawShortcut) {
+  const def = parseShortcut(rawShortcut);
+  await showKeyBadge(tabId, def.label);
+  await withDebugger(tabId, async (target) => {
+    await chrome.debugger.sendCommand(target, "Input.dispatchKeyEvent", {
+      type: "keyDown",
+      key: def.key,
+      code: def.code,
+      windowsVirtualKeyCode: def.vk,
+      nativeVirtualKeyCode: def.vk,
+      modifiers: def.modifiers,
+    });
+    await chrome.debugger.sendCommand(target, "Input.dispatchKeyEvent", {
+      type: "keyUp",
+      key: def.key,
+      code: def.code,
+      windowsVirtualKeyCode: def.vk,
+      nativeVirtualKeyCode: def.vk,
+      modifiers: def.modifiers,
+    });
+  });
+  return { pressed: def.label, modifiers: def.modifiers, mode: "cdp_keyboard" };
 }
 
 async function trustedClickAt(tabId, x, y, label = "") {
@@ -751,43 +862,91 @@ async function executeCommand(action, params, settings) {
   if (action === "type_text") {
     const tab = await resolveTab(params.tabId, settings.blocklist);
     await flashTabIndicator(tab.id, "typing");
-    const [{ result }] = await chrome.scripting.executeScript({
+    const targetRef = params.ref || "";
+    const targetSelector = params.selector || "";
+    const text = String(params.text || "");
+    const shouldClear = params.clear !== false;
+    const pressEnter = Boolean(params.pressEnter);
+
+    // Find target coordinates and focus cleanly
+    const [{ result: info }] = await chrome.scripting.executeScript({
       target: { tabId: tab.id },
-      args: [params.ref || "", params.selector || "", String(params.text || ""), Boolean(params.clear !== false), Boolean(params.pressEnter)],
-      func: (ref, sel, text, clear, pressEnter) => {
+      args: [targetRef, targetSelector],
+      func: (ref, sel) => {
         let el = null;
         if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
         if (!el && sel) el = document.querySelector(sel);
         if (!el) el = document.activeElement;
-        if (!el) return { typed: false, error: "No input element found." };
+        if (!el) return { found: false, error: "No input element found." };
         if (el.getAttribute?.("type") === "password") {
-          return { typed: false, error: "USER_ACTION_REQUIRED: Cannot type into password fields. Inform the user to enter their password/login directly in the browser first, then reply 'done' or 'proceed' so you can continue." };
+          return { found: false, error: "USER_ACTION_REQUIRED: Cannot type into password fields. Inform the user to enter their password/login directly in the browser first, then reply 'done' or 'proceed' so you can continue." };
         }
         el.scrollIntoView?.({ behavior: "instant", block: "center" });
-        el.focus?.();
-        if (el.isContentEditable) {
-          if (clear) el.textContent = "";
-          document.execCommand("insertText", false, text);
-        } else if ("value" in el) {
-          const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-          const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
-          const next = clear ? text : String(el.value || "") + text;
-          if (setter) setter.call(el, next);
-          else el.value = next;
-          el.dispatchEvent(new Event("input", { bubbles: true }));
-          el.dispatchEvent(new Event("change", { bubbles: true }));
-        } else {
-          return { typed: false, error: "Target element is not editable." };
-        }
-        if (pressEnter) {
-          el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
-          el.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
-        }
-        return { typed: true, length: text.length };
+        const rect = el.getBoundingClientRect();
+        return {
+          found: true,
+          x: Math.round(rect.left + Math.min(rect.width * 0.5, 160)),
+          y: Math.round(rect.top + rect.height / 2),
+          label: el.getAttribute("placeholder") || el.getAttribute("aria-label") || "typing",
+        };
       },
     });
-    if (!result?.typed) throw new Error(result?.error || "Typing failed.");
-    return result;
+    if (!info?.found) throw new Error(info?.error || "Typing target not found.");
+
+    // Glide animated cursor right onto the input and show typing pulse
+    await moveCursorSmooth(tab.id, info.x, info.y, `⌨ ${info.label.slice(0, 18)}`, true);
+
+    try {
+      await withDebugger(tab.id, async (target) => {
+        await chrome.debugger.sendCommand(target, "Input.dispatchMouseEvent", { type: "mousePressed", x: info.x, y: info.y, button: "left", clickCount: 1 });
+        await chrome.debugger.sendCommand(target, "Input.dispatchMouseEvent", { type: "mouseReleased", x: info.x, y: info.y, button: "left", clickCount: 1 });
+        if (shouldClear) {
+          const defA = parseShortcut("Ctrl+A");
+          await chrome.debugger.sendCommand(target, "Input.dispatchKeyEvent", { type: "keyDown", key: defA.key, code: defA.code, windowsVirtualKeyCode: defA.vk, modifiers: defA.modifiers });
+          await chrome.debugger.sendCommand(target, "Input.dispatchKeyEvent", { type: "keyUp", key: defA.key, code: defA.code, windowsVirtualKeyCode: defA.vk, modifiers: defA.modifiers });
+          await chrome.debugger.sendCommand(target, "Input.dispatchKeyEvent", { type: "keyDown", key: "Backspace", code: "Backspace", windowsVirtualKeyCode: 8 });
+          await chrome.debugger.sendCommand(target, "Input.dispatchKeyEvent", { type: "keyUp", key: "Backspace", code: "Backspace", windowsVirtualKeyCode: 8 });
+        }
+        await chrome.debugger.sendCommand(target, "Input.insertText", { text });
+        if (pressEnter) {
+          await chrome.debugger.sendCommand(target, "Input.dispatchKeyEvent", { type: "keyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
+          await chrome.debugger.sendCommand(target, "Input.dispatchKeyEvent", { type: "keyUp", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
+        }
+      });
+      return { typed: true, mode: "cdp_keyboard", length: text.length };
+    } catch {
+      const [{ result }] = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        args: [targetRef, targetSelector, text, shouldClear, pressEnter],
+        func: (ref, sel, txt, clear, enter) => {
+          let el = null;
+          if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
+          if (!el && sel) el = document.querySelector(sel);
+          if (!el) el = document.activeElement;
+          if (!el) return { typed: false, error: "No input element found." };
+          el.focus?.();
+          if (el.isContentEditable) {
+            if (clear) el.textContent = "";
+            document.execCommand("insertText", false, txt);
+          } else if ("value" in el) {
+            const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+            const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
+            const next = clear ? txt : String(el.value || "") + txt;
+            if (setter) setter.call(el, next);
+            else el.value = next;
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+            el.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          if (enter) {
+            el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
+            el.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
+          }
+          return { typed: true, mode: "dom_fallback", length: txt.length };
+        },
+      });
+      if (!result?.typed) throw new Error(result?.error || "Typing failed.");
+      return result;
+    }
   }
 
   if (action === "scroll") {
@@ -805,20 +964,35 @@ async function executeCommand(action, params, settings) {
     return result;
   }
 
-  if (action === "press_key") {
+  if (action === "press_key" || action === "shortcut") {
     const tab = await resolveTab(params.tabId, settings.blocklist);
-    const key = String(params.key || "Enter");
-    const [{ result }] = await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      args: [key],
-      func: (k) => {
-        const target = document.activeElement || document.body;
-        target.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
-        target.dispatchEvent(new KeyboardEvent("keyup", { key: k, bubbles: true }));
-        return { pressed: k };
-      },
-    });
-    return result;
+    const keySpec = String(params.shortcut || params.key || "Enter");
+    try {
+      return await dispatchShortcut(tab.id, keySpec);
+    } catch {
+      const def = parseShortcut(keySpec);
+      const [{ result }] = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        args: [def.key, def.code, def.modifiers],
+        func: (k, code, mods) => {
+          const target = document.activeElement || document.body;
+          const opts = {
+            key: k,
+            code,
+            bubbles: true,
+            cancelable: true,
+            altKey: Boolean(mods & 1),
+            ctrlKey: Boolean(mods & 2),
+            metaKey: Boolean(mods & 4),
+            shiftKey: Boolean(mods & 8),
+          };
+          target.dispatchEvent(new KeyboardEvent("keydown", opts));
+          target.dispatchEvent(new KeyboardEvent("keyup", opts));
+          return { pressed: k, mode: "dom_fallback" };
+        },
+      });
+      return result;
+    }
   }
 
   if (action === "extract_text") {
