@@ -974,6 +974,32 @@ export function LibraryClient({ data }: { data: CatalogData }) {
             </div>
           </div>
         </section>
+
+        <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-4 border-t border-[var(--border)] pt-8 sm:flex-row sm:items-center">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <img src="/logo.svg" alt="Faber Brain" width={18} height={18} className="rounded" />
+                <h2 className="text-sm font-semibold tracking-tight text-[var(--text)]">
+                  Faber Brain
+                </h2>
+              </div>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Explore all 1,111 markdown files across <code className="font-mono">mcp/</code> and{" "}
+                <code className="font-mono">skills/</code> as an interactive knowledge graph.
+              </p>
+            </div>
+            <a
+              href="https://faber-brain.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-medium text-[var(--text)] transition-colors hover:border-[var(--text-muted)] hover:bg-[var(--bg-surface-hover)]"
+            >
+              <span>Open Faber Brain</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </section>
       </main>
 
       <footer className="border-t border-[var(--border)] py-8">

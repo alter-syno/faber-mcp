@@ -40,6 +40,7 @@ Browse all **255 skills** and **50 MCP & suite packages** on **[fabermcp.vercel.
 - **Isolated Per-Skill URLs:** `https://fabermcp.vercel.app/mcp/<skill-name>` (e.g. `/mcp/faber-student`, `/mcp/faber-teacher`, `/mcp/faber-work`, `/mcp/faber-learn`, `/mcp/faber-literal`)
 - **Connect Guide (browser page):** `https://fabermcp.vercel.app/connect`
 - **Live Server Health & Usage:** `https://fabermcp.vercel.app/health` *(anonymous aggregate skill/tool counts only — never prompts, outputs, usernames, or IPs)*
+- **Faber Brain (Interactive Knowledge Graph):** [`https://faber-brain.vercel.app`](https://faber-brain.vercel.app) *(source in [`graph/`](./graph/README.md) — maps all `mcp/` and `skills/` markdown files with structure & color presets, zero server needed locally)*
 - **Skills Directory (JSON):** `https://fabermcp.vercel.app/skills`
 - **Local-only skills (12):** `faber-api`, `faber-docker`, `faber-env`, `faber-logs`, `faber-mail`, `faber-migrate`, `faber-nosql`, `faber-ports`, `faber-run-dev`, `faber-seed`, `faber-sql`, `secret-injector` (require local PC installer below).
 

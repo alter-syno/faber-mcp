@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faber Brain — Knowledge Graph</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #141413;
+      color: #f3f2ee;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    canvas.dragging {
+      cursor: grabbing;
+    }
+
+    .scroll-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    .scroll-thin::-webkit-scrollbar-track {
+      background: #111;
+    }
+
+    .scroll-thin::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 3px;
+    }
+
+    .scroll-thin::-webkit-scrollbar-thumb:hover {
+      background: #555;
+    }
+  </style>
+</head>
+
+<body class="flex flex-col h-screen bg-[#141413] text-[#f3f2ee] select-none">
+
+  <header id="appHeader"
+    class="relative shrink-0 border-b border-[#2d2c28] bg-[#141413] px-2.5 sm:px-3 py-1.5 flex items-center justify-between gap-2 z-40">
+    <div class="flex items-center gap-2 min-w-0 shrink-0">
+      <img src="./logo.svg" alt="Faber MCP" class="w-5 h-5 rounded shrink-0" />
+      <span class="text-[11px] font-semibold tracking-wider uppercase text-[#f3f2ee] whitespace-nowrap">Faber Brain</span>
+    </div>
+
+    <div class="flex items-center gap-1 min-w-0">
+      <input id="searchInput" type="text" placeholder="Search..."
+        class="w-20 sm:w-36 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1 text-[11px] text-[#f3f2ee] placeholder-[#73726c] focus:border-[#525049] focus:outline-none" />
+
+      <div class="shrink-0 flex items-center rounded-md border border-[#2d2c28] bg-[#1c1c1a] text-[10.5px] font-mono">
+        <button id="zoomOutBtn" title="Zoom out" class="px-1.5 py-1 hover:bg-[#262522] text-[#f3f2ee]">−</button>
+        <span id="zoomLabel" class="px-1 text-[#9e9d97] min-w-[34px] text-center">97%</span>
+        <button id="zoomInBtn" title="Zoom in" class="px-1.5 py-1 hover:bg-[#262522] text-[#f3f2ee]">+</button>
+      </div>
+
+      <button id="settingsBtn"
+        class="shrink-0 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1 text-[10.5px] font-mono text-[#f3f2ee] hover:bg-[#262522] hover:border-[#403e39] transition-colors">
+        Settings
+      </button>
+
+      <button id="infoBtn" aria-label="About Faber Brain" title="About Faber Brain"
+        class="shrink-0 flex items-center justify-center w-7 h-7 rounded-md border border-[#2d2c28] bg-[#1c1c1a] text-[#d6d5ce] hover:text-[#f3f2ee] hover:bg-[#262522] hover:border-[#403e39] transition-colors text-[11px] font-serif italic font-semibold">
+        i
+      </button>
+
+      <div class="relative shrink-0">
+        <button id="kebabBtn" aria-label="More controls"
+          class="flex items-center justify-center w-7 h-7 rounded-md border border-[#2d2c28] bg-[#1c1c1a] text-[#f3f2ee] hover:bg-[#262522] hover:border-[#403e39] transition-colors text-sm leading-none">
+          ⋮
+        </button>
+
+        <div id="kebabMenu"
+          class="hidden absolute right-0 mt-1.5 w-56 rounded-lg border border-[#2d2c28] bg-[#181816] p-2.5 space-y-2.5 z-50">
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97] mb-1">Filter</div>
+            <div id="groupFilters" class="flex flex-wrap gap-1 text-[10px] font-mono"></div>
+          </div>
+
+          <div class="border-t border-[#242320] pt-2">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97] mb-1">Node Size</div>
+            <div class="grid grid-cols-3 gap-1 rounded-md border border-[#2d2c28] bg-[#141413] p-0.5 text-[10px] font-mono">
+              <button data-size="degree"
+                class="size-btn px-1.5 py-1 rounded bg-[#f3f2ee] text-[#141413] font-semibold">Rank</button>
+              <button data-size="bytes"
+                class="size-btn px-1.5 py-1 rounded text-[#9e9d97] hover:text-[#f3f2ee]">Size</button>
+              <button data-size="lines"
+                class="size-btn px-1.5 py-1 rounded text-[#9e9d97] hover:text-[#f3f2ee]">Lines</button>
+            </div>
+          </div>
+
+          <div class="border-t border-[#242320] pt-2 grid grid-cols-3 gap-1 text-[10px] font-mono">
+            <button id="pauseBtn"
+              class="rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[#d6d5ce] hover:text-[#f3f2ee] hover:bg-[#262522]">Pause</button>
+            <button id="resetBtn"
+              class="rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[#d6d5ce] hover:text-[#f3f2ee] hover:bg-[#262522]">Reset</button>
+            <button id="fullViewBtn"
+              class="rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[#f3f2ee] hover:bg-[#262522]">Full</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="statsBar"
+    class="shrink-0 border-b border-[#242320] bg-[#141413] px-2.5 sm:px-3 py-1 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono text-[#9e9d97]">
+    <div id="statsLeft" class="flex items-center gap-3"></div>
+    <div class="hidden md:block text-[#6e6d67]">Scroll zoom · Drag node/canvas · Click to read .md · Esc close</div>
+  </div>
+
+  <main class="relative flex-1 min-h-0 flex overflow-hidden">
+    <div id="canvasWrap" class="relative flex-1 min-w-0 h-full overflow-hidden bg-[#141413]">
+      <canvas id="graphCanvas"></canvas>
+
+      <button id="exitFullViewBtn"
+        class="hidden fixed top-3 right-3 z-50 rounded-md border border-[#403e39] bg-[#1c1c1a] px-3 py-1.5 text-[11px] font-mono font-medium text-[#f3f2ee] hover:bg-[#262522] transition-colors">
+        Exit Full View
+      </button>
+
+      <div id="hubList"
+        class="hidden md:block pointer-events-auto absolute top-3 left-3 w-52 rounded-md border border-[#2d2c28] bg-[#181816] p-2.5 text-[11px] font-mono">
+        <div class="text-[10px] uppercase tracking-wider text-[#9e9d97] mb-1.5">Top Ranked Nodes</div>
+        <div id="hubItems" class="space-y-1 max-h-56 overflow-auto scroll-thin"></div>
+      </div>
+
+      <div id="tooltip"
+        class="pointer-events-none fixed z-40 hidden max-w-xs rounded-md border border-[#403e39] bg-[#181816] px-2.5 py-2 text-[11px] font-mono text-[#f3f2ee]">
+      </div>
+    </div>
+
+    <aside id="mdDrawer"
+      class="hidden w-full sm:w-[440px] md:w-[520px] shrink-0 h-full border-l border-[#2d2c28] bg-[#141413] flex flex-col z-30">
+      <div class="shrink-0 border-b border-[#2d2c28] px-3 py-2 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div id="drawerPath" class="text-xs font-mono font-semibold text-[#f3f2ee] truncate"></div>
+          <div id="drawerMeta" class="text-[11px] font-mono text-[#9e9d97]"></div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="copyMdBtn"
+            class="rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1 text-[11px] font-mono text-[#f3f2ee] hover:bg-[#262522]">Copy</button>
+          <button id="closeDrawerBtn"
+            class="rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1 text-[11px] font-mono text-[#9e9d97] hover:text-[#f3f2ee] hover:bg-[#262522]">Close</button>
+        </div>
+      </div>
+      <div id="drawerLinks" class="shrink-0 border-b border-[#242320] px-3 py-2 max-h-32 overflow-auto scroll-thin">
+      </div>
+      <div class="flex-1 min-h-0 overflow-auto scroll-thin p-3">
+        <pre id="drawerContent"
+          class="whitespace-pre-wrap break-words text-[11.5px] leading-relaxed font-mono text-[#d6d5ce] select-text"></pre>
+      </div>
+    </aside>
+  </main>
+
+  <div id="settingsModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3">
+    <div class="w-full max-w-sm sm:max-w-md rounded-lg border border-[#2d2c28] bg-[#141413] overflow-hidden">
+      <div class="flex items-center justify-between border-b border-[#2d2c28] px-3.5 py-2">
+        <h2 class="text-[11px] font-semibold uppercase tracking-wider text-[#f3f2ee]">Settings</h2>
+        <button id="closeSettingsBtn"
+          class="rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-0.5 text-[10px] font-mono text-[#9e9d97] hover:text-[#f3f2ee] hover:bg-[#262522]">Close</button>
+      </div>
+
+      <div class="p-3 space-y-3 text-xs max-h-[82vh] overflow-y-auto scroll-thin">
+        <div>
+          <label class="block text-[10px] font-mono uppercase tracking-wider text-[#9e9d97] mb-1.5">Structure</label>
+          <div id="structureGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1 font-mono text-[10px]"></div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-mono uppercase tracking-wider text-[#9e9d97] mb-1.5">Color Preset</label>
+          <div id="presetGrid" class="grid grid-cols-2 gap-1 font-mono text-[10px]"></div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="lineOpacityInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Line Opacity</label>
+            <span id="lineOpacityLabel" class="font-mono text-[10px] text-[#f3f2ee]">100%</span>
+          </div>
+          <input id="lineOpacityInput" type="range" min="0.1" max="2.2" step="0.05" value="1"
+            class="w-full accent-[#f3f2ee] cursor-pointer h-1.5" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-1 pt-2 border-t border-[#242320]">
+          <label
+            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+            <input id="floatingToggle" type="checkbox" class="accent-[#f3f2ee]" />
+            <span>Floating Dots</span>
+          </label>
+          <label
+            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+            <input id="starsToggle" type="checkbox" class="accent-[#f3f2ee]" />
+            <span>Starfield</span>
+          </label>
+          <label
+            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+            <input id="randomizeToggle" type="checkbox" class="accent-[#f3f2ee]" />
+            <span>Randomize Sizes</span>
+          </label>
+          <label
+            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+            <input id="featherToggle" type="checkbox" class="accent-[#f3f2ee]" />
+            <span>Feather Sphere</span>
+          </label>
+          <label
+            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee] col-span-2">
+            <input id="lineShimmerToggle" type="checkbox" class="accent-[#f3f2ee]" />
+            <span>Graph Lines Shimmer (neuron pulse)</span>
+          </label>
+          <label
+            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+            <input id="centerZoomToggle" type="checkbox" class="accent-[#f3f2ee]" />
+            <span>Center Zoom</span>
+          </label>
+          <label
+            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+            <input id="hideTopRankedToggle" type="checkbox" class="accent-[#f3f2ee]" />
+            <span>Hide Top Ranked</span>
+          </label>
+          <label
+            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+            <input id="disableHoverToggle" type="checkbox" class="accent-[#f3f2ee]" />
+            <span>Disable Hover</span>
+          </label>
+          <label
+            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+            <input id="disableClickToggle" type="checkbox" class="accent-[#f3f2ee]" />
+            <span>Disable Click</span>
+          </label>
+          <div id="featherSliderWrap" class="hidden col-span-2 pt-0.5">
+            <div class="flex items-center justify-between mb-1">
+              <label for="featherAmountInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Feather Amount</label>
+              <span id="featherAmountLabel" class="font-mono text-[10px] text-[#f3f2ee]">100%</span>
+            </div>
+            <input id="featherAmountInput" type="range" min="0" max="2.5" step="0.05" value="1"
+              class="w-full accent-[#f3f2ee] cursor-pointer h-1.5" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-[#242320]">
+          <span class="text-[10px] font-mono text-[#73726c]">Saved in localStorage</span>
+          <button id="resetSettingsBtn"
+            class="rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1 text-[10px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee] hover:bg-[#262522]">
+            Reset Defaults
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="infoModal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-3">
+    <div class="w-full max-w-md rounded-lg border border-[#2d2c28] bg-[#141413] overflow-hidden">
+      <div class="flex items-center justify-between border-b border-[#2d2c28] px-4 py-2.5">
+        <div class="flex items-center gap-2">
+          <img src="./logo.svg" alt="Faber MCP logo" class="w-6 h-6 rounded" />
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#f3f2ee]">About Faber Brain</h2>
+        </div>
+        <button id="closeInfoBtn"
+          class="rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-0.5 text-[10.5px] font-mono text-[#9e9d97] hover:text-[#f3f2ee] hover:bg-[#262522]">Close</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs leading-relaxed text-[#d6d5ce]">
+        <p>
+          <strong class="text-[#f3f2ee]">Faber Brain</strong> is the interactive knowledge graph of
+          <strong class="text-[#f3f2ee]">Faber MCP</strong> — visualizing every MCP package README,
+          skill guide (<code class="font-mono text-[#f3f2ee]">SKILL.md</code>), and shared rules file
+          (<code class="font-mono text-[#f3f2ee]">references/*.md</code>) as a connected network.
+        </p>
+        <div id="infoStatsGrid" class="grid grid-cols-2 gap-1.5 font-mono text-[10.5px]"></div>
+        <div class="rounded-md border border-[#2d2c28] bg-[#1c1c1a] p-2.5 text-[11px] space-y-1 text-[#9e9d97]">
+          <div><strong class="text-[#f3f2ee]">Click any node</strong> to read its full Markdown and jump to linked files.</div>
+          <div><strong class="text-[#f3f2ee]">Rank</strong> scales each dot by how many files reference it.</div>
+          <div><strong class="text-[#f3f2ee]">Center hub</strong> connects all <code class="font-mono">mcp/</code> packages and <code class="font-mono">skills/</code> suites.</div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#242320] text-[10.5px] font-mono text-[#9e9d97]">
+          <span>By <strong class="text-[#f3f2ee]">alter-syno</strong> · MIT</span>
+          <div class="flex items-center gap-3">
+            <a href="https://fabermcp.vercel.app" target="_blank" rel="noreferrer" class="underline underline-offset-4 hover:text-[#f3f2ee]">Web Library</a>
+            <a href="https://github.com/alter-syno/faber-mcp" target="_blank" rel="noreferrer" class="underline underline-offset-4 hover:text-[#f3f2ee]">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="customColorModal"
+    class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-3 sm:p-4">
+    <div class="w-full max-w-sm rounded-lg border border-[#2d2c28] bg-[#141413] overflow-hidden">
+      <div class="flex items-center justify-between border-b border-[#2d2c28] px-4 py-2.5">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-[#f3f2ee]">Custom Color Preset</h3>
+        <button id="closeCustomColorBtn"
+          class="rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-0.5 text-[11px] font-mono text-[#9e9d97] hover:text-[#f3f2ee] hover:bg-[#262522]">Close</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs font-mono">
+        <label class="flex items-center justify-between gap-3">
+          <span class="text-[#d6d5ce]">Hub (Faber MCP)</span>
+          <span class="flex items-center gap-2">
+            <input id="customHubHex" type="text" maxlength="7" class="w-20 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1 text-[11px] text-[#f3f2ee]" />
+            <input id="customHubColor" type="color" class="w-7 h-7 rounded border border-[#2d2c28] bg-transparent cursor-pointer" />
+          </span>
+        </label>
+        <label class="flex items-center justify-between gap-3">
+          <span class="text-[#d6d5ce]">MCP Packages</span>
+          <span class="flex items-center gap-2">
+            <input id="customMcpHex" type="text" maxlength="7" class="w-20 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1 text-[11px] text-[#f3f2ee]" />
+            <input id="customMcpColor" type="color" class="w-7 h-7 rounded border border-[#2d2c28] bg-transparent cursor-pointer" />
+          </span>
+        </label>
+        <label class="flex items-center justify-between gap-3">
+          <span class="text-[#d6d5ce]">Skills</span>
+          <span class="flex items-center gap-2">
+            <input id="customSkillsHex" type="text" maxlength="7" class="w-20 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1 text-[11px] text-[#f3f2ee]" />
+            <input id="customSkillsColor" type="color" class="w-7 h-7 rounded border border-[#2d2c28] bg-transparent cursor-pointer" />
+          </span>
+        </label>
+        <label class="flex items-center justify-between gap-3">
+          <span class="text-[#d6d5ce]">Other</span>
+          <span class="flex items-center gap-2">
+            <input id="customOtherHex" type="text" maxlength="7" class="w-20 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1 text-[11px] text-[#f3f2ee]" />
+            <input id="customOtherColor" type="color" class="w-7 h-7 rounded border border-[#2d2c28] bg-transparent cursor-pointer" />
+          </span>
+        </label>
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#242320]">
+          <button id="cancelCustomColorBtn"
+            class="rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-3 py-1.5 text-[11px] text-[#9e9d97] hover:text-[#f3f2ee]">Cancel</button>
+          <button id="applyCustomColorBtn"
+            class="rounded-md border border-[#f3f2ee] bg-[#f3f2ee] px-3 py-1.5 text-[11px] font-semibold text-[#141413] hover:bg-[#e5e4df]">Apply &amp; Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+    </div>
+  </div>
+
+  <script id="graph-data" type="application/json">__GRAPH_DATA_JSON__</script>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'faber_graph_settings_v2';
+      const DEFAULT_SETTINGS = {
+        structurePreset: 'obsidian',
+        colorPreset: 'faber',
+        lineOpacity: 0.15,
+        sizeMode: 'degree',
+        activeGroup: 'all',
+        floating: true,
+        showStars: true,
+        randomizeSizes: true,
+        featherSphere: false,
+        featherAmount: 1.0,
+        graphLinesShimmer: true,
+        centerZoom: true,
+        disableHover: false,
+        disableClick: false,
+        hideTopRanked: false,
+        customColors: {
+          hub: '#f3f2ee',
+          mcp: '#ff7b00',
+          skills: '#ff0000',
+          other: '#9e9d97',
+        },
+      };
+
+      const STRUCTURE_PRESETS = {
+        scatter: { label: 'Wide Nebula', hint: 'Current wide layout' },
+        galaxy: { label: 'Galaxy Sphere', hint: 'Circular cosmic disk' },
+        clusters: { label: 'Star Clusters', hint: 'Branching radial groups' },
+        obsidian: { label: 'Obsidian Web', hint: 'Straight geometric web' },
+        hulls: { label: 'Community Hulls', hint: 'Soft cluster zones' },
+        mesh: { label: 'Fine Mesh', hint: 'Compact pinpoint filaments' },
+      };
+
+      const PRESETS = {
+        faber: { label: 'Faber Ember', swatches: ['#f3f2ee', '#ff7b00', '#ff0000'] },
+        none: { label: 'None (Mono)', swatches: ['#f5f5f5', '#a3a3a3', '#525252'] },
+        nebula: { label: 'Blue / Purple', swatches: ['#38bdf8', '#a78bfa', '#f8fafc'] },
+        rainbow: { label: 'Rainbow', swatches: ['#f43f5e', '#facc15', '#22d3ee'] },
+        aurora: { label: 'Aurora', swatches: ['#34d399', '#2dd4bf', '#60a5fa'] },
+        solar: { label: 'Solar Flare', swatches: ['#fbbf24', '#fb923c', '#f43f5e'] },
+        cyber: { label: 'Cyber', swatches: ['#e879f9', '#22d3ee', '#a3e635'] },
+        ocean: { label: 'Deep Ocean', swatches: ['#3b82f6', '#06b6d4', '#cbd5e1'] },
+        custom: { label: 'Custom…', swatches: ['#f3f2ee', '#38bdf8', '#a78bfa'] },
+      };
+
+      function hexToRgb(hex, fallback = [180, 180, 180]) {
+        const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(String(hex || '').trim());
+        if (!m) return fallback;
+        return [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)];
+      }
+
+      function loadSettings() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          return { ...DEFAULT_SETTINGS, ...(parsed && typeof parsed === 'object' ? parsed : {}) };
+        } catch {
+          return { ...DEFAULT_SETTINGS };
+        }
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+        } catch {
+        }
+      }
+
+      const canvas = document.getElementById('graphCanvas');
+      const ctx = canvas.getContext('2d');
+      const canvasWrap = document.getElementById('canvasWrap');
+      const appHeader = document.getElementById('appHeader');
+      const statsBar = document.getElementById('statsBar');
+      const hubList = document.getElementById('hubList');
+      const exitFullViewBtn = document.getElementById('exitFullViewBtn');
+      const tooltip = document.getElementById('tooltip');
+      const groupFiltersEl = document.getElementById('groupFilters');
+      const statsLeft = document.getElementById('statsLeft');
+      const hubItems = document.getElementById('hubItems');
+      const searchInput = document.getElementById('searchInput');
+      const zoomLabel = document.getElementById('zoomLabel');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const settingsModal = document.getElementById('settingsModal');
+      const structureGrid = document.getElementById('structureGrid');
+      const presetGrid = document.getElementById('presetGrid');
+      const lineOpacityInput = document.getElementById('lineOpacityInput');
+      const lineOpacityLabel = document.getElementById('lineOpacityLabel');
+      const floatingToggle = document.getElementById('floatingToggle');
+      const starsToggle = document.getElementById('starsToggle');
+      const randomizeToggle = document.getElementById('randomizeToggle');
+      const featherToggle = document.getElementById('featherToggle');
+      const lineShimmerToggle = document.getElementById('lineShimmerToggle');
+      const centerZoomToggle = document.getElementById('centerZoomToggle');
+      const disableHoverToggle = document.getElementById('disableHoverToggle');
+      const disableClickToggle = document.getElementById('disableClickToggle');
+      const hideTopRankedToggle = document.getElementById('hideTopRankedToggle');
+      const infoModal = document.getElementById('infoModal');
+      const infoStatsGrid = document.getElementById('infoStatsGrid');
+      const featherSliderWrap = document.getElementById('featherSliderWrap');
+      const featherAmountInput = document.getElementById('featherAmountInput');
+      const featherAmountLabel = document.getElementById('featherAmountLabel');
+      const mdDrawer = document.getElementById('mdDrawer');
+      const drawerPath = document.getElementById('drawerPath');
+      const drawerMeta = document.getElementById('drawerMeta');
+      const drawerLinks = document.getElementById('drawerLinks');
+      const drawerContent = document.getElementById('drawerContent');
+      const copyMdBtn = document.getElementById('copyMdBtn');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const kebabBtn = document.getElementById('kebabBtn');
+      const kebabMenu = document.getElementById('kebabMenu');
+      const customColorModal = document.getElementById('customColorModal');
+      const customHubColor = document.getElementById('customHubColor');
+      const customHubHex = document.getElementById('customHubHex');
+      const customMcpColor = document.getElementById('customMcpColor');
+      const customMcpHex = document.getElementById('customMcpHex');
+      const customSkillsColor = document.getElementById('customSkillsColor');
+      const customSkillsHex = document.getElementById('customSkillsHex');
+      const customOtherColor = document.getElementById('customOtherColor');
+      const customOtherHex = document.getElementById('customOtherHex');
+
+      let settings = loadSettings();
+      if (!PRESETS[settings.colorPreset]) settings.colorPreset = 'none';
+      if (!STRUCTURE_PRESETS[settings.structurePreset]) settings.structurePreset = 'scatter';
+
+      let rawData = JSON.parse(document.getElementById('graph-data').textContent || '{"nodes":[],"edges":[]}');
+      let nodes = [];
+      let edges = [];
+      let adj = new Map();
+      let filterText = '';
+      let simRunning = true;
+      let fullView = false;
+      let simAlpha = 1;
+      let animTime = 0;
+      let view = { scale: window.innerWidth < 768 ? 0.71 : 0.97, tx: 0, ty: 0 };
+      let hoveredNode = null;
+      let selectedNode = null;
+      let draggingNode = null;
+      let panning = false;
+      let dragMoved = false;
+      let dragStart = { x: 0, y: 0, tx: 0, ty: 0 };
+
+      const stars = Array.from({ length: 340 }, (_, i) => {
+        let s = (i + 1) * 2654435761;
+        const r = () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 10000) / 10000; };
+        return { x: r(), y: r(), size: 0.4 + r() * 1.35, alpha: 0.14 + r() * 0.45, tint: i % 5 };
+      });
+
+      function fmtBytes(n) {
+        if (n < 1024) return `${n} B`;
+        if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+        return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function hslToRgb(h, s, l) {
+        const c = (1 - Math.abs(2 * l - 1)) * s;
+        const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+        const m = l - c / 2;
+        let r = 0, g = 0, b = 0;
+        if (h < 60) [r, g, b] = [c, x, 0];
+        else if (h < 120) [r, g, b] = [x, c, 0];
+        else if (h < 180) [r, g, b] = [0, c, x];
+        else if (h < 240) [r, g, b] = [0, x, c];
+        else if (h < 300) [r, g, b] = [x, 0, c];
+        else[r, g, b] = [c, 0, x];
+        return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+      }
+
+      function clusterAnchor(group) {
+        if (group === 'hub') return { x: 0, y: 0 };
+        if (group === 'docs') return { x: 0, y: -620 };
+        if (group === 'skills') return { x: -1850, y: 0 };
+        if (group === 'mcp') return { x: 1850, y: 0 };
+        let h = 0;
+        for (let i = 0; i < group.length; i++) h = (h * 31 + group.charCodeAt(i)) | 0;
+        const a = ((h >>> 0) % 360) * (Math.PI / 180);
+        return { x: Math.cos(a) * 2100, y: Math.sin(a) * 1450 };
+      }
+
+      function groupRgb(node) {
+        const p = settings.colorPreset;
+        const g = node.group || 'other';
+        if (p === 'custom') {
+          const cc = settings.customColors || DEFAULT_SETTINGS.customColors;
+          if (g === 'hub') return hexToRgb(cc.hub, [243, 242, 238]);
+          if (g === 'mcp') return hexToRgb(cc.mcp, [56, 189, 248]);
+          if (g === 'skills') return hexToRgb(cc.skills, [167, 139, 250]);
+          return hexToRgb(cc.other, [158, 157, 151]);
+        }
+        if (p === 'faber') {
+          if (g === 'hub') return [243, 242, 238];
+          if (g === 'mcp') return [255, 123, 0];
+          if (g === 'skills') return [255, 0, 0];
+          return [158, 157, 151];
+        }
+        if (p === 'none') {
+          if (g === 'hub') return [255, 255, 255];
+          if (g === 'docs') return [238, 238, 240];
+          if (g === 'mcp') return [196, 196, 200];
+          if (g === 'skills') return [152, 152, 158];
+          return [122, 122, 128];
+        }
+        if (p === 'rainbow') {
+          if (g === 'hub') return [255, 255, 255];
+          const hue = ((node.id * 29 + g.charCodeAt(0) * 17) % 360);
+          return hslToRgb(hue, 0.85, 0.65);
+        }
+        if (p === 'nebula') {
+          if (g === 'hub') return [248, 250, 252];
+          if (g === 'docs') return [224, 242, 254];
+          if (g === 'mcp') return [56, 189, 248];
+          if (g === 'skills') return [167, 139, 250];
+          if (g === 'client') return [52, 211, 153];
+          if (g === 'server') return [251, 191, 36];
+          if (g === 'faber-browser-server') return [251, 113, 133];
+          return [129, 140, 248];
+        }
+        if (p === 'aurora') {
+          if (g === 'hub') return [236, 253, 245];
+          if (g === 'docs') return [167, 243, 208];
+          if (g === 'mcp') return [45, 212, 191];
+          if (g === 'skills') return [52, 211, 153];
+          return [96, 165, 250];
+        }
+        if (p === 'solar') {
+          if (g === 'hub') return [255, 251, 235];
+          if (g === 'docs') return [253, 224, 71];
+          if (g === 'mcp') return [251, 146, 60];
+          if (g === 'skills') return [244, 63, 94];
+          return [251, 191, 36];
+        }
+        if (p === 'cyber') {
+          if (g === 'hub') return [255, 255, 255];
+          if (g === 'docs') return [163, 230, 53];
+          if (g === 'mcp') return [34, 211, 238];
+          if (g === 'skills') return [232, 121, 249];
+          return [250, 204, 21];
+        }
+        if (g === 'hub') return [241, 245, 249];
+        if (g === 'docs') return [186, 230, 253];
+        if (g === 'mcp') return [6, 182, 212];
+        if (g === 'skills') return [59, 130, 246];
+        return [148, 163, 184];
+      }
+
+      function nodeRadius(n) {
+        if (n.isHub) return settings.structurePreset === 'mesh' ? 14 : 26;
+        const mult = settings.structurePreset === 'mesh' ? 0.52 : settings.structurePreset === 'galaxy' ? 0.72 : 1;
+        if (settings.randomizeSizes) {
+          let h = (n.id + 1) * 2654435761;
+          h ^= h >>> 15;
+          h = Math.imul(h, 2246822519);
+          h ^= h >>> 13;
+          const t = ((h >>> 0) % 10000) / 10000;
+          return (2.1 + Math.pow(t, 1.35) * 16.5) * mult;
+        }
+        if (settings.sizeMode === 'degree') return Math.min(20, (2.6 + Math.sqrt(n.degree || 0) * 2.0) * mult);
+        if (settings.sizeMode === 'lines') return Math.min(18, (2.4 + Math.sqrt(n.lines || 1) * 0.44) * mult);
+        return Math.min(18, (2.4 + Math.sqrt((n.bytes || 1) / 500) * 1.05) * mult);
+      }
+
+      function isVisible(n) {
+        if (n.isHub) return true;
+        if (settings.activeGroup !== 'all' && n.group !== settings.activeGroup) return false;
+        const q = filterText.trim().toLowerCase();
+        if (!q) return true;
+        return n.path.toLowerCase().includes(q) || n.label.toLowerCase().includes(q);
+      }
+
+      function syncSettingsUi() {
+        lineOpacityInput.value = String(settings.lineOpacity);
+        lineOpacityLabel.textContent = `${Math.round(settings.lineOpacity * 100)}%`;
+        floatingToggle.checked = Boolean(settings.floating);
+        starsToggle.checked = Boolean(settings.showStars);
+        randomizeToggle.checked = Boolean(settings.randomizeSizes);
+        featherToggle.checked = Boolean(settings.featherSphere);
+        lineShimmerToggle.checked = Boolean(settings.graphLinesShimmer);
+        centerZoomToggle.checked = Boolean(settings.centerZoom);
+        disableHoverToggle.checked = Boolean(settings.disableHover);
+        disableClickToggle.checked = Boolean(settings.disableClick);
+        hideTopRankedToggle.checked = Boolean(settings.hideTopRanked);
+        featherAmountInput.value = String(settings.featherAmount ?? 1);
+        featherAmountLabel.textContent = `${Math.round((settings.featherAmount ?? 1) * 100)}%`;
+        featherSliderWrap.classList.toggle('hidden', !settings.featherSphere);
+        hubList.style.display = fullView || settings.hideTopRanked ? 'none' : '';
+
+        document.querySelectorAll('.size-btn').forEach((b) => {
+          b.className = b.dataset.size === settings.sizeMode
+            ? 'size-btn px-2 py-0.5 rounded bg-neutral-200 text-neutral-950 font-semibold'
+            : 'size-btn px-2 py-0.5 rounded text-neutral-400 hover:text-neutral-100';
+        });
+
+        structureGrid.innerHTML = Object.entries(STRUCTURE_PRESETS)
+          .map(([id, p]) => {
+            const active = id === settings.structurePreset;
+            return `
+              <button data-struct="${id}" class="struct-btn rounded border px-2.5 py-2 text-left transition-colors ${active ? 'border-neutral-200 bg-neutral-800 text-white font-semibold' : 'border-neutral-800 bg-neutral-900 text-neutral-400 hover:border-neutral-600 hover:text-neutral-200'}">
+                <div class="truncate">${p.label}</div>
+                <div class="text-[9.5px] font-normal text-neutral-500 truncate">${p.hint}</div>
+              </button>`;
+          })
+          .join('');
+        structureGrid.querySelectorAll('.struct-btn').forEach((btn) => {
+          btn.onclick = () => {
+            settings.structurePreset = btn.dataset.struct;
+            saveSettings();
+            syncSettingsUi();
+            applyStructurePositions(settings.structurePreset);
+            fitView();
+          };
+        });
+
+        const cc = settings.customColors || DEFAULT_SETTINGS.customColors;
+        PRESETS.custom.swatches = [cc.hub, cc.mcp, cc.skills];
+
+        presetGrid.innerHTML = Object.entries(PRESETS)
+          .map(([id, p]) => {
+            const active = id === settings.colorPreset;
+            const dots = p.swatches.map((c) => `<span class="inline-block w-2.5 h-2.5 rounded-full" style="background:${c}"></span>`).join('');
+            return `
+              <button data-preset="${id}" class="preset-btn flex items-center justify-between gap-2 rounded-md border px-2.5 py-2 text-left transition-colors ${active ? 'border-[#f3f2ee] bg-[#262522] text-[#f3f2ee] font-semibold' : 'border-[#2d2c28] bg-[#1c1c1a] text-[#9e9d97] hover:border-[#403e39] hover:text-[#f3f2ee]'}">
+                <span class="truncate">${p.label}</span>
+                <span class="flex items-center gap-0.5 shrink-0">${dots}</span>
+              </button>`;
+          })
+          .join('');
+        presetGrid.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.onclick = () => {
+            if (btn.dataset.preset === 'custom') {
+              openCustomColorModal();
+              return;
+            }
+            settings.colorPreset = btn.dataset.preset;
+            saveSettings();
+            syncSettingsUi();
+            render();
+          };
+        });
+      }
+
+      function bindColorPair(colorEl, hexEl) {
+        colorEl.addEventListener('input', () => { hexEl.value = colorEl.value; });
+        hexEl.addEventListener('input', () => {
+          if (/^#[0-9a-f]{6}$/i.test(hexEl.value.trim())) colorEl.value = hexEl.value.trim();
+        });
+      }
+      bindColorPair(customHubColor, customHubHex);
+      bindColorPair(customMcpColor, customMcpHex);
+      bindColorPair(customSkillsColor, customSkillsHex);
+      bindColorPair(customOtherColor, customOtherHex);
+
+      function openCustomColorModal() {
+        const cc = settings.customColors || DEFAULT_SETTINGS.customColors;
+        customHubColor.value = cc.hub; customHubHex.value = cc.hub;
+        customMcpColor.value = cc.mcp; customMcpHex.value = cc.mcp;
+        customSkillsColor.value = cc.skills; customSkillsHex.value = cc.skills;
+        customOtherColor.value = cc.other; customOtherHex.value = cc.other;
+        customColorModal.classList.remove('hidden');
+      }
+
+      document.getElementById('closeCustomColorBtn').onclick = () => customColorModal.classList.add('hidden');
+      document.getElementById('cancelCustomColorBtn').onclick = () => customColorModal.classList.add('hidden');
+      customColorModal.addEventListener('click', (e) => {
+        if (e.target === customColorModal) customColorModal.classList.add('hidden');
+      });
+      document.getElementById('applyCustomColorBtn').onclick = () => {
+        const cleanHex = (v, fb) => (/^#[0-9a-f]{6}$/i.test(String(v || '').trim()) ? String(v).trim() : fb);
+        settings.customColors = {
+          hub: cleanHex(customHubHex.value, customHubColor.value),
+          mcp: cleanHex(customMcpHex.value, customMcpColor.value),
+          skills: cleanHex(customSkillsHex.value, customSkillsColor.value),
+          other: cleanHex(customOtherHex.value, customOtherColor.value),
+        };
+        settings.colorPreset = 'custom';
+        saveSettings();
+        syncSettingsUi();
+        customColorModal.classList.add('hidden');
+        render();
+      };
+
+      function applyStructurePositions(preset) {
+        const total = Math.max(1, nodes.length);
+        if (preset === 'galaxy') {
+          nodes.forEach((n, i) => {
+            if (n.isHub) { n.x = 0; n.y = 0; return; }
+            const t = i / total;
+            const radius = Math.sqrt(t) * 1650;
+            const angle = i * 2.399963229728653 + (n.group === 'skills' ? 0 : n.group === 'mcp' ? Math.PI : 0.8);
+            n.x = Math.cos(angle) * radius;
+            n.y = Math.sin(angle) * radius;
+            n.vx = 0; n.vy = 0;
+          });
+          simAlpha = 0;
+          return;
+        }
+        if (preset === 'clusters') {
+          const groups = {};
+          nodes.forEach((n) => {
+            if (n.isHub) return;
+            const key = n.group === 'skills' || n.group === 'mcp'
+              ? `${n.group}:${n.path.split('/')[1] || 'root'}`
+              : n.group;
+            (groups[key] = groups[key] || []).push(n);
+          });
+          const keys = Object.keys(groups);
+          keys.forEach((k, idx) => {
+            const a = (idx / Math.max(1, keys.length)) * Math.PI * 2;
+            const dist = 520 + (idx % 5) * 260;
+            const cx = Math.cos(a) * dist;
+            const cy = Math.sin(a) * dist;
+            groups[k].forEach((n, j) => {
+              const na = (j / Math.max(1, groups[k].length)) * Math.PI * 2;
+              const nr = 36 + Math.sqrt(j + 1) * 28;
+              n.x = cx + Math.cos(na) * nr;
+              n.y = cy + Math.sin(na) * nr;
+              n.vx = 0; n.vy = 0;
+            });
+          });
+          simAlpha = 0;
+          return;
+        }
+        if (preset === 'obsidian') {
+          nodes.forEach((n, i) => {
+            if (n.isHub) { n.x = 0; n.y = 0; return; }
+            const connected = (n.degree || 0) > 1;
+            const angle = i * 2.399963229728653;
+            const r = connected ? 140 + Math.sqrt(i + 1) * 52 : 1750 + (i % 7) * 55;
+            n.x = Math.cos(angle) * r;
+            n.y = Math.sin(angle) * r;
+            n.vx = 0; n.vy = 0;
+          });
+          simAlpha = 0;
+          return;
+        }
+        if (preset === 'hulls' || preset === 'mesh') {
+          const scaleF = preset === 'mesh' ? 0.85 : 0.92;
+          nodes.forEach((n, i) => {
+            if (n.isHub) { n.x = 0; n.y = 0; return; }
+            const anchor = clusterAnchor(n.group);
+            const angle = i * 2.399963229728653;
+            const spread = (120 + Math.sqrt(i + 1) * 78) * scaleF;
+            n.x = anchor.x * 0.72 + Math.cos(angle) * spread;
+            n.y = anchor.y * 0.72 + Math.sin(angle) * spread;
+            n.vx = 0; n.vy = 0;
+          });
+          simAlpha = 0;
+          return;
+        }
+        nodes.forEach((n, i) => {
+          if (n.isHub) { n.x = 0; n.y = 0; return; }
+          const anchor = clusterAnchor(n.group);
+          const angle = i * 2.399963229728653;
+          const spread = 160 + Math.sqrt(i + 1) * 98;
+          n.x = anchor.x + Math.cos(angle) * spread;
+          n.y = anchor.y + Math.sin(angle) * spread;
+          n.vx = 0; n.vy = 0;
+        });
+        simAlpha = 1;
+        for (let i = 0; i < 120; i++) stepPhysics(0.94);
+      }
+
+      function setFullView(on) {
+        fullView = Boolean(on);
+        appHeader.style.display = fullView ? 'none' : '';
+        statsBar.style.display = fullView ? 'none' : '';
+        hubList.style.display = fullView || settings.hideTopRanked ? 'none' : '';
+        exitFullViewBtn.classList.toggle('hidden', !fullView);
+        if (fullView) {
+          mdDrawer.classList.add('hidden');
+          settingsModal.classList.add('hidden');
+          tooltip.classList.add('hidden');
+        }
+        render();
+      }
+
+      function initGraphData(data) {
+        rawData = data;
+        nodes = (data.nodes || []).map((n, i) => {
+          if (n.isHub) {
+            return { ...n, x: 0, y: 0, vx: 0, vy: 0, phase: 0, driftAmp: 0, driftSpd: 0 };
+          }
+          const anchor = clusterAnchor(n.group);
+          const angle = i * 2.399963229728653;
+          const spread = 160 + Math.sqrt(i + 1) * 98;
+          return {
+            ...n,
+            x: anchor.x + Math.cos(angle) * spread,
+            y: anchor.y + Math.sin(angle) * spread,
+            vx: 0,
+            vy: 0,
+            phase: (i * 1.6180339) % (Math.PI * 2),
+            driftAmp: 6 + ((i * 37) % 14),
+            driftSpd: 0.35 + (((i * 19) % 10) / 22),
+          };
+        });
+        edges = (data.edges || []).map((e) => ({
+          source: e.source,
+          target: e.target,
+          kind: e.kind || 'link',
+        }));
+
+        adj = new Map();
+        for (const n of nodes) adj.set(n.id, new Set());
+        for (const e of edges) {
+          adj.get(e.source)?.add(e.target);
+          adj.get(e.target)?.add(e.source);
+        }
+
+        const counts = { all: nodes.length };
+        for (const n of nodes) {
+          if (!n.isHub) counts[n.group] = (counts[n.group] || 0) + 1;
+        }
+        const groups = ['all', ...Object.keys(counts).filter((g) => g !== 'all').sort((a, b) => counts[b] - counts[a])];
+        if (!groups.includes(settings.activeGroup)) settings.activeGroup = 'all';
+
+        groupFiltersEl.innerHTML = groups
+          .slice(0, 7)
+          .map((g) => `<button data-group="${g}" class="grp-btn rounded px-1.5 py-0.5 border ${g === settings.activeGroup ? 'border-neutral-300 bg-neutral-200 text-neutral-950 font-semibold' : 'border-neutral-800 bg-neutral-900 text-neutral-400 hover:text-neutral-200'}">${g} (${counts[g]})</button>`)
+          .join('');
+        groupFiltersEl.querySelectorAll('.grp-btn').forEach((btn) => {
+          btn.onclick = () => {
+            settings.activeGroup = btn.dataset.group;
+            saveSettings();
+            initFilterButtons();
+            render();
+          };
+        });
+
+        const top = [...nodes].sort((a, b) => (b.degree || 0) - (a.degree || 0)).slice(0, 12);
+        hubItems.innerHTML = top
+          .map((n, idx) => `
+            <button data-id="${n.id}" class="hub-btn w-full flex items-center justify-between gap-2 text-left text-neutral-400 hover:text-neutral-100 truncate">
+              <span class="truncate"><span class="text-neutral-600 mr-1">#${idx + 1}</span>${n.label}</span>
+              <span class="shrink-0 text-neutral-500">${n.degree}</span>
+            </button>`)
+          .join('');
+        hubItems.querySelectorAll('.hub-btn').forEach((btn) => {
+          btn.onclick = () => {
+            if (settings.disableClick) return;
+            const target = nodes[Number(btn.dataset.id)];
+            if (!target) return;
+            centerOn(target, Math.max(view.scale, target.isHub ? 0.4 : 1.25));
+            openDrawer(target);
+          };
+        });
+
+        const fileCount = nodes.filter((n) => !n.isHub).length;
+        const realFiles = nodes.filter((n) => !n.isHub);
+        const totalLinesVal = realFiles.reduce((s, n) => s + (n.lines || 0), 0);
+        const totalBytesVal = realFiles.reduce((s, n) => s + (n.bytes || 0), 0);
+        const mcpCount = realFiles.filter((n) => n.group === 'mcp').length;
+        const skillsCount = realFiles.filter((n) => n.group === 'skills').length;
+        infoStatsGrid.innerHTML = [
+          `<div class="rounded border border-[#2d2c28] bg-[#1c1c1a] p-2"><div class="text-[#9e9d97]">Total .md Files</div><div class="text-[#f3f2ee] font-semibold mt-0.5">${realFiles.length.toLocaleString()}</div></div>`,
+          `<div class="rounded border border-[#2d2c28] bg-[#1c1c1a] p-2"><div class="text-[#9e9d97]">Connections</div><div class="text-[#f3f2ee] font-semibold mt-0.5">${edges.length.toLocaleString()}</div></div>`,
+          `<div class="rounded border border-[#2d2c28] bg-[#1c1c1a] p-2"><div class="text-[#9e9d97]">MCP / Skills</div><div class="text-[#f3f2ee] font-semibold mt-0.5">${mcpCount} / ${skillsCount}</div></div>`,
+          `<div class="rounded border border-[#2d2c28] bg-[#1c1c1a] p-2"><div class="text-[#9e9d97]">Lines / Size</div><div class="text-[#f3f2ee] font-semibold mt-0.5">${totalLinesVal.toLocaleString()} · ${fmtBytes(totalBytesVal)}</div></div>`,
+        ].join('');
+
+        statsLeft.innerHTML = [
+          `<span><strong class="text-neutral-200">${fileCount}</strong> .md files</span>`,
+          `<span><strong class="text-neutral-200">${edges.length}</strong> links</span>`,
+          `<span><strong class="text-neutral-200">${nodes.filter((n) => !n.isHub).reduce((s, n) => s + (n.lines || 0), 0).toLocaleString()}</strong> lines</span>`,
+          `<span><strong class="text-neutral-200">${fmtBytes(nodes.filter((n) => !n.isHub).reduce((s, n) => s + (n.bytes || 0), 0))}</strong></span>`,
+        ].join('');
+
+        syncSettingsUi();
+        applyStructurePositions(settings.structurePreset);
+        fitView();
+      }
+
+      function initFilterButtons() {
+        groupFiltersEl.querySelectorAll('.grp-btn').forEach((btn) => {
+          const active = btn.dataset.group === settings.activeGroup;
+          btn.className = active
+            ? 'grp-btn rounded px-1.5 py-0.5 border border-neutral-300 bg-neutral-200 text-neutral-950 font-semibold'
+            : 'grp-btn rounded px-1.5 py-0.5 border border-neutral-800 bg-neutral-900 text-neutral-400 hover:text-neutral-200';
+        });
+      }
+
+      function stepPhysics(alpha = simAlpha) {
+        const nLen = nodes.length;
+        if (!nLen) return;
+
+        for (let i = 0; i < nLen; i++) {
+          const n = nodes[i];
+          if (n.isHub) { n.x = 0; n.y = 0; continue; }
+          if (n === draggingNode) continue;
+          const anchor = clusterAnchor(n.group);
+          n.vx += (anchor.x - n.x) * 0.00065 * alpha;
+          n.vy += (anchor.y - n.y) * 0.00065 * alpha;
+        }
+
+        const cellSize = 340;
+        const grid = new Map();
+        for (let i = 0; i < nLen; i++) {
+          const n = nodes[i];
+          const gx = Math.floor(n.x / cellSize);
+          const gy = Math.floor(n.y / cellSize);
+          const key = `${gx},${gy}`;
+          let arr = grid.get(key);
+          if (!arr) { arr = []; grid.set(key, arr); }
+          arr.push(n);
+        }
+
+        const repulse = 26000 * alpha;
+        for (let i = 0; i < nLen; i++) {
+          const a = nodes[i];
+          const gx = Math.floor(a.x / cellSize);
+          const gy = Math.floor(a.y / cellSize);
+          for (let ox = -1; ox <= 1; ox++) {
+            for (let oy = -1; oy <= 1; oy++) {
+              const bucket = grid.get(`${gx + ox},${gy + oy}`);
+              if (!bucket) continue;
+              for (let j = 0; j < bucket.length; j++) {
+                const b = bucket[j];
+                if (b.id <= a.id) continue;
+                let dx = b.x - a.x;
+                let dy = b.y - a.y;
+                let d2 = dx * dx + dy * dy;
+                if (d2 < 4) { dx = 1.6; dy = 1.6; d2 = 4; }
+                if (d2 > 260000) continue;
+                const d = Math.sqrt(d2);
+                const f = repulse / d2;
+                const fx = (dx / d) * f;
+                const fy = (dy / d) * f;
+                if (a !== draggingNode && !a.isHub) { a.vx -= fx; a.vy -= fy; }
+                if (b !== draggingNode && !b.isHub) { b.vx += fx; b.vy += fy; }
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i < edges.length; i++) {
+          const e = edges[i];
+          if (e.kind === 'hub') continue;
+          const a = nodes[e.source];
+          const b = nodes[e.target];
+          if (!a || !b) continue;
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const d = Math.hypot(dx, dy) || 1;
+          const target = e.kind === 'hierarchy' ? 140 : e.kind === 'mirror' ? 380 : 420;
+          const k = e.kind === 'hierarchy' ? 0.016 : e.kind === 'mirror' ? 0.005 : 0.0028;
+          const force = (d - target) * k * alpha;
+          const fx = (dx / d) * force;
+          const fy = (dy / d) * force;
+          if (a !== draggingNode && !a.isHub) { a.vx += fx; a.vy += fy; }
+          if (b !== draggingNode && !b.isHub) { b.vx -= fx; b.vy -= fy; }
+        }
+
+        for (let i = 0; i < nLen; i++) {
+          const n = nodes[i];
+          if (n.isHub || n === draggingNode) { n.vx = 0; n.vy = 0; continue; }
+          n.vx *= 0.86;
+          n.vy *= 0.86;
+          n.x += Math.max(-28, Math.min(28, n.vx));
+          n.y += Math.max(-28, Math.min(28, n.vy));
+        }
+
+        simAlpha = Math.max(0.02, simAlpha * 0.992);
+      }
+
+      function render() {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvasWrap.getBoundingClientRect();
+        const cw = Math.max(1, Math.floor(rect.width));
+        const ch = Math.max(1, Math.floor(rect.height));
+
+        if (canvas.width !== Math.floor(cw * dpr) || canvas.height !== Math.floor(ch * dpr)) {
+          canvas.width = Math.floor(cw * dpr);
+          canvas.height = Math.floor(ch * dpr);
+        }
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = '#050507';
+        ctx.fillRect(0, 0, cw, ch);
+
+        const isMono = settings.colorPreset === 'none';
+        const opMult = Number(settings.lineOpacity) || 1;
+
+        if (settings.showStars) {
+          for (let i = 0; i < stars.length; i++) {
+            const st = stars[i];
+            const sx = ((st.x * cw + view.tx * 0.03 + (settings.floating ? Math.sin(animTime * 0.25 + i) * 4 : 0)) % cw + cw) % cw;
+            const sy = ((st.y * ch + view.ty * 0.03 + (settings.floating ? Math.cos(animTime * 0.2 + i * 0.7) * 3 : 0)) % ch + ch) % ch;
+            const twinkle = settings.floating ? 0.72 + 0.28 * Math.sin(animTime * (0.6 + (i % 7) * 0.12) + i) : 1;
+            const a = st.alpha * twinkle;
+            ctx.fillStyle = !isMono && st.tint === 0
+              ? `rgba(167,139,250,${a})`
+              : !isMono && st.tint === 1
+                ? `rgba(56,189,248,${a})`
+                : `rgba(240,240,245,${a})`;
+            ctx.fillRect(sx, sy, st.size, st.size);
+          }
+        }
+
+        ctx.save();
+        ctx.translate(view.tx, view.ty);
+        ctx.scale(view.scale, view.scale);
+
+        for (const g of ['hub', 'skills', 'mcp', 'docs']) {
+          const c = clusterAnchor(g);
+          const [cr, cg, cb] = groupRgb({ id: g.length * 13, group: g });
+          const rad = g === 'hub' ? 760 : g === 'docs' ? 920 : 1950;
+          const grad = ctx.createRadialGradient(c.x, c.y, 30, c.x, c.y, rad);
+          const alphaCloud = isMono ? (g === 'hub' ? 0.06 : 0.03) : (g === 'hub' ? 0.1 : 0.095);
+          grad.addColorStop(0, `rgba(${cr},${cg},${cb},${alphaCloud})`);
+          grad.addColorStop(0.5, `rgba(${cr},${cg},${cb},${alphaCloud * 0.35})`);
+          grad.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const focusNode = hoveredNode || selectedNode;
+        const focusNeighbors = focusNode ? adj.get(focusNode.id) : null;
+
+        const getPos = (n) => {
+          if (n.isHub || n === draggingNode || !settings.floating || !simRunning) return { x: n.x, y: n.y };
+          const amp = n.driftAmp || 10;
+          const spd = n.driftSpd || 0.45;
+          const ph = n.phase || 0;
+          return {
+            x: n.x + Math.sin(animTime * spd + ph) * amp,
+            y: n.y + Math.cos(animTime * spd * 0.85 + ph * 1.3) * amp,
+          };
+        };
+
+        if (settings.structurePreset === 'hulls') {
+          const hullGroups = ['skills', 'mcp', 'docs'];
+          for (const g of hullGroups) {
+            const pts = nodes.filter((n) => !n.isHub && n.group === g && isVisible(n)).map(getPos);
+            if (pts.length < 3) continue;
+            pts.sort((a, b) => a.x - b.x || a.y - b.y);
+            const cross = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+            const lower = [];
+            for (const p of pts) {
+              while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
+              lower.push(p);
+            }
+            const upper = [];
+            for (let k = pts.length - 1; k >= 0; k--) {
+              const p = pts[k];
+              while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
+              upper.push(p);
+            }
+            upper.pop(); lower.pop();
+            const hull = lower.concat(upper);
+            if (hull.length < 3) continue;
+            const [hr, hg, hb] = groupRgb({ id: g.length * 11, group: g });
+            ctx.beginPath();
+            ctx.moveTo(hull[0].x, hull[0].y);
+            for (let k = 1; k < hull.length; k++) ctx.lineTo(hull[k].x, hull[k].y);
+            ctx.closePath();
+            ctx.fillStyle = isMono ? 'rgba(180,180,190,0.045)' : `rgba(${hr},${hg},${hb},0.07)`;
+            ctx.fill();
+            ctx.strokeStyle = isMono ? 'rgba(210,210,220,0.18)' : `rgba(${hr},${hg},${hb},0.28)`;
+            ctx.lineWidth = 1.4 / view.scale;
+            ctx.stroke();
+          }
+        }
+
+        const straightLines = settings.structurePreset === 'obsidian' || settings.structurePreset === 'mesh';
+        ctx.lineCap = 'round';
+        for (let i = 0; i < edges.length; i++) {
+          const e = edges[i];
+          const a = nodes[e.source];
+          const b = nodes[e.target];
+          if (!isVisible(a) || !isVisible(b)) continue;
+          const pa = getPos(a);
+          const pb = getPos(b);
+          const isHot = focusNode && (e.source === focusNode.id || e.target === focusNode.id);
+          const [er, eg, eb] = groupRgb(b.isHub ? a : b);
+
+          if (focusNode && !isHot) {
+            ctx.strokeStyle = `rgba(150,150,160,${Math.min(1, 0.04 * opMult)})`;
+            ctx.lineWidth = 0.6 / view.scale;
+          } else if (isHot) {
+            ctx.strokeStyle = !isMono
+              ? `rgba(${er},${eg},${eb},${Math.min(1, 0.92 * opMult)})`
+              : `rgba(255,255,255,${Math.min(1, 0.9 * opMult)})`;
+            ctx.lineWidth = 1.6 / view.scale;
+          } else {
+            const baseA = e.kind === 'hub' ? 0.14 : e.kind === 'hierarchy' ? 0.36 : 0.22;
+            if (settings.graphLinesShimmer) {
+              const spd = 1.0 + ((i * 23) % 17) * 0.16;
+              const ph = i * 2.399963;
+              const wave = Math.pow(0.5 + 0.5 * Math.sin(animTime * spd + ph), 6);
+              const alpha = Math.min(1, (0.06 + wave * 1.15) * opMult);
+              ctx.strokeStyle = isMono
+                ? `rgba(255,255,255,${alpha})`
+                : `rgba(${Math.min(255, er + Math.round(wave * 70))},${Math.min(255, eg + Math.round(wave * 70))},${Math.min(255, eb + Math.round(wave * 70))},${alpha})`;
+              ctx.lineWidth = ((e.kind === 'hub' ? 0.65 : e.kind === 'hierarchy' ? 1.0 : 0.8) + wave * 1.35) / view.scale;
+            } else {
+              ctx.strokeStyle = `rgba(${er},${eg},${eb},${Math.min(1, baseA * opMult)})`;
+              ctx.lineWidth = (e.kind === 'hub' ? 0.65 : e.kind === 'hierarchy' ? 1.0 : 0.8) / view.scale;
+            }
+          }
+
+          const mx = (pa.x + pb.x) / 2;
+          const my = (pa.y + pb.y) / 2;
+          const dx = pb.x - pa.x;
+          const dy = pb.y - pa.y;
+          const curve = e.kind === 'hierarchy' ? 0.04 : e.kind === 'hub' ? 0.08 : 0.14;
+          const cpx = mx - dy * curve;
+          const cpy = my + dx * curve;
+
+          ctx.beginPath();
+          ctx.moveTo(pa.x, pa.y);
+          if (straightLines) {
+            ctx.lineTo(pb.x, pb.y);
+          } else {
+            ctx.quadraticCurveTo(cpx, cpy, pb.x, pb.y);
+          }
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!isVisible(n)) continue;
+          const pn = getPos(n);
+          const r = nodeRadius(n);
+          const [nr, ng, nb] = groupRgb(n);
+          const isFocus = focusNode && n.id === focusNode.id;
+          const isNbr = focusNeighbors && focusNeighbors.has(n.id);
+          const dimmed = focusNode && !isFocus && !isNbr;
+
+          if (!dimmed && (n.isHub || isFocus || n.rank <= 35 || n.degree >= 5)) {
+            const pulse = settings.floating ? 0.85 + 0.18 * Math.sin(animTime * 1.1 + (n.phase || 0)) : 1;
+            const haloR = r * (n.isHub ? 4.8 : isFocus ? 4.4 : 3.0) * pulse;
+            const hGrad = ctx.createRadialGradient(pn.x, pn.y, r * 0.2, pn.x, pn.y, haloR);
+            hGrad.addColorStop(0, `rgba(${nr},${ng},${nb},${n.isHub ? 0.55 : isFocus ? 0.62 : isMono ? 0.22 : 0.36})`);
+            hGrad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = hGrad;
+            ctx.beginPath();
+            ctx.arc(pn.x, pn.y, haloR, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (settings.featherSphere && (Number(settings.featherAmount) || 0) > 0) {
+            const fAmt = Number(settings.featherAmount) || 0;
+            const outerR = r * (1.1 + fAmt * 1.2);
+            const fg = ctx.createRadialGradient(pn.x, pn.y, r * 0.05, pn.x, pn.y, outerR);
+            const coreA = dimmed ? 0.18 : 1;
+            const midA = dimmed ? 0.06 : 0.48;
+            fg.addColorStop(0, `rgba(${nr},${ng},${nb},${coreA})`);
+            fg.addColorStop(0.45, `rgba(${nr},${ng},${nb},${midA})`);
+            fg.addColorStop(1, `rgba(${nr},${ng},${nb},0)`);
+            ctx.beginPath();
+            ctx.arc(pn.x, pn.y, outerR, 0, Math.PI * 2);
+            ctx.fillStyle = fg;
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(pn.x, pn.y, r, 0, Math.PI * 2);
+            ctx.fillStyle = dimmed ? `rgba(${nr},${ng},${nb},0.16)` : `rgb(${nr},${ng},${nb})`;
+            ctx.fill();
+          }
+
+          if (n.isHub || isFocus) {
+            ctx.lineWidth = (n.isHub ? 2.4 : 2.2) / view.scale;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+          } else if (isNbr) {
+            ctx.lineWidth = 1.1 / view.scale;
+            ctx.strokeStyle = 'rgba(240,240,240,0.9)';
+            ctx.stroke();
+          }
+        }
+
+        ctx.textBaseline = 'middle';
+        const placedBoxes = [];
+        const labelCandidates = nodes
+          .filter((n) => {
+            if (!isVisible(n)) return false;
+            const isFocus = focusNode && n.id === focusNode.id;
+            const isNbr = focusNeighbors && focusNeighbors.has(n.id);
+            return (
+              n.isHub ||
+              isFocus ||
+              isNbr ||
+              (n.rank <= 22 && view.scale >= 0.24) ||
+              (n.degree >= 6 && view.scale >= 0.62) ||
+              view.scale >= 1.65
+            );
+          })
+          .sort((a, b) => {
+            if (a.isHub) return -1;
+            if (b.isHub) return 1;
+            const af = focusNode && a.id === focusNode.id ? 1 : 0;
+            const bf = focusNode && b.id === focusNode.id ? 1 : 0;
+            if (af !== bf) return bf - af;
+            return (a.rank || 9999) - (b.rank || 9999);
+          });
+
+        for (let i = 0; i < labelCandidates.length; i++) {
+          const n = labelCandidates[i];
+          const isFocus = focusNode && n.id === focusNode.id;
+          const isNbr = focusNeighbors && focusNeighbors.has(n.id);
+          const pn = getPos(n);
+          const r = nodeRadius(n);
+          const fs = n.isHub
+            ? Math.max(12, 16 / Math.pow(view.scale, 0.35))
+            : Math.min(12, Math.max(8, (isFocus ? 11 : n.rank <= 15 ? 10 : 8.5) / Math.pow(view.scale, 0.35)));
+          ctx.font = `${n.isHub || isFocus || n.rank <= 15 ? '700' : '400'} ${fs}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+
+          const text = n.isHub ? 'Faber MCP' : n.label;
+          const tw = ctx.measureText(text).width;
+          const lx = n.isHub ? pn.x - tw / 2 : pn.x + r + 3.5 / view.scale;
+          const ly = n.isHub ? pn.y + r + fs * 0.9 : pn.y;
+          const sx = lx * view.scale + view.tx;
+          const sy = ly * view.scale + view.ty;
+          const sw = tw * view.scale + 8;
+          const sh = fs * view.scale + 4;
+
+          if (!n.isHub && !isFocus) {
+            let collides = false;
+            for (let j = 0; j < placedBoxes.length; j++) {
+              const bx = placedBoxes[j];
+              if (sx < bx.x + bx.w && sx + sw > bx.x && sy - sh / 2 < bx.y + bx.h && sy + sh / 2 > bx.y) {
+                collides = true;
+                break;
+              }
+            }
+            if (collides) continue;
+          }
+          placedBoxes.push({ x: sx, y: sy - sh / 2, w: sw, h: sh });
+
+          const dimmed = focusNode && !isFocus && !isNbr;
+          ctx.fillStyle = n.isHub || isFocus
+            ? '#ffffff'
+            : dimmed
+              ? 'rgba(180,180,180,0.18)'
+              : isNbr
+                ? 'rgba(240,240,240,0.95)'
+                : 'rgba(215,215,220,0.84)';
+          if (n.isHub) {
+            ctx.textAlign = 'center';
+            ctx.fillText(text, pn.x, ly);
+            ctx.textAlign = 'left';
+          } else {
+            ctx.fillText(text, lx, ly);
+          }
+        }
+
+        ctx.restore();
+        zoomLabel.textContent = `${Math.round(view.scale * 100)}%`;
+      }
+
+      function fitView() {
+        const rect = canvasWrap.getBoundingClientRect();
+        const cw = Math.max(100, rect.width);
+        const ch = Math.max(100, rect.height);
+        view.scale = window.innerWidth < 768 ? 0.71 : 0.97;
+        view.tx = cw / 2;
+        view.ty = ch / 2;
+        render();
+      }
+
+      function centerOn(node, targetScale = view.scale) {
+        const rect = canvasWrap.getBoundingClientRect();
+        view.scale = Math.max(view.scale, targetScale);
+        view.tx = rect.width / 2 - node.x * view.scale;
+        view.ty = rect.height / 2 - node.y * view.scale;
+        render();
+      }
+
+      function hitTest(clientX, clientY) {
+        const r = canvas.getBoundingClientRect();
+        const wx = (clientX - r.left - view.tx) / view.scale;
+        const wy = (clientY - r.top - view.ty) / view.scale;
+        let best = null;
+        let bestD = Infinity;
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!isVisible(n)) continue;
+          const hitR = Math.max(nodeRadius(n) + 4 / view.scale, 8 / view.scale);
+          const d = Math.hypot(wx - n.x, wy - n.y);
+          if (d <= hitR && d < bestD) {
+            best = n;
+            bestD = d;
+          }
+        }
+        return best;
+      }
+
+      function openDrawer(node) {
+        if (fullView || settings.disableClick) return;
+        selectedNode = node;
+        drawerPath.textContent = node.path;
+        drawerMeta.textContent = `${node.group} · Rank #${node.rank || '—'} · ${node.degree} links · ${node.lines} lines · ${fmtBytes(node.bytes)}`;
+        const nbrs = [...(adj.get(node.id) || [])].map((id) => nodes[id]).filter(Boolean).sort((a, b) => b.degree - a.degree);
+        drawerLinks.innerHTML = nbrs.length
+          ? `<div class="text-[10px] uppercase tracking-wider text-neutral-500 mb-1.5">Connected (${nbrs.length})</div><div class="flex flex-wrap gap-1">${nbrs
+            .slice(0, 30)
+            .map((m) => `<button data-jump="${m.id}" class="jump-btn rounded border border-neutral-800 bg-neutral-900 px-1.5 py-0.5 text-[10px] font-mono text-neutral-300 hover:border-neutral-500 hover:text-neutral-100">${m.label}</button>`)
+            .join('')}</div>`
+          : `<div class="text-[10px] font-mono text-neutral-600">No linked .md files</div>`;
+        drawerLinks.querySelectorAll('.jump-btn').forEach((btn) => {
+          btn.onclick = () => {
+            const target = nodes[Number(btn.dataset.jump)];
+            if (!target) return;
+            centerOn(target, Math.max(view.scale, target.isHub ? 0.4 : 1.2));
+            openDrawer(target);
+          };
+        });
+        drawerContent.textContent = node.content || '(No embedded content.)';
+        mdDrawer.classList.remove('hidden');
+        render();
+      }
+
+      function zoomAt(factor, cx, cy) {
+        const r = canvas.getBoundingClientRect();
+        const px = settings.centerZoom ? r.width / 2 : (cx != null ? cx - r.left : r.width / 2);
+        const py = settings.centerZoom ? r.height / 2 : (cy != null ? cy - r.top : r.height / 2);
+        const newScale = Math.min(8, Math.max(0.12, view.scale * factor));
+        const ratio = newScale / view.scale;
+        if (settings.centerZoom) {
+          view.tx = r.width / 2;
+          view.ty = r.height / 2;
+        } else {
+          view.tx = px - (px - view.tx) * ratio;
+          view.ty = py - (py - view.ty) * ratio;
+        }
+        view.scale = newScale;
+        render();
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        const hit = hitTest(e.clientX, e.clientY);
+        dragMoved = false;
+        dragStart = { x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty };
+        if (hit && !hit.isHub) {
+          draggingNode = hit;
+          if (settings.structurePreset === 'scatter') simAlpha = Math.max(simAlpha, 0.3);
+        } else {
+          panning = true;
+        }
+        canvas.classList.add('dragging');
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (draggingNode) {
+          const r = canvas.getBoundingClientRect();
+          draggingNode.x = (e.clientX - r.left - view.tx) / view.scale;
+          draggingNode.y = (e.clientY - r.top - view.ty) / view.scale;
+          if (Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y) > 4) dragMoved = true;
+          tooltip.classList.add('hidden');
+          render();
+          return;
+        }
+        if (panning) {
+          const dx = e.clientX - dragStart.x;
+          const dy = e.clientY - dragStart.y;
+          if (Math.hypot(dx, dy) > 4) dragMoved = true;
+          view.tx = dragStart.tx + dx;
+          view.ty = dragStart.ty + dy;
+          tooltip.classList.add('hidden');
+          render();
+          return;
+        }
+        if (settings.disableHover) {
+          hoveredNode = null;
+          tooltip.classList.add('hidden');
+          return;
+        }
+        const hit = hitTest(e.clientX, e.clientY);
+        hoveredNode = hit;
+        if (hit && !fullView) {
+          tooltip.innerHTML = `
+            <div class="font-semibold text-neutral-100 break-all">${hit.path}</div>
+            <div class="mt-1 flex gap-3 text-neutral-400">
+              <span>${hit.group}</span>
+              <span>Rank #${hit.rank}</span>
+              <span>${hit.degree} links</span>
+              <span>${hit.lines} L</span>
+            </div>
+          `;
+          const tx = Math.min(window.innerWidth - 290, e.clientX + 14);
+          const ty = Math.min(window.innerHeight - 80, e.clientY + 14);
+          tooltip.style.left = `${Math.max(8, tx)}px`;
+          tooltip.style.top = `${Math.max(8, ty)}px`;
+          tooltip.classList.remove('hidden');
+        } else {
+          tooltip.classList.add('hidden');
+        }
+        render();
+      });
+
+      canvas.addEventListener('pointerup', () => {
+        const clicked = draggingNode;
+        draggingNode = null;
+        panning = false;
+        canvas.classList.remove('dragging');
+        if (clicked && !dragMoved) openDrawer(clicked);
+      });
+
+      canvas.addEventListener('pointerleave', () => {
+        if (!draggingNode && !panning) {
+          hoveredNode = null;
+          tooltip.classList.add('hidden');
+          render();
+        }
+      });
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomAt(e.deltaY < 0 ? 1.16 : 1 / 1.16, e.clientX, e.clientY);
+      }, { passive: false });
+
+      document.getElementById('zoomInBtn').onclick = () => zoomAt(1.3);
+      document.getElementById('zoomOutBtn').onclick = () => zoomAt(1 / 1.3);
+      document.getElementById('resetBtn').onclick = () => {
+        settings.activeGroup = 'all';
+        filterText = '';
+        searchInput.value = '';
+        saveSettings();
+        initFilterButtons();
+        fitView();
+      };
+      pauseBtn.onclick = () => {
+        simRunning = !simRunning;
+        pauseBtn.textContent = simRunning ? 'Pause' : 'Play';
+      };
+
+      document.getElementById('fullViewBtn').onclick = () => {
+        kebabMenu.classList.add('hidden');
+        setFullView(true);
+      };
+      exitFullViewBtn.onclick = () => setFullView(false);
+
+      kebabBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        kebabMenu.classList.toggle('hidden');
+      });
+      document.addEventListener('click', (e) => {
+        if (!kebabMenu.contains(e.target) && e.target !== kebabBtn) {
+          kebabMenu.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('settingsBtn').onclick = () => settingsModal.classList.remove('hidden');
+      document.getElementById('infoBtn').onclick = () => infoModal.classList.remove('hidden');
+      document.getElementById('closeInfoBtn').onclick = () => infoModal.classList.add('hidden');
+      infoModal.addEventListener('click', (e) => {
+        if (e.target === infoModal) infoModal.classList.add('hidden');
+      });
+      lineShimmerToggle.addEventListener('change', () => {
+        settings.graphLinesShimmer = lineShimmerToggle.checked;
+        saveSettings();
+        render();
+      });
+      centerZoomToggle.addEventListener('change', () => {
+        settings.centerZoom = centerZoomToggle.checked;
+        saveSettings();
+        render();
+      });
+      disableHoverToggle.addEventListener('change', () => {
+        settings.disableHover = disableHoverToggle.checked;
+        if (settings.disableHover) {
+          hoveredNode = null;
+          tooltip.classList.add('hidden');
+        }
+        saveSettings();
+        render();
+      });
+      disableClickToggle.addEventListener('change', () => {
+        settings.disableClick = disableClickToggle.checked;
+        saveSettings();
+      });
+      hideTopRankedToggle.addEventListener('change', () => {
+        settings.hideTopRanked = hideTopRankedToggle.checked;
+        hubList.style.display = fullView || settings.hideTopRanked ? 'none' : '';
+        saveSettings();
+      });
+      document.getElementById('closeSettingsBtn').onclick = () => settingsModal.classList.add('hidden');
+      settingsModal.addEventListener('click', (e) => {
+        if (e.target === settingsModal) settingsModal.classList.add('hidden');
+      });
+
+      lineOpacityInput.addEventListener('input', () => {
+        settings.lineOpacity = Number(lineOpacityInput.value);
+        lineOpacityLabel.textContent = `${Math.round(settings.lineOpacity * 100)}%`;
+        saveSettings();
+        render();
+      });
+
+      floatingToggle.addEventListener('change', () => {
+        settings.floating = floatingToggle.checked;
+        saveSettings();
+        render();
+      });
+
+      starsToggle.addEventListener('change', () => {
+        settings.showStars = starsToggle.checked;
+        saveSettings();
+        render();
+      });
+
+      randomizeToggle.addEventListener('change', () => {
+        settings.randomizeSizes = randomizeToggle.checked;
+        saveSettings();
+        render();
+      });
+
+      featherToggle.addEventListener('change', () => {
+        settings.featherSphere = featherToggle.checked;
+        featherSliderWrap.classList.toggle('hidden', !settings.featherSphere);
+        saveSettings();
+        render();
+      });
+
+      featherAmountInput.addEventListener('input', () => {
+        settings.featherAmount = Number(featherAmountInput.value);
+        featherAmountLabel.textContent = `${Math.round(settings.featherAmount * 100)}%`;
+        saveSettings();
+        render();
+      });
+
+      document.getElementById('resetSettingsBtn').onclick = () => {
+        settings = { ...DEFAULT_SETTINGS };
+        saveSettings();
+        syncSettingsUi();
+        initFilterButtons();
+        applyStructurePositions(settings.structurePreset);
+        fitView();
+      };
+
+      document.querySelectorAll('.size-btn').forEach((btn) => {
+        btn.onclick = () => {
+          settings.sizeMode = btn.dataset.size;
+          saveSettings();
+          syncSettingsUi();
+          render();
+        };
+      });
+
+      searchInput.addEventListener('input', () => {
+        filterText = searchInput.value;
+        render();
+      });
+
+      closeDrawerBtn.onclick = () => {
+        mdDrawer.classList.add('hidden');
+        selectedNode = null;
+        render();
+      };
+
+      copyMdBtn.onclick = async () => {
+        if (!selectedNode) return;
+        try {
+          await navigator.clipboard.writeText(selectedNode.content || '');
+          copyMdBtn.textContent = 'Copied';
+          setTimeout(() => (copyMdBtn.textContent = 'Copy'), 1200);
+        } catch {
+          copyMdBtn.textContent = 'Failed';
+        }
+      };
+
+      window.addEventListener('keydown', (e) => {
+        if (document.activeElement === searchInput) return;
+        if (e.key === 'Escape') {
+          if (!kebabMenu.classList.contains('hidden')) kebabMenu.classList.add('hidden');
+          else if (!infoModal.classList.contains('hidden')) infoModal.classList.add('hidden');
+          else if (!customColorModal.classList.contains('hidden')) customColorModal.classList.add('hidden');
+          else if (fullView) setFullView(false);
+          else if (!settingsModal.classList.contains('hidden')) settingsModal.classList.add('hidden');
+          else {
+            mdDrawer.classList.add('hidden');
+            selectedNode = null;
+            render();
+          }
+        } else if (e.key === '+' || e.key === '=') {
+          zoomAt(1.25);
+        } else if (e.key === '-') {
+          zoomAt(1 / 1.25);
+        } else if (e.key === '0') {
+          fitView();
+        }
+      });
+
+      window.addEventListener('resize', render);
+
+      function tick() {
+        if (simRunning) {
+          animTime += 0.016;
+          if (settings.structurePreset === 'scatter' && (simAlpha > 0.025 || draggingNode)) {
+            stepPhysics();
+          }
+          render();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      initGraphData(rawData);
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+
+</html>

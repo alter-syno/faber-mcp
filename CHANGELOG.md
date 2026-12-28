@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.4.1 — 2026-12-28
+
+- **Added Faber Brain (`graph/` → [`https://faber-brain.vercel.app`](https://faber-brain.vercel.app)):** Zero-dependency Python + Tailwind interactive knowledge graph covering all **1,111 `.md` files** inside `mcp/` and `skills/` (`1,817` links, `68,908` lines), centered on the `Faber MCP` hub node.
+  - Deployed to Vercel (`faber-brain`, `graph/vercel.json`) with default **`Obsidian Web`** structure, **`Faber Ember`** color theme (`#f3f2ee` / `#ff7b00` / `#ff0000`), **`15%`** line opacity, **`97%` desktop / `71%` mobile** default zoom, **Custom…** color picker modal, **Settings** saved in `localStorage`, **Info (`i`)** modal, compact **kebab (`⋮`)** navbar, and **Full View**.
+- **Web Client Homepage:** Added a flat **Open Faber Brain** button in the last section before the footer (not added to the navbar).
+- Updated `README.md`, `AGENTS.md`, and `graph/README.md`.
+
 ## 5.4.0 — 2026-12-28
 
 - **Added 10 real-world domain suites (`110` new skills → `50` MCP & suite packages · `255` total skills: `243` web / `12` local):** `faber-hardware`, `faber-agri`, `faber-pets`, `faber-auto`, `faber-food`, `faber-realty`, `faber-games`, `faber-parent`, `faber-nonprofit`, and `faber-music` (1 router + 10 specialist skills each, **214+ combined lines** per specialist skill, BOM-free YAML, interactive Ask-First Q&A Gate, non-slop fact-checked standards).

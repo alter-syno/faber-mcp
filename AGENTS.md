@@ -21,6 +21,7 @@ faber-mcp/
 ├── server/                 # Remote Streamable HTTP gateway (/mcp, /mcp/<skill>, /skills)
 ├── faber-browser-server/            # Dedicated Rust/Axum WebSocket relay for Faber Browser
 ├── client/                 # Next.js + Bun + TS web library (https://fabermcp.vercel.app)
+├── graph/                  # Faber Brain standalone Python + Tailwind knowledge graph (https://faber-brain.vercel.app)
 ├── PROMPTS.md              # Ready-to-use prompt library across all MCP suites
 ├── CHANGELOG.md            # Versioned release notes
 ├── icons/
