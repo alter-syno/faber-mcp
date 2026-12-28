@@ -265,6 +265,57 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
   );
 
   server.tool(
+    "browser_list_images",
+    "List all visible images on the page (<img> PNG/JPEG/WebP/GIF/AVIF/BMP/ICO, inline <svg>, <canvas>, and CSS background-image) with [imgN] refs, dimensions, alt text, and URLs.",
+    {
+      tabId: z.number().int().optional(),
+      maxImages: z.number().int().min(5).max(80).optional(),
+      ...tokenField,
+    },
+    async ({ tabId, maxImages, pairingToken }) =>
+      run("list_images", { tabId, maxImages }, pairingToken),
+  );
+
+  server.tool(
+    "browser_read_image",
+    "Read and visually inspect ANY image on the page (PNG, JPEG, WebP, GIF, AVIF, BMP, ICO, inline SVG, canvas, CSS background-image, or direct URL). Returns the actual image so you can SEE it directly.",
+    {
+      tabId: z.number().int().optional(),
+      ref: z.string().optional(),
+      selector: z.string().optional(),
+      url: z.string().optional(),
+      ...tokenField,
+    },
+    async ({ tabId, ref, selector, url, pairingToken }) => {
+      const tok = resolveToken(pairingToken);
+      if (!tok) return errorResult(PAIRING_HINT);
+      try {
+        const result = (await relay.sendCommand(tok, "read_image", { tabId, ref, selector, url })) as {
+          mimeType?: string;
+          data?: string;
+          alt?: string;
+          url?: string;
+          kind?: string;
+          bytes?: number;
+          markup?: string;
+        };
+        if (!result.data || !result.mimeType) return jsonResult(result);
+        return {
+          content: [
+            {
+              type: "text" as const,
+              text: `Image (${result.mimeType}${result.bytes ? `, ${Math.round(result.bytes / 1024)} KB` : ""})${result.alt ? ` — alt: "${result.alt}"` : ""}${result.url ? ` — ${result.url}` : ""}${result.markup ? `\n\nSVG markup:\n${result.markup}` : ""}`,
+            },
+            { type: "image" as const, mimeType: result.mimeType, data: result.data },
+          ],
+        };
+      } catch (err) {
+        return errorResult(err);
+      }
+    },
+  );
+
+  server.tool(
     "browser_extract_text",
     "Extract visible text from the page or a specific CSS selector.",
     {

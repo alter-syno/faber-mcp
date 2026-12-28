@@ -317,6 +317,38 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
   server.tool("browser_press_key", "Send a real trusted CDP keyboard key or shortcut (e.g. Enter, Escape, Tab, ArrowDown, Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+Enter) with a live keycap badge.", { key: z.string(), tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("press_key", p, pairingToken));
   server.tool("browser_shortcut", "Fire a keyboard shortcut combo via real trusted CDP events (e.g. Ctrl+A, Ctrl+C, Ctrl+V, Ctrl+Z, Ctrl+Enter, Alt+Left).", { shortcut: z.string(), tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("shortcut", p, pairingToken));
   server.tool("browser_scroll", "Scroll the page.", { tabId: z.number().int().optional(), dx: z.number().optional(), dy: z.number().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("scroll", p, pairingToken));
+  server.tool("browser_list_images", "List all visible images on the page (PNG/JPEG/WebP/GIF/AVIF/SVG/canvas/CSS background-image) with [imgN] refs, alt text, and dimensions.", {
+    tabId: z.number().int().optional(),
+    maxImages: z.number().int().min(5).max(80).optional(),
+    ...tokenField,
+  }, async ({ pairingToken, ...p }) => run("list_images", p, pairingToken));
+  server.tool("browser_read_image", "Read and visually SEE any image on the page (PNG, JPEG, WebP, GIF, AVIF, BMP, ICO, inline SVG, canvas, CSS background-image, or direct URL).", {
+    tabId: z.number().int().optional(),
+    ref: z.string().optional(),
+    selector: z.string().optional(),
+    url: z.string().optional(),
+    ...tokenField,
+  }, async ({ pairingToken, ...p }) => {
+    const tok = resolveToken(pairingToken);
+    if (!tok) return errText(PAIRING_HINT);
+    try {
+      const result = (await relay.sendCommand(tok, "read_image", p)) as {
+        mimeType?: string; data?: string; alt?: string; url?: string; bytes?: number; markup?: string;
+      };
+      if (!result.data || !result.mimeType) return jsonText(result);
+      return {
+        content: [
+          {
+            type: "text" as const,
+            text: `Image (${result.mimeType}${result.bytes ? `, ${Math.round(result.bytes / 1024)} KB` : ""})${result.alt ? ` — alt: "${result.alt}"` : ""}${result.url ? ` — ${result.url}` : ""}${result.markup ? `\n\nSVG markup:\n${result.markup}` : ""}`,
+          },
+          { type: "image" as const, mimeType: result.mimeType, data: result.data },
+        ],
+      };
+    } catch (err) {
+      return errText(err);
+    }
+  });
   server.tool("browser_extract_text", "Extract visible text from the page or selector.", {
     tabId: z.number().int().optional(),
     selector: z.string().optional(),

@@ -1209,6 +1209,200 @@ async function executeCommand(action, params, settings) {
     }
   }
 
+  if (action === "list_images") {
+    const tab = await resolveTab(params.tabId, settings.blocklist);
+    await flashTabIndicator(tab.id, "scanning images");
+    const maxItems = Math.min(80, Math.max(5, Number(params.maxImages) || 40));
+    const [{ result }] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      args: [maxItems],
+      func: (limit) => {
+        const items = [];
+        const isVisible = (el) => {
+          const r = el.getBoundingClientRect();
+          const s = getComputedStyle(el);
+          return r.width >= 16 && r.height >= 16 && s.visibility !== "hidden" && s.display !== "none" && s.opacity !== "0";
+        };
+        document.querySelectorAll("[data-faber-img-ref]").forEach((n) => n.removeAttribute("data-faber-img-ref"));
+
+        // 1. <img> elements (PNG, JPEG, WebP, GIF, AVIF, BMP, ICO, SVG)
+        for (const img of Array.from(document.querySelectorAll("img"))) {
+          if (items.length >= limit) break;
+          if (!isVisible(img)) continue;
+          const src = img.currentSrc || img.getAttribute("src") || "";
+          if (!src) continue;
+          const ref = `img${items.length + 1}`;
+          img.setAttribute("data-faber-img-ref", ref);
+          const r = img.getBoundingClientRect();
+          items.push({
+            ref,
+            kind: "img",
+            src: src.startsWith("data:") ? `${src.slice(0, 48)}...[data-url]` : src.slice(0, 300),
+            alt: (img.getAttribute("alt") || img.getAttribute("title") || "").trim().slice(0, 120),
+            width: Math.round(r.width),
+            height: Math.round(r.height),
+            naturalWidth: img.naturalWidth || 0,
+            naturalHeight: img.naturalHeight || 0,
+          });
+        }
+
+        // 2. Inline <svg> graphics
+        for (const svg of Array.from(document.querySelectorAll("svg"))) {
+          if (items.length >= limit) break;
+          if (!isVisible(svg)) continue;
+          const r = svg.getBoundingClientRect();
+          if (r.width < 28 || r.height < 28) continue;
+          const ref = `img${items.length + 1}`;
+          svg.setAttribute("data-faber-img-ref", ref);
+          items.push({
+            ref,
+            kind: "svg",
+            src: "inline-svg",
+            alt: (svg.getAttribute("aria-label") || svg.querySelector("title")?.textContent || "").trim().slice(0, 120),
+            width: Math.round(r.width),
+            height: Math.round(r.height),
+          });
+        }
+
+        // 3. <canvas> elements
+        for (const canvas of Array.from(document.querySelectorAll("canvas"))) {
+          if (items.length >= limit) break;
+          if (!isVisible(canvas)) continue;
+          const ref = `img${items.length + 1}`;
+          canvas.setAttribute("data-faber-img-ref", ref);
+          const r = canvas.getBoundingClientRect();
+          items.push({
+            ref,
+            kind: "canvas",
+            src: "canvas",
+            alt: (canvas.getAttribute("aria-label") || "").trim().slice(0, 120),
+            width: Math.round(r.width),
+            height: Math.round(r.height),
+          });
+        }
+
+        // 4. CSS background-image URLs
+        if (items.length < limit) {
+          for (const el of Array.from(document.querySelectorAll("div, section, header, figure, a, span"))) {
+            if (items.length >= limit) break;
+            if (!isVisible(el)) continue;
+            const bg = getComputedStyle(el).backgroundImage || "";
+            const m = /url\(["']?([^"')]+)["']?\)/.exec(bg);
+            if (!m || !m[1] || m[1].startsWith("data:")) continue;
+            const ref = `img${items.length + 1}`;
+            el.setAttribute("data-faber-img-ref", ref);
+            const r = el.getBoundingClientRect();
+            items.push({
+              ref,
+              kind: "background-image",
+              src: m[1].slice(0, 300),
+              alt: (el.getAttribute("aria-label") || "").trim().slice(0, 120),
+              width: Math.round(r.width),
+              height: Math.round(r.height),
+            });
+          }
+        }
+
+        return { url: location.href, count: items.length, images: items };
+      },
+    });
+    return result;
+  }
+
+  if (action === "read_image") {
+    const tab = await resolveTab(params.tabId, settings.blocklist);
+    await flashTabIndicator(tab.id, "reading image");
+    const explicitUrl = params.url ? String(params.url).trim() : "";
+    const imgRef = params.ref ? String(params.ref).trim() : "";
+    const selector = params.selector ? String(params.selector).trim() : "";
+
+    let resolvedUrl = explicitUrl;
+    let inlineResult = null;
+
+    if (!resolvedUrl) {
+      const [{ result: info }] = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        args: [imgRef, selector],
+        func: (ref, sel) => {
+          let el = null;
+          if (ref) el = document.querySelector(`[data-faber-img-ref="${CSS.escape(ref)}"]`) || document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
+          if (!el && sel) el = document.querySelector(sel);
+          if (!el) el = document.querySelector("img, svg, canvas");
+          if (!el) return { found: false, error: "No image element found on page." };
+
+          const tag = el.tagName.toLowerCase();
+          const alt = (el.getAttribute("alt") || el.getAttribute("aria-label") || el.getAttribute("title") || "").trim();
+          const r = el.getBoundingClientRect();
+
+          if (tag === "svg") {
+            const markup = new XMLSerializer().serializeToString(el);
+            const b64 = btoa(unescape(encodeURIComponent(markup)));
+            return { found: true, kind: "svg", alt, mimeType: "image/svg+xml", data: b64, markup: markup.slice(0, 6000) };
+          }
+          if (tag === "canvas") {
+            try {
+              const dataUrl = el.toDataURL("image/png");
+              const m = /^data:([^;]+);base64,(.+)$/.exec(dataUrl);
+              if (m) return { found: true, kind: "canvas", alt, mimeType: m[1], data: m[2] };
+            } catch {
+              return { found: true, kind: "tainted_canvas", alt, rect: { x: r.left, y: r.top, w: r.width, h: r.height } };
+            }
+          }
+          if (tag === "img") {
+            const src = el.currentSrc || el.getAttribute("src") || "";
+            if (src.startsWith("data:")) {
+              const m = /^data:([^;]+);base64,(.+)$/.exec(src);
+              if (m) return { found: true, kind: "img_data", alt, mimeType: m[1], data: m[2] };
+            }
+            return { found: true, kind: "img", alt, url: src };
+          }
+          const bg = getComputedStyle(el).backgroundImage || "";
+          const m = /url\(["']?([^"')]+)["']?\)/.exec(bg);
+          if (m && m[1]) {
+            return { found: true, kind: "background-image", alt, url: m[1] };
+          }
+          return { found: false, error: `Element <${tag}> does not contain an image.` };
+        },
+      });
+      if (!info?.found) throw new Error(info?.error || "Image not found.");
+      if (info.data && info.mimeType) {
+        return { mimeType: info.mimeType, data: info.data, alt: info.alt || "", kind: info.kind, markup: info.markup };
+      }
+      if (info.url) resolvedUrl = info.url;
+      else inlineResult = info;
+    }
+
+    if (!resolvedUrl && inlineResult) {
+      // Fallback: capture visible tab for tainted canvas
+      const dataUrl = await chrome.tabs.captureVisibleTab(tab.windowId, { format: "png" });
+      const m = /^data:([^;]+);base64,(.+)$/.exec(dataUrl || "");
+      if (!m) throw new Error("Failed to capture tainted canvas screenshot.");
+      return { mimeType: m[1], data: m[2], alt: inlineResult.alt || "", kind: "tab_capture_fallback" };
+    }
+
+    // Fetch image directly from extension background worker (bypasses page CORS for all image formats)
+    const resp = await fetch(resolvedUrl);
+    if (!resp.ok) throw new Error(`Failed to fetch image (HTTP ${resp.status}): ${resolvedUrl}`);
+    const contentType = (resp.headers.get("content-type") || "image/png").split(";")[0].trim();
+    const buf = await resp.arrayBuffer();
+    if (buf.byteLength > 4 * 1024 * 1024) {
+      throw new Error(`Image is too large (${Math.round(buf.byteLength / 1024)} KB, max 4096 KB). Try browser_screenshot instead.`);
+    }
+    const bytes = new Uint8Array(buf);
+    let binary = "";
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+    }
+    return {
+      mimeType: contentType.startsWith("image/") ? contentType : "image/png",
+      data: btoa(binary),
+      url: resolvedUrl,
+      bytes: buf.byteLength,
+      kind: "fetched_image",
+    };
+  }
+
   if (action === "extract_text") {
     const tab = await resolveTab(params.tabId, settings.blocklist);
     const selector = params.selector ? String(params.selector) : "body";
