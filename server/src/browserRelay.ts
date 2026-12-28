@@ -213,35 +213,38 @@ const tokenField = {
 const PAIRING_HINT =
   "PAIRING_TOKEN_REQUIRED: Ask the user to copy and paste their Pairing Token from the Faber Browser extension popup into chat, then pass it in `pairingToken` on your browser_* tool calls.";
 
-const KNOWN_SITES: Record<string, string> = {
-  gmail: "https://mail.google.com/mail/u/0/#inbox",
-  "gmail-compose": "https://mail.google.com/mail/u/0/#inbox?compose=new",
-  "gmail-sent": "https://mail.google.com/mail/u/0/#sent",
-  "gmail-drafts": "https://mail.google.com/mail/u/0/#drafts",
-  claude: "https://claude.ai/new",
-  chatgpt: "https://chatgpt.com",
-  gemini: "https://gemini.google.com/app",
-  google: "https://www.google.com",
-  youtube: "https://www.youtube.com",
-  github: "https://github.com",
-  drive: "https://drive.google.com",
-  docs: "https://docs.google.com",
-  sheets: "https://sheets.google.com",
-  slides: "https://slides.google.com",
-  calendar: "https://calendar.google.com",
-};
+function buildUniversalUrl(hostRaw: string, pathRaw = "", protocol = "https"): string {
+  // Strip any accidental markdown link, angle brackets, quotes, or scheme
+  let host = hostRaw.trim();
+  const md = host.match(/\[[^\]]*\]\((?:https?:\/\/)?([^)\s]+)\)/i);
+  if (md?.[1]) host = md[1].trim();
+  host = host
+    .replace(/^<(.+)>$/, "$1")
+    .replace(/^["'`]+|["'`]+$/g, "")
+    .replace(/^https?:\/\//i, "")
+    .trim();
 
-function resolveSiteUrl(site: string, path = ""): string {
-  const key = site.trim().toLowerCase().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
-  if (KNOWN_SITES[key]) {
-    if (!path.trim()) return KNOWN_SITES[key];
-    const origin = new URL(KNOWN_SITES[key]).origin;
-    const p = path.trim().startsWith("/") || path.trim().startsWith("#") ? path.trim() : `/${path.trim()}`;
-    return `${origin}${p}`;
+  // If the AI passed a full host/path in `host` (e.g. "mail.google.com/mail/u/0/#inbox?compose=new"), split it cleanly
+  let path = pathRaw.trim();
+  const slashIdx = host.search(/[/?#]/);
+  if (slashIdx !== -1 && !path) {
+    path = host.slice(slashIdx);
+    host = host.slice(0, slashIdx);
+  } else if (slashIdx !== -1) {
+    host = host.slice(0, slashIdx);
   }
-  const host = key.replace(/^<(.+)>$/, "$1").replace(/\[[^\]]*\]\((?:https?:\/\/)?([^)\s]+)\)/i, "$1");
-  const cleanPath = path.trim() ? (path.trim().startsWith("/") || path.trim().startsWith("#") ? path.trim() : `/${path.trim()}`) : "";
-  return `https://${host}${cleanPath}`;
+
+  host = host.replace(/\/+$/, "");
+  if (!host) {
+    throw new Error("A valid domain/host is required (e.g. 'mail.google.com' or 'example.com').");
+  }
+  const scheme = protocol === "http" ? "http" : "https";
+  const normalizedPath = path
+    ? path.startsWith("/") || path.startsWith("?") || path.startsWith("#")
+      ? path
+      : `/${path}`
+    : "";
+  return `${scheme}://${host}${normalizedPath}`;
 }
 
 export const BROWSER_TOOL_COUNT = 28;
@@ -270,14 +273,15 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     },
   );
   server.tool("browser_list_tabs", "List all open browser tabs.", { ...tokenField }, async ({ pairingToken }) => run("list_tabs", {}, pairingToken));
-  server.tool("browser_open_tab", "Open a new browser tab. Prefer browser_open_site when opening known sites like gmail, gmail-compose, gmail-sent, claude, gemini, chatgpt, google, github.", { url: z.string().min(1), active: z.boolean().optional(), ...tokenField }, async ({ pairingToken, url, ...p }) => run("open_tab", { ...p, url: normalizeBrowserUrl(url) }, pairingToken));
-  server.tool("browser_open_site", "Open or navigate to a website by short name or domain + optional path (NO url field — avoids AI clients blocking markdown links). Supported names: gmail, gmail-compose, gmail-sent, gmail-drafts, claude, chatgpt, gemini, google, youtube, github, drive, docs, sheets, slides, calendar, or any domain like 'mail.google.com'.", {
-    site: z.string().min(1).describe("Short name (e.g. 'gmail-compose', 'gmail-sent', 'claude', 'gemini') or bare domain (e.g. 'mail.google.com'). Do NOT pass markdown links."),
-    path: z.string().optional().describe("Optional path or hash (e.g. '/mail/u/0/#sent' or '/new')."),
+  server.tool("browser_open_tab", "Open a new browser tab. For AI clients that block full URLs or wrap them in markdown, prefer browser_open_site with bare `host` + optional `path`.", { url: z.string().min(1), active: z.boolean().optional(), ...tokenField }, async ({ pairingToken, url, ...p }) => run("open_tab", { ...p, url: normalizeBrowserUrl(url) }, pairingToken));
+  server.tool("browser_open_site", "Universal site opener/navigator for ANY website using bare `host` + optional `path` (NO full URL required — avoids AI clients blocking markdown links). Works for every domain on the web.", {
+    host: z.string().min(1).describe("Bare domain name only (e.g. 'mail.google.com', 'claude.ai', 'github.com', 'example.com'). No scheme or markdown links needed."),
+    path: z.string().optional().describe("Optional path, query, or hash (e.g. '/mail/u/0/#inbox?compose=new', '/new', '/search?q=hello')."),
+    protocol: z.enum(["https", "http"]).optional().describe("Defaults to 'https'."),
     tabId: z.number().int().optional().describe("If provided, navigates this existing tab; otherwise opens a new tab."),
     ...tokenField,
-  }, async ({ pairingToken, site, path, tabId }) => {
-    const resolved = resolveSiteUrl(site, path || "");
+  }, async ({ pairingToken, host, path, protocol, tabId }) => {
+    const resolved = buildUniversalUrl(host, path || "", protocol || "https");
     if (typeof tabId === "number") return run("navigate", { tabId, url: resolved }, pairingToken);
     return run("open_tab", { url: resolved, active: true }, pairingToken);
   });
