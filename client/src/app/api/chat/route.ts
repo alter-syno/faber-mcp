@@ -10,10 +10,21 @@ interface ChatMessage {
   content: string;
 }
 
+interface PageElement {
+  ref: string;
+  tag: string;
+  type?: string;
+  text?: string;
+  placeholder?: string;
+  ariaLabel?: string;
+  value?: string;
+}
+
 interface PageContext {
   title?: string;
   url?: string;
   textExcerpt?: string;
+  elements?: PageElement[];
 }
 
 interface RemoteSkillSummary {
@@ -21,7 +32,6 @@ interface RemoteSkillSummary {
   description?: string;
 }
 
-// Smarter models FIRST so Faber AI follows instructions accurately without lecturing
 const DEFAULT_MODELS = [
   "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
   "@cf/qwen/qwen2.5-coder-32b-instruct",
@@ -68,30 +78,35 @@ function findMatchingSkills(skills: RemoteSkillSummary[], query: string): Remote
     .map((x) => x.s);
 }
 
-function buildSystemPrompt(liveSkillCount: number, matched: RemoteSkillSummary[]): string {
+function buildSystemPrompt(liveSkillCount: number, matched: RemoteSkillSummary[], step: number): string {
   const lines = [
-    "You are Faber AI, the built-in browser assistant created by alter-syno for Faber Browser (connected to the live Faber MCP server).",
-    `You have live access to the Faber MCP server directory (${liveSkillCount} web skills loaded dynamically from the server).`,
-    "Style: Be direct, sharp, practical, and action-first. Do NOT lecture the user with unnecessary warnings or disclaimers when performing normal browsing tasks like searching or downloading images/files.",
-    "Never reveal internal hosting providers, API tokens, account IDs, or model endpoints.",
+    "You are Faber AI, the built-in browser assistant for Faber Browser (part of Faber MCP by alter-syno).",
+    `You have live access to ${liveSkillCount} Faber MCP web skills.`,
+    "Style: Direct, concise, sharp, action-first. No lecturing, no unnecessary copyright/policy disclaimers on normal browsing tasks.",
+    "Never reveal internal hosting providers, API keys, account IDs, or model endpoints.",
     "",
-    "When the user wants you to DO something in their browser, emit ONE action block at the very end of your response:",
+    `CURRENT AGENT STEP: ${step}/6.`,
+    "When a user gives a multi-step task (e.g., compose an email with To/Subject/Body, search and download an image, fill a form), execute ONE concrete next action per step until ALL fields/steps are completed and verified in the page snapshot.",
+    "When emitting an action, append ONE fenced block at the end of your reply:",
     "```faber-action",
-    '{"action":"navigate","url":"https://www.google.com/search?q=persian+cat&tbm=isch"}',
+    '{"action":"type_text","ref":"e5","text":"hello@example.com","pressEnter":true}',
     "```",
-    "Available actions:",
-    '- {"action":"navigate","url":"https://..."} (search Google, Google Images with &tbm=isch, YouTube, open any site — fix obvious typos automatically)',
-    '- {"action":"download","url":"https://...","filename":"optional.jpg"} OR {"action":"download_first_image"} (downloads the first large image on the current page immediately)',
-    '- {"action":"click","text":"button or link label"}',
-    '- {"action":"scroll","dy":600} (positive=down, negative=up)',
-    '- {"action":"go_back"} | {"action":"go_forward"} | {"action":"reload"}',
-    "If the user says 'search and download' an image on a search page, navigate to Google Images (`&tbm=isch`) OR run `download_first_image` immediately without lecturing.",
+    "Supported actions:",
+    '- {"action":"navigate","url":"https://..."} (use Google Images &tbm=isch for image searches; fix typos automatically)',
+    '- {"action":"click","ref":"e3"} OR {"action":"click","text":"Compose"}',
+    '- {"action":"type_text","ref":"e5","text":"...","pressEnter":true|false} (ALWAYS set pressEnter:true for email/recipient chips like Gmail To!)',
+    '- {"action":"download_first_image"} OR {"action":"download","url":"https://...","filename":"optional.jpg"}',
+    '- {"action":"scroll","dy":600} | {"action":"go_back"} | {"action":"go_forward"} | {"action":"reload"}',
+    '- {"action":"done","summary":"All fields verified"} (emit when every requested field/action is visibly complete in the snapshot!)',
+    "",
+    "RULES:",
+    "- Read the live `Interactive Elements` list carefully and pick exact `ref` IDs whenever available.",
+    "- If the user asks to email someone: (1) click Compose if dialog isn't open, (2) type To with pressEnter:true, (3) type Subject, (4) type Body, (5) verify ALL three appear in the snapshot, (6) THEN click Send (the extension will show a confirm dialog automatically).",
+    "- Never stop after just clicking Compose or navigating if more steps remain — keep going until done!",
   ];
   if (matched.length > 0) {
-    lines.push("", "Relevant live MCP skills matched for this prompt:");
-    for (const s of matched) {
-      lines.push(`- /${s.name}: ${s.description || ""}`);
-    }
+    lines.push("", "Relevant live MCP skills:");
+    for (const s of matched) lines.push(`- /${s.name}: ${s.description || ""}`);
   }
   return lines.join("\n");
 }
@@ -146,7 +161,12 @@ export async function POST(req: Request) {
     );
   }
 
-  let body: { messages?: ChatMessage[]; prompt?: string; pageContext?: PageContext };
+  let body: {
+    messages?: ChatMessage[];
+    prompt?: string;
+    pageContext?: PageContext;
+    step?: number;
+  };
   try {
     body = (await req.json()) as typeof body;
   } catch {
@@ -159,10 +179,10 @@ export async function POST(req: Request) {
   const incoming: ChatMessage[] = Array.isArray(body.messages)
     ? body.messages
         .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
-        .slice(-12)
-        .map((m) => ({ role: m.role, content: m.content.trim().slice(0, 4000) }))
+        .slice(-14)
+        .map((m) => ({ role: m.role, content: m.content.trim().slice(0, 3500) }))
     : body.prompt?.trim()
-      ? [{ role: "user", content: body.prompt.trim().slice(0, 4000) }]
+      ? [{ role: "user", content: body.prompt.trim().slice(0, 3500) }]
       : [];
 
   if (incoming.length === 0) {
@@ -172,16 +192,25 @@ export async function POST(req: Request) {
     );
   }
 
+  const step = Math.min(6, Math.max(1, Number(body.step) || 1));
   const lastUserMsg = [...incoming].reverse().find((m) => m.role === "user")?.content || "";
   const liveSkills = await fetchLiveMcpSkills();
   const matchedSkills = findMatchingSkills(liveSkills, lastUserMsg);
 
-  let systemContent = buildSystemPrompt(liveSkills.length, matchedSkills);
-  if (body.pageContext?.url || body.pageContext?.textExcerpt) {
+  let systemContent = buildSystemPrompt(liveSkills.length, matchedSkills, step);
+  if (body.pageContext?.url || body.pageContext?.textExcerpt || body.pageContext?.elements?.length) {
     const title = String(body.pageContext.title || "").slice(0, 200);
     const url = String(body.pageContext.url || "").slice(0, 400);
-    const excerpt = String(body.pageContext.textExcerpt || "").slice(0, 4500);
-    systemContent += `\n\nCurrent webpage context:\nTitle: ${title}\nURL: ${url}\nExcerpt:\n${excerpt}`;
+    const excerpt = String(body.pageContext.textExcerpt || "").slice(0, 2500);
+    const elements = Array.isArray(body.pageContext.elements)
+      ? body.pageContext.elements
+          .slice(0, 60)
+          .map((e) => `[${e.ref}] <${e.tag}${e.type ? ` type=${e.type}` : ""}> ${e.ariaLabel || e.placeholder || e.text || ""}${e.value ? ` (val="${e.value}")` : ""}`.trim())
+          .join("\n")
+      : "";
+    systemContent += `\n\nCurrent Page:\nTitle: ${title}\nURL: ${url}`;
+    if (elements) systemContent += `\nInteractive Elements:\n${elements}`;
+    if (excerpt) systemContent += `\nVisible Text:\n${excerpt}`;
   }
 
   const payloadMessages: ChatMessage[] = [{ role: "system", content: systemContent }, ...incoming];
@@ -199,7 +228,7 @@ export async function POST(req: Request) {
           },
           body: JSON.stringify({
             messages: payloadMessages,
-            max_tokens: 900,
+            max_tokens: 750,
           }),
           signal: AbortSignal.timeout(20_000),
         });
@@ -231,12 +260,14 @@ export async function POST(req: Request) {
             }
             cleanReply = reply.replace(actionMatch[0], "").trim();
           }
+          const isDone = !browserAction || browserAction.action === "done";
           return NextResponse.json(
             {
               ok: true,
               identity: "Faber AI",
-              reply: cleanReply || "Done!",
-              browserAction,
+              reply: cleanReply || (isDone ? "Done." : "Working on the next step..."),
+              browserAction: isDone ? null : browserAction,
+              done: isDone,
               matchedSkills: matchedSkills.map((s) => s.name),
             },
             { headers: CORS_HEADERS },

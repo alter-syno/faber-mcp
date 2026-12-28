@@ -2,8 +2,75 @@ let state = null;
 let chatHistory = [];
 let activeMode = "local";
 const CHAT_API_URL = "https://fabermcp.vercel.app/api/chat";
+const RISKY_TEXT_RE = /\b(send|post|publish|delete|remove|pay|purchase|buy|submit order|confirm order)\b/i;
 
 const el = (id) => document.getElementById(id);
+
+function showConfirm(title, message, okLabel = "Confirm") {
+  return new Promise((resolve) => {
+    const overlay = el("confirmOverlay");
+    el("confirmTitle").textContent = title;
+    el("confirmMessage").textContent = message;
+    el("confirmOkBtn").textContent = okLabel;
+    overlay.classList.remove("hidden");
+
+    const cleanup = (result) => {
+      overlay.classList.add("hidden");
+      el("confirmOkBtn").removeEventListener("click", onOk);
+      el("confirmCancelBtn").removeEventListener("click", onCancel);
+      resolve(result);
+    };
+    const onOk = () => cleanup(true);
+    const onCancel = () => cleanup(false);
+    el("confirmOkBtn").addEventListener("click", onOk);
+    el("confirmCancelBtn").addEventListener("click", onCancel);
+  });
+}
+
+function setFieldError(inputId, errId, msg) {
+  const input = el(inputId);
+  const err = el(errId);
+  if (!err) return;
+  if (msg) {
+    err.textContent = msg;
+    err.classList.remove("hidden");
+    input?.classList.add("invalid");
+  } else {
+    err.textContent = "";
+    err.classList.add("hidden");
+    input?.classList.remove("invalid");
+  }
+}
+
+function validateControls() {
+  let ok = true;
+  if (activeMode === "local") {
+    const port = Number(el("localPort").value);
+    if (!Number.isInteger(port) || port < 1024 || port > 65535) {
+      setFieldError("localPort", "portError", "Enter a valid port between 1024 and 65535.");
+      ok = false;
+    } else {
+      setFieldError("localPort", "portError", "");
+    }
+  }
+  if (activeMode === "relay") {
+    const raw = el("relayUrl").value.trim();
+    if (!/^(https?|wss?):\/\/[^\s]+$/i.test(raw)) {
+      setFieldError("relayUrl", "relayError", "Enter a valid https:// or wss:// URL.");
+      ok = false;
+    } else {
+      setFieldError("relayUrl", "relayError", "");
+    }
+  }
+  const lines = el("blocklistInput").value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  if (lines.some((l) => /\s/.test(l))) {
+    setFieldError("blocklistInput", "blocklistError", "One domain per line with no spaces.");
+    ok = false;
+  } else {
+    setFieldError("blocklistInput", "blocklistError", "");
+  }
+  return ok;
+}
 
 function setModeUI(mode) {
   activeMode = mode === "chat" ? "chat" : mode === "relay" ? "relay" : "local";
@@ -50,10 +117,7 @@ function render(res, preserveMode = false) {
 }
 
 function collectSettings(override = {}) {
-  const blocklist = el("blocklistInput").value
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter(Boolean);
+  const blocklist = el("blocklistInput").value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   return {
     mode: activeMode,
     localPort: Number(el("localPort").value) || 43110,
@@ -77,13 +141,13 @@ function renderChat() {
   if (chatHistory.length === 0) {
     const empty = document.createElement("div");
     empty.className = "chat-empty";
-    empty.innerHTML = "Ask <strong>Faber AI</strong> to search, navigate, scroll, or explain this page — no new tab needed.";
+    empty.textContent = "Ask Faber AI to complete a multi-step task on this page (search, draft emails, download images, scroll, or summarize).";
     box.appendChild(empty);
     return;
   }
   for (const m of chatHistory) {
     const div = document.createElement("div");
-    div.className = `chat-bubble ${m.role}`;
+    div.className = `msg ${m.role}`;
     div.textContent = m.content;
     box.appendChild(div);
   }
@@ -91,20 +155,50 @@ function renderChat() {
 }
 
 async function saveChatHistory() {
-  await chrome.storage.local.set({ faberAiChatHistory: chatHistory.slice(-24) });
+  await chrome.storage.local.set({ faberAiChatHistory: chatHistory.slice(-30) });
 }
 
-async function readActivePageContext() {
+async function captureCompactSnapshot() {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab?.id || !/^https?:/i.test(tab.url || "")) return undefined;
   try {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    if (!tab?.id || !/^https?:/i.test(tab.url || "")) return undefined;
     const [{ result }] = await chrome.scripting.executeScript({
       target: { tabId: tab.id },
-      func: () => ({
-        title: document.title || "",
-        url: location.href || "",
-        textExcerpt: (document.body?.innerText || "").replace(/\s+/g, " ").trim().slice(0, 4000),
-      }),
+      func: () => {
+        document.querySelectorAll("[data-faber-ai-ref]").forEach((n) => n.removeAttribute("data-faber-ai-ref"));
+        const isVis = (node) => {
+          const r = node.getBoundingClientRect();
+          const s = getComputedStyle(node);
+          return r.width >= 6 && r.height >= 6 && s.visibility !== "hidden" && s.display !== "none";
+        };
+        const sel = "a, button, input, textarea, select, [role='button'], [role='textbox'], [contenteditable='true']";
+        const elements = [];
+        for (const node of Array.from(document.querySelectorAll(sel))) {
+          if (elements.length >= 55) break;
+          if (!isVis(node)) continue;
+          const ref = `e${elements.length + 1}`;
+          node.setAttribute("data-faber-ai-ref", ref);
+          const tag = node.tagName.toLowerCase();
+          const value = tag === "input" || tag === "textarea"
+            ? (node.getAttribute("type") === "password" ? "[hidden]" : String(node.value || "").slice(0, 60))
+            : (node.isContentEditable ? String(node.innerText || "").trim().slice(0, 60) : undefined);
+          elements.push({
+            ref,
+            tag,
+            type: node.getAttribute("type") || undefined,
+            ariaLabel: (node.getAttribute("aria-label") || "").slice(0, 60) || undefined,
+            placeholder: (node.getAttribute("placeholder") || "").slice(0, 50) || undefined,
+            text: (node.innerText || "").replace(/\s+/g, " ").trim().slice(0, 60) || undefined,
+            value,
+          });
+        }
+        return {
+          title: document.title || "",
+          url: location.href || "",
+          textExcerpt: (document.body?.innerText || "").replace(/\s+/g, " ").trim().slice(0, 2200),
+          elements,
+        };
+      },
     });
     return result;
   } catch {
@@ -112,96 +206,188 @@ async function readActivePageContext() {
   }
 }
 
-async function runLocalChatAction(actionObj) {
+async function executeAgentAction(actionObj) {
   const action = String(actionObj?.action || "");
-  if (!action) return;
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab?.id) return;
+  if (!tab?.id) return { ok: false, note: "No active tab." };
+
+  const confirmRisky = state?.settings?.confirmRisky !== false;
 
   if (action === "navigate" && typeof actionObj.url === "string" && /^https?:\/\//i.test(actionObj.url)) {
     await chrome.tabs.update(tab.id, { url: actionObj.url });
-  } else if (action === "download" && typeof actionObj.url === "string" && /^(https?:|data:)/i.test(actionObj.url)) {
+    return { ok: true, note: `Navigated to ${actionObj.url}` };
+  }
+  if (action === "go_back") {
+    await chrome.tabs.goBack(tab.id);
+    return { ok: true, note: "Went back" };
+  }
+  if (action === "go_forward") {
+    await chrome.tabs.goForward(tab.id);
+    return { ok: true, note: "Went forward" };
+  }
+  if (action === "reload") {
+    await chrome.tabs.reload(tab.id);
+    return { ok: true, note: "Reloaded page" };
+  }
+  if (action === "scroll") {
+    const dy = Number(actionObj.dy) || 600;
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, args: [dy], func: (o) => window.scrollBy({ top: o, behavior: "smooth" }) });
+    return { ok: true, note: `Scrolled ${dy}px` };
+  }
+  if (action === "download" && typeof actionObj.url === "string" && /^(https?:|data:)/i.test(actionObj.url)) {
     const opts = { url: actionObj.url, conflictAction: "uniquify", saveAs: false };
     if (actionObj.filename) opts.filename = String(actionObj.filename).replace(/^[\\/]+/, "").replace(/[<>:"|?*]/g, "_").slice(0, 120);
     await chrome.downloads.download(opts);
-  } else if (action === "download_first_image") {
+    return { ok: true, note: "Download started" };
+  }
+  if (action === "download_first_image") {
     const [{ result: imgUrl }] = await chrome.scripting.executeScript({
       target: { tabId: tab.id },
       func: () => {
         const imgs = Array.from(document.querySelectorAll("img"))
-          .map((img) => ({ src: img.currentSrc || img.src || "", area: img.getBoundingClientRect().width * img.getBoundingClientRect().height }))
+          .map((i) => ({ src: i.currentSrc || i.src || "", area: i.getBoundingClientRect().width * i.getBoundingClientRect().height }))
           .filter((i) => i.area >= 6000 && /^(https?:|data:)/i.test(i.src))
           .sort((a, b) => b.area - a.area);
         return imgs[0]?.src || "";
       },
     });
-    if (imgUrl) {
-      await chrome.downloads.download({ url: imgUrl, conflictAction: "uniquify", saveAs: false });
+    if (!imgUrl) return { ok: false, note: "No large image found on page." };
+    await chrome.downloads.download({ url: imgUrl, conflictAction: "uniquify", saveAs: false });
+    return { ok: true, note: "Downloaded top image" };
+  }
+  if (action === "click") {
+    const targetRef = actionObj.ref ? String(actionObj.ref) : "";
+    const targetText = actionObj.text ? String(actionObj.text) : "";
+    if (confirmRisky && RISKY_TEXT_RE.test(targetText)) {
+      const ok = await showConfirm("Confirm Action", `Faber AI wants to click "${targetText}". Continue?`, "Click");
+      if (!ok) return { ok: false, aborted: true, note: "Cancelled by user." };
     }
-  } else if (action === "go_back") {
-    await chrome.tabs.goBack(tab.id);
-  } else if (action === "go_forward") {
-    await chrome.tabs.goForward(tab.id);
-  } else if (action === "reload") {
-    await chrome.tabs.reload(tab.id);
-  } else if (action === "scroll") {
-    const dy = Number(actionObj.dy) || 600;
-    await chrome.scripting.executeScript({
+    const [{ result }] = await chrome.scripting.executeScript({
       target: { tabId: tab.id },
-      args: [dy],
-      func: (offset) => window.scrollBy({ top: offset, behavior: "smooth" }),
-    });
-  } else if (action === "click" && typeof actionObj.text === "string") {
-    await chrome.scripting.executeScript({
-      target: { tabId: tab.id },
-      args: [actionObj.text],
-      func: (txt) => {
-        const lower = txt.toLowerCase();
-        const cands = Array.from(document.querySelectorAll("button, a, [role='button'], input[type='submit']"));
-        const found = cands.find((c) => (c.innerText || c.value || c.getAttribute("aria-label") || "").toLowerCase().includes(lower));
-        found?.click();
+      args: [targetRef, targetText, confirmRisky],
+      func: (ref, txt) => {
+        let node = ref ? document.querySelector(`[data-faber-ai-ref="${CSS.escape(ref)}"]`) : null;
+        if (!node && txt) {
+          const low = txt.toLowerCase();
+          node = Array.from(document.querySelectorAll("button, a, [role='button'], input[type='submit']"))
+            .find((c) => (c.innerText || c.value || c.getAttribute("aria-label") || "").toLowerCase().includes(low));
+        }
+        if (!node) return { ok: false, label: "" };
+        const label = (node.innerText || node.getAttribute("aria-label") || txt || "element").trim().slice(0, 40);
+        node.scrollIntoView({ behavior: "instant", block: "center" });
+        node.focus?.();
+        node.click();
+        return { ok: true, label };
       },
     });
+    return { ok: Boolean(result?.ok), note: result?.ok ? `Clicked "${result.label}"` : `Target not found (${targetRef || targetText})` };
   }
+  if (action === "type_text") {
+    const targetRef = actionObj.ref ? String(actionObj.ref) : "";
+    const text = String(actionObj.text || "");
+    const pressEnter = Boolean(actionObj.pressEnter);
+    const [{ result }] = await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      args: [targetRef, text, pressEnter],
+      func: (ref, txt, enter) => {
+        const node = ref ? document.querySelector(`[data-faber-ai-ref="${CSS.escape(ref)}"]`) : null;
+        if (!node) return { ok: false, error: `Ref ${ref} not found.` };
+        if (node.getAttribute?.("type") === "password") {
+          return { ok: false, error: "Password field blocked — enter it manually." };
+        }
+        node.scrollIntoView({ behavior: "instant", block: "center" });
+        node.focus();
+        if (node.isContentEditable) {
+          document.execCommand("selectAll", false, null);
+          document.execCommand("insertText", false, txt);
+        } else if ("value" in node) {
+          const proto = node.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+          const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
+          if (setter) setter.call(node, txt);
+          else node.value = txt;
+          node.dispatchEvent(new Event("input", { bubbles: true }));
+          node.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (enter) {
+          node.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
+          node.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
+        }
+        return { ok: true };
+      },
+    });
+    return { ok: Boolean(result?.ok), note: result?.ok ? `Typed "${text.slice(0, 28)}"${pressEnter ? " + Enter" : ""}` : (result?.error || "Typing failed.") };
+  }
+  return { ok: false, note: `Unsupported action: ${action}` };
 }
 
 async function handleChatSubmit(e) {
   e.preventDefault();
   const input = el("chatInput");
   const sendBtn = el("chatSendBtn");
+  const stepLabel = el("chatStepStatus");
   const prompt = input.value.trim();
-  if (!prompt || sendBtn.disabled) return;
+
+  if (!prompt) {
+    setFieldError("chatInput", "chatError", "Enter a message or task first.");
+    return;
+  }
+  setFieldError("chatInput", "chatError", "");
+  if (sendBtn.disabled) return;
 
   input.value = "";
   chatHistory.push({ role: "user", content: prompt });
-  const thinkingMsg = { role: "assistant", content: "Faber AI is thinking..." };
-  chatHistory.push(thinkingMsg);
   renderChat();
   sendBtn.disabled = true;
 
+  const MAX_STEPS = 6;
+  const loopMessages = chatHistory
+    .filter((m) => m.role === "user" || m.role === "assistant")
+    .slice(-10)
+    .map((m) => ({ role: m.role, content: m.content }));
+
   try {
-    const pageContext = el("attachPageToggle").checked ? await readActivePageContext() : undefined;
-    const messagesToSend = chatHistory.filter((m) => m !== thinkingMsg && (m.role === "user" || m.role === "assistant"));
-    const resp = await fetch(CHAT_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: messagesToSend, pageContext }),
-    });
-    const data = await resp.json().catch(() => ({}));
-    chatHistory.pop();
-    if (!resp.ok || !data.reply) {
-      chatHistory.push({ role: "error", content: data.error || "Faber AI could not respond right now." });
-    } else {
-      chatHistory.push({ role: "assistant", content: data.reply });
-      if (data.browserAction) {
-        await runLocalChatAction(data.browserAction).catch(() => {});
+    for (let step = 1; step <= MAX_STEPS; step++) {
+      stepLabel.textContent = `Step ${step}/${MAX_STEPS}...`;
+      const pageContext = el("attachPageToggle").checked ? await captureCompactSnapshot() : undefined;
+
+      const resp = await fetch(CHAT_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: loopMessages, pageContext, step }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data.reply) {
+        chatHistory.push({ role: "error", content: data.error || "Faber AI could not respond." });
+        break;
       }
+
+      chatHistory.push({ role: "assistant", content: data.reply });
+      loopMessages.push({ role: "assistant", content: data.reply });
+      renderChat();
+
+      if (!data.browserAction || data.done) {
+        break;
+      }
+
+      const outcome = await executeAgentAction(data.browserAction);
+      chatHistory.push({
+        role: outcome.ok ? "step" : "error",
+        content: `${step}/${MAX_STEPS} · ${outcome.note}`,
+      });
+      renderChat();
+      if (outcome.aborted) break;
+
+      loopMessages.push({
+        role: "user",
+        content: `Action result: ${outcome.ok ? "OK" : "FAILED"} — ${outcome.note}. Continue the remaining steps or emit done if complete.`,
+      });
+      await new Promise((r) => setTimeout(r, 450));
     }
   } catch {
-    chatHistory.pop();
     chatHistory.push({ role: "error", content: "Network error reaching Faber AI." });
   } finally {
     sendBtn.disabled = false;
+    stepLabel.textContent = "Ready";
     renderChat();
     await saveChatHistory();
   }
@@ -209,9 +395,7 @@ async function handleChatSubmit(e) {
 
 async function init() {
   const saved = await chrome.storage.local.get(["faberAiChatHistory"]);
-  if (Array.isArray(saved.faberAiChatHistory)) {
-    chatHistory = saved.faberAiChatHistory;
-  }
+  if (Array.isArray(saved.faberAiChatHistory)) chatHistory = saved.faberAiChatHistory;
   renderChat();
 
   const res = await send({ type: "get_status" });
@@ -219,51 +403,49 @@ async function init() {
 
   el("modeLocal").addEventListener("click", async () => {
     setModeUI("local");
-    const updated = await send({ type: "save_settings", settings: collectSettings({ mode: "local" }) });
-    render(updated, true);
+    render(await send({ type: "save_settings", settings: collectSettings({ mode: "local" }) }), true);
   });
-
   el("modeRelay").addEventListener("click", async () => {
     setModeUI("relay");
-    const updated = await send({ type: "save_settings", settings: collectSettings({ mode: "relay" }) });
-    render(updated, true);
+    render(await send({ type: "save_settings", settings: collectSettings({ mode: "relay" }) }), true);
   });
-
   el("modeChat").addEventListener("click", async () => {
     setModeUI("chat");
-    const updated = await send({ type: "save_settings", settings: collectSettings({ mode: "chat" }) });
-    render(updated, true);
+    render(await send({ type: "save_settings", settings: collectSettings({ mode: "chat" }) }), true);
     el("chatInput").focus();
   });
 
   el("chatForm").addEventListener("submit", handleChatSubmit);
   el("clearChatBtn").addEventListener("click", async () => {
+    if (chatHistory.length === 0) return;
+    const ok = await showConfirm("Clear chat", "Remove your Faber AI conversation history from this popup?", "Clear");
+    if (!ok) return;
     chatHistory = [];
     renderChat();
     await saveChatHistory();
   });
 
   el("toggleBtn").addEventListener("click", async () => {
+    if (!state?.settings?.enabled && !validateControls()) return;
     const nextEnabled = !(state?.settings?.enabled);
-    const updated = await send({ type: "save_settings", settings: collectSettings({ enabled: nextEnabled }) });
-    render(updated, true);
+    render(await send({ type: "save_settings", settings: collectSettings({ enabled: nextEnabled }) }), true);
   });
 
   el("saveBtn").addEventListener("click", async () => {
-    const updated = await send({ type: "save_settings", settings: collectSettings() });
-    render(updated, true);
+    if (!validateControls()) return;
+    render(await send({ type: "save_settings", settings: collectSettings() }), true);
     el("saveBtn").textContent = "Saved";
     setTimeout(() => { el("saveBtn").textContent = "Save"; }, 1200);
   });
 
   el("pauseToggle").addEventListener("change", async () => {
-    const updated = await send({ type: "save_settings", settings: collectSettings() });
-    render(updated, true);
+    render(await send({ type: "save_settings", settings: collectSettings() }), true);
   });
 
   el("regenBtn").addEventListener("click", async () => {
-    const updated = await send({ type: "regenerate_token" });
-    render(updated, true);
+    const ok = await showConfirm("Regenerate pairing token", "This revokes your current token immediately. Connected AI chats will need the new token.", "Regenerate");
+    if (!ok) return;
+    render(await send({ type: "regenerate_token" }), true);
   });
 
   el("copyTokenBtn").addEventListener("click", async () => {
@@ -273,10 +455,9 @@ async function init() {
   });
 
   el("copyMcpBtn").addEventListener("click", async () => {
-    const url = "https://fabermcp.vercel.app/mcp/faber-browser";
-    await navigator.clipboard.writeText(url);
-    el("copyMcpBtn").textContent = "Copied /mcp URL!";
-    setTimeout(() => { el("copyMcpBtn").textContent = "Copy Permanent /mcp URL"; }, 1500);
+    await navigator.clipboard.writeText("https://fabermcp.vercel.app/mcp/faber-browser");
+    el("copyMcpBtn").textContent = "Copied /mcp URL";
+    setTimeout(() => { el("copyMcpBtn").textContent = "Copy /mcp Connector URL"; }, 1400);
   });
 
   setInterval(async () => {

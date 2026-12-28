@@ -7,118 +7,121 @@
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <header class="header">
+    <header class="topbar">
       <div class="brand">
-        <div class="logo-mark" aria-hidden="true">
-          <span class="diamond"></span>
-        </div>
-        <div>
-          <div class="title-row">
+        <svg class="logo-svg" viewBox="0 0 64 64" width="28" height="28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="14" fill="#111113" stroke="#2e2d2a" stroke-width="2.5"/>
+          <rect x="14" y="16" width="36" height="32" rx="5" stroke="#f3f2ee" stroke-width="2.8"/>
+          <path d="M14 25h36" stroke="#f3f2ee" stroke-width="2.4"/>
+          <circle cx="20" cy="20.5" r="1.7" fill="#f3f2ee"/>
+          <circle cx="25.5" cy="20.5" r="1.7" fill="#f3f2ee"/>
+          <path d="M32 32l4 4-4 4-4-4 4-4z" fill="#22c55e"/>
+        </svg>
+        <div class="brand-text">
+          <div class="brand-row">
             <h1>Faber Browser</h1>
-            <span class="version">v2.5</span>
+            <span class="ver">3.0</span>
           </div>
-          <p class="status-line">
+          <span class="status-text" id="statusLine">
             <span class="dot" id="statusDot"></span>
             <span id="statusText">Disconnected</span>
-          </p>
+          </span>
         </div>
       </div>
-      <button id="toggleBtn" class="btn-primary" type="button">Connect</button>
+      <button id="toggleBtn" class="btn-solid" type="button">Connect</button>
     </header>
 
-    <section class="panel">
-      <div class="segmented segmented-3" role="tablist" aria-label="Connection Mode">
-        <button id="modeLocal" type="button" role="tab">Local IDE</button>
-        <button id="modeRelay" type="button" role="tab">Web Relay</button>
-        <button id="modeChat" type="button" role="tab">Chat</button>
-      </div>
+    <nav class="tabs" role="tablist" aria-label="Mode">
+      <button id="modeLocal" type="button" role="tab">Local IDE</button>
+      <button id="modeRelay" type="button" role="tab">Web Relay</button>
+      <button id="modeChat" type="button" role="tab">Faber AI</button>
+    </nav>
 
-      <div id="localFields" class="field">
-        <label for="localPort">Local Bridge Port</label>
-        <input id="localPort" type="number" min="1024" max="65535" value="43110" />
-      </div>
-
-      <div id="relayFields" class="field hidden">
-        <label for="relayUrl">Web Proxy Relay URL</label>
-        <input id="relayUrl" type="url" placeholder="https://fabermcp.vercel.app/api/browser" />
-      </div>
-    </section>
-
-    <!-- Faber AI Built-in Chat Mode -->
-    <section id="chatView" class="panel chat-panel hidden">
-      <div class="chat-header">
-        <span class="chat-brand"><span class="chat-dot"></span>Faber AI</span>
-        <div class="chat-actions">
-          <label class="attach-toggle" title="Include current webpage text">
+    <!-- Chat Mode -->
+    <main id="chatView" class="chat-view hidden">
+      <div class="chat-meta">
+        <span class="chat-step" id="chatStepStatus">Ready</span>
+        <div class="chat-meta-actions">
+          <label class="inline-check" title="Send current page context and interactive elements">
             <input id="attachPageToggle" type="checkbox" checked />
             <span>Page</span>
           </label>
-          <button id="clearChatBtn" class="btn-link" type="button">Clear</button>
+          <button id="clearChatBtn" class="link-btn" type="button">Clear</button>
         </div>
       </div>
-      <div id="chatMessages" class="chat-messages">
-        <div class="chat-empty">
-          Ask <strong>Faber AI</strong> anything about this page or any topic — no new tab needed.
-        </div>
-      </div>
-      <form id="chatForm" class="chat-form">
-        <input id="chatInput" type="text" placeholder="Ask Faber AI..." autocomplete="off" />
-        <button id="chatSendBtn" class="btn-accent-inline" type="submit">Send</button>
+
+      <div id="chatMessages" class="chat-log" aria-live="polite"></div>
+
+      <form id="chatForm" class="chat-composer" novalidate>
+        <input id="chatInput" type="text" placeholder="Tell Faber AI what to do on this page..." autocomplete="off" />
+        <button id="chatSendBtn" class="btn-solid" type="submit">Run</button>
       </form>
-    </section>
+      <p id="chatError" class="field-error hidden"></p>
+    </main>
 
-    <!-- Relay / Local Controls -->
-    <div id="controlSections">
-      <section class="panel">
-        <div class="row-between">
-          <label class="label" for="tokenInput">Pairing Token</label>
-          <button id="regenBtn" class="btn-link" type="button">Regenerate</button>
+    <!-- Local / Relay Mode -->
+    <main id="controlSections" class="controls">
+      <div id="localFields" class="group">
+        <label class="field-label" for="localPort">Local Bridge Port</label>
+        <input id="localPort" type="number" min="1024" max="65535" value="43110" />
+        <p id="portError" class="field-error hidden"></p>
+      </div>
+
+      <div id="relayFields" class="group hidden">
+        <label class="field-label" for="relayUrl">Web Proxy URL</label>
+        <input id="relayUrl" type="url" placeholder="https://fabermcp.vercel.app/api/browser" />
+        <p id="relayError" class="field-error hidden"></p>
+      </div>
+
+      <div class="group">
+        <div class="group-head">
+          <label class="field-label" for="tokenInput">Pairing Token</label>
+          <button id="regenBtn" class="link-btn" type="button">Regenerate</button>
         </div>
-        <div class="row">
+        <div class="inline-row">
           <input id="tokenInput" type="text" readonly />
-          <button id="copyTokenBtn" class="btn-ghost" type="button">Copy</button>
+          <button id="copyTokenBtn" class="btn-outline" type="button">Copy</button>
         </div>
-        <button id="copyMcpBtn" class="btn-accent-soft" type="button">
-          Copy Permanent /mcp URL
-        </button>
-        <p class="hint">
-          Paste your token in chat once when the AI asks — no need to re-add the connector.
-        </p>
-      </section>
+        <button id="copyMcpBtn" class="btn-outline full" type="button">Copy /mcp Connector URL</button>
+      </div>
 
-      <section class="panel toggles">
+      <div class="group switch-list">
         <label class="switch-row">
-          <div>
-            <span class="switch-title">Auto Split-Screen</span>
-            <span class="switch-sub">Opens target sites beside AI chat</span>
-          </div>
+          <span>Auto Split-Screen</span>
           <input id="splitToggle" type="checkbox" checked />
         </label>
         <label class="switch-row">
-          <div>
-            <span class="switch-title">Pause AI Control</span>
-            <span class="switch-sub">Blocks all actions immediately</span>
-          </div>
+          <span>Pause AI Control</span>
           <input id="pauseToggle" type="checkbox" />
         </label>
         <label class="switch-row">
-          <div>
-            <span class="switch-title">Confirm JS Eval</span>
-            <span class="switch-sub">Ask before running custom scripts</span>
-          </div>
+          <span>Confirm Risky Actions</span>
           <input id="confirmToggle" type="checkbox" checked />
         </label>
-      </section>
+      </div>
 
-      <section class="panel">
-        <label class="label" for="blocklistInput">Protected Domains</label>
-        <textarea id="blocklistInput" rows="3" spellcheck="false"></textarea>
-      </section>
+      <div class="group">
+        <label class="field-label" for="blocklistInput">Blocked Domains</label>
+        <textarea id="blocklistInput" rows="2" spellcheck="false" placeholder="paypal.com"></textarea>
+        <p id="blocklistError" class="field-error hidden"></p>
+      </div>
 
       <footer class="footer">
-        <span class="last-action">Last: <strong id="lastAction">Idle</strong></span>
-        <button id="saveBtn" class="btn-ghost" type="button">Save</button>
+        <span class="muted truncate">Last: <strong id="lastAction">Idle</strong></span>
+        <button id="saveBtn" class="btn-outline" type="button">Save</button>
       </footer>
+    </main>
+
+    <!-- Custom Confirm Dialog -->
+    <div id="confirmOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-box">
+        <h2 id="confirmTitle">Confirm Action</h2>
+        <p id="confirmMessage"></p>
+        <div class="modal-actions">
+          <button id="confirmCancelBtn" class="btn-outline" type="button">Cancel</button>
+          <button id="confirmOkBtn" class="btn-danger" type="button">Confirm</button>
+        </div>
+      </div>
     </div>
 
     <script src="popup.js"></script>
