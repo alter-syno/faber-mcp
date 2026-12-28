@@ -137,6 +137,8 @@ function send(msg) {
 }
 
 let editingIndex = -1;
+let activeAbort = null;
+let stopRequested = false;
 
 function renderChat() {
   const box = el("chatMessages");
@@ -252,7 +254,7 @@ async function executeAgentAction(actionObj) {
   // Map every other action directly through background.js's REAL executeCommand() engine
   // (gives Faber AI & Air GPT the EXACT same rose-crimson Bezier cursor, HUD pill, edge glow, keyboard shortcuts, and image reading!)
   const { action: _ignored, ...params } = actionObj;
-  const res = await send({ type: "run_local_action", action, params });
+  const res = await send({ type: "run_local_action", action, params: { ...params, fromPopup: true } });
   if (!res?.ok) {
     return { ok: false, note: res?.error || `${action} failed.` };
   }
@@ -285,7 +287,13 @@ async function runPrompt(prompt) {
   chatHistory.push({ role: "user", content: prompt });
   renderChat();
   await saveChatHistory();
-  sendBtn.disabled = true;
+
+  stopRequested = false;
+  activeAbort = new AbortController();
+  sendBtn.textContent = "Stop";
+  sendBtn.classList.remove("btn-solid");
+  sendBtn.classList.add("btn-danger");
+  sendBtn.dataset.mode = "stop";
 
   const MAX_STEPS = 8;
   const loopMessages = chatHistory
@@ -295,17 +303,23 @@ async function runPrompt(prompt) {
 
   try {
     for (let step = 1; step <= MAX_STEPS; step++) {
+      if (stopRequested) break;
       stepLabel.textContent = `${step}/${MAX_STEPS} · Generating...`;
       const loadingBubble = { role: "loading", content: `Generating response (step ${step}/${MAX_STEPS})...` };
       chatHistory.push(loadingBubble);
       renderChat();
 
       const pageContext = el("attachPageToggle").checked ? await captureCompactSnapshot() : undefined;
+      if (stopRequested) {
+        chatHistory = chatHistory.filter((m) => m !== loadingBubble);
+        break;
+      }
 
       const resp = await fetch(CHAT_API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: loopMessages, pageContext, step, provider: activeProvider }),
+        signal: activeAbort.signal,
       });
       chatHistory = chatHistory.filter((m) => m !== loadingBubble);
       const data = await resp.json().catch(() => ({}));
@@ -320,7 +334,7 @@ async function runPrompt(prompt) {
       renderChat();
       await saveChatHistory();
 
-      if (!data.browserAction || data.done) {
+      if (!data.browserAction || data.done || stopRequested) {
         break;
       }
 
@@ -331,7 +345,7 @@ async function runPrompt(prompt) {
       });
       renderChat();
       await saveChatHistory();
-      if (outcome.aborted) break;
+      if (outcome.aborted || stopRequested) break;
 
       loopMessages.push({
         role: "user",
@@ -339,11 +353,25 @@ async function runPrompt(prompt) {
       });
       await new Promise((r) => setTimeout(r, 420));
     }
-  } catch {
-    chatHistory.push({ role: "error", content: "Network error reaching AI." });
+    if (stopRequested) {
+      chatHistory.push({ role: "step", content: "Stopped by user." });
+      await saveChatHistory();
+    }
+  } catch (err) {
+    if (err?.name === "AbortError" || stopRequested) {
+      chatHistory.push({ role: "step", content: "Stopped by user." });
+    } else {
+      chatHistory.push({ role: "error", content: "Network error reaching AI." });
+    }
     await saveChatHistory();
   } finally {
+    activeAbort = null;
+    stopRequested = false;
     chatHistory = chatHistory.filter((m) => m.role !== "loading");
+    sendBtn.textContent = "Run";
+    sendBtn.classList.remove("btn-danger");
+    sendBtn.classList.add("btn-solid");
+    sendBtn.dataset.mode = "run";
     sendBtn.disabled = false;
     stepLabel.textContent = "Ready";
     renderChat();
@@ -353,6 +381,12 @@ async function runPrompt(prompt) {
 
 async function handleChatSubmit(e) {
   e.preventDefault();
+  const sendBtn = el("chatSendBtn");
+  if (sendBtn.dataset.mode === "stop") {
+    stopRequested = true;
+    activeAbort?.abort();
+    return;
+  }
   await runPrompt(el("chatInput").value.trim());
 }
 

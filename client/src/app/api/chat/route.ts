@@ -108,7 +108,7 @@ function buildSystemPrompt(
     "- Pick exact `ref` IDs from `Interactive Elements` (dialog/form fields are prioritized first!).",
     "- ALWAYS type the FULL text of a field in ONE `type_text` call — never type a partial fragment or try to 'finish' typing in a second call (that overwrites the field!).",
     "- Never type email Body/Subject into a search bar — verify the element's ariaLabel/placeholder before typing.",
-    "- Check the `valueAfter` field returned after `type_text` to confirm the exact full text stuck.",
+    "- Never repeat the exact same click twice in a row. If you are already on Gmail Inbox and the user asks if there are new messages, READ the `Visible Text` in the snapshot and answer immediately instead of clicking Inbox again.",
     "- For Gmail emails: (1) click Compose if dialog isn't open, (2) type To with pressEnter:true, (3) type full Subject, (4) type full Message Body in one call, (5) verify ALL three appear in the snapshot, (6) THEN click Send (confirm modal handles safety).",
   ];
   if (matched.length > 0) {

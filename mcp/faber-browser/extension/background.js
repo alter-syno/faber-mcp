@@ -827,7 +827,10 @@ async function executeCommand(action, params, settings) {
 
   if (action === "click") {
     const tab = await resolveTab(params.tabId, settings.blocklist);
-    await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {});
+    // Do NOT steal window focus when triggered from the extension popup (focusing closes Chrome popups!)
+    if (!params.fromPopup) {
+      await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {});
+    }
     await chrome.tabs.update(tab.id, { active: true }).catch(() => {});
     await flashTabIndicator(tab.id, "clicking");
     const targetRef = params.ref ? String(params.ref) : "";
