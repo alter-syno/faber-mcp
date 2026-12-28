@@ -145,7 +145,7 @@ h1 {
 }
 
 .field { margin-top: 9px; }
-.hidden { display: none; }
+.hidden { display: none !important; }
 
 input[type="text"],
 input[type="number"],

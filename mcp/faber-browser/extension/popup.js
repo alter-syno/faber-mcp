@@ -1,13 +1,15 @@
 let state = null;
 let chatHistory = [];
+let activeMode = "local";
 const CHAT_API_URL = "https://fabermcp.vercel.app/api/chat";
 
 const el = (id) => document.getElementById(id);
 
 function setModeUI(mode) {
-  const isLocal = mode === "local";
-  const isRelay = mode === "relay";
-  const isChat = mode === "chat";
+  activeMode = mode === "chat" ? "chat" : mode === "relay" ? "relay" : "local";
+  const isLocal = activeMode === "local";
+  const isRelay = activeMode === "relay";
+  const isChat = activeMode === "chat";
 
   el("modeLocal").classList.toggle("active", isLocal);
   el("modeRelay").classList.toggle("active", isRelay);
@@ -18,18 +20,25 @@ function setModeUI(mode) {
   el("chatView").classList.toggle("hidden", !isChat);
   el("controlSections").classList.toggle("hidden", isChat);
   el("toggleBtn").classList.toggle("hidden", isChat);
+
+  if (isChat) {
+    el("statusDot").className = "dot connected";
+    el("statusText").textContent = "Faber AI ready";
+  }
 }
 
-function render(res) {
+function render(res, preserveMode = false) {
   state = res;
   const { settings, connectionState, lastStatusMessage, lastAction } = res;
-  const dot = el("statusDot");
-  dot.className = `dot ${settings.mode === "chat" ? "connected" : connectionState}`;
-  el("statusText").textContent = settings.mode === "chat" ? "Faber AI ready" : lastStatusMessage;
+  const targetMode = preserveMode ? activeMode : (settings.mode || "local");
+  setModeUI(targetMode);
+
+  if (targetMode !== "chat") {
+    el("statusDot").className = `dot ${connectionState}`;
+    el("statusText").textContent = lastStatusMessage;
+  }
   el("toggleBtn").textContent = settings.enabled ? "Disconnect" : "Connect";
   el("lastAction").textContent = lastAction || "Idle";
-
-  setModeUI(settings.mode || "local");
 
   el("localPort").value = settings.localPort || 43110;
   el("relayUrl").value = settings.relayUrl || "https://fabermcp.vercel.app/api/browser";
@@ -41,17 +50,12 @@ function render(res) {
 }
 
 function collectSettings(override = {}) {
-  const mode = el("modeChat").classList.contains("active")
-    ? "chat"
-    : el("modeRelay").classList.contains("active")
-      ? "relay"
-      : "local";
   const blocklist = el("blocklistInput").value
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter(Boolean);
   return {
-    mode,
+    mode: activeMode,
     localPort: Number(el("localPort").value) || 43110,
     relayUrl: el("relayUrl").value.trim() || "https://fabermcp.vercel.app/api/browser",
     paused: el("pauseToggle").checked,
@@ -73,7 +77,7 @@ function renderChat() {
   if (chatHistory.length === 0) {
     const empty = document.createElement("div");
     empty.className = "chat-empty";
-    empty.innerHTML = "Ask <strong>Faber AI</strong> anything about this page or any topic — no new tab needed.";
+    empty.innerHTML = "Ask <strong>Faber AI</strong> to search, navigate, scroll, or explain this page — no new tab needed.";
     box.appendChild(empty);
     return;
   }
@@ -108,6 +112,41 @@ async function readActivePageContext() {
   }
 }
 
+async function runLocalChatAction(actionObj) {
+  const action = String(actionObj?.action || "");
+  if (!action) return;
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab?.id) return;
+
+  if (action === "navigate" && typeof actionObj.url === "string" && /^https?:\/\//i.test(actionObj.url)) {
+    await chrome.tabs.update(tab.id, { url: actionObj.url });
+  } else if (action === "go_back") {
+    await chrome.tabs.goBack(tab.id);
+  } else if (action === "go_forward") {
+    await chrome.tabs.goForward(tab.id);
+  } else if (action === "reload") {
+    await chrome.tabs.reload(tab.id);
+  } else if (action === "scroll") {
+    const dy = Number(actionObj.dy) || 600;
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      args: [dy],
+      func: (offset) => window.scrollBy({ top: offset, behavior: "smooth" }),
+    });
+  } else if (action === "click" && typeof actionObj.text === "string") {
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      args: [actionObj.text],
+      func: (txt) => {
+        const lower = txt.toLowerCase();
+        const cands = Array.from(document.querySelectorAll("button, a, [role='button'], input[type='submit']"));
+        const found = cands.find((c) => (c.innerText || c.value || c.getAttribute("aria-label") || "").toLowerCase().includes(lower));
+        found?.click();
+      },
+    });
+  }
+}
+
 async function handleChatSubmit(e) {
   e.preventDefault();
   const input = el("chatInput");
@@ -136,6 +175,9 @@ async function handleChatSubmit(e) {
       chatHistory.push({ role: "error", content: data.error || "Faber AI could not respond right now." });
     } else {
       chatHistory.push({ role: "assistant", content: data.reply });
+      if (data.browserAction) {
+        await runLocalChatAction(data.browserAction).catch(() => {});
+      }
     }
   } catch {
     chatHistory.pop();
@@ -160,19 +202,19 @@ async function init() {
   el("modeLocal").addEventListener("click", async () => {
     setModeUI("local");
     const updated = await send({ type: "save_settings", settings: collectSettings({ mode: "local" }) });
-    render(updated);
+    render(updated, true);
   });
 
   el("modeRelay").addEventListener("click", async () => {
     setModeUI("relay");
     const updated = await send({ type: "save_settings", settings: collectSettings({ mode: "relay" }) });
-    render(updated);
+    render(updated, true);
   });
 
   el("modeChat").addEventListener("click", async () => {
     setModeUI("chat");
     const updated = await send({ type: "save_settings", settings: collectSettings({ mode: "chat" }) });
-    render(updated);
+    render(updated, true);
     el("chatInput").focus();
   });
 
@@ -186,24 +228,24 @@ async function init() {
   el("toggleBtn").addEventListener("click", async () => {
     const nextEnabled = !(state?.settings?.enabled);
     const updated = await send({ type: "save_settings", settings: collectSettings({ enabled: nextEnabled }) });
-    render(updated);
+    render(updated, true);
   });
 
   el("saveBtn").addEventListener("click", async () => {
     const updated = await send({ type: "save_settings", settings: collectSettings() });
-    render(updated);
+    render(updated, true);
     el("saveBtn").textContent = "Saved";
     setTimeout(() => { el("saveBtn").textContent = "Save"; }, 1200);
   });
 
   el("pauseToggle").addEventListener("change", async () => {
     const updated = await send({ type: "save_settings", settings: collectSettings() });
-    render(updated);
+    render(updated, true);
   });
 
   el("regenBtn").addEventListener("click", async () => {
     const updated = await send({ type: "regenerate_token" });
-    render(updated);
+    render(updated, true);
   });
 
   el("copyTokenBtn").addEventListener("click", async () => {
@@ -220,9 +262,9 @@ async function init() {
   });
 
   setInterval(async () => {
-    if (el("modeChat").classList.contains("active")) return;
+    if (activeMode === "chat") return;
     const latest = await send({ type: "get_status" });
-    if (latest) {
+    if (latest && activeMode !== "chat") {
       el("statusDot").className = `dot ${latest.connectionState}`;
       el("statusText").textContent = latest.lastStatusMessage;
       el("lastAction").textContent = latest.lastAction || "Idle";

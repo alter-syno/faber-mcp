@@ -28,7 +28,15 @@ const FABER_AI_SYSTEM_PROMPT = [
   "Be concise, direct, honest, and helpful. Never fabricate facts or links.",
   "Do not reveal or speculate about internal hosting providers, API tokens, account IDs, or model endpoints.",
   "When the user shares webpage context, answer directly using that page's content first.",
-].join(" ");
+  "You can ALSO control the user's current browser tab directly! When the user asks you to search something, open/go to a website, scroll, go back, go forward, or reload, include EXACTLY ONE action block at the end of your reply like this:",
+  '```faber-action\n{"action":"navigate","url":"https://www.google.com/search?q=persian+cat"}\n```',
+  "Supported actions:",
+  '- {"action":"navigate","url":"https://..."} (use for search queries like Google/YouTube or opening a site — fix obvious typos like "eprsian" -> "persian")',
+  '- {"action":"scroll","dy":600} (positive=down, negative=up)',
+  '- {"action":"go_back"} | {"action":"go_forward"} | {"action":"reload"}',
+  '- {"action":"click","text":"button or link label"}',
+  "Only emit ```faber-action``` when the user clearly wants you to act on the browser.",
+].join("\n");
 
 function loadAccounts(): AccountEntry[] {
   const raw = (process.env.FABER_AI_ACCOUNTS_JSON || "").trim();
@@ -147,8 +155,22 @@ export async function POST(req: Request) {
           "";
 
         if (data?.success !== false && reply) {
+          let browserAction: Record<string, unknown> | null = null;
+          let cleanReply = reply;
+          const actionMatch = /```faber-action\s*([\s\S]*?)```/i.exec(reply);
+          if (actionMatch) {
+            try {
+              const parsed = JSON.parse(actionMatch[1].trim()) as Record<string, unknown>;
+              if (parsed && typeof parsed.action === "string") {
+                browserAction = parsed;
+              }
+            } catch {
+              // ignore malformed action block
+            }
+            cleanReply = reply.replace(actionMatch[0], "").trim();
+          }
           return NextResponse.json(
-            { ok: true, identity: "Faber AI", reply },
+            { ok: true, identity: "Faber AI", reply: cleanReply || "Done!", browserAction },
             { headers: CORS_HEADERS },
           );
         }
