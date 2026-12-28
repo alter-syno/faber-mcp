@@ -1,0 +1,32 @@
+---
+name: faber-img-prompt
+description: Builds specific, non-generic image prompts (subject, lighting, lens, materials, negatives, aspect ratio) tailored to Flux, Imagen, Midjourney, GPT Image, or Stable Diffusion.
+---
+
+# Faber Img Prompt
+Read `references/rules.md`.
+
+## Step 1 — Interactive Ask-First Gate (STOP and wait)
+```text
+Subject & exact action/object: ____
+Target model: [ Imagen / GPT Image / Flux / Midjourney / Stable Diffusion / Not sure ]
+Look & medium: [ Documentary photo / Studio product / Editorial illustration / Print poster / Isometric diagram ]
+Aspect ratio & placement: [ 16:9 hero / 1:1 avatar / 4:5 social / 9:16 mobile / 21:9 banner ]
+Color mood & real reference: ____
+Exact text inside image (if any): ____ (default: NONE)
+```
+
+## Prompt Architecture (Every Time)
+Build **one primary prompt + one tighter alt** using this exact order:
+1. **Subject + concrete physical detail:** age/material/wear/texture (e.g., *brushed aluminum kettle with faint water spots*, not *modern sleek kettle*).
+2. **Environment & spatial layering:** foreground, midground, background, negative space (tell where UI text sits if hero image).
+3. **Composition & camera:** framing (tight close-up / waist-up / wide), focal length (e.g., 35mm street, 85mm portrait, 50mm product), aperture/DOF, angle.
+4. **Lighting source & color temp:** directional key light (e.g., *soft overcast north window at 5600K from camera-left*, *warm tungsten desk lamp 3000K*), shadow quality, rim/bounce.
+5. **Color discipline & film/print feel:** limit to 2–3 dominant colors + 1 accent; natural grain/matte finish instead of plastic gloss.
+6. **Negative / Avoid list:** explicitly exclude gibberish text, extra fingers/limbs, oversaturated HDR, plastic sheen, neon-purple glow, watermarks, centered stock symmetry.
+
+## Output Format
+- **Model-formatted Prompt** (ready to paste)
+- **Settings** (aspect ratio, style/raw flags if applicable)
+- **Avoid / Negative Prompt**
+- **Checkpoints** (2 things to inspect on the generated output before keeping it)

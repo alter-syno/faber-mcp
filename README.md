@@ -34,7 +34,7 @@
 
 ## Remote Web Gateway (Claude / ChatGPT / Gemini)
 
-Browse all **133 skills** and **38 MCP & suite packages** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **121 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
+Browse all **144 skills** and **39 MCP & suite packages** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **132 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
 
 - **All-in-One Hub (3 strict router tools + 121 MCP prompts):** `https://fabermcp.vercel.app/mcp`
 - **Isolated Per-Skill URLs:** `https://fabermcp.vercel.app/mcp/<skill-name>` (e.g. `/mcp/faber-student`, `/mcp/faber-teacher`, `/mcp/faber-work`, `/mcp/faber-learn`, `/mcp/faber-literal`)
@@ -129,10 +129,11 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-health-info/icons/logo.svg" alt="Faber Health Info" width="36" height="36" /> | **[`faber-health-info`](./mcp/faber-health-info/README.md)** | Ready (10 skills) | Fact-checked plain-language health literacy: lab terms, meal plans, workouts, sleep, symptom prep, labels, hydration, habits & first-aid info *(not medical advice)*. |
 | <img src="./mcp/faber-accessibility/icons/logo.svg" alt="Faber Accessibility" width="36" height="36" /> | **[`faber-accessibility`](./mcp/faber-accessibility/README.md)** | Ready (10 skills) | WCAG audits for contrast, keyboard nav, ARIA, screen readers, alt text, captions, forms & readable UI. |
 | <img src="./mcp/faber-translate/icons/logo.svg" alt="Faber Translate" width="36" height="36" /> | **[`faber-translate`](./mcp/faber-translate/README.md)** | Ready (10 skills) | Natural English, Filipino, Taglish, Bisaya & Ilocano translation, localization, proofreading, tone shifting, simplification & glossaries. |
+| <img src="./mcp/faber-studio/icons/logo.svg" alt="Faber Studio" width="36" height="36" /> | **[`faber-studio`](./mcp/faber-studio/README.md)** | Ready (11 skills) | Anti-slop image prompts, CSS/SVG backgrounds, wallpapers, music/SFX, Web Audio synth, voice scripts, video shots, Three.js 3D scenes, WCAG palettes & brand kits. |
 
 ---
 
-## Skills, Rules & Prompts (133 Skills)
+## Skills, Rules & Prompts (144 Skills)
 
 Everything an AI agent (or human developer) needs lives centrally at the repo root and is automatically bundled into the **Antigravity plugin** (`~/.gemini/config/plugins/faber-mcp/skills/`) and synced to **Claude Code** (`~/.claude/skills/`) and **Codex** (`~/.agents/skills/`) by `install.ps1` / `install.sh`:
 

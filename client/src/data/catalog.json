@@ -4,10 +4,10 @@
   "skillsDirectoryUrl": "https://fabermcp.vercel.app/skills",
   "bundleZipUrl": "https://fabermcp.vercel.app/downloads/faber-web-skills.zip",
   "counts": {
-    "totalSkills": 133,
-    "webSkills": 121,
+    "totalSkills": 144,
+    "webSkills": 132,
     "localSkills": 12,
-    "mcpServers": 38
+    "mcpServers": 39
   },
   "skills": [
     {
@@ -84,6 +84,19 @@
       "icon": "/icons/skills/create-web.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/create-web",
       "zipUrl": "https://fabermcp.vercel.app/downloads/create-web.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-3d-scene",
+      "description": "Builds clean, performant Three.js / React Three Fiber or Blender Python scenes with proper lighting rigs, materials, camera framing, and reduced-motion fallbacks.",
+      "category": "Studio",
+      "scope": "web",
+      "icon": "/icons/skills/faber-3d-scene.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-3d-scene",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-3d-scene.zip",
       "tools": [
         "get_skill"
       ],
@@ -208,6 +221,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-background",
+      "description": "Generates clean, ready-to-use CSS, SVG, and canvas backgrounds (subtle grids, paper grain, mesh light, waves) with zero external APIs and dark/light theme support.",
+      "category": "Studio",
+      "scope": "web",
+      "icon": "/icons/skills/faber-background.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-background",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-background.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-bisaya",
       "description": "Translates between English/Filipino and natural Cebuano/Bisaya (flags regional wording differences honestly). Use for Bisaya, Cebuano, Binisaya.",
       "category": "Language",
@@ -241,6 +267,19 @@
       "icon": "/icons/skills/faber-blog.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-blog",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-blog.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-brand-kit",
+      "description": "Compiles a complete, consistent visual identity spec (logo brief, font pairing, color tokens, background style, icon rules, and reusable image-prompt style seed).",
+      "category": "Studio",
+      "scope": "web",
+      "icon": "/icons/skills/faber-brand-kit.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-brand-kit",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-brand-kit.zip",
       "tools": [
         "get_skill"
       ],
@@ -752,6 +791,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-img-prompt",
+      "description": "Builds specific, non-generic image prompts (subject, lighting, lens, materials, negatives, aspect ratio) tailored to Flux, Imagen, Midjourney, GPT Image, or Stable Diffusion.",
+      "category": "Studio",
+      "scope": "web",
+      "icon": "/icons/skills/faber-img-prompt.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-img-prompt",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-img-prompt.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-img-protect",
       "description": "Protect all asset and UI images from casual clicking, dragging, right-click saving, and selection by creating ONE centralized reusable utility file and applying it across all image elements in the codebase. Use when the user types /faber-img-protect.",
       "category": "Design & Media",
@@ -1006,6 +1058,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-music-prompt",
+      "description": "Writes structured, realistic music prompts for Suno, Udio, or Lyria with genre, real instruments, BPM, key, vocal timbre, mix traits, and song structure tags.",
+      "category": "Studio",
+      "scope": "web",
+      "icon": "/icons/skills/faber-music-prompt.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-music-prompt",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-music-prompt.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-mvc",
       "description": "Audit, plan, and generate a clean PascalCase MVC architecture (Models, Views, Controllers, Routes, Services, Middleware, Config, Utils) and refactor existing servers only after user confirmation. Use when the user types /faber-mvc.",
       "category": "Workflow & Code",
@@ -1054,6 +1119,19 @@
       "zipUrl": null,
       "tools": [],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-palette",
+      "description": "Creates cohesive, WCAG-contrast-checked dark and light color palettes with semantic CSS variables (surfaces, borders, text, accent, status).",
+      "category": "Studio",
+      "scope": "web",
+      "icon": "/icons/skills/faber-palette.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-palette",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-palette.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-phase",
@@ -1354,6 +1432,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-sfx-prompt",
+      "description": "Designs crisp UI, app, and game sound-effect prompts (texture, envelope, duration, loudness) or generates zero-dependency Web Audio API synth code.",
+      "category": "Studio",
+      "scope": "web",
+      "icon": "/icons/skills/faber-sfx-prompt.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-sfx-prompt",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-sfx-prompt.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-simplify",
       "description": "Rewrites dense technical, academic, or bureaucratic text into plain, easy-to-read sentences. Use for explain simply, plain language, too technical.",
       "category": "Language",
@@ -1424,6 +1515,19 @@
       "icon": "/icons/skills/faber-student.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-student",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-student.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": true
+    },
+    {
+      "name": "faber-studio",
+      "description": "Router for Faber Studio — picks the right anti-slop generation skill for image prompts, CSS/SVG backgrounds, wallpapers, music/SFX, voice scripts, video shots, 3D scenes, palettes, and brand kits.",
+      "category": "Studio",
+      "scope": "web",
+      "icon": "/icons/skills/faber-studio.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-studio",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-studio.zip",
       "tools": [
         "get_skill"
       ],
@@ -1571,6 +1675,45 @@
         "get_skill"
       ],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-video-prompt",
+      "description": "Crafts shot-by-shot AI video prompts (Veo, Sora, Runway, Kling) with explicit camera movement, subject action, lighting continuity, and audio/ambient cues.",
+      "category": "Studio",
+      "scope": "web",
+      "icon": "/icons/skills/faber-video-prompt.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-video-prompt",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-video-prompt.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-voice-script",
+      "description": "Formats natural voiceover and TTS scripts (ElevenLabs, OpenAI TTS, Gemini TTS) with breathing pauses, emphasis, pronunciation guides, and exact pacing math.",
+      "category": "Studio",
+      "scope": "web",
+      "icon": "/icons/skills/faber-voice-script.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-voice-script",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-voice-script.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-wallpaper",
+      "description": "Designs cohesive desktop, ultrawide, and phone wallpaper specs with real resolutions, clock/icon safe zones, and non-generic visual prompts.",
+      "category": "Studio",
+      "scope": "web",
+      "icon": "/icons/skills/faber-wallpaper.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-wallpaper",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-wallpaper.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-web",
@@ -2017,6 +2160,15 @@
       "scope": "web",
       "icon": "/icons/mcp/faber-student.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-student"
+    },
+    {
+      "name": "faber-studio",
+      "version": "1.0.0",
+      "description": "Anti-slop media & generation suite (11 skills): router + image prompts, CSS/SVG backgrounds, wallpapers, music/SFX, Web Audio synth, voice scripts, video shots, Three.js 3D scenes, WCAG palettes & brand kits.",
+      "category": "Studio",
+      "scope": "web",
+      "icon": "/icons/mcp/faber-studio.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-studio"
     },
     {
       "name": "faber-teacher",

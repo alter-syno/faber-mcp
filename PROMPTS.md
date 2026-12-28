@@ -140,6 +140,7 @@ Copy and paste these prompts into any MCP-compatible AI agent (Antigravity, Curs
 - *"`/faber-health-info` Explain this lab term in plain language using WHO/DOH/NHS sources (not medical advice)."*
 - *"`/faber-accessibility` Audit this JSX component for WCAG 2.2 AA contrast, keyboard nav, and ARIA issues."*
 - *"`/faber-translate` Convert this English product copy into natural Taglish without awkward literal phrasing."*
+- *"`/faber-studio` I need an editorial hero image prompt, matching CSS grain background, and WCAG-checked dark/light palette for my project."*
 
 ## `faber-teacher`
 - *"`/faber-teacher` Help me choose the right tool for today's class."*

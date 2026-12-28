@@ -1,0 +1,25 @@
+---
+name: faber-video-prompt
+description: Crafts shot-by-shot AI video prompts (Veo, Sora, Runway, Kling) with explicit camera movement, subject action, lighting continuity, and audio/ambient cues.
+---
+
+# Faber Video Prompt
+Read `references/rules.md`.
+
+## Step 1 — Interactive Ask-First Gate (STOP and wait)
+```text
+Model: [ Veo / Sora / Runway / Kling / General ]
+Total length & shot count: [ Single 5–8s shot / 3-shot sequence / 30s storyboard ]
+Subject, setting & physical action: ____
+Aspect ratio & audio: [ 16:9 / 9:16 ] · [ Ambient SFX / Dialogue / Silent B-roll ]
+Visual style / camera look: ____
+```
+
+## Shot Card Format (1 Card per Shot)
+- **Duration & Aspect:** exact seconds
+- **Visual Anchor (for continuity):** repeat exact clothing, object colors, time of day, and light direction across shots so characters don't morph.
+- **Single Primary Camera Move:** pick ONE clear move (e.g., *slow dolly-in*, *locked tripod*, *subtle handheld pan left*) — never stack 3 conflicting moves in 5 seconds.
+- **Subject Motion:** one crisp physical action with clear start and end state.
+- **Lighting & Color:** real source + temp + contrast ratio.
+- **Audio / Ambience** (if model supports audio): 2 specific real sounds (no generic music bed).
+- **Avoid:** morphing faces/hands, flickering text, rubbery physics, abrupt lens jumps.

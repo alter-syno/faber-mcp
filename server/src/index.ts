@@ -42,7 +42,7 @@ const logoIcons = [
 
 const FABER_ABOUT_INSTRUCTIONS = [
   "Faber MCP (v2.0.0) — Created by alter-syno (https://github.com/alter-syno) | MIT License",
-  "All-in-one bundled MCP suite uniting 38 MCP & suite packages and 133 token-optimized AI agent skills (121 web-accessible here + 12 local-PC-only via installer).",
+  "All-in-one bundled MCP suite uniting 39 MCP & suite packages and 144 token-optimized AI agent skills (132 web-accessible here + 12 local-PC-only via installer).",
   "Links:",
   "  - GitHub Repository: https://github.com/alter-syno/faber-mcp",
   "  - Web Library: https://fabermcp.vercel.app",
@@ -50,9 +50,9 @@ const FABER_ABOUT_INSTRUCTIONS = [
   "  - Live Server Health & Usage: https://fabermcp.vercel.app/health",
   "  - Bundled Hub Endpoint: https://fabermcp.vercel.app/mcp",
   "  - Isolated Skill Endpoint Pattern: https://fabermcp.vercel.app/mcp/<skill-name>",
-  "Bundled Web Suites (121 skills available right here):",
+  "Bundled Web Suites (132 skills available right here):",
   "  - Faber Student (9), Faber Teacher (6), Faber Work & Gov (13)",
-  "  - Faber Finance (10), Faber Creator (10), Faber Legal Plain (10), Faber Health Info (10), Faber Accessibility (10), Faber Translate (10)",
+  "  - Faber Finance (10), Faber Creator (10), Faber Legal Plain (10), Faber Health Info (10), Faber Accessibility (10), Faber Translate (10), Faber Studio (11)",
   "  - Dev, Web, QA & Design (33, incl. /faber-literal)",
   "Local-PC-Only (12 skills — require local installer):",
   "  - faber-sql, faber-nosql, faber-api, faber-env, faber-seed, faber-migrate, faber-ports, faber-docker, faber-logs, faber-mail, faber-run-dev, secret-injector",

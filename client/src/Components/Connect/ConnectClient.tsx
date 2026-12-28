@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, BookOpen, Briefcase, Code2, ExternalLink, GraduationCap, HeartPulse, Languages, Scale, Terminal, Accessibility, Video, Wallet } from "lucide-react";
+import { ArrowLeft, BookOpen, Briefcase, Code2, ExternalLink, GraduationCap, HeartPulse, Languages, Palette, Scale, Terminal, Accessibility, Video, Wallet } from "lucide-react";
 import { ALL_AGENTS, INSTALL_PS1, INSTALL_SH, type CatalogData } from "@/Types/Catalog";
 import { AgentIcon } from "@/Components/Common/AgentIcon";
 import { CopyButton } from "@/Components/Common/CopyButton";
@@ -90,13 +90,20 @@ export function ConnectClient({
       href: `${hubUrl}/faber-translate`,
     },
     {
+      name: "Faber Studio",
+      count: catalog.skills.filter((s) => s.category === "Studio").length,
+      desc: "Anti-slop image prompts, CSS/SVG backgrounds, wallpapers, music/SFX, voice scripts, video shots, 3D scenes, WCAG palettes & brand kits",
+      icon: Palette,
+      href: `${hubUrl}/faber-studio`,
+    },
+    {
       name: "Dev, Web, QA & Design",
       count: catalog.skills.filter(
         (s) =>
           s.scope === "web" &&
           ![
             "Student", "Teacher", "Work", "Finance", "Creator",
-            "Legal & Rights", "Health Info", "Accessibility", "Language",
+            "Legal & Rights", "Health Info", "Accessibility", "Language", "Studio",
           ].includes(s.category),
       ).length,
       desc: "Full-stack builders, QA design/server/db, anti-slop, brevo, wind, motion & faber-literal",

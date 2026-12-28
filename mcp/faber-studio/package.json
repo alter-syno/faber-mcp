@@ -1,0 +1,20 @@
+{
+  "name": "faber-studio",
+  "version": "1.0.0",
+  "description": "Anti-slop media & generation suite (11 skills): router + image prompts, CSS/SVG backgrounds, wallpapers, music/SFX, Web Audio synth, voice scripts, video shots, Three.js 3D scenes, WCAG palettes & brand kits.",
+  "type": "module",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-studio#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git",
+    "directory": "mcp/faber-studio"
+  },
+  "bugs": {
+    "url": "https://github.com/alter-syno/faber-mcp/issues"
+  },
+  "license": "MIT"
+}

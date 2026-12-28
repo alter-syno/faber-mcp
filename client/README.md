@@ -5,7 +5,7 @@
 <h1 align="center">Faber MCP — Web Library (<code>client/</code>)</h1>
 
 <p align="center">
-  Next.js + Bun + TypeScript web library for browsing all <strong>133 AI agent skills</strong> (<strong>121 web-accessible</strong>, <strong>12 local-only</strong>) and <strong>38 MCP &amp; suite packages</strong> created by <strong>alter-syno</strong> (MIT).
+  Next.js + Bun + TypeScript web library for browsing all <strong>144 AI agent skills</strong> (<strong>132 web-accessible</strong>, <strong>12 local-only</strong>) and <strong>39 MCP &amp; suite packages</strong> created by <strong>alter-syno</strong> (MIT).
   Live at <a href="https://fabermcp.vercel.app"><strong>fabermcp.vercel.app</strong></a>.
 </p>
 
@@ -15,7 +15,7 @@
 
 | Route | Purpose |
 | :--- | :--- |
-| `/` | Searchable library of all 133 skills & 38 MCP/suite packages with live GitHub `.zip` bundling, mobile (5/page) & desktop (9/page) pagination, compact responsive agents list, and animated mobile hamburger nav |
+| `/` | Searchable library of all 144 skills & 39 MCP/suite packages with live GitHub `.zip` bundling, mobile (5/page) & desktop (9/page) pagination, compact responsive agents list, and animated mobile hamburger nav |
 | `/connect` | Clean endpoint guide shown when `/mcp` is opened in a browser — lists bundled suites, all 14 local IDEs/CLIs, web AI apps, and Windows/macOS/Linux one-line installers |
 | `/health` | Plain-English service status & anonymous benchmarking page (Live Ping, Avg Reply, Success Rate, Uptime, AI Apps Using This with logos & share bars, full-text/logo skeleton loading) |
 | `/api/health` | Sanitized JSON health endpoint (hides backend origin URL; redirects browser `text/html` visits to `/health`) |

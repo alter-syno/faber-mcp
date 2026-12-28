@@ -5,7 +5,7 @@
 <h1 align="center">Faber MCP — Remote HTTPS Gateway (<code>server/</code>)</h1>
 
 <p align="center">
-  Expose <strong>121 web-accessible Faber skills</strong> across <strong>Faber Student (9)</strong>, <strong>Faber Teacher (6)</strong>, <strong>Faber Work &amp; Gov (13)</strong>, <strong>Faber Finance (10)</strong>, <strong>Faber Creator (10)</strong>, <strong>Faber Legal Plain (10)</strong>, <strong>Faber Health Info (10)</strong>, <strong>Faber Accessibility (10)</strong>, <strong>Faber Translate (10)</strong>, and <strong>Dev / Web / QA / Design (33, incl. <code>faber-literal</code>)</strong> over a single <strong>Streamable HTTP</strong> endpoint (<code>/mcp</code>) — created by <strong>alter-syno</strong> (MIT).
+  Expose <strong>132 web-accessible Faber skills</strong> across <strong>Faber Student (9)</strong>, <strong>Faber Teacher (6)</strong>, <strong>Faber Work &amp; Gov (13)</strong>, <strong>Faber Finance (10)</strong>, <strong>Faber Creator (10)</strong>, <strong>Faber Legal Plain (10)</strong>, <strong>Faber Health Info (10)</strong>, <strong>Faber Accessibility (10)</strong>, <strong>Faber Translate (10)</strong>, <strong>Faber Studio (11)</strong>, and <strong>Dev / Web / QA / Design (33, incl. <code>faber-literal</code>)</strong> over a single <strong>Streamable HTTP</strong> endpoint (<code>/mcp</code>) — created by <strong>alter-syno</strong> (MIT).
   Local-PC skills that require your computer's folders, daemons, ports, Docker, or <code>.env</code> files are intentionally excluded.
 </p>
 
@@ -15,11 +15,11 @@
 
 | Endpoint | Purpose |
 | :--- | :--- |
-| `ALL /mcp` | All-in-one **hub** endpoint: **3 strict skill-router tools** (`list_skills`, `search_skills`, `get_skill`) + **121 MCP Prompts** (browser visits redirect to `https://fabermcp.vercel.app/connect`) |
-| `ALL /mcp/<skill-name>` | **Isolated per-skill** endpoint (e.g. `/mcp/faber-finance`, `/mcp/faber-creator`, `/mcp/faber-legal-plain`, `/mcp/faber-health-info`, `/mcp/faber-accessibility`, `/mcp/faber-translate`, `/mcp/faber-literal`) — exposes only that 1 skill, its prompt, and matching helper tool(s) |
-| `GET /skills` | JSON directory listing all 121 web-accessible per-skill MCP URLs |
+| `ALL /mcp` | All-in-one **hub** endpoint: **3 strict skill-router tools** (`list_skills`, `search_skills`, `get_skill`) + **132 MCP Prompts** (browser visits redirect to `https://fabermcp.vercel.app/connect`) |
+| `ALL /mcp/<skill-name>` | **Isolated per-skill** endpoint (e.g. `/mcp/faber-studio`, `/mcp/faber-finance`, `/mcp/faber-creator`, `/mcp/faber-legal-plain`, `/mcp/faber-health-info`, `/mcp/faber-accessibility`, `/mcp/faber-translate`, `/mcp/faber-literal`) — exposes only that 1 skill, its prompt, and matching helper tool(s) |
+| `GET /skills` | JSON directory listing all 132 web-accessible per-skill MCP URLs |
 | `GET /logo.svg` / `GET /logo.png` / `GET /favicon.ico` | Public Faber MCP SVG & 256×256 PNG logo (also embedded in MCP `serverInfo.icons`) |
-| `GET /health` | Health check returning web-only skills loaded (`121`), `hubToolsCount: 3`, anonymous aggregate `analytics` + live latency/uptime `benchmarks`, `agentBenchmarks`, excluded local skills, and compatibility info (public UI: `https://fabermcp.vercel.app/health`) |
+| `GET /health` | Health check returning web-only skills loaded (`132`), `hubToolsCount: 3`, anonymous aggregate `analytics` + live latency/uptime `benchmarks`, `agentBenchmarks`, excluded local skills, and compatibility info (public UI: `https://fabermcp.vercel.app/health`) |
 | `GET /.well-known/oauth-protected-resource` | OAuth/resource metadata discovery for web connectors |
 
 ---

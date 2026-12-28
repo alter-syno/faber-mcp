@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.1.0 — 2026-12-28
+
+- **Added `faber-studio` anti-slop generation suite (11 standalone skills → 39 MCP & suite packages · 144 total skills: 132 web / 12 local)**
+  - Skills: `faber-studio` (router), `faber-img-prompt`, `faber-background`, `faber-wallpaper`, `faber-music-prompt`, `faber-sfx-prompt`, `faber-voice-script`, `faber-video-prompt`, `faber-3d-scene`, `faber-palette`, `faber-brand-kit`.
+  - Strict anti-slop rules (banned cliché image/music words, concrete craft specs), honest direct-code vs external-generator capability boundaries, BOM-free YAML, embedded `references/rules.md`, interactive **STOP and wait** ask-first gates, and custom `#111113` SVG icons.
+- Updated `client/` catalog, Connect suite card, Vitest tests, OG image, SEO metadata, `server/` hub metadata/smoke test, and all READMEs.
+
 ## 5.0.1 — 2026-12-28
 
 - Synced all **60 enhanced skills** and shared rules (`references/rules.md`) across `faber-finance`, `faber-creator`, `faber-legal-plain`, `faber-health-info`, `faber-accessibility`, and `faber-translate` from `faber-skills-enhanced (1)` (BOM-free YAML verified).
