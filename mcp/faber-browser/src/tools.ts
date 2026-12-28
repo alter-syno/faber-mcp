@@ -203,7 +203,7 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
 
   server.tool(
     "browser_type",
-    "Type text into an input, textarea, or contenteditable element. Refuses password fields (USER_ACTION_REQUIRED): if blocked, tell the user to complete it in their browser first and reply 'done' or 'proceed' to continue.",
+    "Type text into an input, textarea, or contenteditable element. For email/tag/recipient chips (like Gmail To), pass pressEnter: true so the chip commits. Returns valueAfter so you can verify. Refuses password fields (USER_ACTION_REQUIRED).",
     {
       text: z.string(),
       tabId: z.number().int().optional(),

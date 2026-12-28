@@ -18,7 +18,7 @@ Read `references/rules.md` first. Use the connected `faber-browser` MCP tools to
 3. Call `browser_list_tabs` or `browser_snapshot` **before** clicking or typing so you target exact `[ref]` IDs.
 4. `browser_click` uses **real trusted CDP mouse clicks** (works with Copy buttons, Clipboard API, dropdowns, React portals). For direct clipboard actions, use `browser_copy` and `browser_paste`.
 5. For risky/public actions (posting on social media, sending messages, submitting payments/orders, deleting items, or calling `browser_eval_js`), **STOP and ask the user for explicit confirmation first**.
-6. After each action, re-snapshot or call `browser_screenshot` to verify the real page state before claiming success.
+6. **MANDATORY Verify-Before-Done Scan:** After completing ANY multi-field task (email draft, form fill, post, checkout, settings change), **ALWAYS call `browser_screenshot` or `browser_snapshot`** to scan the actual page and confirm EVERY field (e.g., Gmail `To` recipient chip, `Subject`, `Body`) is actually filled and committed. For chip/tag inputs like Gmail `To`, pass `pressEnter: true` on `browser_type` so the recipient becomes a real chip. If anything is missing or blank, fix it first and re-scan before telling the user it is ready!
 ## User Handoff Protocol (When You Cannot Do a Step)
 If you hit a **password field**, **Google/account sign-in** (`accounts.google.com`), **2FA/OTP prompt**, **CAPTCHA/anti-bot check**, **blocked domain**, **native browser/OS dialog**, or any `USER_ACTION_REQUIRED:` error:
 1. **STOP immediately** — do not retry, work around, or guess credentials.

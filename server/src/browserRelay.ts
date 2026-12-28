@@ -285,7 +285,7 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     pressEnter: z.boolean().optional(),
     ...tokenField,
   }, async ({ pairingToken, ...p }) => run("paste_from_clipboard", p, pairingToken));
-  server.tool("browser_type", "Type text into an input/textarea/contenteditable element. Refuses password fields (USER_ACTION_REQUIRED): tell the user to complete login/password/2FA in their browser first and reply 'done' or 'proceed' to continue.", {
+  server.tool("browser_type", "Type text into an input/textarea/contenteditable element. For email/tag/recipient chips (like Gmail To), pass pressEnter: true so the chip commits. Returns valueAfter so you can verify. Refuses password fields (USER_ACTION_REQUIRED).", {
     text: z.string(),
     tabId: z.number().int().optional(),
     ref: z.string().optional(),

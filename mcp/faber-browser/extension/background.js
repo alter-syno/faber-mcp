@@ -1018,11 +1018,32 @@ async function executeCommand(action, params, settings) {
         }
         await chrome.debugger.sendCommand(target, "Input.insertText", { text });
         if (pressEnter) {
+          await new Promise((r) => setTimeout(r, 80));
           await chrome.debugger.sendCommand(target, "Input.dispatchKeyEvent", { type: "keyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
           await chrome.debugger.sendCommand(target, "Input.dispatchKeyEvent", { type: "keyUp", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
         }
       });
-      return { typed: true, mode: "cdp_keyboard", length: text.length };
+      // Read back actual field value so AI can immediately verify text stuck (e.g. Gmail To chip)
+      const [{ result: readback }] = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        args: [targetRef, targetSelector],
+        func: (ref, sel) => {
+          let el = null;
+          if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
+          if (!el && sel) el = document.querySelector(sel);
+          if (!el) el = document.activeElement;
+          if (!el) return "";
+          const raw = el.isContentEditable ? el.innerText : el.value;
+          return String(raw || "").trim().slice(0, 140);
+        },
+      }).catch(() => [{ result: "" }]);
+      return {
+        typed: true,
+        mode: "cdp_keyboard",
+        length: text.length,
+        valueAfter: readback || "",
+        verifyHint: "ALWAYS call browser_snapshot or browser_screenshot after filling all fields to verify every value (especially chips/recipients like Gmail To) actually appears before asking to send or claiming done.",
+      };
     } catch {
       const [{ result }] = await chrome.scripting.executeScript({
         target: { tabId: tab.id },
