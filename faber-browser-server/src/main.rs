@@ -7,6 +7,7 @@ mod state;
 #[path = "Utils/TokenUtils.rs"]
 mod utils;
 
+#[path = "Handlers"]
 mod handlers {
     #[path = "HealthHandler.rs"]
     pub mod health;
