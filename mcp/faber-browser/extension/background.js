@@ -137,8 +137,19 @@ async function getTargetWsUrl(settings) {
   return `${base}${sep}token=${encodeURIComponent(settings.pairingToken)}&role=extension`;
 }
 
+function normalizeUrl(raw) {
+  let s = String(raw || "").trim();
+  // Unwrap Markdown links like [https://claude.ai/new](https://claude.ai/new) or [Claude](https://claude.ai/new)
+  const mdMatch = s.match(/\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/i);
+  if (mdMatch) return mdMatch[1].trim();
+  // Unwrap angle brackets <https://...> or surrounding quotes
+  s = s.replace(/^<(.+)>$/, "$1").replace(/^["'`]+|["'`]+$/g, "").trim();
+  return s;
+}
+
 function isUrlBlocked(url, blocklist) {
   if (!url) return true;
+  url = normalizeUrl(url);
   const lower = url.toLowerCase();
   if (
     lower.startsWith("chrome://") ||
@@ -160,11 +171,43 @@ function isUrlBlocked(url, blocklist) {
   }
 }
 
+async function clearVisualOverlays(tabId) {
+  if (typeof tabId !== "number") return;
+  try {
+    await chrome.scripting.executeScript({
+      target: { tabId },
+      func: () => {
+        clearTimeout(window.__faberCursorIdleTimer);
+        clearTimeout(window.__faberCursorRemoveTimer);
+        clearTimeout(window.__faberGlowTimer);
+        const cur = document.getElementById("__faber_ai_cursor__");
+        if (cur) {
+          cur.style.opacity = "0";
+          setTimeout(() => cur.remove(), 220);
+        }
+        const glow = document.getElementById("__faber_edge_glow__");
+        if (glow) glow.style.opacity = "0";
+      },
+    });
+  } catch {
+    // ignore on restricted pages
+  }
+}
+
 async function disconnect() {
   if (reconnectTimer) {
     clearTimeout(reconnectTimer);
     reconnectTimer = null;
   }
+  try {
+    const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (active && typeof active.id === "number") {
+      await clearVisualOverlays(active.id);
+    }
+  } catch {
+    // ignore
+  }
+  lastCursorByTab.clear();
   if (ws) {
     try {
       ws.close(1000, "user_disconnect");
@@ -382,7 +425,24 @@ async function updateVisualCursor(tabId, x, y, options = {}) {
         }
         el.dataset.x = String(px);
         el.dataset.y = String(py);
+        el.style.transition = "transform 130ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease";
+        el.style.opacity = "1";
         el.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+
+        // Auto-hide and remove cursor once AI actions stop so it never lingers on the page
+        clearTimeout(window.__faberCursorIdleTimer);
+        clearTimeout(window.__faberCursorRemoveTimer);
+        window.__faberCursorIdleTimer = setTimeout(() => {
+          const cur = document.getElementById(id);
+          if (!cur) return;
+          cur.style.opacity = "0";
+          const curLbl = document.getElementById("__faber_ai_cursor_label__");
+          if (curLbl) curLbl.style.opacity = "0";
+          window.__faberCursorRemoveTimer = setTimeout(() => {
+            const stale = document.getElementById(id);
+            if (stale && stale.style.opacity === "0") stale.remove();
+          }, 340);
+        }, 3200);
 
         const lbl = document.getElementById("__faber_ai_cursor_label__");
         if (lbl) {
@@ -692,7 +752,8 @@ async function executeCommand(action, params, settings) {
   }
 
   if (action === "open_tab") {
-    const url = String(params.url || "about:blank");
+    const rawUrl = String(params.url || "about:blank");
+    const url = rawUrl === "about:blank" ? "about:blank" : normalizeUrl(rawUrl);
     if (url !== "about:blank" && isUrlBlocked(url, settings.blocklist)) {
       throw new Error(`USER_ACTION_REQUIRED: This page is blocked for your safety (${url}).`);
     }
@@ -721,12 +782,19 @@ async function executeCommand(action, params, settings) {
   }
 
   if (action === "navigate") {
-    const url = String(params.url || "");
+    const url = normalizeUrl(params.url);
     if (!/^https?:\/\//i.test(url)) throw new Error("Only http:// and https:// URLs are allowed.");
     if (isUrlBlocked(url, settings.blocklist)) throw new Error(`Blocked URL for safety: ${url}`);
     const tab = await resolveTab(params.tabId, settings.blocklist, true);
     await chrome.tabs.update(tab.id, { url });
     return { tabId: tab.id, url };
+  }
+
+  if (action === "clear_cursor" || action === "hide_cursor") {
+    const tab = await resolveTab(params.tabId, settings.blocklist, true);
+    await clearVisualOverlays(tab.id);
+    lastCursorByTab.delete(tab.id);
+    return { cleared: true, tabId: tab.id };
   }
 
   if (action === "go_back") {

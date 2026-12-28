@@ -188,6 +188,13 @@ export class RemoteBrowserRelay {
   }
 }
 
+function normalizeBrowserUrl(raw: string): string {
+  const s = raw.trim();
+  const md = s.match(/\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/i);
+  if (md?.[1]) return md[1].trim();
+  return s.replace(/^<(.+)>$/, "$1").replace(/^["'`]+|["'`]+$/g, "").trim();
+}
+
 function jsonText(data: unknown) {
   return { content: [{ type: "text" as const, text: JSON.stringify(data, null, 2) }] };
 }
@@ -230,7 +237,7 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     },
   );
   server.tool("browser_list_tabs", "List all open browser tabs.", { ...tokenField }, async ({ pairingToken }) => run("list_tabs", {}, pairingToken));
-  server.tool("browser_open_tab", "Open a new browser tab.", { url: z.string().url(), active: z.boolean().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("open_tab", p, pairingToken));
+  server.tool("browser_open_tab", "Open a new browser tab.", { url: z.string().min(1), active: z.boolean().optional(), ...tokenField }, async ({ pairingToken, url, ...p }) => run("open_tab", { ...p, url: normalizeBrowserUrl(url) }, pairingToken));
   server.tool("browser_close_tab", "Close a browser tab.", { tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("close_tab", p, pairingToken));
   server.tool("browser_focus_tab", "Switch focus to a browser tab.", { tabId: z.number().int(), ...tokenField }, async ({ pairingToken, ...p }) => run("focus_tab", p, pairingToken));
   server.tool("browser_split_screen", "Split browser side-by-side (AI chat left, website right) so the user can watch live actions. Pass enabled: false to merge tabs back.", {
@@ -238,7 +245,7 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     enabled: z.boolean().optional(),
     ...tokenField,
   }, async ({ pairingToken, enabled, tabId }) => run("split_screen", { tabId, enabled: enabled !== false }, pairingToken));
-  server.tool("browser_navigate", "Navigate a tab to an http/https URL.", { url: z.string().url(), tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("navigate", p, pairingToken));
+  server.tool("browser_navigate", "Navigate a tab to an http/https URL (plain URL string, never markdown links).", { url: z.string().min(1), tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, url, ...p }) => run("navigate", { ...p, url: normalizeBrowserUrl(url) }, pairingToken));
   server.tool("browser_reload", "Reload a tab.", { tabId: z.number().int().optional(), bypassCache: z.boolean().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("reload", p, pairingToken));
   server.tool("browser_go_back", "Go back in history.", { tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("go_back", p, pairingToken));
   server.tool("browser_go_forward", "Go forward in history.", { tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("go_forward", p, pairingToken));

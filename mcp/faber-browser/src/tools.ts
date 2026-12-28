@@ -23,6 +23,13 @@ const tokenField = {
 const PAIRING_HINT =
   "PAIRING_TOKEN_REQUIRED: Ask the user to copy and paste their Pairing Token from the Faber Browser extension popup into chat, then pass it in the `pairingToken` parameter (no need to recreate the MCP connector).";
 
+function normalizeBrowserUrl(raw: string): string {
+  const s = raw.trim();
+  const md = s.match(/\[[^\]]*\]\((https?:\/\/[^\s)]+)\)/i);
+  if (md?.[1]) return md[1].trim();
+  return s.replace(/^<(.+)>$/, "$1").replace(/^["'`]+|["'`]+$/g, "").trim();
+}
+
 export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fixedToken?: string): void {
   const resolveToken = (override?: string) => (override || fixedToken || "").trim();
 
@@ -58,8 +65,8 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
   server.tool(
     "browser_open_tab",
     "Open a new browser tab at the given URL.",
-    { url: z.string().url(), active: z.boolean().optional(), ...tokenField },
-    async ({ url, active, pairingToken }) => run("open_tab", { url, active }, pairingToken),
+    { url: z.string().min(1), active: z.boolean().optional(), ...tokenField },
+    async ({ url, active, pairingToken }) => run("open_tab", { url: normalizeBrowserUrl(url), active }, pairingToken),
   );
 
   server.tool(
@@ -90,9 +97,9 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
 
   server.tool(
     "browser_navigate",
-    "Navigate a tab to an http/https URL.",
-    { url: z.string().url(), tabId: z.number().int().optional(), ...tokenField },
-    async ({ url, tabId, pairingToken }) => run("navigate", { url, tabId }, pairingToken),
+    "Navigate a tab to an http/https URL (plain URL string, never markdown links).",
+    { url: z.string().min(1), tabId: z.number().int().optional(), ...tokenField },
+    async ({ url, tabId, pairingToken }) => run("navigate", { url: normalizeBrowserUrl(url), tabId }, pairingToken),
   );
 
   server.tool(
