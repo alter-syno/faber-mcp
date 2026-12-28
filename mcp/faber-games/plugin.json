@@ -1,0 +1,20 @@
+{
+  "name": "faber-games",
+  "version": "1.0.0",
+  "description": "Faber Games (11 skills) — Game Design Docs, balance/economy math, level flow, playtesting, branching dialogue, Godot 4 architecture, Unity performance, Steam pages, game jams, and patch notes.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-games",
+    "faber-gdd-lite",
+    "faber-mech-balance",
+    "faber-level-flow",
+    "faber-playtest-kit",
+    "faber-dialogue-tree",
+    "faber-godot-arch",
+    "faber-unity-perf",
+    "faber-steam-page",
+    "faber-game-jam",
+    "faber-patch-notes"
+  ]
+}

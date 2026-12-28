@@ -1,0 +1,20 @@
+{
+  "name": "faber-music",
+  "version": "1.0.0",
+  "description": "Faber Music (11 skills) — Chord progressions, practice plans, song structure, lyric editing, mix checks, mastering prep, gig sheets, release rollouts, ear training, and budget studio buying.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-music",
+    "faber-chord-prog",
+    "faber-practice-plan",
+    "faber-song-struct",
+    "faber-lyric-edit",
+    "faber-mix-check",
+    "faber-track-master",
+    "faber-gig-prep",
+    "faber-release-roll",
+    "faber-ear-train",
+    "faber-studio-buy"
+  ]
+}

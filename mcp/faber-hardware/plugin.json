@@ -1,0 +1,20 @@
+{
+  "name": "faber-hardware",
+  "version": "1.0.0",
+  "description": "Faber Hardware (11 skills) — PC building, diagnostics, Arduino/ESP32 wiring, solar/UPS sizing, home networking, 3D printing, and soldering.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-hardware",
+    "faber-pc-parts",
+    "faber-pc-diag",
+    "faber-arduino-wire",
+    "faber-esp32-iot",
+    "faber-solar-size",
+    "faber-net-home",
+    "faber-3dprint-fix",
+    "faber-solder-guide",
+    "faber-ups-calc",
+    "faber-device-buy"
+  ]
+}

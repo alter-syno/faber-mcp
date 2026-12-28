@@ -1,0 +1,7 @@
+{
+  "name": "faber-games",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Games — Game Design Docs, balance/economy math, level flow, playtesting, branching dialogue, Godot 4 architecture, Unity performance, Steam pages, game jams, and patch notes."
+}

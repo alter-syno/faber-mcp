@@ -1,0 +1,7 @@
+{
+  "name": "faber-hardware",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Hardware — PC building, diagnostics, Arduino/ESP32 wiring, solar/UPS sizing, home networking, 3D printing, and soldering."
+}

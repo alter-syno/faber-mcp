@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-28T03:58:32.064Z",
+  "generatedAt": "2026-12-28T10:20:12.455Z",
   "hubUrl": "https://fabermcp.vercel.app/mcp",
   "skillsDirectoryUrl": "https://fabermcp.vercel.app/skills",
   "bundleZipUrl": "https://fabermcp.vercel.app/downloads/faber-web-skills.zip",
   "counts": {
-    "totalSkills": 145,
-    "webSkills": 133,
+    "totalSkills": 255,
+    "webSkills": 243,
     "localSkills": 12,
-    "mcpServers": 40
+    "mcpServers": 50
   },
   "skills": [
     {
@@ -103,6 +103,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-3dprint-fix",
+      "description": "Diagnoses stringing, warping, layer shifts, elephants foot, z-banding, and under-extrusion with concrete slicer & hardware adjustments. Part of Faber Hardware.",
+      "category": "Hardware",
+      "scope": "web",
+      "icon": "/icons/skills/faber-3dprint-fix.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-3dprint-fix",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-3dprint-fix.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-a11y",
       "description": "Runs a full accessibility checklist across semantic HTML, ARIA, focus states, keyboard flow, contrast, and tap targets. Use for full accessibility audit, WCAG check, 'is my page accessible'.",
       "category": "Accessibility",
@@ -129,6 +142,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-accident-kit",
+      "description": "Step-by-step immediate safety, medical, photo-documentation, police-report, and insurance-claim checklist after a crash. Part of Faber Auto.",
+      "category": "Automotive",
+      "scope": "web",
+      "icon": "/icons/skills/faber-accident-kit.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-accident-kit",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-accident-kit.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-activity",
       "description": "Use for homework, assignments, class activities, problem solving, quiz or exam review, and performance tasks. Teaches step by step and will not answer a live quiz or exam.",
       "category": "Student",
@@ -136,6 +162,45 @@
       "icon": "/icons/skills/faber-activity.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-activity",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-activity.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-activity-rain",
+      "description": "Generates quick, low-mess, zero-screen games, DIY crafts, safe science experiments, and indoor movement ideas from household items. Part of Faber Parent.",
+      "category": "Parenting",
+      "scope": "web",
+      "icon": "/icons/skills/faber-activity-rain.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-activity-rain",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-activity-rain.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-agri",
+      "description": "Router for Faber Agri — Soil health, planting calendars, hydroponics, organic pest care, drip irrigation, composting, containers, livestock logs, and farm yield tracking.",
+      "category": "Agriculture",
+      "scope": "web",
+      "icon": "/icons/skills/faber-agri.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-agri",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-agri.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-allowance-edu",
+      "description": "Turns weekly pocket money into a hands-on lesson covering Save/Spend/Give jars, small goal tracking, smart trade-offs, and patience. Part of Faber Parent.",
+      "category": "Parenting",
+      "scope": "web",
+      "icon": "/icons/skills/faber-allowance-edu.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-allowance-edu",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-allowance-edu.zip",
       "tools": [
         "get_skill"
       ],
@@ -164,6 +229,32 @@
       "zipUrl": null,
       "tools": [],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-aquarium-cycle",
+      "description": "Walks through fishless nitrogen cycling, water parameter testing, safe water changes, and realistic bioload stocking checks. Part of Faber Pets.",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-aquarium-cycle.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-aquarium-cycle",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-aquarium-cycle.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-arduino-wire",
+      "description": "Designs safe Arduino Uno/Nano/Mega breadboard wiring with resistor math, voltage dividers, flyback diodes, and current budgets. Part of Faber Hardware.",
+      "category": "Hardware",
+      "scope": "web",
+      "icon": "/icons/skills/faber-arduino-wire.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-arduino-wire",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-arduino-wire.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-aria",
@@ -221,6 +312,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-auto",
+      "description": "Router for Faber Auto — Used-car buying checks, maintenance schedules, OBD-II codes, tire/noise diagnostics, fuel tracking, quote checks, EVs, moto gear, and accident prep.",
+      "category": "Automotive",
+      "scope": "web",
+      "icon": "/icons/skills/faber-auto.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-auto",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-auto.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-background",
       "description": "Generates clean, ready-to-use CSS, SVG, and canvas backgrounds (subtle grids, paper grain, mesh light, waves) with zero external APIs and dark/light theme support.",
       "category": "Studio",
@@ -228,6 +332,32 @@
       "icon": "/icons/skills/faber-background.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-background",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-background.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-bake-trouble",
+      "description": "Diagnoses dense cakes, sunken centers, flat cookies, gummy bread, tough pastry, and broken buttercream with exact cause-and-fix tables. Part of Faber Food.",
+      "category": "Food & Kitchen",
+      "scope": "web",
+      "icon": "/icons/skills/faber-bake-trouble.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-bake-trouble",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-bake-trouble.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-beneficiary",
+      "description": "Designs dignified, minimal-data participant intake forms and quick post-program feedback surveys that respect privacy and accessibility. Part of Faber Nonprofit.",
+      "category": "Community",
+      "scope": "web",
+      "icon": "/icons/skills/faber-beneficiary.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-beneficiary",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-beneficiary.zip",
       "tools": [
         "get_skill"
       ],
@@ -267,6 +397,19 @@
       "icon": "/icons/skills/faber-blog.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-blog",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-blog.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-board-pack",
+      "description": "Assembles concise pre-read board packets with agenda, decision items, financial snapshot, risk flags, and formal resolution templates. Part of Faber Nonprofit.",
+      "category": "Community",
+      "scope": "web",
+      "icon": "/icons/skills/faber-board-pack.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-board-pack",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-board-pack.zip",
       "tools": [
         "get_skill"
       ],
@@ -382,6 +525,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-car-buy",
+      "description": "Structured pre-purchase inspection checklist covering title/vin, odometer red flags, rust, flood clues, cold-start test, and PPI tips. Part of Faber Auto.",
+      "category": "Automotive",
+      "scope": "web",
+      "icon": "/icons/skills/faber-car-buy.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-car-buy",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-car-buy.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-cashflow",
       "description": "Builds a simple 4-to-12-week cashflow tracker separating receivables, payables, and buffer runway. Use for cashflow, runway, will I have enough cash.",
       "category": "Finance",
@@ -395,6 +551,32 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-cat-enrich",
+      "description": "Solves litter-box avoidance, scratching furniture, nighttime zoomies, and boredom with feline-friendly home setups. Part of Faber Pets.",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-cat-enrich.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-cat-enrich",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-cat-enrich.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-cater-calc",
+      "description": "Estimates realistic food weights, rice/starch, dessert, drinks, ice, and buffer portions by guest count, event length, and meal style. Part of Faber Food.",
+      "category": "Food & Kitchen",
+      "scope": "web",
+      "icon": "/icons/skills/faber-cater-calc.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-cater-calc",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-cater-calc.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-check",
       "description": "Use to check student worksheets, quizzes, or outputs against an answer key or rubric, with item-by-item scoring and doubtful answers sent to the teacher.",
       "category": "Teacher",
@@ -402,6 +584,45 @@
       "icon": "/icons/skills/faber-check.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-check",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-check.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-child-proof",
+      "description": "Audits home safety hazards from a toddler's eye level (choking, tipping furniture, cords, chemicals, water, burns, windows, stairs). Part of Faber Parent.",
+      "category": "Parenting",
+      "scope": "web",
+      "icon": "/icons/skills/faber-child-proof.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-child-proof",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-child-proof.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-chord-prog",
+      "description": "Builds expressive diatonic, modal, jazz/pop, and borrowed chord progressions with Roman numerals, smooth voice-leading, and key-change pivots. Part of Faber Music.",
+      "category": "Music",
+      "scope": "web",
+      "icon": "/icons/skills/faber-chord-prog.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-chord-prog",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-chord-prog.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-chore-chart",
+      "description": "Builds a simple, fair, age-appropriate household chore system that builds competence without turning home into a battlefield. Part of Faber Parent.",
+      "category": "Parenting",
+      "scope": "web",
+      "icon": "/icons/skills/faber-chore-chart.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-chore-chart",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-chore-chart.zip",
       "tools": [
         "get_skill"
       ],
@@ -448,6 +669,32 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-compost-fix",
+      "description": "Fixes smelly, slimy, dry, cold, slow, or pest-attracting compost piles using verified carbon-to-nitrogen ratios and airflow adjustments. Part of Faber Agri.",
+      "category": "Agriculture",
+      "scope": "web",
+      "icon": "/icons/skills/faber-compost-fix.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-compost-fix",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-compost-fix.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-container-grow",
+      "description": "Matches container size, drainage, potting mix, weight limits, and feeding schedules for productive balcony, patio, and rooftop pots. Part of Faber Agri.",
+      "category": "Agriculture",
+      "scope": "web",
+      "icon": "/icons/skills/faber-container-grow.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-container-grow",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-container-grow.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-content-cal",
       "description": "Builds a realistic weekly or monthly content calendar matched to goals, capacity, and publishing cadence. Use for content calendar, posting schedule.",
       "category": "Creator",
@@ -468,6 +715,19 @@
       "icon": "/icons/skills/faber-contract.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-contract",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-contract.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-contractor-vet",
+      "description": "Normalizes 2–4 contractor bids side-by-side so apples-to-apples pricing, licenses, warranties, and red flags pop out immediately. Part of Faber Realty.",
+      "category": "Property",
+      "scope": "web",
+      "icon": "/icons/skills/faber-contractor-vet.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-contractor-vet",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-contractor-vet.zip",
       "tools": [
         "get_skill"
       ],
@@ -498,6 +758,19 @@
         "get_skill"
       ],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-crop-cal",
+      "description": "Builds a realistic sowing, transplanting, succession-planting, and harvest calendar matched to local climate, rainy/dry seasons, or frost dates. Part of Faber Agri.",
+      "category": "Agriculture",
+      "scope": "web",
+      "icon": "/icons/skills/faber-crop-cal.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-crop-cal",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-crop-cal.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-debt",
@@ -539,6 +812,32 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-device-buy",
+      "description": "Compares tech purchases objectively by real-world bottlenecks (RAM, SSD, panel, battery, repairability, thermals) rather than marketing numbers. Part of Faber Hardware.",
+      "category": "Hardware",
+      "scope": "web",
+      "icon": "/icons/skills/faber-device-buy.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-device-buy",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-device-buy.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-dialogue-tree",
+      "description": "Writes tight, character-distinct branching NPC dialogue with clean state flags, dead-end checks, and bark/skip support. Part of Faber Games.",
+      "category": "Game Dev",
+      "scope": "web",
+      "icon": "/icons/skills/faber-dialogue-tree.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-dialogue-tree",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-dialogue-tree.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-docker",
       "description": "Inspect Docker daemon, running containers, images, capped container logs, and compose files via the faber-docker MCP server, with confirm-first restart and prune actions.",
       "category": "Local Runtime",
@@ -561,6 +860,58 @@
         "get_skill"
       ],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-dog-train",
+      "description": "Creates short, reward-based training progressions for potty, crate, loose-leash walking, recall, sit/stay, and impulse control. Part of Faber Pets.",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-dog-train.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-dog-train",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-dog-train.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-donor-pitch",
+      "description": "Drafts concise, human sponsorship and donor letters with concrete impact tiers, authentic ask, and easy next steps — zero guilt-trip filler. Part of Faber Nonprofit.",
+      "category": "Community",
+      "scope": "web",
+      "icon": "/icons/skills/faber-donor-pitch.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-donor-pitch",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-donor-pitch.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-drip-plan",
+      "description": "Designs efficient gravity or pressurized drip irrigation zones with emitter spacing, pressure regulation, filtration, and watering schedules. Part of Faber Agri.",
+      "category": "Agriculture",
+      "scope": "web",
+      "icon": "/icons/skills/faber-drip-plan.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-drip-plan",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-drip-plan.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-ear-train",
+      "description": "Creates bite-sized progressive ear-training exercises for intervals, major/minor/7th chords, scale degrees, and rhythm subdivisions. Part of Faber Music.",
+      "category": "Music",
+      "scope": "web",
+      "icon": "/icons/skills/faber-ear-train.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-ear-train",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-ear-train.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-edit-voice",
@@ -613,6 +964,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-esp32-iot",
+      "description": "Plans reliable ESP32/ESP32-S3/C3 IoT sensor nodes with strapping-pin safety, ADC2 Wi-Fi conflicts, MQTT topics, and battery life math. Part of Faber Hardware.",
+      "category": "Hardware",
+      "scope": "web",
+      "icon": "/icons/skills/faber-esp32-iot.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-esp32-iot",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-esp32-iot.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-essay",
       "description": "Use for essays, reaction papers, reflective and position papers in English, Filipino, or Taglish - outlining, feedback, drafting in the student's voice, and checking claims.",
       "category": "Student",
@@ -620,6 +984,32 @@
       "icon": "/icons/skills/faber-essay.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-essay",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-essay.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-ev-guide",
+      "description": "Plans realistic home EV charging, Level 1/2 wiring basics, fast-charging curves, range math, and long-term battery-health habits. Part of Faber Auto.",
+      "category": "Automotive",
+      "scope": "web",
+      "icon": "/icons/skills/faber-ev-guide.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-ev-guide",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-ev-guide.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-event-safety",
+      "description": "Builds a practical safety checklist covering crowd flow, exits, first-aid station, electrical cords, heat/hydration, weather backup, and lost-child plan. Part of Faber Nonprofit.",
+      "category": "Community",
+      "scope": "web",
+      "icon": "/icons/skills/faber-event-safety.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-event-safety",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-event-safety.zip",
       "tools": [
         "get_skill"
       ],
@@ -646,6 +1036,32 @@
       "icon": "/icons/skills/faber-explain.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-explain",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-explain.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-farm-yield",
+      "description": "Tracks plot-level harvest weights, marketable vs spoiled ratios, input costs, and true break-even selling price per kilogram. Part of Faber Agri.",
+      "category": "Agriculture",
+      "scope": "web",
+      "icon": "/icons/skills/faber-farm-yield.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-farm-yield",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-farm-yield.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-ferment-log",
+      "description": "Computes safe brine/salt percentages, starter feeding ratios, ambient temp timing, and safety cues for pickles, kimchi, and sourdough. Part of Faber Food.",
+      "category": "Food & Kitchen",
+      "scope": "web",
+      "icon": "/icons/skills/faber-ferment-log.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-ferment-log",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-ferment-log.zip",
       "tools": [
         "get_skill"
       ],
@@ -691,6 +1107,45 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-food",
+      "description": "Router for Faber Food — Recipe scaling, ingredient swaps, food safety temps, baking fixes, food costing, menu engineering, batch prep, fermentation, pantries, and catering math.",
+      "category": "Food & Kitchen",
+      "scope": "web",
+      "icon": "/icons/skills/faber-food.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-food",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-food.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-food-cost",
+      "description": "Calculates true per-serving cost including trim/yield loss, packaging, fuel/overhead, platform commissions, and target food-cost %. Part of Faber Food.",
+      "category": "Food & Kitchen",
+      "scope": "web",
+      "icon": "/icons/skills/faber-food-cost.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-food-cost",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-food-cost.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-food-safety",
+      "description": "Applies USDA-aligned internal cooking temperatures, Danger Zone timing, safe thawing, cooling, and fridge/freezer storage windows. Part of Faber Food.",
+      "category": "Food & Kitchen",
+      "scope": "web",
+      "icon": "/icons/skills/faber-food-safety.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-food-safety",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-food-safety.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-form-a11y",
       "description": "Audits form labels, required indicators, inline errors, autocomplete attributes, and error-announcement wiring. Use for accessible forms, labels, validation errors.",
       "category": "Accessibility",
@@ -704,6 +1159,84 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-fuel-log",
+      "description": "Tracks real full-tank-to-full-tank fuel economy (km/L, L/100km, MPG), cost per km, and flags sudden drops caused by maintenance issues. Part of Faber Auto.",
+      "category": "Automotive",
+      "scope": "web",
+      "icon": "/icons/skills/faber-fuel-log.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-fuel-log",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-fuel-log.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-fundraiser",
+      "description": "Plans realistic crowdfunding or community fundraising drives with net-goal math, milestones, promotion calendar, and public transparency logs. Part of Faber Nonprofit.",
+      "category": "Community",
+      "scope": "web",
+      "icon": "/icons/skills/faber-fundraiser.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-fundraiser",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-fundraiser.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-game-jam",
+      "description": "Builds a ruthless hour-by-hour game-jam execution plan so teams ship a polished, playable, submitted build on time with sleep intact. Part of Faber Games.",
+      "category": "Game Dev",
+      "scope": "web",
+      "icon": "/icons/skills/faber-game-jam.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-game-jam",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-game-jam.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-games",
+      "description": "Router for Faber Games — Game Design Docs, balance/economy math, level flow, playtesting, branching dialogue, Godot 4 architecture, Unity performance, Steam pages, game jams, and patch notes.",
+      "category": "Game Dev",
+      "scope": "web",
+      "icon": "/icons/skills/faber-games.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-games",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-games.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-gdd-lite",
+      "description": "Distills a game idea into a sharp, buildable one-page GDD with core loop, design pillars, player fantasy, MVP cutline, and scope risks. Part of Faber Games.",
+      "category": "Game Dev",
+      "scope": "web",
+      "icon": "/icons/skills/faber-gdd-lite.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-gdd-lite",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-gdd-lite.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-gig-prep",
+      "description": "Creates a venue-ready one-page stage plot, input list, monitor needs, and energy-paced setlist for solo artists, worship teams, or full bands. Part of Faber Music.",
+      "category": "Music",
+      "scope": "web",
+      "icon": "/icons/skills/faber-gig-prep.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-gig-prep",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-gig-prep.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-glossary",
       "description": "Builds a consistent bilingual term list (term, translation, context, usage note) for teams or projects. Use for glossary, term list, consistent terminology.",
       "category": "Language",
@@ -711,6 +1244,19 @@
       "icon": "/icons/skills/faber-glossary.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-glossary",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-glossary.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-godot-arch",
+      "description": "Designs clean, decoupled Godot 4 project structure using composition, typed GDScript, signals up / calls down, and lean Autoloads. Part of Faber Games.",
+      "category": "Game Dev",
+      "scope": "web",
+      "icon": "/icons/skills/faber-godot-arch.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-godot-arch",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-godot-arch.zip",
       "tools": [
         "get_skill"
       ],
@@ -743,6 +1289,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-grant-draft",
+      "description": "Structures clear, funder-aligned grant proposals with problem statement, verified data, SMART objectives, logic model, and budget narrative. Part of Faber Nonprofit.",
+      "category": "Community",
+      "scope": "web",
+      "icon": "/icons/skills/faber-grant-draft.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-grant-draft",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-grant-draft.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-graphics",
       "description": "Plans and creates specific, non-generic visual assets (logos, icons, SVGs, illustrations, diagrams, social images) with an approval step before creation. Use when the user types /faber-graphics or asks to design or generate any image or visual asset.",
       "category": "Design & Media",
@@ -769,6 +1328,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-hardware",
+      "description": "Router for Faber Hardware — PC building, diagnostics, Arduino/ESP32 wiring, solar/UPS sizing, home networking, 3D printing, and soldering.",
+      "category": "Hardware",
+      "scope": "web",
+      "icon": "/icons/skills/faber-hardware.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-hardware",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-hardware.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-health-info",
       "description": "Router for Faber Health Info — picks the right plain-language health literacy, meal, sleep, or habit skill (not medical advice). Use when the request is in this area but the specific task is unclear.",
       "category": "Health Info",
@@ -780,6 +1352,19 @@
         "get_skill"
       ],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-hoa-prep",
+      "description": "Organizes condo/subdivision renovation permits, contractor gate passes, work-hour rules, refundable bond checks, and neighbor notices. Part of Faber Realty.",
+      "category": "Property",
+      "scope": "web",
+      "icon": "/icons/skills/faber-hoa-prep.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-hoa-prep",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-hoa-prep.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-hook",
@@ -795,6 +1380,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-house-walk",
+      "description": "Guides room-by-room inspection of structure, moisture/leaks, roof, electrical panel, plumbing pressure, windows, and drainage before buying or signing a lease. Part of Faber Realty.",
+      "category": "Property",
+      "scope": "web",
+      "icon": "/icons/skills/faber-house-walk.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-house-walk",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-house-walk.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-hydration",
       "description": "Plans simple daily hydration reminders adapted to activity, climate, and personal routine. Use for drink more water, hydration schedule.",
       "category": "Health Info",
@@ -802,6 +1400,19 @@
       "icon": "/icons/skills/faber-hydration.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-hydration",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-hydration.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-hydro-setup",
+      "description": "Configures non-circulating Kratky, Deep Water Culture, or NFT hydroponic systems with target pH, EC/PPM, aeration, and algae control. Part of Faber Agri.",
+      "category": "Agriculture",
+      "scope": "web",
+      "icon": "/icons/skills/faber-hydro-setup.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-hydro-setup",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-hydro-setup.zip",
       "tools": [
         "get_skill"
       ],
@@ -841,6 +1452,19 @@
       "icon": "/icons/skills/faber-img-protect.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-img-protect",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-img-protect.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-impact-report",
+      "description": "Turns real verified program data, finances, and beneficiary stories into an honest, scannable donor/community impact report. Part of Faber Nonprofit.",
+      "category": "Community",
+      "scope": "web",
+      "icon": "/icons/skills/faber-impact-report.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-impact-report",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-impact-report.zip",
       "tools": [
         "get_skill"
       ],
@@ -893,6 +1517,19 @@
       "icon": "/icons/skills/faber-keyboard-nav.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-keyboard-nav",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-keyboard-nav.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-kitchen-prep",
+      "description": "Creates backward-scheduled cooking timelines so multi-dish dinners or big customer orders finish hot, safe, and stress-free together. Part of Faber Food.",
+      "category": "Food & Kitchen",
+      "scope": "web",
+      "icon": "/icons/skills/faber-kitchen-prep.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-kitchen-prep",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-kitchen-prep.zip",
       "tools": [
         "get_skill"
       ],
@@ -964,6 +1601,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-level-flow",
+      "description": "Structures level beat sheets, leading lines, risk/reward loops, safe teaching rooms, and tension-release pacing curves. Part of Faber Games.",
+      "category": "Game Dev",
+      "scope": "web",
+      "icon": "/icons/skills/faber-level-flow.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-level-flow",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-level-flow.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-literal",
       "description": "Strict, fact-checked, zero-sugar-coating mode for important requests only — triggered by /faber-literal, \"tell me literally\", \"be brutally honest\", fact-checking, or high-stakes work (capstone, thesis, research, audits, contracts, government docs). Does NOT apply to casual chat or creative writing unless requested.",
       "category": "Workflow & Code",
@@ -971,6 +1621,19 @@
       "icon": "/icons/skills/faber-literal.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-literal",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-literal.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-livestock-log",
+      "description": "Creates clean, printable record templates for backyard poultry, goats, pigs, or cattle covering feed conversion, vaccines, mortality, and biosecurity. Part of Faber Agri.",
+      "category": "Agriculture",
+      "scope": "web",
+      "icon": "/icons/skills/faber-livestock-log.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-livestock-log",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-livestock-log.zip",
       "tools": [
         "get_skill"
       ],
@@ -1001,6 +1664,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-lyric-edit",
+      "description": "Sharpens draft lyrics for singable syllable stress, concrete imagery, rhyme variety, and cliché removal — preserving the writer's real voice. Part of Faber Music.",
+      "category": "Music",
+      "scope": "web",
+      "icon": "/icons/skills/faber-lyric-edit.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-lyric-edit",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-lyric-edit.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-mail",
       "description": "Test local emails (Mailpit/MailHog), extract OTPs and verification links, and store/inspect local webhook payloads via the faber-mail MCP server.",
       "category": "Local Runtime",
@@ -1012,6 +1688,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-maint-sched",
+      "description": "Builds a clear OEM-style service schedule for oil, filters, brake fluid, coolant, transmission fluid, belts, spark plugs, and tires. Part of Faber Auto.",
+      "category": "Automotive",
+      "scope": "web",
+      "icon": "/icons/skills/faber-maint-sched.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-maint-sched",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-maint-sched.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-meal-plan",
       "description": "Builds realistic, budget-friendly weekly meal plans using local ingredients, dietary preferences, and allergies. Use for meal plan, grocery list, budget meals.",
       "category": "Health Info",
@@ -1019,6 +1708,19 @@
       "icon": "/icons/skills/faber-meal-plan.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-meal-plan",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-meal-plan.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-mech-balance",
+      "description": "Builds transparent spreadsheets/formulas for DPS, time-to-kill (TTK), XP curves, gold sinks/faucets, drop rates, and difficulty pacing. Part of Faber Games.",
+      "category": "Game Dev",
+      "scope": "web",
+      "icon": "/icons/skills/faber-mech-balance.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mech-balance",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-mech-balance.zip",
       "tools": [
         "get_skill"
       ],
@@ -1051,6 +1753,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-menu-eng",
+      "description": "Classifies menu items into Stars, Plowhorses, Puzzles, and Dogs using contribution margin and sales mix to boost profit without raising every price. Part of Faber Food.",
+      "category": "Food & Kitchen",
+      "scope": "web",
+      "icon": "/icons/skills/faber-menu-eng.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-menu-eng",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-menu-eng.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-migrate",
       "description": "Unified SQL & NoSQL database migration manager. Always scans project connections first (local or hosted, masked), then lists, adds, updates, or deletes migrations with confirm-first safety. Use when the user types /faber-migrate.",
       "category": "Databases",
@@ -1062,6 +1777,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-mix-check",
+      "description": "Audits rough/final mixes for vocal clarity, low-end mud, EQ masking, stereo width, mono compatibility, harsh sibilance, and streaming loudness. Part of Faber Music.",
+      "category": "Music",
+      "scope": "web",
+      "icon": "/icons/skills/faber-mix-check.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mix-check",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-mix-check.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-mockup",
       "description": "Populate profile avatars and product mockups with realistic, watermark-free free stock images matched to the person's name/gender and the exact product category. Use when the user types /faber-mockup or asks for realistic placeholder profile or product photos.",
       "category": "Design & Media",
@@ -1069,6 +1797,19 @@
       "icon": "/icons/skills/faber-mockup.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mockup",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-mockup.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-mortgage-cmp",
+      "description": "Compares fixed vs floating rates, loan tenors (10/15/20/30 yr), total interest paid, upfront fees, and extra-principal payoff savings. Part of Faber Realty.",
+      "category": "Property",
+      "scope": "web",
+      "icon": "/icons/skills/faber-mortgage-cmp.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mortgage-cmp",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-mortgage-cmp.zip",
       "tools": [
         "get_skill"
       ],
@@ -1086,6 +1827,32 @@
         "get_skill"
       ],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-moto-gear",
+      "description": "Guides helmet safety certifications, jacket/glove/boot abrasion ratings, fit checks, and wet-weather visibility gear for riders. Part of Faber Auto.",
+      "category": "Automotive",
+      "scope": "web",
+      "icon": "/icons/skills/faber-moto-gear.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-moto-gear",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-moto-gear.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-music",
+      "description": "Router for Faber Music — Chord progressions, practice plans, song structure, lyric editing, mix checks, mastering prep, gig sheets, release rollouts, ear training, and budget studio buying.",
+      "category": "Music",
+      "scope": "web",
+      "icon": "/icons/skills/faber-music.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-music",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-music.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-music-prompt",
@@ -1127,6 +1894,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-net-home",
+      "description": "Plans reliable router/AP placement, Cat6 cabling, channel widths, QoS, and IoT/guest VLAN isolation for homes and small offices. Part of Faber Hardware.",
+      "category": "Hardware",
+      "scope": "web",
+      "icon": "/icons/skills/faber-net-home.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-net-home",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-net-home.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-newsletter",
       "description": "Structures concise, high-signal email newsletters with one core takeaway, scannable sections, and a clear CTA. Use for newsletter, email to subscribers.",
       "category": "Creator",
@@ -1134,6 +1914,32 @@
       "icon": "/icons/skills/faber-newsletter.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-newsletter",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-newsletter.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-noise-diag",
+      "description": "Narrows down squeals, grinds, knocks, clunks, hums, and vibrations by speed, braking, turning, and engine RPM. Part of Faber Auto.",
+      "category": "Automotive",
+      "scope": "web",
+      "icon": "/icons/skills/faber-noise-diag.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-noise-diag",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-noise-diag.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-nonprofit",
+      "description": "Router for Faber Nonprofit — Grant drafts, donor/sponsor pitches, volunteer rosters, impact reports, fundraisers, board packs, outreach MOUs, beneficiary surveys, event safety, and org budgets.",
+      "category": "Community",
+      "scope": "web",
+      "icon": "/icons/skills/faber-nonprofit.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-nonprofit",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-nonprofit.zip",
       "tools": [
         "get_skill"
       ],
@@ -1151,6 +1957,58 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-obd-decode",
+      "description": "Decodes SAE J2012 OBD-II trouble codes (P/B/C/U) into plain language, severity, common root causes, and cheap checks before replacing parts. Part of Faber Auto.",
+      "category": "Automotive",
+      "scope": "web",
+      "icon": "/icons/skills/faber-obd-decode.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-obd-decode",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-obd-decode.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-org-budget",
+      "description": "Builds transparent annual or project budgets separating restricted vs unrestricted funds, direct program vs admin costs, and cash reserves. Part of Faber Nonprofit.",
+      "category": "Community",
+      "scope": "web",
+      "icon": "/icons/skills/faber-org-budget.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-org-budget",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-org-budget.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-outreach-kit",
+      "description": "Drafts clear community/barangay announcements and straightforward plain-language partnership MOU outlines (non-legal draft). Part of Faber Nonprofit.",
+      "category": "Community",
+      "scope": "web",
+      "icon": "/icons/skills/faber-outreach-kit.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-outreach-kit",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-outreach-kit.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-paint-calc",
+      "description": "Calculates net paintable area (subtracting doors/windows), primer needs, coat count, gallon/liter quantities, and supply checklist. Part of Faber Realty.",
+      "category": "Property",
+      "scope": "web",
+      "icon": "/icons/skills/faber-paint-calc.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-paint-calc",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-paint-calc.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-palette",
       "description": "Creates cohesive, WCAG-contrast-checked dark and light color palettes with semantic CSS variables (surfaces, borders, text, accent, status).",
       "category": "Studio",
@@ -1158,6 +2016,188 @@
       "icon": "/icons/skills/faber-palette.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-palette",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-palette.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-pantry-build",
+      "description": "Builds a tight, high-utility pantry list matched to your cuisine style so you can cook 20+ real meals without buying random single-use bottles. Part of Faber Food.",
+      "category": "Food & Kitchen",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pantry-build.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pantry-build",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-pantry-build.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-parent",
+      "description": "Router for Faber Parent — Homework coaching, screen-time rules, chore charts, bedtime routines, kids parties, child-proofing, allowance lessons, rainy-day games, school prep, and teen chats.",
+      "category": "Parenting",
+      "scope": "web",
+      "icon": "/icons/skills/faber-parent.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-parent",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-parent.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-party-kids",
+      "description": "Plans a joyful, low-stress, allergy-aware birthday party with simple timeline, budget, 3 games, and realistic cleanup. Part of Faber Parent.",
+      "category": "Parenting",
+      "scope": "web",
+      "icon": "/icons/skills/faber-party-kids.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-party-kids",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-party-kids.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-patch-notes",
+      "description": "Transforms raw git commits and balance tweaks into clear, scannable, honest patch notes players actually enjoy reading. Part of Faber Games.",
+      "category": "Game Dev",
+      "scope": "web",
+      "icon": "/icons/skills/faber-patch-notes.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-patch-notes",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-patch-notes.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-pc-diag",
+      "description": "Isolates No-POST, random shutdowns, BSOD stop codes, throttling, and PSU faults step by step using swap/strip testing. Part of Faber Hardware.",
+      "category": "Hardware",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pc-diag.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pc-diag",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-pc-diag.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-pc-parts",
+      "description": "Checks CPU, GPU, PSU, RAM, motherboard, cooling, and case compatibility with real wattage headroom and bottleneck checks. Part of Faber Hardware.",
+      "category": "Hardware",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pc-parts.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pc-parts",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-pc-parts.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-pest-id",
+      "description": "Identifies common garden pests and fungal issues from symptoms and recommends least-toxic Integrated Pest Management (IPM) steps. Part of Faber Agri.",
+      "category": "Agriculture",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pest-id.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pest-id",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-pest-id.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-pet-budget",
+      "description": "Builds a transparent monthly and annual pet budget covering food, preventives, grooming, vaccines, licensing, and vet emergency savings. Part of Faber Pets.",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pet-budget.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pet-budget",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-pet-budget.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-pet-food",
+      "description": "Estimates daily calorie ranges, builds 7–10 day food transitions, and flags common toxic human foods for dogs and cats. Part of Faber Pets.",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pet-food.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pet-food",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-pet-food.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-pet-groom",
+      "description": "Sets a safe, breed-appropriate grooming cadence covering brushing, bathing, nail trims, ear checks, and daily dental care. Part of Faber Pets.",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pet-groom.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pet-groom",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-pet-groom.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-pet-sitter",
+      "description": "Generates a clear, printable emergency and daily-care instruction sheet for pet sitters, boarding staff, or family helpers. Part of Faber Pets.",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pet-sitter.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pet-sitter",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-pet-sitter.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-pet-travel",
+      "description": "Plans safe car or airline pet travel covering crash-tested carriers, health certificates, ID/microchip, hydration, and stress prep. Part of Faber Pets.",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pet-travel.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pet-travel",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-pet-travel.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-pet-vet-prep",
+      "description": "Organizes symptoms, timeline, diet, meds, and urgent red flags into a concise one-page vet handoff sheet (non-diagnostic). Part of Faber Pets.",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pet-vet-prep.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pet-vet-prep",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-pet-vet-prep.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-pets",
+      "description": "Router for Faber Pets — Vet-prep symptom logs, safe feeding & toxins, dog training, cat enrichment, puppy checklists, grooming, travel, aquariums, budgets, and sitter sheets.",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pets.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pets",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-pets.zip",
       "tools": [
         "get_skill"
       ],
@@ -1192,6 +2232,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-playtest-kit",
+      "description": "Prepares quiet, unbiased playtest protocols, observation checklists, post-play questions, and clean reproducible bug-report templates. Part of Faber Games.",
+      "category": "Game Dev",
+      "scope": "web",
+      "icon": "/icons/skills/faber-playtest-kit.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-playtest-kit",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-playtest-kit.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-ports",
       "description": "Inspect listening local ports, PIDs, and common dev services (MySQL, Postgres, Redis, MongoDB, Vite, Next.js, Mailpit) via the faber-ports MCP server, with confirm-first process termination.",
       "category": "Local Runtime",
@@ -1201,6 +2254,19 @@
       "zipUrl": null,
       "tools": [],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-practice-plan",
+      "description": "Designs structured 20, 45, or 60-minute practice sessions mixing warmup, technique, repertoire chunks, ear/rhythm, and fun play. Part of Faber Music.",
+      "category": "Music",
+      "scope": "web",
+      "icon": "/icons/skills/faber-practice-plan.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-practice-plan",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-practice-plan.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-present",
@@ -1255,6 +2321,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-puppy-check",
+      "description": "Builds a calm first-month setup covering puppy-proofing, feeding/potty schedule, vet vaccine reminders, socialization, and alone-time practice. Part of Faber Pets.",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-puppy-check.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-puppy-check",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-puppy-check.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-qa-database",
       "description": "Strict SQL & NoSQL database QA audit checking relational integrity, foreign keys, NoSQL references, indexes, RLS policies (Supabase/Postgres), SQL injection safety, query optimization, migrations, and optional backup verification. Use when the user types /faber-qa-database.",
       "category": "QA & Review",
@@ -1297,6 +2376,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-quote-check",
+      "description": "Reviews repair quotes line by line to separate urgent safety items, fair labor/parts markups, duplicates, and optional upsells. Part of Faber Auto.",
+      "category": "Automotive",
+      "scope": "web",
+      "icon": "/icons/skills/faber-quote-check.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-quote-check",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-quote-check.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-readable-ui",
       "description": "Reviews font sizes, line height, line length, spacing, and reduced-motion support for comfortable reading. Use for font size, spacing, readability, reduced motion.",
       "category": "Accessibility",
@@ -1304,6 +2396,19 @@
       "icon": "/icons/skills/faber-readable-ui.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-readable-ui",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-readable-ui.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-realty",
+      "description": "Router for Faber Realty — Property inspections, renovation scopes, contractor vetting, paint/tile calculators, rental yield, mortgages, layouts, tenant screening, and HOA permits.",
+      "category": "Property",
+      "scope": "web",
+      "icon": "/icons/skills/faber-realty.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-realty",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-realty.zip",
       "tools": [
         "get_skill"
       ],
@@ -1323,6 +2428,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-recipe-scale",
+      "description": "Scales recipes accurately by weight, pan area/volume, and baker's percentages so texture, seasoning, and rise hold up at any batch size. Part of Faber Food.",
+      "category": "Food & Kitchen",
+      "scope": "web",
+      "icon": "/icons/skills/faber-recipe-scale.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-recipe-scale",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-recipe-scale.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-refund",
       "description": "Structures clear refund, chargeback, or warranty dispute messages with receipts, timelines, and policy quotes. Use for refund, return, warranty, chargeback.",
       "category": "Legal & Rights",
@@ -1330,6 +2448,45 @@
       "icon": "/icons/skills/faber-refund.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-refund",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-refund.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-release-roll",
+      "description": "Builds a realistic independent release timeline covering distributor upload, editorial playlist pitching, ISRC/splits, assets, and post-release promo. Part of Faber Music.",
+      "category": "Music",
+      "scope": "web",
+      "icon": "/icons/skills/faber-release-roll.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-release-roll",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-release-roll.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-reno-scope",
+      "description": "Turns vague renovation wishes into a structured Bill of Quantities (BOQ), exclusions list, milestone payment schedule, and change-order rule. Part of Faber Realty.",
+      "category": "Property",
+      "scope": "web",
+      "icon": "/icons/skills/faber-reno-scope.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-reno-scope",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-reno-scope.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-rent-yield",
+      "description": "Evaluates rental properties honestly using gross/net yield, vacancy loss, HOA, taxes, insurance, maintenance reserve, cap rate, and cash-on-cash return. Part of Faber Realty.",
+      "category": "Property",
+      "scope": "web",
+      "icon": "/icons/skills/faber-rent-yield.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-rent-yield",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-rent-yield.zip",
       "tools": [
         "get_skill"
       ],
@@ -1388,6 +2545,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-room-layout",
+      "description": "Plans functional furniture clearances, walking paths, door swings, layered lighting, and power outlet positions before buying or wiring. Part of Faber Realty.",
+      "category": "Property",
+      "scope": "web",
+      "icon": "/icons/skills/faber-room-layout.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-room-layout",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-room-layout.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-run-dev",
       "description": "Detect every runnable frontend and backend stack in a project and generate clean cross-platform run-dev.ps1 / run-dev.sh scripts using the faber-run-dev MCP server. Use when the user types /faber-run-dev.",
       "category": "Local Runtime",
@@ -1425,6 +2595,19 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-school-prep",
+      "description": "Builds a smooth supply checklist, allergy-safe lunchbox rotation, uniform prep, and calm timed morning routine so school days aren't chaotic. Part of Faber Parent.",
+      "category": "Parenting",
+      "scope": "web",
+      "icon": "/icons/skills/faber-school-prep.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-school-prep",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-school-prep.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-screen-reader",
       "description": "Reviews heading hierarchy, landmarks, live regions, and announced button/link names for screen-reader clarity. Use for screen reader output, headings, landmarks, live regions.",
       "category": "Accessibility",
@@ -1432,6 +2615,19 @@
       "icon": "/icons/skills/faber-screen-reader.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-screen-reader",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-screen-reader.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-screen-rules",
+      "description": "Creates a fair, realistic family media plan covering daily limits, device-free zones, parental controls, and co-viewing — without constant yelling. Part of Faber Parent.",
+      "category": "Parenting",
+      "scope": "web",
+      "icon": "/icons/skills/faber-screen-rules.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-screen-rules",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-screen-rules.zip",
       "tools": [
         "get_skill"
       ],
@@ -1460,6 +2656,19 @@
       "zipUrl": null,
       "tools": [],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-seed-start",
+      "description": "Plans sowing depth, moisture, temperature, lighting, thinning, and hardening-off steps for high germination rates and strong seedlings. Part of Faber Agri.",
+      "category": "Agriculture",
+      "scope": "web",
+      "icon": "/icons/skills/faber-seed-start.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-seed-start",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-seed-start.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-sfx-prompt",
@@ -1495,6 +2704,71 @@
       "icon": "/icons/skills/faber-sleep.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-sleep",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-sleep.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-sleep-routine",
+      "description": "Designs a predictable, low-friction 20–35 minute bedtime wind-down sequence matched to toddlers, school-age kids, or teens. Part of Faber Parent.",
+      "category": "Parenting",
+      "scope": "web",
+      "icon": "/icons/skills/faber-sleep-routine.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-sleep-routine",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-sleep-routine.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-soil-check",
+      "description": "Interprets soil texture, drainage, pH, and organic matter with practical amendment ratios without over-fertilizing. Part of Faber Agri.",
+      "category": "Agriculture",
+      "scope": "web",
+      "icon": "/icons/skills/faber-soil-check.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-soil-check",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-soil-check.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-solar-size",
+      "description": "Calculates daily Wh load, solar panel array wattage, MPPT charge controller rating, battery bank Ah/Wh, and pure-sine inverter sizing. Part of Faber Hardware.",
+      "category": "Hardware",
+      "scope": "web",
+      "icon": "/icons/skills/faber-solar-size.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-solar-size",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-solar-size.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-solder-guide",
+      "description": "Guides clean through-hole and SMD soldering, flux selection, iron temperatures, desoldering, and continuity/short checks. Part of Faber Hardware.",
+      "category": "Hardware",
+      "scope": "web",
+      "icon": "/icons/skills/faber-solder-guide.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-solder-guide",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-solder-guide.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-song-struct",
+      "description": "Maps compelling song sections (Intro/Verse/Pre/Chorus/Bridge/Outro), bar counts, instrumentation drops, and contrast so tracks stay engaging. Part of Faber Music.",
+      "category": "Music",
+      "scope": "web",
+      "icon": "/icons/skills/faber-song-struct.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-song-struct",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-song-struct.zip",
       "tools": [
         "get_skill"
       ],
@@ -1538,6 +2812,19 @@
       "hasMcpServer": true
     },
     {
+      "name": "faber-steam-page",
+      "description": "Writes punchy Steam short descriptions, tag priority order, feature bullets, capsule art briefs, and trailer hook beats for wishlist conversion. Part of Faber Games.",
+      "category": "Game Dev",
+      "scope": "web",
+      "icon": "/icons/skills/faber-steam-page.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-steam-page",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-steam-page.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-student",
       "description": "Entry point for student academic help when the task type is not yet clear (capstone, thesis, SHS research, essay, reaction paper, assignment, quiz review, performance task; English, Filipino, Taglish). Routes to the matching faber skill.",
       "category": "Student",
@@ -1562,6 +2849,45 @@
         "get_skill"
       ],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-studio-buy",
+      "description": "Recommends balanced home-recording starter setups (mic, interface, headphones, stand, acoustic treatment) matched to voice/instrument and room noise. Part of Faber Music.",
+      "category": "Music",
+      "scope": "web",
+      "icon": "/icons/skills/faber-studio-buy.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-studio-buy",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-studio-buy.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-study-buddy",
+      "description": "Coaches kids through homework using hints, simple examples, and encouragement — never dumping finished answers to copy. Part of Faber Parent.",
+      "category": "Parenting",
+      "scope": "web",
+      "icon": "/icons/skills/faber-study-buddy.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-study-buddy",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-study-buddy.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-sub-ingred",
+      "description": "Provides functionally accurate swaps for allergies, budget, or missing items while preserving fat, acid, moisture, binding, and leavening. Part of Faber Food.",
+      "category": "Food & Kitchen",
+      "scope": "web",
+      "icon": "/icons/skills/faber-sub-ingred.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-sub-ingred",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-sub-ingred.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-summarizer",
@@ -1642,6 +2968,32 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-teen-chat",
+      "description": "Crafts calm, non-interrogating scripts for hard talks with teens (boundaries, friendships, online safety, stress, school pressure, money). Part of Faber Parent.",
+      "category": "Parenting",
+      "scope": "web",
+      "icon": "/icons/skills/faber-teen-chat.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-teen-chat",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-teen-chat.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-tenant-screen",
+      "description": "Creates an objective, consistent, non-discriminatory rental screening scorecard, reference-call questions, and move-in condition inventory. Part of Faber Realty.",
+      "category": "Property",
+      "scope": "web",
+      "icon": "/icons/skills/faber-tenant-screen.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-tenant-screen",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-tenant-screen.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-terms-plain",
       "description": "Translates long Terms of Service into short plain-language bullets covering data, renewals, cancellations, and liability. Use for terms of service, what am I agreeing to.",
       "category": "Legal & Rights",
@@ -1681,6 +3033,32 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-tile-calc",
+      "description": "Computes exact tile box counts, waste margin by layout pattern, thinset adhesive bags, grout kg, spacers, and waterproofing needs. Part of Faber Realty.",
+      "category": "Property",
+      "scope": "web",
+      "icon": "/icons/skills/faber-tile-calc.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-tile-calc",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-tile-calc.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-tire-care",
+      "description": "Reads tire wear patterns, checks safe tread depth and cold PSI, verifies DOT age, and advises rotation/alignment/replacement. Part of Faber Auto.",
+      "category": "Automotive",
+      "scope": "web",
+      "icon": "/icons/skills/faber-tire-care.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-tire-care",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-tire-care.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
       "name": "faber-tone-shift",
       "description": "Rewrites the same message in a chosen tone (formal, polite, casual, direct, or executive) without changing facts. Use for make it formal, polite, shorter, friendlier.",
       "category": "Language",
@@ -1688,6 +3066,19 @@
       "icon": "/icons/skills/faber-tone-shift.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-tone-shift",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-tone-shift.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-track-master",
+      "description": "Prepares clean, clip-free stems/mixes for mastering AND verifies final release export specs (WAV, sample rate, bit depth, fades, metadata, ISRC). Part of Faber Music.",
+      "category": "Music",
+      "scope": "web",
+      "icon": "/icons/skills/faber-track-master.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-track-master",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-track-master.zip",
       "tools": [
         "get_skill"
       ],
@@ -1705,6 +3096,32 @@
         "get_skill"
       ],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-unity-perf",
+      "description": "Diagnoses frame drops, garbage-collection stutters, high draw calls, shader stalls, and physics bloat using Unity Profiler habits. Part of Faber Games.",
+      "category": "Game Dev",
+      "scope": "web",
+      "icon": "/icons/skills/faber-unity-perf.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-unity-perf",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-unity-perf.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-ups-calc",
+      "description": "Sizes standby/line-interactive/online UPS units for PCs, routers, servers, and medical/home gear with true-watt and PF math. Part of Faber Hardware.",
+      "category": "Hardware",
+      "scope": "web",
+      "icon": "/icons/skills/faber-ups-calc.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-ups-calc",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-ups-calc.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
     },
     {
       "name": "faber-video-prompt",
@@ -1727,6 +3144,19 @@
       "icon": "/icons/skills/faber-voice-script.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-voice-script",
       "zipUrl": "https://fabermcp.vercel.app/downloads/faber-voice-script.zip",
+      "tools": [
+        "get_skill"
+      ],
+      "hasMcpServer": false
+    },
+    {
+      "name": "faber-volunteer-plan",
+      "description": "Builds practical volunteer role descriptions, staggered shift rosters, check-in sheets, and 5-minute day-of safety briefings. Part of Faber Nonprofit.",
+      "category": "Community",
+      "scope": "web",
+      "icon": "/icons/skills/faber-volunteer-plan.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-volunteer-plan",
+      "zipUrl": "https://fabermcp.vercel.app/downloads/faber-volunteer-plan.zip",
       "tools": [
         "get_skill"
       ],
@@ -1913,6 +3343,18 @@
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-accessibility"
     },
     {
+      "name": "faber-agri",
+      "group": "Agriculture",
+      "description": "Soil health, planting calendars, hydroponics, organic pest care, drip irrigation, composting, containers, livestock logs, and farm yield tracking. (11 skills)",
+      "status": "Ready (11 skills)",
+      "icon": "/icons/mcp/faber-agri.svg",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-agri",
+      "readmeUrl": "https://github.com/alter-syno/faber-mcp/blob/main/mcp/faber-agri/README.md",
+      "hasMcpServer": false,
+      "skillsCount": 11
+    },
+    {
       "name": "faber-anti-slop",
       "version": "1.0.0",
       "description": "MCP server for scanning codebases for AI-generated slop, debug leftovers, empty catches, TODOs, placeholder copy, and oversized files.",
@@ -1947,6 +3389,18 @@
       "scope": "web",
       "icon": "/icons/mcp/faber-auth.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-auth"
+    },
+    {
+      "name": "faber-auto",
+      "group": "Automotive",
+      "description": "Used-car buying checks, maintenance schedules, OBD-II codes, tire/noise diagnostics, fuel tracking, quote checks, EVs, moto gear, and accident prep. (11 skills)",
+      "status": "Ready (11 skills)",
+      "icon": "/icons/mcp/faber-auto.svg",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-auto",
+      "readmeUrl": "https://github.com/alter-syno/faber-mcp/blob/main/mcp/faber-auto/README.md",
+      "hasMcpServer": false,
+      "skillsCount": 11
     },
     {
       "name": "faber-brevo",
@@ -2039,6 +3493,42 @@
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-finance"
     },
     {
+      "name": "faber-food",
+      "group": "Food & Kitchen",
+      "description": "Recipe scaling, ingredient swaps, food safety temps, baking fixes, food costing, menu engineering, batch prep, fermentation, pantries, and catering math. (11 skills)",
+      "status": "Ready (11 skills)",
+      "icon": "/icons/mcp/faber-food.svg",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-food",
+      "readmeUrl": "https://github.com/alter-syno/faber-mcp/blob/main/mcp/faber-food/README.md",
+      "hasMcpServer": false,
+      "skillsCount": 11
+    },
+    {
+      "name": "faber-games",
+      "group": "Game Dev",
+      "description": "Game Design Docs, balance/economy math, level flow, playtesting, branching dialogue, Godot 4 architecture, Unity performance, Steam pages, game jams, and patch notes. (11 skills)",
+      "status": "Ready (11 skills)",
+      "icon": "/icons/mcp/faber-games.svg",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-games",
+      "readmeUrl": "https://github.com/alter-syno/faber-mcp/blob/main/mcp/faber-games/README.md",
+      "hasMcpServer": false,
+      "skillsCount": 11
+    },
+    {
+      "name": "faber-hardware",
+      "group": "Hardware",
+      "description": "PC building, diagnostics, Arduino/ESP32 wiring, solar/UPS sizing, home networking, 3D printing, and soldering. (11 skills)",
+      "status": "Ready (11 skills)",
+      "icon": "/icons/mcp/faber-hardware.svg",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-hardware",
+      "readmeUrl": "https://github.com/alter-syno/faber-mcp/blob/main/mcp/faber-hardware/README.md",
+      "hasMcpServer": false,
+      "skillsCount": 11
+    },
+    {
       "name": "faber-health-info",
       "version": "1.0.0",
       "description": "Verified plain-language health literacy: lab terms, meal plans, workouts, sleep, labels, habits, and doctor prep (10 skills).",
@@ -2093,6 +3583,18 @@
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-motion"
     },
     {
+      "name": "faber-music",
+      "group": "Music",
+      "description": "Chord progressions, practice plans, song structure, lyric editing, mix checks, mastering prep, gig sheets, release rollouts, ear training, and budget studio buying. (11 skills)",
+      "status": "Ready (11 skills)",
+      "icon": "/icons/mcp/faber-music.svg",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-music",
+      "readmeUrl": "https://github.com/alter-syno/faber-mcp/blob/main/mcp/faber-music/README.md",
+      "hasMcpServer": false,
+      "skillsCount": 11
+    },
+    {
       "name": "faber-mvc",
       "version": "1.0.0",
       "description": "PascalCase MVC structure auditor, refactor planner, and confirm-first scaffolder MCP server.",
@@ -2100,6 +3602,18 @@
       "scope": "web",
       "icon": "/icons/mcp/faber-mvc.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mvc"
+    },
+    {
+      "name": "faber-nonprofit",
+      "group": "Community",
+      "description": "Grant drafts, donor/sponsor pitches, volunteer rosters, impact reports, fundraisers, board packs, outreach MOUs, beneficiary surveys, event safety, and org budgets. (11 skills)",
+      "status": "Ready (11 skills)",
+      "icon": "/icons/mcp/faber-nonprofit.svg",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-nonprofit",
+      "readmeUrl": "https://github.com/alter-syno/faber-mcp/blob/main/mcp/faber-nonprofit/README.md",
+      "hasMcpServer": false,
+      "skillsCount": 11
     },
     {
       "name": "faber-nosql",
@@ -2118,6 +3632,30 @@
       "scope": "web",
       "icon": "/icons/mcp/faber-optimizer.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-optimizer"
+    },
+    {
+      "name": "faber-parent",
+      "group": "Parenting",
+      "description": "Homework coaching, screen-time rules, chore charts, bedtime routines, kids parties, child-proofing, allowance lessons, rainy-day games, school prep, and teen chats. (11 skills)",
+      "status": "Ready (11 skills)",
+      "icon": "/icons/mcp/faber-parent.svg",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-parent",
+      "readmeUrl": "https://github.com/alter-syno/faber-mcp/blob/main/mcp/faber-parent/README.md",
+      "hasMcpServer": false,
+      "skillsCount": 11
+    },
+    {
+      "name": "faber-pets",
+      "group": "Pets",
+      "description": "Vet-prep symptom logs, safe feeding & toxins, dog training, cat enrichment, puppy checklists, grooming, travel, aquariums, budgets, and sitter sheets. (11 skills)",
+      "status": "Ready (11 skills)",
+      "icon": "/icons/mcp/faber-pets.svg",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pets",
+      "readmeUrl": "https://github.com/alter-syno/faber-mcp/blob/main/mcp/faber-pets/README.md",
+      "hasMcpServer": false,
+      "skillsCount": 11
     },
     {
       "name": "faber-phase",
@@ -2163,6 +3701,18 @@
       "scope": "web",
       "icon": "/icons/mcp/faber-qa-server.svg",
       "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-qa-server"
+    },
+    {
+      "name": "faber-realty",
+      "group": "Property",
+      "description": "Property inspections, renovation scopes, contractor vetting, paint/tile calculators, rental yield, mortgages, layouts, tenant screening, and HOA permits. (11 skills)",
+      "status": "Ready (11 skills)",
+      "icon": "/icons/mcp/faber-realty.svg",
+      "scope": "web",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-realty",
+      "readmeUrl": "https://github.com/alter-syno/faber-mcp/blob/main/mcp/faber-realty/README.md",
+      "hasMcpServer": false,
+      "skillsCount": 11
     },
     {
       "name": "faber-run-dev",

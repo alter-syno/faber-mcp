@@ -1,0 +1,7 @@
+{
+  "name": "faber-realty",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Realty — Property inspections, renovation scopes, contractor vetting, paint/tile calculators, rental yield, mortgages, layouts, tenant screening, and HOA permits."
+}

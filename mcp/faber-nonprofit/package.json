@@ -1,0 +1,7 @@
+{
+  "name": "faber-nonprofit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Nonprofit — Grant drafts, donor/sponsor pitches, volunteer rosters, impact reports, fundraisers, board packs, outreach MOUs, beneficiary surveys, event safety, and org budgets."
+}

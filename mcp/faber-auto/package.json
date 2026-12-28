@@ -1,0 +1,7 @@
+{
+  "name": "faber-auto",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Auto — Used-car buying checks, maintenance schedules, OBD-II codes, tire/noise diagnostics, fuel tracking, quote checks, EVs, moto gear, and accident prep."
+}

@@ -1,0 +1,7 @@
+{
+  "name": "faber-agri",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Agri — Soil health, planting calendars, hydroponics, organic pest care, drip irrigation, composting, containers, livestock logs, and farm yield tracking."
+}

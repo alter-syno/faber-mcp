@@ -1,0 +1,20 @@
+{
+  "name": "faber-parent",
+  "version": "1.0.0",
+  "description": "Faber Parent (11 skills) — Homework coaching, screen-time rules, chore charts, bedtime routines, kids parties, child-proofing, allowance lessons, rainy-day games, school prep, and teen chats.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-parent",
+    "faber-study-buddy",
+    "faber-screen-rules",
+    "faber-chore-chart",
+    "faber-sleep-routine",
+    "faber-party-kids",
+    "faber-child-proof",
+    "faber-allowance-edu",
+    "faber-activity-rain",
+    "faber-school-prep",
+    "faber-teen-chat"
+  ]
+}

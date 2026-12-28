@@ -1,0 +1,7 @@
+{
+  "name": "faber-pets",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Pets — Vet-prep symptom logs, safe feeding & toxins, dog training, cat enrichment, puppy checklists, grooming, travel, aquariums, budgets, and sitter sheets."
+}

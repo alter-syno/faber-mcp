@@ -1,0 +1,20 @@
+{
+  "name": "faber-auto",
+  "version": "1.0.0",
+  "description": "Faber Auto (11 skills) — Used-car buying checks, maintenance schedules, OBD-II codes, tire/noise diagnostics, fuel tracking, quote checks, EVs, moto gear, and accident prep.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-auto",
+    "faber-car-buy",
+    "faber-maint-sched",
+    "faber-obd-decode",
+    "faber-tire-care",
+    "faber-noise-diag",
+    "faber-fuel-log",
+    "faber-quote-check",
+    "faber-ev-guide",
+    "faber-moto-gear",
+    "faber-accident-kit"
+  ]
+}

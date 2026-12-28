@@ -1,0 +1,20 @@
+{
+  "name": "faber-agri",
+  "version": "1.0.0",
+  "description": "Faber Agri (11 skills) — Soil health, planting calendars, hydroponics, organic pest care, drip irrigation, composting, containers, livestock logs, and farm yield tracking.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-agri",
+    "faber-soil-check",
+    "faber-crop-cal",
+    "faber-hydro-setup",
+    "faber-pest-id",
+    "faber-drip-plan",
+    "faber-seed-start",
+    "faber-compost-fix",
+    "faber-container-grow",
+    "faber-livestock-log",
+    "faber-farm-yield"
+  ]
+}

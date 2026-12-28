@@ -1,0 +1,20 @@
+{
+  "name": "faber-food",
+  "version": "1.0.0",
+  "description": "Faber Food (11 skills) — Recipe scaling, ingredient swaps, food safety temps, baking fixes, food costing, menu engineering, batch prep, fermentation, pantries, and catering math.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-food",
+    "faber-recipe-scale",
+    "faber-sub-ingred",
+    "faber-food-safety",
+    "faber-bake-trouble",
+    "faber-food-cost",
+    "faber-menu-eng",
+    "faber-kitchen-prep",
+    "faber-ferment-log",
+    "faber-pantry-build",
+    "faber-cater-calc"
+  ]
+}

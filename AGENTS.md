@@ -1,6 +1,6 @@
 # AGENTS.md — Faber MCP Guide for AI Coding Agents
 
-This file tells AI coding agents how the **Faber MCP** monorepo (**40 MCP & suite packages**, **145 skills** — **133 web-accessible**, **12 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
+This file tells AI coding agents how the **Faber MCP** monorepo (**50 MCP & suite packages**, **255 skills** — **243 web-accessible**, **12 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
 
 ---
 
@@ -17,7 +17,7 @@ faber-mcp/
 ├── gemini-extension.json   # Gemini CLI extension manifest
 ├── rules/
 │   └── AGENTS.md           # Runtime safety, confirm-first & skill-routing rules
-├── skills/                 # 145 bundled skills (133 web-accessible, 12 local-only)
+├── skills/                 # 255 bundled skills (243 web-accessible, 12 local-only)
 ├── server/                 # Remote Streamable HTTP gateway (/mcp, /mcp/<skill>, /skills)
 ├── faber-browser-server/            # Dedicated Rust/Axum WebSocket relay for Faber Browser
 ├── client/                 # Next.js + Bun + TS web library (https://fabermcp.vercel.app)
@@ -26,7 +26,7 @@ faber-mcp/
 ├── icons/
 │   ├── logo.svg            # Faber MCP master logo (+ logo.png 256×256)
 │   └── agents/             # Supported AI agent badges
-└── mcp/                    # 40 self-contained MCP & suite packages
+└── mcp/                    # 50 self-contained MCP & suite packages
 ```
 
 ---
@@ -42,6 +42,7 @@ faber-mcp/
 | **Local Runtime, Env & Workflow (8)** | `faber-env`, `faber-ports`, `faber-docker`, `faber-logs`, `faber-assets`, `faber-motion`, `faber-optimizer`, `faber-phase` |
 | **Education & Work Suites (3)** | `faber-student` (9), `faber-teacher` (6), `faber-work` (13 incl. `faber-gov`) |
 | **Everyday & Specialist Suites (7)** | `faber-finance` (10), `faber-creator` (10), `faber-legal-plain` (10), `faber-health-info` (10), `faber-accessibility` (10), `faber-translate` (10), `faber-studio` (11) |
+| **Real-World Domain Suites (10)** | `faber-hardware` (11), `faber-agri` (11), `faber-pets` (11), `faber-auto` (11), `faber-food` (11), `faber-realty` (11), `faber-games` (11), `faber-parent` (11), `faber-nonprofit` (11), `faber-music` (11) |
 
 ---
 
