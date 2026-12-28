@@ -31,6 +31,7 @@ async fn handle_socket(socket: WebSocket, token: String, state: RelayState) {
     let (tx, mut rx) = mpsc::unbounded_channel::<Message>();
 
     state.clients.write().await.insert(token.clone(), tx.clone());
+    state.metrics.record_connection();
 
     let writer = tokio::spawn(async move {
         while let Some(msg) = rx.recv().await {

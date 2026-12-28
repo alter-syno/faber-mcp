@@ -1,6 +1,6 @@
 use crate::{
     models::CommandRequest,
-    state::RelayState,
+    state::{CommandOutcome, RelayState},
     utils::{extract_token, is_valid_token},
 };
 use axum::{
@@ -10,7 +10,7 @@ use axum::{
     Json,
 };
 use serde_json::json;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use tokio::sync::oneshot;
 use uuid::Uuid;
 
@@ -66,8 +66,13 @@ pub async fn send_command(
     })
     .to_string();
 
+    let started = Instant::now();
     if tx.send(Message::Text(payload.into())).is_err() {
         state.pending.write().await.remove(&id);
+        state
+            .metrics
+            .record_command(&req.action, started.elapsed().as_millis() as u64, CommandOutcome::Err)
+            .await;
         return (
             StatusCode::BAD_GATEWAY,
             Json(json!({ "ok": false, "error": "Extension socket disconnected." })),
@@ -76,17 +81,43 @@ pub async fn send_command(
 
     let timeout = Duration::from_millis(req.timeout_ms.clamp(1_000, 60_000));
     match tokio::time::timeout(timeout, resp_rx).await {
-        Ok(Ok(Ok(result))) => (StatusCode::OK, Json(json!({ "ok": true, "result": result }))),
-        Ok(Ok(Err(error))) => (
-            StatusCode::UNPROCESSABLE_ENTITY,
-            Json(json!({ "ok": false, "error": error })),
-        ),
-        Ok(Err(_)) => (
-            StatusCode::BAD_GATEWAY,
-            Json(json!({ "ok": false, "error": "Relay response channel closed." })),
-        ),
+        Ok(Ok(Ok(result))) => {
+            state
+                .metrics
+                .record_command(&req.action, started.elapsed().as_millis() as u64, CommandOutcome::Ok)
+                .await;
+            (StatusCode::OK, Json(json!({ "ok": true, "result": result })))
+        }
+        Ok(Ok(Err(error))) => {
+            state
+                .metrics
+                .record_command(&req.action, started.elapsed().as_millis() as u64, CommandOutcome::Err)
+                .await;
+            (
+                StatusCode::UNPROCESSABLE_ENTITY,
+                Json(json!({ "ok": false, "error": error })),
+            )
+        }
+        Ok(Err(_)) => {
+            state
+                .metrics
+                .record_command(&req.action, started.elapsed().as_millis() as u64, CommandOutcome::Err)
+                .await;
+            (
+                StatusCode::BAD_GATEWAY,
+                Json(json!({ "ok": false, "error": "Relay response channel closed." })),
+            )
+        }
         Err(_) => {
             state.pending.write().await.remove(&id);
+            state
+                .metrics
+                .record_command(
+                    &req.action,
+                    started.elapsed().as_millis() as u64,
+                    CommandOutcome::Timeout,
+                )
+                .await;
             (
                 StatusCode::GATEWAY_TIMEOUT,
                 Json(json!({

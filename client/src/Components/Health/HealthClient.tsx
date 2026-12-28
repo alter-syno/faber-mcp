@@ -12,6 +12,26 @@ interface AgentBenchmark {
   sharePct: number;
 }
 
+interface BrowserHealth {
+  status: "ok" | "degraded" | "unreachable" | "unconfigured";
+  version: string | null;
+  connectedBrowsers: number;
+  zeroStorage: boolean;
+  pingMs: number | null;
+  uptimeSeconds: number;
+  totalConnections: number;
+  totalCommands: number;
+  succeededCommands: number;
+  failedCommands: number;
+  timedOutCommands: number;
+  successRate: number;
+  avgLatencyMs: number | null;
+  p95LatencyMs: number | null;
+  fastestMs: number | null;
+  samplesCount: number;
+  topActions: Array<{ action: string; count: number }>;
+}
+
 interface HealthResponse {
   status: string;
   name: string;
@@ -25,6 +45,7 @@ interface HealthResponse {
   hubToolsCount: number;
   privacyNote: string;
   compatibleClients: string[];
+  browser?: BrowserHealth;
   analytics: {
     enabled: boolean;
     totalRequests: number;
@@ -126,6 +147,23 @@ function HealthSkeleton() {
           ))}
         </div>
         <SkeletonLine className="mt-3 h-3 w-52 sm:w-72" />
+      </section>
+
+      {/* Faber Browser Relay */}
+      <section className="py-4 sm:py-5">
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <SkeletonLine className="h-3 w-36" />
+          <SkeletonLine className="h-3 w-16" />
+        </div>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="flex flex-col gap-1.5">
+              <SkeletonLine className="h-3 w-20" />
+              <SkeletonLine className="h-5 w-12" />
+            </div>
+          ))}
+        </div>
+        <SkeletonLine className="mt-3 h-3 w-56 sm:w-80" />
       </section>
 
       {/* AI Apps Using This (with logo + share bar skeletons) */}
@@ -376,6 +414,89 @@ export function HealthClient() {
                 </p>
               )}
             </section>
+
+            {/* Faber Browser Relay metrics — backend URL never exposed */}
+            {data.browser && (
+              <section className="py-4 sm:py-5">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <h2 className="text-xs font-semibold tracking-wider text-[var(--text-secondary)] uppercase">
+                    Faber Browser Relay
+                  </h2>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium">
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        data.browser.status === "ok"
+                          ? "bg-emerald-500"
+                          : data.browser.status === "unconfigured"
+                            ? "bg-zinc-500"
+                            : "bg-amber-500"
+                      }`}
+                    />
+                    <span className="text-[var(--text-secondary)]">
+                      {data.browser.status === "ok"
+                        ? "Online"
+                        : data.browser.status === "unconfigured"
+                          ? "Not set"
+                          : "Waking / Offline"}
+                    </span>
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+                  <div>
+                    <div className="text-xs text-[var(--text-secondary)]">Connected Now</div>
+                    <div className="mt-0.5 font-mono text-base font-semibold sm:text-lg">
+                      {data.browser.connectedBrowsers.toLocaleString()}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-xs text-[var(--text-secondary)]">Browser Actions</div>
+                    <div className="mt-0.5 font-mono text-base font-semibold sm:text-lg">
+                      {data.browser.totalCommands.toLocaleString()}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-xs text-[var(--text-secondary)]">Success Rate</div>
+                    <div className="mt-0.5 font-mono text-base font-semibold sm:text-lg">
+                      {`${data.browser.successRate}%`}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-xs text-[var(--text-secondary)]">Avg Action</div>
+                    <div className="mt-0.5 font-mono text-base font-semibold sm:text-lg">
+                      {data.browser.avgLatencyMs != null ? `${data.browser.avgLatencyMs} ms` : "—"}
+                    </div>
+                  </div>
+                </div>
+                <p className="mt-2.5 text-[11px] text-[var(--text-secondary)]">
+                  {data.browser.pingMs != null ? `Ping: ${data.browser.pingMs} ms` : "Waiting for relay"}
+                  {data.browser.fastestMs != null ? ` · Fastest: ${data.browser.fastestMs} ms` : ""}
+                  {data.browser.p95LatencyMs != null ? ` · 95% under ${data.browser.p95LatencyMs} ms` : ""}
+                  {data.browser.uptimeSeconds > 0 ? ` · Up ${formatUptime(data.browser.uptimeSeconds)}` : ""}
+                  {` · ${data.browser.totalConnections.toLocaleString()} sessions`}
+                  {data.browser.zeroStorage ? " · Zero storage" : ""}
+                </p>
+                {data.browser.topActions.length > 0 && (
+                  <div className="mt-3 pt-3 border-t border-[var(--border)]/60">
+                    <div className="mb-2 text-[11px] font-medium text-[var(--text-secondary)]">
+                      Top Browser Actions
+                    </div>
+                    <ul className="grid grid-cols-1 gap-x-5 sm:grid-cols-2 text-xs">
+                      {data.browser.topActions.slice(0, 6).map((a) => (
+                        <li
+                          key={a.action}
+                          className="flex items-center justify-between gap-2 py-1 border-b border-[var(--border)]/40 last:border-b-0"
+                        >
+                          <span className="truncate font-mono">{a.action}</span>
+                          <span className="shrink-0 text-[var(--text-secondary)]">
+                            {a.count.toLocaleString()}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </section>
+            )}
 
             {/* AI Apps Using This — compact share bars + logos + avg reply speed */}
             <section className="py-4 sm:py-5">

@@ -20,6 +20,28 @@ fn default_timeout_ms() -> u64 {
     20_000
 }
 
+#[derive(Serialize, Clone)]
+pub struct ActionCount {
+    pub action: String,
+    pub count: u64,
+}
+
+#[derive(Serialize, Clone)]
+pub struct BrowserMetrics {
+    pub uptime_seconds: u64,
+    pub total_connections: u64,
+    pub total_commands: u64,
+    pub succeeded_commands: u64,
+    pub failed_commands: u64,
+    pub timed_out_commands: u64,
+    pub success_rate: u64,
+    pub avg_latency_ms: Option<u64>,
+    pub p95_latency_ms: Option<u64>,
+    pub fastest_ms: Option<u64>,
+    pub samples_count: usize,
+    pub top_actions: Vec<ActionCount>,
+}
+
 #[derive(Serialize)]
 pub struct HealthResponse {
     pub status: &'static str,
@@ -27,6 +49,7 @@ pub struct HealthResponse {
     pub version: &'static str,
     pub connected_browsers: usize,
     pub zero_storage: bool,
+    pub metrics: BrowserMetrics,
 }
 
 #[derive(Deserialize)]
