@@ -131,7 +131,7 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
 
   server.tool(
     "browser_click",
-    "Click an element using a real trusted CDP mouse click (works with Copy buttons, Clipboard API, dropdowns, React portals). Falls back to DOM click if needed. Ask FIRST before posting, sending messages, paying, or deleting.",
+    "Click an element by gliding the visible AI mouse cursor smoothly to it and firing a real trusted CDP mouse click (works with Copy buttons, Clipboard API, dropdowns, React portals). Ask FIRST before posting, sending messages, paying, or deleting.",
     {
       tabId: z.number().int().optional(),
       ref: z.string().optional(),
@@ -141,6 +141,36 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
     },
     async ({ tabId, ref, selector, text, pairingToken }) =>
       run("click", { tabId, ref, selector, text }, pairingToken),
+  );
+
+  server.tool(
+    "browser_move_mouse",
+    "Smoothly glide the visible animated AI mouse cursor to an element (ref/selector/text) or raw (x, y) coordinates and fire a real CDP mouseMoved event (triggers hover menus/tooltips).",
+    {
+      tabId: z.number().int().optional(),
+      ref: z.string().optional(),
+      selector: z.string().optional(),
+      text: z.string().optional(),
+      x: z.number().optional(),
+      y: z.number().optional(),
+      ...tokenField,
+    },
+    async ({ tabId, ref, selector, text, x, y, pairingToken }) =>
+      run("move_mouse", { tabId, ref, selector, text, x, y }, pairingToken),
+  );
+
+  server.tool(
+    "browser_hover",
+    "Move the visible AI mouse cursor over an element and hover (alias for browser_move_mouse).",
+    {
+      tabId: z.number().int().optional(),
+      ref: z.string().optional(),
+      selector: z.string().optional(),
+      text: z.string().optional(),
+      ...tokenField,
+    },
+    async ({ tabId, ref, selector, text, pairingToken }) =>
+      run("hover", { tabId, ref, selector, text }, pairingToken),
   );
 
   server.tool(

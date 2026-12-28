@@ -26,6 +26,7 @@ let lastStatusMessage = "Disconnected";
 let lastAction = "None yet";
 let splitWindowId = null;
 let splitOriginWindowId = null;
+const lastCursorByTab = new Map();
 
 function generateToken() {
   const bytes = new Uint8Array(24);
@@ -269,7 +270,81 @@ async function withDebugger(tabId, fn) {
   }
 }
 
-async function trustedClickAt(tabId, x, y) {
+async function updateVisualCursor(tabId, x, y, options = {}) {
+  try {
+    await chrome.scripting.executeScript({
+      target: { tabId },
+      args: [x, y, Boolean(options.click), String(options.label || "")],
+      func: (px, py, isClick, label) => {
+        const id = "__faber_ai_cursor__";
+        let el = document.getElementById(id);
+        if (!el) {
+          el = document.createElement("div");
+          el.id = id;
+          Object.assign(el.style, {
+            position: "fixed",
+            left: "0px",
+            top: "0px",
+            zIndex: "2147483647",
+            pointerEvents: "none",
+            transform: `translate3d(${px}px, ${py}px, 0)`,
+            transition: "transform 180ms cubic-bezier(0.22, 1, 0.36, 1)",
+          });
+          el.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="filter:drop-shadow(0 2px 6px rgba(0,0,0,0.45))"><path d="M5 3l14 8.5-6.2 1.7L9.8 19 5 3z" fill="#22c55e" stroke="#111113" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="__faber_ai_cursor_label__" style="margin-left:14px;margin-top:-12px;display:inline-block;background:#111113;color:#f4f4f5;border:1px solid #22c55e;border-radius:999px;padding:1px 7px;font:500 10px system-ui,sans-serif;white-space:nowrap;opacity:0;transition:opacity 160ms ease"></span>`;
+          document.documentElement.appendChild(el);
+        }
+        el.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+        const lbl = document.getElementById("__faber_ai_cursor_label__");
+        if (lbl) {
+          if (label) {
+            lbl.textContent = label;
+            lbl.style.opacity = "1";
+          } else {
+            lbl.style.opacity = "0";
+          }
+        }
+        if (isClick) {
+          const ripple = document.createElement("div");
+          Object.assign(ripple.style, {
+            position: "fixed",
+            left: `${px - 10}px`,
+            top: `${py - 10}px`,
+            width: "20px",
+            height: "20px",
+            borderRadius: "999px",
+            border: "2px solid #22c55e",
+            pointerEvents: "none",
+            zIndex: "2147483646",
+            transform: "scale(0.5)",
+            opacity: "0.95",
+            transition: "transform 340ms ease-out, opacity 340ms ease-out",
+          });
+          document.documentElement.appendChild(ripple);
+          requestAnimationFrame(() => {
+            ripple.style.transform = "scale(2.1)";
+            ripple.style.opacity = "0";
+          });
+          setTimeout(() => ripple.remove(), 380);
+        }
+      },
+    });
+  } catch {
+    // ignore on restricted pages
+  }
+}
+
+async function moveCursorSmooth(tabId, toX, toY, label = "") {
+  const from = lastCursorByTab.get(tabId) || { x: Math.max(20, toX - 180), y: Math.max(20, toY - 90) };
+  lastCursorByTab.set(tabId, { x: toX, y: toY });
+  await updateVisualCursor(tabId, from.x, from.y, { label });
+  await new Promise((r) => setTimeout(r, 30));
+  await updateVisualCursor(tabId, toX, toY, { label });
+  await new Promise((r) => setTimeout(r, 200));
+}
+
+async function trustedClickAt(tabId, x, y, label = "") {
+  await moveCursorSmooth(tabId, x, y, label);
+  await updateVisualCursor(tabId, x, y, { click: true, label });
   await withDebugger(tabId, async (target) => {
     await chrome.debugger.sendCommand(target, "Input.dispatchMouseEvent", {
       type: "mouseMoved",
@@ -289,6 +364,17 @@ async function trustedClickAt(tabId, x, y) {
       y,
       button: "left",
       clickCount: 1,
+    });
+  });
+}
+
+async function trustedHoverAt(tabId, x, y, label = "") {
+  await moveCursorSmooth(tabId, x, y, label);
+  await withDebugger(tabId, async (target) => {
+    await chrome.debugger.sendCommand(target, "Input.dispatchMouseEvent", {
+      type: "mouseMoved",
+      x,
+      y,
     });
   });
 }
@@ -509,7 +595,7 @@ async function executeCommand(action, params, settings) {
     });
     if (!info?.found) throw new Error(info?.error || "Click failed.");
     try {
-      await trustedClickAt(tab.id, info.x, info.y);
+      await trustedClickAt(tab.id, info.x, info.y, info.text.slice(0, 24) || "click");
       return { clicked: true, mode: "cdp_trusted", tag: info.tag, text: info.text, x: info.x, y: info.y };
     } catch {
       await chrome.scripting.executeScript({
@@ -528,6 +614,54 @@ async function executeCommand(action, params, settings) {
         },
       });
       return { clicked: true, mode: "dom_fallback", tag: info.tag, text: info.text };
+    }
+  }
+
+  if (action === "move_mouse" || action === "hover") {
+    const tab = await resolveTab(params.tabId, settings.blocklist);
+    let x = typeof params.x === "number" ? Math.round(params.x) : null;
+    let y = typeof params.y === "number" ? Math.round(params.y) : null;
+    let label = "";
+
+    if (x === null || y === null) {
+      const targetRef = params.ref ? String(params.ref) : "";
+      const targetSelector = params.selector ? String(params.selector) : "";
+      const targetText = params.text ? String(params.text) : "";
+      const [{ result: info }] = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        args: [targetRef, targetSelector, targetText],
+        func: (ref, sel, txt) => {
+          let el = null;
+          if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
+          if (!el && sel) el = document.querySelector(sel);
+          if (!el && txt) {
+            const lower = txt.toLowerCase();
+            const candidates = Array.from(document.querySelectorAll("button, a, [role='button'], [role='menuitem'], li, span"));
+            el = candidates.find((c) => (c.innerText || c.getAttribute("aria-label") || "").toLowerCase().includes(lower));
+          }
+          if (!el) return { found: false, error: "Target element not found for cursor move." };
+          el.scrollIntoView({ behavior: "instant", block: "center" });
+          const rect = el.getBoundingClientRect();
+          return {
+            found: true,
+            x: Math.round(rect.left + rect.width / 2),
+            y: Math.round(rect.top + rect.height / 2),
+            label: (el.innerText || el.getAttribute("aria-label") || "").trim().slice(0, 24),
+          };
+        },
+      });
+      if (!info?.found) throw new Error(info?.error || "Cursor target not found.");
+      x = info.x;
+      y = info.y;
+      label = info.label || action;
+    }
+
+    try {
+      await trustedHoverAt(tab.id, x, y, label || "cursor");
+      return { moved: true, mode: "cdp_hover", x, y, label };
+    } catch {
+      await moveCursorSmooth(tab.id, x, y, label || "cursor");
+      return { moved: true, mode: "visual_only", x, y, label };
     }
   }
 

@@ -182,13 +182,29 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     maxTextChars: z.number().int().min(500).max(12000).optional(),
     ...tokenField,
   }, async ({ pairingToken, ...p }) => run("get_page_snapshot", p, pairingToken));
-  server.tool("browser_click", "Click an element using a real trusted CDP mouse click (supports Copy buttons, Clipboard API, dropdowns). Falls back to DOM click. Ask FIRST before posting, sending messages, paying, or deleting.", {
+  server.tool("browser_click", "Click an element by gliding the visible animated AI mouse cursor to it and firing a real trusted CDP mouse click (works with Copy buttons, Clipboard API, dropdowns). Ask FIRST before posting, sending messages, paying, or deleting.", {
     tabId: z.number().int().optional(),
     ref: z.string().optional(),
     selector: z.string().optional(),
     text: z.string().optional(),
     ...tokenField,
   }, async ({ pairingToken, ...p }) => run("click", p, pairingToken));
+  server.tool("browser_move_mouse", "Smoothly glide the visible animated AI mouse cursor to an element (ref/selector/text) or (x, y) coordinates and fire a real CDP mouseMoved event.", {
+    tabId: z.number().int().optional(),
+    ref: z.string().optional(),
+    selector: z.string().optional(),
+    text: z.string().optional(),
+    x: z.number().optional(),
+    y: z.number().optional(),
+    ...tokenField,
+  }, async ({ pairingToken, ...p }) => run("move_mouse", p, pairingToken));
+  server.tool("browser_hover", "Move the visible AI mouse cursor over an element and hover.", {
+    tabId: z.number().int().optional(),
+    ref: z.string().optional(),
+    selector: z.string().optional(),
+    text: z.string().optional(),
+    ...tokenField,
+  }, async ({ pairingToken, ...p }) => run("hover", p, pairingToken));
   server.tool("browser_copy", "Copy explicit text, an element's text/value, or the selection directly to the clipboard.", {
     tabId: z.number().int().optional(),
     text: z.string().optional(),
