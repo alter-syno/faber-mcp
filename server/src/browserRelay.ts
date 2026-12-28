@@ -213,7 +213,38 @@ const tokenField = {
 const PAIRING_HINT =
   "PAIRING_TOKEN_REQUIRED: Ask the user to copy and paste their Pairing Token from the Faber Browser extension popup into chat, then pass it in `pairingToken` on your browser_* tool calls.";
 
-export const BROWSER_TOOL_COUNT = 27;
+const KNOWN_SITES: Record<string, string> = {
+  gmail: "https://mail.google.com/mail/u/0/#inbox",
+  "gmail-compose": "https://mail.google.com/mail/u/0/#inbox?compose=new",
+  "gmail-sent": "https://mail.google.com/mail/u/0/#sent",
+  "gmail-drafts": "https://mail.google.com/mail/u/0/#drafts",
+  claude: "https://claude.ai/new",
+  chatgpt: "https://chatgpt.com",
+  gemini: "https://gemini.google.com/app",
+  google: "https://www.google.com",
+  youtube: "https://www.youtube.com",
+  github: "https://github.com",
+  drive: "https://drive.google.com",
+  docs: "https://docs.google.com",
+  sheets: "https://sheets.google.com",
+  slides: "https://slides.google.com",
+  calendar: "https://calendar.google.com",
+};
+
+function resolveSiteUrl(site: string, path = ""): string {
+  const key = site.trim().toLowerCase().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+  if (KNOWN_SITES[key]) {
+    if (!path.trim()) return KNOWN_SITES[key];
+    const origin = new URL(KNOWN_SITES[key]).origin;
+    const p = path.trim().startsWith("/") || path.trim().startsWith("#") ? path.trim() : `/${path.trim()}`;
+    return `${origin}${p}`;
+  }
+  const host = key.replace(/^<(.+)>$/, "$1").replace(/\[[^\]]*\]\((?:https?:\/\/)?([^)\s]+)\)/i, "$1");
+  const cleanPath = path.trim() ? (path.trim().startsWith("/") || path.trim().startsWith("#") ? path.trim() : `/${path.trim()}`) : "";
+  return `https://${host}${cleanPath}`;
+}
+
+export const BROWSER_TOOL_COUNT = 28;
 
 export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrowserRelay, defaultToken: string): void {
   const resolveToken = (override?: string) => (override || defaultToken || "").trim();
@@ -239,7 +270,17 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     },
   );
   server.tool("browser_list_tabs", "List all open browser tabs.", { ...tokenField }, async ({ pairingToken }) => run("list_tabs", {}, pairingToken));
-  server.tool("browser_open_tab", "Open a new browser tab.", { url: z.string().min(1), active: z.boolean().optional(), ...tokenField }, async ({ pairingToken, url, ...p }) => run("open_tab", { ...p, url: normalizeBrowserUrl(url) }, pairingToken));
+  server.tool("browser_open_tab", "Open a new browser tab. Prefer browser_open_site when opening known sites like gmail, gmail-compose, gmail-sent, claude, gemini, chatgpt, google, github.", { url: z.string().min(1), active: z.boolean().optional(), ...tokenField }, async ({ pairingToken, url, ...p }) => run("open_tab", { ...p, url: normalizeBrowserUrl(url) }, pairingToken));
+  server.tool("browser_open_site", "Open or navigate to a website by short name or domain + optional path (NO url field — avoids AI clients blocking markdown links). Supported names: gmail, gmail-compose, gmail-sent, gmail-drafts, claude, chatgpt, gemini, google, youtube, github, drive, docs, sheets, slides, calendar, or any domain like 'mail.google.com'.", {
+    site: z.string().min(1).describe("Short name (e.g. 'gmail-compose', 'gmail-sent', 'claude', 'gemini') or bare domain (e.g. 'mail.google.com'). Do NOT pass markdown links."),
+    path: z.string().optional().describe("Optional path or hash (e.g. '/mail/u/0/#sent' or '/new')."),
+    tabId: z.number().int().optional().describe("If provided, navigates this existing tab; otherwise opens a new tab."),
+    ...tokenField,
+  }, async ({ pairingToken, site, path, tabId }) => {
+    const resolved = resolveSiteUrl(site, path || "");
+    if (typeof tabId === "number") return run("navigate", { tabId, url: resolved }, pairingToken);
+    return run("open_tab", { url: resolved, active: true }, pairingToken);
+  });
   server.tool("browser_close_tab", "Close a browser tab.", { tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("close_tab", p, pairingToken));
   server.tool("browser_focus_tab", "Switch focus to a browser tab.", { tabId: z.number().int(), ...tokenField }, async ({ pairingToken, ...p }) => run("focus_tab", p, pairingToken));
   server.tool("browser_split_screen", "Split browser side-by-side (AI chat left, website right) so the user can watch live actions. Pass enabled: false to merge tabs back.", {
