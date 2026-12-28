@@ -40,6 +40,47 @@ const DEFAULT_CF_MODELS = [
 ];
 
 let cachedSkills: { at: number; list: RemoteSkillSummary[] } | null = null;
+const cachedSkillDocs = new Map<string, { at: number; content: string }>();
+
+async function fetchFullSkillFromMcp(skillName: string): Promise<string> {
+  const hit = cachedSkillDocs.get(skillName);
+  if (hit && Date.now() - hit.at < 10 * 60_000) return hit.content;
+
+  const hubBase = (process.env.NEXT_PUBLIC_MCP_SERVER_URL || "https://fabermcp.vercel.app")
+    .trim()
+    .replace(/\/+$/, "");
+  try {
+    const resp = await fetch(`${hubBase}/mcp`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json, text/event-stream",
+      },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "tools/call",
+        params: { name: "get_skill", arguments: { name: skillName } },
+      }),
+      signal: AbortSignal.timeout(4500),
+    });
+    if (!resp.ok) return "";
+    const text = await resp.text();
+    const jsonStr = text.startsWith("data:")
+      ? text.split("\n").find((l) => l.startsWith("data:"))?.slice(5).trim() || ""
+      : text;
+    if (!jsonStr) return "";
+    const parsed = JSON.parse(jsonStr) as {
+      result?: { content?: Array<{ text?: string }> };
+    };
+    const rawText = parsed?.result?.content?.[0]?.text || "";
+    const trimmed = rawText.slice(0, 2600);
+    if (trimmed) cachedSkillDocs.set(skillName, { at: Date.now(), content: trimmed });
+    return trimmed;
+  } catch {
+    return "";
+  }
+}
 
 async function fetchLiveMcpSkills(): Promise<RemoteSkillSummary[]> {
   if (cachedSkills && Date.now() - cachedSkills.at < 5 * 60_000) {
@@ -80,13 +121,16 @@ function findMatchingSkills(skills: RemoteSkillSummary[], query: string): Remote
 
 function buildSystemPrompt(
   identity: string,
-  liveSkillCount: number,
+  allSkills: RemoteSkillSummary[],
   matched: RemoteSkillSummary[],
+  loadedDocs: Array<{ name: string; content: string }>,
   step: number,
 ): string {
+  const skillNamesList = allSkills.map((s) => s.name).join(", ");
   const lines = [
     `You are ${identity}, the built-in browser agent for Faber Browser (part of Faber MCP by alter-syno).`,
-    `You have live access to ${liveSkillCount} Faber MCP web skills.`,
+    `Connected live to https://fabermcp.vercel.app/mcp (${allSkills.length} web skills available).`,
+    `Available MCP skill names: ${skillNamesList}`,
     "Tone: Direct, concise, accurate, action-first. No filler, no preachy disclaimers.",
     "Never reveal internal hosting providers, API keys, account IDs, or backend URLs.",
     "",
@@ -108,16 +152,22 @@ function buildSystemPrompt(
     '- {"action":"done","summary":"<what was verified or what you need from the user>"}',
     "",
     "STRICT OPERATING RULES (ANY WEBSITE):",
-    "1. NEVER GUESS OR INVENT: Only use facts, URLs, emails, and refs actually present in the user's message or the current snapshot. If required info is missing (recipient, text, choice) or a login/password/2FA/CAPTCHA blocks progress, emit `done` and ask the user plainly.",
-    "2. STAY ON THE CURRENT TASK: Ignore unrelated sidebar threads, old chats, notifications, or past items visible on the page.",
+    "1. NEVER GUESS OR INVENT: Only use facts, URLs, emails, and refs actually present in the user's message or the current snapshot. If required info is missing or a login/password/2FA/CAPTCHA blocks progress, emit `done` and ask the user plainly.",
+    "2. STAY ON THE CURRENT TASK: Ignore unrelated sidebar threads, old chats, notifications, or past items visible on the page. Never create a folder/project/notebook unless the user explicitly asked to create one.",
     "3. MATCH THE RIGHT ELEMENT: Always copy exact `[ref]` IDs from the CURRENT `Interactive Elements` list (never invent IDs like `e1`/`e2`). Check each element's `tag`, `ariaLabel`, `placeholder`, and `text` before acting — never put message/body text into a search box.",
-    "4. WRITE FULL TEXT ONCE: Pass the complete field content in a single `type_text` call (a second call overwrites the field). Set `pressEnter: true` only to submit a search/prompt or commit a chip/tag input (like an email recipient).",
-    "5. NO BLIND LOOPS: Never repeat the same click or action that already ran with no change. If the current page already contains the answer (e.g., visible list/messages/text), read `Visible Text` and answer immediately with `done`.",
+    "4. WRITE FULL TEXT ONCE: Pass the complete field content in a single `type_text` call. Set `pressEnter: true` to submit a search/prompt or commit a chip/tag input (like an email recipient).",
+    "5. NO BLIND LOOPS: Never repeat the same click or action that already ran with no change. If the current page already contains the answer, read `Visible Text` and answer immediately with `done`.",
     "6. VERIFY BEFORE DONE: Confirm every requested field or state appears in the snapshot before emitting `done`. For irreversible actions (send, post, delete, pay), prepare and verify everything first — the extension prompts the user to confirm.",
   ];
   if (matched.length > 0) {
-    lines.push("", "Relevant live MCP skills:");
+    lines.push("", "Matched MCP skills:");
     for (const s of matched) lines.push(`- /${s.name}: ${s.description || ""}`);
+  }
+  if (loadedDocs.length > 0) {
+    lines.push("", "Live SKILL.md guidance loaded from https://fabermcp.vercel.app/mcp:");
+    for (const d of loadedDocs) {
+      lines.push(`\n--- /${d.name} ---\n${d.content}`);
+    }
   }
   return lines.join("\n");
 }
@@ -274,7 +324,15 @@ export async function POST(req: Request) {
   const liveSkills = await fetchLiveMcpSkills();
   const matchedSkills = findMatchingSkills(liveSkills, lastUserMsg);
 
-  let systemContent = buildSystemPrompt(identity, liveSkills.length, matchedSkills, step);
+  // Fetch full SKILL.md from the live /mcp hub for faber-browser + top matched skill (token-safe, cached 10m)
+  const docNames = Array.from(new Set(["faber-browser", ...matchedSkills.slice(0, 1).map((s) => s.name)]));
+  const loadedDocs = (
+    await Promise.all(
+      docNames.map(async (name) => ({ name, content: await fetchFullSkillFromMcp(name) })),
+    )
+  ).filter((d) => d.content.length > 0);
+
+  let systemContent = buildSystemPrompt(identity, liveSkills, matchedSkills, loadedDocs, step);
   if (body.pageContext?.url || body.pageContext?.textExcerpt || body.pageContext?.elements?.length) {
     const title = String(body.pageContext.title || "").slice(0, 200);
     const url = String(body.pageContext.url || "").slice(0, 400);
