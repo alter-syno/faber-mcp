@@ -916,13 +916,24 @@ async function executeCommand(action, params, settings) {
       label = info.label || action;
     }
 
-    try {
-      await trustedHoverAt(tab.id, x, y, label || "cursor");
-      return { moved: true, mode: "cdp_hover", x, y, label };
-    } catch {
-      await moveCursorSmooth(tab.id, x, y, label || "cursor");
-      return { moved: true, mode: "visual_only", x, y, label };
-    }
+    await flashTabIndicator(tab.id, action === "hover" ? "hovering" : "moving cursor");
+    await moveCursorSmooth(tab.id, x, y, label || "cursor", false);
+    // Dispatch real DOM hover/move events directly on the element at (x, y) — zero debug bar needed
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      args: [x, y],
+      func: (px, py) => {
+        const el = document.elementFromPoint(px, py);
+        if (!el) return;
+        const opts = { bubbles: true, cancelable: true, view: window, clientX: px, clientY: py };
+        el.dispatchEvent(new PointerEvent("pointerover", opts));
+        el.dispatchEvent(new PointerEvent("pointerenter", { ...opts, bubbles: false }));
+        el.dispatchEvent(new MouseEvent("mouseover", opts));
+        el.dispatchEvent(new MouseEvent("mouseenter", { ...opts, bubbles: false }));
+        el.dispatchEvent(new MouseEvent("mousemove", opts));
+      },
+    });
+    return { moved: true, mode: "bezier_dom_hover", x, y, label };
   }
 
   if (action === "copy_to_clipboard") {
