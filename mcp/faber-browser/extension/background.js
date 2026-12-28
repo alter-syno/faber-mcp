@@ -771,10 +771,14 @@ async function executeCommand(action, params, settings) {
           const style = getComputedStyle(el);
           return rect.width > 0 && rect.height > 0 && style.visibility !== "hidden" && style.display !== "none";
         };
+        // Always clear previous snapshot refs so document.querySelector can NEVER match a stale element
+        document.querySelectorAll("[data-faber-ref]").forEach((n) => n.removeAttribute("data-faber-ref"));
+        window.__faberRefGen = (window.__faberRefGen || 0) + 1;
+        const gen = window.__faberRefGen;
         const selector = "a, button, input, textarea, select, [role='button'], [role='link'], [contenteditable='true']";
         const nodes = Array.from(document.querySelectorAll(selector)).filter(isVisible).slice(0, limit);
         const elements = nodes.map((el, idx) => {
-          const ref = `f${idx + 1}`;
+          const ref = `g${gen}f${idx + 1}`;
           el.setAttribute("data-faber-ref", ref);
           const tag = el.tagName.toLowerCase();
           const text = (el.innerText || el.getAttribute("aria-label") || el.getAttribute("placeholder") || el.getAttribute("title") || "").trim().replace(/\s+/g, " ").slice(0, 120);
