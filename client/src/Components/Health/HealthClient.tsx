@@ -68,6 +68,86 @@ interface HealthResponse {
   };
 }
 
+function BrowserIcon({ name, size = 15 }: { name: string; size?: number }) {
+  const b = name.toLowerCase();
+  const props = { width: size, height: size, viewBox: "0 0 24 24", className: "shrink-0", "aria-hidden": true as const };
+
+  if (b.includes("brave")) {
+    return (
+      <svg {...props} fill="none">
+        <path d="M12 2L4.5 5.2l1 10.6L12 22l6.5-6.2 1-10.6L12 2z" fill="#FB542B" />
+        <path d="M12 5.4l-4.2 1.8.6 7.1L12 18.2l3.6-3.9.6-7.1L12 5.4z" fill="#fff" fillOpacity=".92" />
+        <path d="M9.4 10.5L12 12l2.6-1.5-.8 3.2-1.8 1.5-1.8-1.5-.8-3.2z" fill="#FB542B" />
+      </svg>
+    );
+  }
+  if (b.includes("edge")) {
+    return (
+      <svg {...props} fill="none">
+        <circle cx="12" cy="12" r="10" fill="#0078D4" />
+        <path d="M19.5 14.5c-1.8 3.4-5.7 5.2-9.5 4.2-3.1-.8-5.4-3.3-5.8-6.4 1.6-1.9 4.2-2.9 6.8-2.4-2.1 1-3.4 3.1-3.1 5.3.3 2.1 2.2 3.6 4.4 3.4 2.1-.2 4.1-1.3 5.2-3.1 1-.3 1.6-.6 2-1z" fill="#50E6FF" />
+        <path d="M12 2a10 10 0 0 1 9.6 7.2c-1.4-2.1-4-3.3-6.7-2.9-2.8.4-5 2.4-5.5 5-.2-3.6 1.8-6.8 5-8.1-.8-.8-1.6-1.2-2.4-1.2z" fill="#1C97F3" />
+      </svg>
+    );
+  }
+  if (b.includes("firefox")) {
+    return (
+      <svg {...props} fill="none">
+        <circle cx="12" cy="12" r="9.5" fill="#4A2B8C" />
+        <path d="M18.6 6.8c1.7 1.6 2.9 3.9 2.9 6.3 0 5-4.3 8.9-9.5 8.9-4.5 0-8.3-3-9.2-7.2 1.2 2.4 3.7 4 6.6 4 3.9 0 7-3 7-6.8 0-2-.9-3.9-2.3-5.2 1.5-.3 3.1-.1 4.5 0z" fill="#FF7139" />
+        <circle cx="12" cy="13" r="4.2" fill="#FFCB00" fillOpacity=".9" />
+      </svg>
+    );
+  }
+  if (b.includes("opera")) {
+    return (
+      <svg {...props} fill="none">
+        <ellipse cx="12" cy="12" rx="9" ry="9.8" fill="#FF1B2D" />
+        <ellipse cx="12" cy="12" rx="4.2" ry="6.4" fill="#141413" />
+      </svg>
+    );
+  }
+  if (b.includes("vivaldi")) {
+    return (
+      <svg {...props} fill="none">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#EF3939" />
+        <path d="M7.5 8.2L11.4 16c.3.6 1 .6 1.3 0l3.8-7.8c.3-.6-.1-1.3-.8-1.3-.5 0-.9.3-1.1.7L12 13.1 9.4 7.6c-.2-.4-.6-.7-1.1-.7-.7 0-1.1.7-.8 1.3z" fill="#fff" />
+      </svg>
+    );
+  }
+  if (b.includes("arc")) {
+    return (
+      <svg {...props} fill="none">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#3B82F6" />
+        <path d="M7 17c1.5-5.5 3.6-8.5 5-8.5s3.5 3 5 8.5" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M9.5 13.5h5" stroke="#F9A8D4" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (b.includes("safari")) {
+    return (
+      <svg {...props} fill="none">
+        <circle cx="12" cy="12" r="10" fill="#1E90FF" />
+        <circle cx="12" cy="12" r="8" stroke="#fff" strokeOpacity=".45" strokeWidth="1" />
+        <path d="M16.5 7.5l-3.1 6-5.9 3 3-5.9 6-3.1z" fill="#fff" />
+        <path d="M16.5 7.5l-3.1 6-2.9-2.9 6-3.1z" fill="#FF3B30" />
+      </svg>
+    );
+  }
+  if (b.includes("chrome") || b.includes("chromium")) {
+    return (
+      <svg {...props} fill="none">
+        <circle cx="12" cy="12" r="10" fill="#EA4335" />
+        <path d="M12 12L20.66 7A10 10 0 0 1 12 22l-4-6.93L12 12z" fill="#FBBC05" />
+        <path d="M12 12L12 22A10 10 0 0 1 3.34 7L8 15.07 12 12z" fill="#34A853" />
+        <circle cx="12" cy="12" r="4.6" fill="#fff" />
+        <circle cx="12" cy="12" r="3.6" fill="#4285F4" />
+      </svg>
+    );
+  }
+  return <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />;
+}
+
 function getAgentIcon(label: string): { src: string; mono: boolean } | null {
   const l = label.toLowerCase();
   if (l.includes("claude")) return { src: "/icons/agents/claude-desktop.svg", mono: false };
@@ -207,7 +287,11 @@ function HealthSkeleton() {
           {Array.from({ length: 2 }).map((_, i) => (
             <div key={i} className="space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <SkeletonLine className="h-3 w-16" />
+                <div className="flex items-center gap-2">
+                  <SkeletonLine className="h-3 w-4" />
+                  <SkeletonLine className="h-4 w-4 shrink-0 rounded-full" />
+                  <SkeletonLine className="h-3 w-16" />
+                </div>
                 <SkeletonLine className="h-3 w-14" />
               </div>
               <SkeletonLine className="h-1.5 w-full rounded-full" />
@@ -590,10 +674,11 @@ export function HealthClient() {
                       {data.browser.topBrowsers.map((br, idx) => (
                         <li key={br.browser} className="space-y-1">
                           <div className="flex items-center justify-between gap-2 text-xs">
-                            <span className="flex items-center gap-1.5 font-medium">
+                            <span className="flex items-center gap-2 font-medium">
                               <span className="w-4 font-mono text-[10px] text-[var(--text-secondary)]">
                                 #{idx + 1}
                               </span>
+                              <BrowserIcon name={br.browser} size={15} />
                               <span>{br.browser}</span>
                             </span>
                             <span className="font-mono text-[11px] text-[var(--text-secondary)]">

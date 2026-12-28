@@ -12,6 +12,14 @@ Read `references/rules.md` first. Use the connected `faber-browser` MCP tools to
 - **Web Relay Mode (Claude Web / ChatGPT Web / Gemini Web):** add the **permanent MCP URL** once: `https://fabermcp.vercel.app/mcp` (all-in-one hub) or `https://fabermcp.vercel.app/mcp/faber-browser` (isolated). Switch the extension to **Web Relay (wss://)** and click **Connect**. When you regenerate your Pairing Token, just paste the new token into chat — **no need to recreate the MCP connector**.
 - **Local Mode (IDEs / CLIs):** keep **Local (127.0.0.1)** selected, copy the Pairing Token, set `FABER_BROWSER_TOKEN`, and click **Connect**.
 
+## Permission Policy (Ask Once to Allow All, Gate Critical Actions)
+1. **Before starting a multi-step browser task**, ask the user **ONCE** using interactive choices (when supported by the AI app):
+   - **Allow all routine actions for this task** (recommended)
+   - **Always allow routine browser actions**
+   - **Ask before every step**
+2. Once the user allows routine actions, **execute them continuously without interrupting on every step** (`open_tab`, `navigate`, `split_screen`, `snapshot`, non-destructive `click`, drafting `type_text`, `scroll`, `screenshot`, `list_images`, `read_image`, `download`, `copy`/`paste`). Use `browser_batch` for 2+ sequential steps.
+3. **Critical-Task Gate (ALWAYS confirm even when "Allow always" is active):** ALWAYS pause and ask explicit confirmation right before executing any **irreversible or external** action — e.g. **sending an email/DM after drafting and verifying all fields**, posting publicly, submitting payments/orders, deleting items/accounts, changing security settings, or running `browser_eval_js` (`confirmed: true`).
+
 ## Standard Action Loop (Fast & Continuous)
 1. If a tool returns `PAIRING_TOKEN_REQUIRED`, ask the user for their **Pairing Token** from the Faber Browser extension popup once, then reuse it across calls.
 2. **Use `browser_batch` for 2+ sequential steps** (cuts `"Connecting to Faber MCP"` prompts and speeds up tasks 5×). Do NOT ask unnecessary questions between safe intermediate steps — execute the whole flow continuously, ending with `get_page_snapshot` to verify every field stuck.
