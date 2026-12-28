@@ -1,6 +1,7 @@
 let state = null;
 let chatHistory = [];
 let activeMode = "local";
+let activeProvider = "air-gpt";
 const CHAT_API_URL = "https://fabermcp.vercel.app/api/chat";
 const RISKY_TEXT_RE = /\b(send|post|publish|delete|remove|pay|purchase|buy|submit order|confirm order)\b/i;
 
@@ -172,10 +173,27 @@ async function captureCompactSnapshot() {
           return r.width >= 6 && r.height >= 6 && s.visibility !== "hidden" && s.display !== "none";
         };
         const sel = "a, button, input, textarea, select, [role='button'], [role='textbox'], [contenteditable='true']";
+        const seen = new Set();
+        const collected = [];
+        const addNode = (node) => {
+          if (collected.length >= 85 || seen.has(node) || !isVis(node)) return;
+          seen.add(node);
+          collected.push(node);
+        };
+        // 1. Prioritize open dialogs/modals FIRST (so Gmail Compose To/Subject/Body/Send are ALWAYS captured!)
+        for (const dlg of Array.from(document.querySelectorAll("[role='dialog'], dialog, .nH.Hd"))) {
+          for (const node of Array.from(dlg.querySelectorAll(sel))) addNode(node);
+        }
+        // 2. Then prioritize inputs/textareas/editable fields anywhere on the page
+        for (const node of Array.from(document.querySelectorAll("input, textarea, select, [role='textbox'], [contenteditable='true']"))) {
+          addNode(node);
+        }
+        // 3. Finally fill remaining slots with visible buttons/links
+        for (const node of Array.from(document.querySelectorAll("button, [role='button'], a"))) {
+          addNode(node);
+        }
         const elements = [];
-        for (const node of Array.from(document.querySelectorAll(sel))) {
-          if (elements.length >= 55) break;
-          if (!isVis(node)) continue;
+        for (const node of collected) {
           const ref = `e${elements.length + 1}`;
           node.setAttribute("data-faber-ai-ref", ref);
           const tag = node.tagName.toLowerCase();
@@ -339,7 +357,7 @@ async function handleChatSubmit(e) {
   renderChat();
   sendBtn.disabled = true;
 
-  const MAX_STEPS = 6;
+  const MAX_STEPS = 8;
   const loopMessages = chatHistory
     .filter((m) => m.role === "user" || m.role === "assistant")
     .slice(-10)
@@ -347,13 +365,13 @@ async function handleChatSubmit(e) {
 
   try {
     for (let step = 1; step <= MAX_STEPS; step++) {
-      stepLabel.textContent = `Step ${step}/${MAX_STEPS}...`;
+      stepLabel.textContent = `${step}/${MAX_STEPS}...`;
       const pageContext = el("attachPageToggle").checked ? await captureCompactSnapshot() : undefined;
 
       const resp = await fetch(CHAT_API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: loopMessages, pageContext, step }),
+        body: JSON.stringify({ messages: loopMessages, pageContext, step, provider: activeProvider }),
       });
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok || !data.reply) {
@@ -394,8 +412,26 @@ async function handleChatSubmit(e) {
 }
 
 async function init() {
-  const saved = await chrome.storage.local.get(["faberAiChatHistory"]);
+  const saved = await chrome.storage.local.get(["faberAiChatHistory", "faberAiProvider"]);
   if (Array.isArray(saved.faberAiChatHistory)) chatHistory = saved.faberAiChatHistory;
+  if (saved.faberAiProvider === "faber-ai" || saved.faberAiProvider === "air-gpt") {
+    activeProvider = saved.faberAiProvider;
+  }
+  const syncProviderUI = () => {
+    el("modelFaberBtn").classList.toggle("active", activeProvider === "faber-ai");
+    el("modelAirBtn").classList.toggle("active", activeProvider === "air-gpt");
+  };
+  syncProviderUI();
+  el("modelFaberBtn").addEventListener("click", async () => {
+    activeProvider = "faber-ai";
+    syncProviderUI();
+    await chrome.storage.local.set({ faberAiProvider: activeProvider });
+  });
+  el("modelAirBtn").addEventListener("click", async () => {
+    activeProvider = "air-gpt";
+    syncProviderUI();
+    await chrome.storage.local.set({ faberAiProvider: activeProvider });
+  });
   renderChat();
 
   const res = await send({ type: "get_status" });

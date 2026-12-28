@@ -202,7 +202,30 @@ button { font-family: inherit; cursor: pointer; }
   color: var(--muted);
 }
 .chat-step { color: var(--text-2); font-weight: 500; }
-.chat-meta-actions { display: flex; align-items: center; gap: 10px; }
+.chat-meta-actions { display: flex; align-items: center; gap: 8px; }
+.model-switch {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 2px;
+  gap: 2px;
+}
+.model-switch button {
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.model-switch button.active {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+}
 .inline-check { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
 .inline-check input { accent-color: var(--text); margin: 0; }
 

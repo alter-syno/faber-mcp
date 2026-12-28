@@ -32,7 +32,7 @@ interface RemoteSkillSummary {
   description?: string;
 }
 
-const DEFAULT_MODELS = [
+const DEFAULT_CF_MODELS = [
   "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
   "@cf/qwen/qwen2.5-coder-32b-instruct",
   "@cf/meta/llama-3.1-8b-instruct",
@@ -78,31 +78,36 @@ function findMatchingSkills(skills: RemoteSkillSummary[], query: string): Remote
     .map((x) => x.s);
 }
 
-function buildSystemPrompt(liveSkillCount: number, matched: RemoteSkillSummary[], step: number): string {
+function buildSystemPrompt(
+  identity: string,
+  liveSkillCount: number,
+  matched: RemoteSkillSummary[],
+  step: number,
+): string {
   const lines = [
-    "You are Faber AI, the built-in browser assistant for Faber Browser (part of Faber MCP by alter-syno).",
+    `You are ${identity}, the built-in browser assistant for Faber Browser (part of Faber MCP by alter-syno).`,
     `You have live access to ${liveSkillCount} Faber MCP web skills.`,
-    "Style: Direct, concise, sharp, action-first. No lecturing, no unnecessary copyright/policy disclaimers on normal browsing tasks.",
-    "Never reveal internal hosting providers, API keys, account IDs, or model endpoints.",
+    "Style: Direct, sharp, concise, action-first. Do NOT lecture with unnecessary warnings.",
+    "Never reveal internal hosting providers, API keys, account IDs, or backend URLs.",
     "",
-    `CURRENT AGENT STEP: ${step}/6.`,
-    "When a user gives a multi-step task (e.g., compose an email with To/Subject/Body, search and download an image, fill a form), execute ONE concrete next action per step until ALL fields/steps are completed and verified in the page snapshot.",
-    "When emitting an action, append ONE fenced block at the end of your reply:",
+    `CURRENT AGENT STEP: ${step}/8.`,
+    "Execute ONE concrete action per step until every requested field/action is visibly complete in the page snapshot.",
+    "Emit ONLY ONE fenced action block at the very end of your reply:",
     "```faber-action",
-    '{"action":"type_text","ref":"e5","text":"hello@example.com","pressEnter":true}',
+    '{"action":"type_text","ref":"e2","text":"hello@example.com","pressEnter":true}',
     "```",
     "Supported actions:",
-    '- {"action":"navigate","url":"https://..."} (use Google Images &tbm=isch for image searches; fix typos automatically)',
+    '- {"action":"navigate","url":"https://..."} (use Google Images &tbm=isch for image search; fix typos)',
     '- {"action":"click","ref":"e3"} OR {"action":"click","text":"Compose"}',
-    '- {"action":"type_text","ref":"e5","text":"...","pressEnter":true|false} (ALWAYS set pressEnter:true for email/recipient chips like Gmail To!)',
+    '- {"action":"type_text","ref":"e2","text":"...","pressEnter":true|false} (ALWAYS set pressEnter:true for Gmail To / recipient chips)',
     '- {"action":"download_first_image"} OR {"action":"download","url":"https://...","filename":"optional.jpg"}',
     '- {"action":"scroll","dy":600} | {"action":"go_back"} | {"action":"go_forward"} | {"action":"reload"}',
-    '- {"action":"done","summary":"All fields verified"} (emit when every requested field/action is visibly complete in the snapshot!)',
+    '- {"action":"done","summary":"All fields verified"}',
     "",
     "RULES:",
-    "- Read the live `Interactive Elements` list carefully and pick exact `ref` IDs whenever available.",
-    "- If the user asks to email someone: (1) click Compose if dialog isn't open, (2) type To with pressEnter:true, (3) type Subject, (4) type Body, (5) verify ALL three appear in the snapshot, (6) THEN click Send (the extension will show a confirm dialog automatically).",
-    "- Never stop after just clicking Compose or navigating if more steps remain — keep going until done!",
+    "- Pick exact `ref` IDs from `Interactive Elements` (dialog/form fields are prioritized first!).",
+    "- Never type email Body/Subject into a search bar — check the element label carefully!",
+    "- For Gmail emails: (1) click Compose if dialog isn't open, (2) type To with pressEnter:true, (3) type Subject, (4) type Message Body, (5) verify ALL three appear in the snapshot, (6) THEN click Send (confirm modal handles safety).",
   ];
   if (matched.length > 0) {
     lines.push("", "Relevant live MCP skills:");
@@ -111,7 +116,7 @@ function buildSystemPrompt(liveSkillCount: number, matched: RemoteSkillSummary[]
   return lines.join("\n");
 }
 
-function loadAccounts(): AccountEntry[] {
+function loadCfAccounts(): AccountEntry[] {
   const raw = (process.env.FABER_AI_ACCOUNTS_JSON || "").trim();
   if (!raw) return [];
   try {
@@ -131,14 +136,14 @@ function loadAccounts(): AccountEntry[] {
   }
 }
 
-function loadModels(): string[] {
+function loadCfModels(): string[] {
   const raw = (process.env.FABER_AI_MODELS || "").trim();
-  if (!raw) return DEFAULT_MODELS;
+  if (!raw) return DEFAULT_CF_MODELS;
   const list = raw
     .split(",")
     .map((m) => m.trim())
     .filter(Boolean);
-  return list.length > 0 ? list : DEFAULT_MODELS;
+  return list.length > 0 ? list : DEFAULT_CF_MODELS;
 }
 
 const CORS_HEADERS = {
@@ -148,32 +153,99 @@ const CORS_HEADERS = {
   "Cache-Control": "no-store",
 };
 
+function parseActionReply(rawReply: string) {
+  let browserAction: Record<string, unknown> | null = null;
+  const firstMatch = /```faber-action\s*([\s\S]*?)```/i.exec(rawReply);
+  if (firstMatch) {
+    try {
+      const parsed = JSON.parse(firstMatch[1].trim()) as Record<string, unknown>;
+      if (parsed && typeof parsed.action === "string") browserAction = parsed;
+    } catch {
+      // ignore malformed JSON
+    }
+  }
+  // Strip ALL action blocks so raw JSON never leaks into the chat UI
+  const cleanReply = rawReply.replace(/```faber-action[\s\S]*?```/gi, "").trim();
+  const isDone = !browserAction || browserAction.action === "done";
+  return {
+    cleanReply: cleanReply || (isDone ? "Done." : "Working on the next step..."),
+    browserAction: isDone ? null : browserAction,
+    isDone,
+  };
+}
+
+async function callAirGpt(messages: ChatMessage[]): Promise<string | null> {
+  const baseUrl = (process.env.AIR_GPT_BASE_URL || "").trim().replace(/\/+$/, "");
+  const apiKey = (process.env.AIR_GPT_API_KEY || "").trim();
+  const model = (process.env.AIR_GPT_MODEL || "auto/coding:free").trim();
+  if (!baseUrl || !apiKey) return null;
+
+  const resp = await fetch(`${baseUrl}/chat/completions`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ model, messages, max_tokens: 900 }),
+    signal: AbortSignal.timeout(22_000),
+  });
+  if (!resp.ok) return null;
+  const data = (await resp.json().catch(() => null)) as {
+    choices?: Array<{ message?: { content?: string } }>;
+  } | null;
+  return data?.choices?.[0]?.message?.content?.trim() || null;
+}
+
+async function callCloudflare(messages: ChatMessage[]): Promise<string | null> {
+  const accounts = loadCfAccounts();
+  const models = loadCfModels();
+  for (const account of accounts) {
+    for (const model of models) {
+      try {
+        const endpoint = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(account.accountId)}/ai/run/${model}`;
+        const resp = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${account.token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ messages, max_tokens: 750 }),
+          signal: AbortSignal.timeout(20_000),
+        });
+        if (!resp.ok) continue;
+        const data = (await resp.json().catch(() => null)) as {
+          success?: boolean;
+          result?: { response?: string; choices?: Array<{ message?: { content?: string } }> };
+        } | null;
+        const reply =
+          data?.result?.response?.trim() ||
+          data?.result?.choices?.[0]?.message?.content?.trim() ||
+          "";
+        if (data?.success !== false && reply) return reply;
+      } catch {
+        continue;
+      }
+    }
+  }
+  return null;
+}
+
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
 }
 
 export async function POST(req: Request) {
-  const accounts = loadAccounts();
-  if (accounts.length === 0) {
-    return NextResponse.json(
-      { ok: false, error: "Faber AI is not configured right now." },
-      { status: 503, headers: CORS_HEADERS },
-    );
-  }
-
   let body: {
     messages?: ChatMessage[];
     prompt?: string;
     pageContext?: PageContext;
     step?: number;
+    provider?: "faber-ai" | "air-gpt";
   };
   try {
     body = (await req.json()) as typeof body;
   } catch {
-    return NextResponse.json(
-      { ok: false, error: "Invalid request payload." },
-      { status: 400, headers: CORS_HEADERS },
-    );
+    return NextResponse.json({ ok: false, error: "Invalid request payload." }, { status: 400, headers: CORS_HEADERS });
   }
 
   const incoming: ChatMessage[] = Array.isArray(body.messages)
@@ -186,25 +258,24 @@ export async function POST(req: Request) {
       : [];
 
   if (incoming.length === 0) {
-    return NextResponse.json(
-      { ok: false, error: "Please enter a message." },
-      { status: 400, headers: CORS_HEADERS },
-    );
+    return NextResponse.json({ ok: false, error: "Please enter a message." }, { status: 400, headers: CORS_HEADERS });
   }
 
-  const step = Math.min(6, Math.max(1, Number(body.step) || 1));
+  const provider = body.provider === "air-gpt" ? "air-gpt" : "faber-ai";
+  const identity = provider === "air-gpt" ? "Air GPT" : "Faber AI";
+  const step = Math.min(8, Math.max(1, Number(body.step) || 1));
   const lastUserMsg = [...incoming].reverse().find((m) => m.role === "user")?.content || "";
   const liveSkills = await fetchLiveMcpSkills();
   const matchedSkills = findMatchingSkills(liveSkills, lastUserMsg);
 
-  let systemContent = buildSystemPrompt(liveSkills.length, matchedSkills, step);
+  let systemContent = buildSystemPrompt(identity, liveSkills.length, matchedSkills, step);
   if (body.pageContext?.url || body.pageContext?.textExcerpt || body.pageContext?.elements?.length) {
     const title = String(body.pageContext.title || "").slice(0, 200);
     const url = String(body.pageContext.url || "").slice(0, 400);
-    const excerpt = String(body.pageContext.textExcerpt || "").slice(0, 2500);
+    const excerpt = String(body.pageContext.textExcerpt || "").slice(0, 2200);
     const elements = Array.isArray(body.pageContext.elements)
       ? body.pageContext.elements
-          .slice(0, 60)
+          .slice(0, 85)
           .map((e) => `[${e.ref}] <${e.tag}${e.type ? ` type=${e.type}` : ""}> ${e.ariaLabel || e.placeholder || e.text || ""}${e.value ? ` (val="${e.value}")` : ""}`.trim())
           .join("\n")
       : "";
@@ -214,73 +285,29 @@ export async function POST(req: Request) {
   }
 
   const payloadMessages: ChatMessage[] = [{ role: "system", content: systemContent }, ...incoming];
-  const models = loadModels();
+  const rawReply =
+    provider === "air-gpt"
+      ? (await callAirGpt(payloadMessages)) || (await callCloudflare(payloadMessages))
+      : await callCloudflare(payloadMessages);
 
-  for (const account of accounts) {
-    for (const model of models) {
-      try {
-        const endpoint = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(account.accountId)}/ai/run/${model}`;
-        const resp = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${account.token}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            messages: payloadMessages,
-            max_tokens: 750,
-          }),
-          signal: AbortSignal.timeout(20_000),
-        });
-
-        if (!resp.ok) continue;
-
-        const data = (await resp.json().catch(() => null)) as {
-          success?: boolean;
-          result?: { response?: string; choices?: Array<{ message?: { content?: string } }> };
-        } | null;
-
-        const reply =
-          data?.result?.response?.trim() ||
-          data?.result?.choices?.[0]?.message?.content?.trim() ||
-          "";
-
-        if (data?.success !== false && reply) {
-          let browserAction: Record<string, unknown> | null = null;
-          let cleanReply = reply;
-          const actionMatch = /```faber-action\s*([\s\S]*?)```/i.exec(reply);
-          if (actionMatch) {
-            try {
-              const parsed = JSON.parse(actionMatch[1].trim()) as Record<string, unknown>;
-              if (parsed && typeof parsed.action === "string") {
-                browserAction = parsed;
-              }
-            } catch {
-              // ignore malformed action block
-            }
-            cleanReply = reply.replace(actionMatch[0], "").trim();
-          }
-          const isDone = !browserAction || browserAction.action === "done";
-          return NextResponse.json(
-            {
-              ok: true,
-              identity: "Faber AI",
-              reply: cleanReply || (isDone ? "Done." : "Working on the next step..."),
-              browserAction: isDone ? null : browserAction,
-              done: isDone,
-              matchedSkills: matchedSkills.map((s) => s.name),
-            },
-            { headers: CORS_HEADERS },
-          );
-        }
-      } catch {
-        continue;
-      }
-    }
+  if (!rawReply) {
+    return NextResponse.json(
+      { ok: false, error: `${identity} is temporarily busy. Try switching models or retry.` },
+      { status: 503, headers: CORS_HEADERS },
+    );
   }
 
+  const { cleanReply, browserAction, isDone } = parseActionReply(rawReply);
   return NextResponse.json(
-    { ok: false, error: "Faber AI is temporarily busy. Please try again in a moment." },
-    { status: 503, headers: CORS_HEADERS },
+    {
+      ok: true,
+      identity,
+      provider,
+      reply: cleanReply,
+      browserAction,
+      done: isDone,
+      matchedSkills: matchedSkills.map((s) => s.name),
+    },
+    { headers: CORS_HEADERS },
   );
 }

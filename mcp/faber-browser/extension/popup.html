@@ -40,8 +40,12 @@
     <!-- Chat Mode -->
     <main id="chatView" class="chat-view hidden">
       <div class="chat-meta">
-        <span class="chat-step" id="chatStepStatus">Ready</span>
+        <div class="model-switch" role="group" aria-label="AI Model">
+          <button id="modelFaberBtn" type="button" class="active">Faber AI</button>
+          <button id="modelAirBtn" type="button">Air GPT</button>
+        </div>
         <div class="chat-meta-actions">
+          <span class="chat-step" id="chatStepStatus">Ready</span>
           <label class="inline-check" title="Send current page context and interactive elements">
             <input id="attachPageToggle" type="checkbox" checked />
             <span>Page</span>
