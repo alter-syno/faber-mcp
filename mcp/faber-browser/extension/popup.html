@@ -9,20 +9,27 @@
   <body>
     <header class="header">
       <div class="brand">
-        <span class="dot" id="statusDot"></span>
+        <div class="logo-mark" aria-hidden="true">
+          <span class="diamond"></span>
+        </div>
         <div>
-          <h1>Faber Browser</h1>
-          <p id="statusText">Disconnected</p>
+          <div class="title-row">
+            <h1>Faber Browser</h1>
+            <span class="version">v2.2</span>
+          </div>
+          <p class="status-line">
+            <span class="dot" id="statusDot"></span>
+            <span id="statusText">Disconnected</span>
+          </p>
         </div>
       </div>
       <button id="toggleBtn" class="btn-primary" type="button">Connect</button>
     </header>
 
-    <section class="card">
-      <label class="label">Connection Mode</label>
-      <div class="segmented">
-        <button id="modeLocal" type="button">Local (127.0.0.1)</button>
-        <button id="modeRelay" type="button">Web Relay (wss://)</button>
+    <section class="panel">
+      <div class="segmented" role="tablist" aria-label="Connection Mode">
+        <button id="modeLocal" type="button" role="tab">Local IDE</button>
+        <button id="modeRelay" type="button" role="tab">Web Relay</button>
       </div>
 
       <div id="localFields" class="field">
@@ -36,7 +43,7 @@
       </div>
     </section>
 
-  <section class="card">
+    <section class="panel">
       <div class="row-between">
         <label class="label" for="tokenInput">Pairing Token</label>
         <button id="regenBtn" class="btn-link" type="button">Regenerate</button>
@@ -45,31 +52,45 @@
         <input id="tokenInput" type="text" readonly />
         <button id="copyTokenBtn" class="btn-ghost" type="button">Copy</button>
       </div>
-      <button id="copyMcpBtn" class="btn-subtle" type="button">Copy Permanent Web MCP URL (one-time setup)</button>
-      <p class="hint">Paste the Pairing Token in chat when the AI asks — no need to re-add the MCP connector.</p>
+      <button id="copyMcpBtn" class="btn-accent-soft" type="button">
+        Copy Permanent /mcp URL
+      </button>
+      <p class="hint">
+        Paste your token in chat once when the AI asks — no need to re-add the connector.
+      </p>
     </section>
 
-    <section class="card">
+    <section class="panel toggles">
       <label class="switch-row">
-        <span>Auto Split-Screen (AI + Site)</span>
+        <div>
+          <span class="switch-title">Auto Split-Screen</span>
+          <span class="switch-sub">Opens target sites beside AI chat</span>
+        </div>
         <input id="splitToggle" type="checkbox" checked />
       </label>
       <label class="switch-row">
-        <span>Pause AI Control</span>
+        <div>
+          <span class="switch-title">Pause AI Control</span>
+          <span class="switch-sub">Blocks all actions immediately</span>
+        </div>
         <input id="pauseToggle" type="checkbox" />
       </label>
       <label class="switch-row">
-        <span>Require Confirm for JS Eval</span>
+        <div>
+          <span class="switch-title">Confirm JS Eval</span>
+          <span class="switch-sub">Ask before running custom scripts</span>
+        </div>
         <input id="confirmToggle" type="checkbox" checked />
       </label>
-      <div class="field">
-        <label for="blocklistInput">Blocked Domains (one per line)</label>
-        <textarea id="blocklistInput" rows="3"></textarea>
-      </div>
+    </section>
+
+    <section class="panel">
+      <label class="label" for="blocklistInput">Protected Domains</label>
+      <textarea id="blocklistInput" rows="3" spellcheck="false"></textarea>
     </section>
 
     <footer class="footer">
-      <span>Last action: <strong id="lastAction">None yet</strong></span>
+      <span class="last-action">Last: <strong id="lastAction">Idle</strong></span>
       <button id="saveBtn" class="btn-ghost" type="button">Save</button>
     </footer>
 

@@ -47,7 +47,7 @@ async function setEdgeGlow(tabId, active = true) {
         if (!document.getElementById(styleId)) {
           const st = document.createElement("style");
           st.id = styleId;
-          st.textContent = `@keyframes faberGlowPulse{0%,100%{box-shadow:inset 0 0 28px 4px rgba(34,197,94,0.34),inset 0 0 64px 2px rgba(56,189,248,0.22)}50%{box-shadow:inset 0 0 42px 8px rgba(56,189,248,0.42),inset 0 0 88px 4px rgba(34,197,94,0.28)}}`;
+          st.textContent = `@keyframes faberGlowPulse{0%,100%{box-shadow:inset 0 0 28px 4px rgba(225,29,72,0.28),inset 0 0 64px 2px rgba(253,164,175,0.16)}50%{box-shadow:inset 0 0 42px 8px rgba(225,29,72,0.4),inset 0 0 88px 4px rgba(253,164,175,0.22)}}`;
           document.head.appendChild(st);
         }
         let el = document.getElementById(id);
@@ -305,20 +305,21 @@ async function flashTabIndicator(tabId, label) {
             top: "12px",
             right: "12px",
             zIndex: "2147483647",
-            background: "#111113",
-            color: "#f4f4f5",
-            border: "1px solid #22c55e",
+            background: "#141413",
+            color: "#f3f2ee",
+            border: "1px solid #403e39",
             borderRadius: "999px",
-            padding: "5px 11px",
+            padding: "5px 12px",
             fontSize: "11px",
-            fontFamily: "system-ui, sans-serif",
-            boxShadow: "0 4px 18px rgba(0,0,0,0.4)",
+            fontWeight: "500",
+            fontFamily: "Inter, system-ui, sans-serif",
+            boxShadow: "0 8px 24px rgba(0,0,0,0.45)",
             pointerEvents: "none",
             transition: "opacity 220ms ease",
           });
           document.documentElement.appendChild(el);
         }
-        el.textContent = `Faber Browser · ${text}`;
+        el.innerHTML = `<span style="display:inline-block;width:6px;height:6px;background:#e11d48;transform:rotate(45deg);margin-right:7px;vertical-align:middle"></span>Faber · ${text}`;
         el.style.opacity = "1";
         clearTimeout(window.__faberIndicatorTimer);
         window.__faberIndicatorTimer = setTimeout(() => {
@@ -352,7 +353,7 @@ async function updateVisualCursor(tabId, x, y, options = {}) {
             transform: `translate3d(${px}px, ${py}px, 0)`,
             transition: "transform 130ms cubic-bezier(0.22, 1, 0.36, 1)",
           });
-          el.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="filter:drop-shadow(0 2px 6px rgba(0,0,0,0.45))"><path d="M5 3l14 8.5-6.2 1.7L9.8 19 5 3z" fill="#22c55e" stroke="#111113" stroke-width="1.6" stroke-linejoin="round"/></svg><span id="__faber_ai_cursor_label__" style="margin-left:14px;margin-top:-12px;display:inline-block;background:#111113;color:#f4f4f5;border:1px solid #22c55e;border-radius:999px;padding:1px 7px;font:500 10px system-ui,sans-serif;white-space:nowrap;opacity:0;transition:opacity 120ms ease"></span>`;
+          el.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="filter:drop-shadow(0 3px 8px rgba(0,0,0,0.5))"><path d="M5 3l14 8.5-6.2 1.7L9.8 19 5 3z" fill="#e11d48" stroke="#f3f2ee" stroke-width="1.5" stroke-linejoin="round"/></svg><span id="__faber_ai_cursor_label__" style="margin-left:14px;margin-top:-12px;display:inline-block;background:#141413;color:#f3f2ee;border:1px solid #403e39;border-radius:999px;padding:2px 8px;font:500 10px Inter,system-ui,sans-serif;white-space:nowrap;opacity:0;box-shadow:0 4px 14px rgba(0,0,0,0.45);transition:opacity 120ms ease"></span>`;
           document.documentElement.appendChild(el);
         }
         // Subtle trail dot along path
@@ -367,7 +368,7 @@ async function updateVisualCursor(tabId, x, y, options = {}) {
             width: "6px",
             height: "6px",
             borderRadius: "999px",
-            background: "rgba(34,197,94,0.45)",
+            background: "rgba(225,29,72,0.55)",
             pointerEvents: "none",
             zIndex: "2147483645",
             transition: "opacity 240ms ease, transform 240ms ease",
@@ -388,7 +389,7 @@ async function updateVisualCursor(tabId, x, y, options = {}) {
           if (label) {
             lbl.textContent = label;
             lbl.style.opacity = "1";
-            lbl.style.borderColor = isTyping ? "#38bdf8" : "#22c55e";
+            lbl.style.borderColor = isTyping ? "#fda4af" : "#e11d48";
           } else {
             lbl.style.opacity = "0";
           }
@@ -402,7 +403,7 @@ async function updateVisualCursor(tabId, x, y, options = {}) {
             width: "18px",
             height: "18px",
             borderRadius: "999px",
-            border: `2px solid ${isTyping ? "#38bdf8" : "#22c55e"}`,
+            border: `2px solid ${isTyping ? "#fda4af" : "#e11d48"}`,
             pointerEvents: "none",
             zIndex: "2147483646",
             transform: "scale(0.55)",
@@ -693,10 +694,17 @@ async function executeCommand(action, params, settings) {
   if (action === "open_tab") {
     const url = String(params.url || "about:blank");
     if (url !== "about:blank" && isUrlBlocked(url, settings.blocklist)) {
-      throw new Error(`Blocked URL for safety: ${url}`);
+      throw new Error(`USER_ACTION_REQUIRED: This page is blocked for your safety (${url}).`);
     }
     const tab = await chrome.tabs.create({ url, active: params.active !== false });
-    return { id: tab.id, url: tab.url || url, title: tab.title || "" };
+    if (settings.autoSplit !== false && url !== "about:blank" && typeof tab.id === "number") {
+      try {
+        await arrangeSplitScreen(tab.id, true);
+      } catch {
+        // ignore if single-window or restricted
+      }
+    }
+    return { id: tab.id, url: tab.url || url, title: tab.title || "", split: settings.autoSplit !== false };
   }
 
   if (action === "close_tab") {
@@ -967,6 +975,10 @@ async function executeCommand(action, params, settings) {
         let el = null;
         if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
         if (!el && sel) el = document.querySelector(sel);
+        // Never silently fall back to activeElement if ref/selector was explicitly supplied (prevents typing Body into Recipients!)
+        if (!el && (ref || sel)) {
+          return { found: false, error: `STALE_TARGET: Element not found for ${ref ? `ref="${ref}"` : `selector="${sel}"`}. Call get_page_snapshot again to get fresh [ref] IDs before typing.` };
+        }
         if (!el) el = document.activeElement;
         if (!el) return { pasted: false, error: "No target element to paste into." };
         if (el.getAttribute?.("type") === "password") {
@@ -1022,6 +1034,10 @@ async function executeCommand(action, params, settings) {
         let el = null;
         if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
         if (!el && sel) el = document.querySelector(sel);
+        // Never silently fall back to activeElement if ref/selector was explicitly supplied (prevents typing Body into Recipients!)
+        if (!el && (ref || sel)) {
+          return { found: false, error: `STALE_TARGET: Element not found for ${ref ? `ref="${ref}"` : `selector="${sel}"`}. Call get_page_snapshot again to get fresh [ref] IDs before typing.` };
+        }
         if (!el) el = document.activeElement;
         if (!el) return { found: false, error: "No input element found." };
         if (el.getAttribute?.("type") === "password") {
@@ -1078,6 +1094,9 @@ async function executeCommand(action, params, settings) {
           let el = null;
           if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
           if (!el && sel) el = document.querySelector(sel);
+          if (!el && (ref || sel)) {
+            return { typed: false, error: `STALE_TARGET: Element not found for ${ref ? `ref="${ref}"` : `selector="${sel}"`}. Call get_page_snapshot to refresh refs.` };
+          }
           if (!el) el = document.activeElement;
           if (!el) return "";
           const raw = el.isContentEditable ? el.innerText : el.value;
@@ -1099,6 +1118,9 @@ async function executeCommand(action, params, settings) {
           let el = null;
           if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
           if (!el && sel) el = document.querySelector(sel);
+          if (!el && (ref || sel)) {
+            return { typed: false, error: `STALE_TARGET: Element not found for ${ref ? `ref="${ref}"` : `selector="${sel}"`}. Call get_page_snapshot to refresh refs.` };
+          }
           if (!el) el = document.activeElement;
           if (!el) return { typed: false, error: "No input element found." };
           el.focus?.();
