@@ -260,7 +260,11 @@ async function executeAgentAction(actionObj) {
   }
   const r = res.result || {};
   if (action === "click") return { ok: true, note: `Clicked "${r.text || params.text || params.ref || "element"}"` };
-  if (action === "type_text") return { ok: true, note: `Typed "${String(r.valueAfter || params.text || "").slice(0, 40)}"` };
+  if (action === "type_text") {
+    const actual = String(r.valueAfter || params.text || "");
+    const shown = actual.length > 140 ? `${actual.slice(0, 140)}…` : actual;
+    return { ok: true, note: `Typed full ${actual.length} chars: "${shown}"` };
+  }
   if (action === "navigate") return { ok: true, note: `Navigated to ${params.url}` };
   if (action === "scroll") return { ok: true, note: `Scrolled ${params.dy || 500}px` };
   if (action === "press_key" || action === "shortcut") return { ok: true, note: `Pressed ${params.shortcut || params.key}` };
