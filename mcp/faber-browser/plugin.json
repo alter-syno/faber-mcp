@@ -1,0 +1,16 @@
+{
+  "name": "faber-browser",
+  "displayName": "Faber Browser",
+  "version": "1.0.0",
+  "description": "Control your real browser from local IDEs/CLIs or web AI chats via the custom Faber Browser MV3 extension (pairing token, pause toggle, domain blocklist).",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "homepage": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-browser#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alter-syno/faber-mcp.git"
+  }
+}

@@ -4,6 +4,10 @@
     "": {
       "name": "faber-mcp",
     },
+    "mcp/faber-accessibility": {
+      "name": "faber-accessibility",
+      "version": "1.0.0",
+    },
     "mcp/faber-anti-slop": {
       "name": "faber-anti-slop",
       "version": "1.0.0",
@@ -79,6 +83,23 @@
         "typescript": "^5.8.2",
       },
     },
+    "mcp/faber-browser": {
+      "name": "faber-browser",
+      "version": "1.0.0",
+      "bin": {
+        "faber-browser": "dist/index.js",
+      },
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.12.0",
+        "ws": "^8.18.0",
+        "zod": "^3.24.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.13.0",
+        "@types/ws": "^8.5.14",
+        "typescript": "^5.8.2",
+      },
+    },
     "mcp/faber-clean-code": {
       "name": "faber-clean-code",
       "version": "1.0.0",
@@ -108,6 +129,10 @@
         "@types/node": "^22.13.0",
         "typescript": "^5.8.2",
       },
+    },
+    "mcp/faber-creator": {
+      "name": "faber-creator",
+      "version": "1.0.0",
     },
     "mcp/faber-deploy": {
       "name": "faber-deploy",
@@ -168,6 +193,18 @@
         "@types/node": "^22.13.0",
         "typescript": "^5.8.2",
       },
+    },
+    "mcp/faber-finance": {
+      "name": "faber-finance",
+      "version": "1.0.0",
+    },
+    "mcp/faber-health-info": {
+      "name": "faber-health-info",
+      "version": "1.0.0",
+    },
+    "mcp/faber-legal-plain": {
+      "name": "faber-legal-plain",
+      "version": "1.0.0",
     },
     "mcp/faber-logs": {
       "name": "faber-logs",
@@ -416,6 +453,10 @@
         "typescript": "^5.8.2",
       },
     },
+    "mcp/faber-studio": {
+      "name": "faber-studio",
+      "version": "1.0.0",
+    },
     "mcp/faber-teacher": {
       "name": "faber-teacher",
       "version": "1.0.0",
@@ -433,6 +474,10 @@
         "@types/pdfkit": "^0.17.2",
         "typescript": "^5.8.2",
       },
+    },
+    "mcp/faber-translate": {
+      "name": "faber-translate",
+      "version": "1.0.0",
     },
     "mcp/faber-utility": {
       "name": "faber-utility",
@@ -517,6 +562,8 @@
 
     "@types/whatwg-url": ["@types/whatwg-url@13.0.0", "", { "dependencies": { "@types/webidl-conversions": "*" } }, "sha512-N8WXpbE6Wgri7KUSvrmQcqrMllKZ9uxkYWMt+mCSGwNc0Hsw9VQTW7ApqI4XNrx6/SaM2QQJCzMPDEXE058s+Q=="],
 
+    "@types/ws": ["@types/ws@8.18.2", "", { "dependencies": { "@types/node": "*" } }, "sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w=="],
+
     "accepts": ["accepts@2.0.0", "", { "dependencies": { "mime-types": "^3.0.0", "negotiator": "^1.0.0" } }, "sha512-5cvg6CtKwfgdmVqY1WIiXKc3Q1bkRqGLi+2W/6ao+6Y7gu/RCwRuAhGEzh5B4KlszSuTLgZYuqFqo5bImjNKng=="],
 
     "ajv": ["ajv@8.20.0", "", { "dependencies": { "fast-deep-equal": "^3.1.3", "fast-uri": "^3.0.1", "json-schema-traverse": "^1.0.0", "require-from-string": "^2.0.2" } }, "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA=="],
@@ -589,6 +636,8 @@
 
     "express-rate-limit": ["express-rate-limit@8.7.6", "", { "dependencies": { "debug": "^4.4.3", "ip-address": "^10.2.0" }, "peerDependencies": { "express": ">= 4.11" } }, "sha512-dJhOEVq65pkGdDvM1sw/w8FbZTC+zvbfK53sW/7wXLnIaNw6p9lD9R5jz87T1XAyOKrxU8ICDlibW9VvlZ9p4Q=="],
 
+    "faber-accessibility": ["faber-accessibility@workspace:mcp/faber-accessibility"],
+
     "faber-anti-slop": ["faber-anti-slop@workspace:mcp/faber-anti-slop"],
 
     "faber-api": ["faber-api@workspace:mcp/faber-api"],
@@ -599,9 +648,13 @@
 
     "faber-brevo": ["faber-brevo@workspace:mcp/faber-brevo"],
 
+    "faber-browser": ["faber-browser@workspace:mcp/faber-browser"],
+
     "faber-clean-code": ["faber-clean-code@workspace:mcp/faber-clean-code"],
 
     "faber-cloudinary": ["faber-cloudinary@workspace:mcp/faber-cloudinary"],
+
+    "faber-creator": ["faber-creator@workspace:mcp/faber-creator"],
 
     "faber-deploy": ["faber-deploy@workspace:mcp/faber-deploy"],
 
@@ -610,6 +663,12 @@
     "faber-documentation": ["faber-documentation@workspace:mcp/faber-documentation"],
 
     "faber-env": ["faber-env@workspace:mcp/faber-env"],
+
+    "faber-finance": ["faber-finance@workspace:mcp/faber-finance"],
+
+    "faber-health-info": ["faber-health-info@workspace:mcp/faber-health-info"],
+
+    "faber-legal-plain": ["faber-legal-plain@workspace:mcp/faber-legal-plain"],
 
     "faber-logs": ["faber-logs@workspace:mcp/faber-logs"],
 
@@ -643,7 +702,11 @@
 
     "faber-student": ["faber-student@workspace:mcp/faber-student"],
 
+    "faber-studio": ["faber-studio@workspace:mcp/faber-studio"],
+
     "faber-teacher": ["faber-teacher@workspace:mcp/faber-teacher"],
+
+    "faber-translate": ["faber-translate@workspace:mcp/faber-translate"],
 
     "faber-utility": ["faber-utility@workspace:mcp/faber-utility"],
 
@@ -855,6 +918,8 @@
 
     "wrappy": ["wrappy@1.0.2", "", {}, "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ=="],
 
+    "ws": ["ws@8.23.4", "", { "peerDependencies": { "bufferutil": "^4.0.1", "utf-8-validate": ">=5.0.2" }, "optionalPeers": ["bufferutil", "utf-8-validate"] }, "sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw=="],
+
     "xtend": ["xtend@4.0.2", "", {}, "sha512-LKYU1iAXJXUgAXn9URjiu+MWhyUXHsvfp7mcuYm9dSUKK0/CjtrUwFAxD82/mCWbtLsGjFIad0wIsod4zrTAEQ=="],
 
     "zod": ["zod@3.25.76", "", {}, "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="],
@@ -862,6 +927,8 @@
     "zod-to-json-schema": ["zod-to-json-schema@3.25.2", "", { "peerDependencies": { "zod": "^3.25.28 || ^4" } }, "sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA=="],
 
     "@types/pdfkit/@types/node": ["@types/node@26.6.12", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
+
+    "@types/ws/@types/node": ["@types/node@26.6.12", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
 
     "body-parser/content-type": ["content-type@2.1.0", "", {}, "sha512-mj7UPXE0jaqaOsukNZRUEfEi2AcL7C/vwmwcHV0O97eO1E1pxBZuyjlZrx5seTaNBg1U6+o35wpa35Qfcc+7ag=="],
 
@@ -880,6 +947,8 @@
     "unicode-properties/base64-js": ["base64-js@1.5.1", "", {}, "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA=="],
 
     "@types/pdfkit/@types/node/undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
+
+    "@types/ws/@types/node/undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
 
     "docx/@types/node/undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
   }

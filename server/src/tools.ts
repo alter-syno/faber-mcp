@@ -289,7 +289,7 @@ const FABER_ABOUT = {
   hubEndpoint: `${PUBLIC_HUB_BASE}/mcp`,
   isolatedEndpointPattern: `${PUBLIC_HUB_BASE}/mcp/<skill-name>`,
   license: "MIT",
-  totals: { mcpServers: 39, totalSkills: 144, webSkills: 132, localOnlySkills: 12 },
+  totals: { mcpServers: 40, totalSkills: 145, webSkills: 133, localOnlySkills: 12 },
   suites: {
     "Faber Student": { count: STUDENT_SKILLS.size, router: "faber-student", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-student` },
     "Faber Teacher": { count: TEACHER_SKILLS.size, router: "faber-teacher", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-teacher` },
@@ -301,10 +301,10 @@ const FABER_ABOUT = {
     "Faber Accessibility": { count: 10, router: "faber-accessibility", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-accessibility` },
     "Faber Translate": { count: 10, router: "faber-translate", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-translate` },
     "Faber Studio": { count: 11, router: "faber-studio", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-studio` },
-    "Dev, Web, QA & Design": { count: 33, note: "Full-stack builders, QA design/server/db, anti-slop, clean-code, docs, brevo, cloudinary, wind, assets, motion, mockup, img-protect, git, CI/CD, SEO, phase, optimizer, auth, faber-literal" },
+    "Dev, Web, QA & Design": { count: 34, note: "Full-stack builders, QA design/server/db, anti-slop, clean-code, docs, brevo, cloudinary, wind, assets, motion, mockup, img-protect, git, CI/CD, SEO, phase, optimizer, auth, faber-literal, faber-browser" },
     "Local-PC-Only": { count: 12, note: "Require local installer (irm .../install.ps1 | iex): sql, nosql, api, env, seed, migrate, ports, docker, logs, mail, run-dev, secret-injector" },
   },
-  description: "All-in-one bundled suite of 39 MCP & suite packages and 144 token-optimized AI agent skills (132 web-accessible inside this hub + 12 local-PC-only via installer). Use this single hub or connect any isolated /mcp/<skill-name> endpoint.",
+  description: "All-in-one bundled suite of 40 MCP & suite packages and 145 token-optimized AI agent skills (133 web-accessible inside this hub + 12 local-PC-only via installer). Use this single hub or connect any isolated /mcp/<skill-name> endpoint.",
 };
 
 export function registerHubTools(server: McpServer, skills: Map<string, SkillMeta>): void {

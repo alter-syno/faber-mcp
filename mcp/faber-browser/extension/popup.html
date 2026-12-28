@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Faber Browser</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="dot" id="statusDot"></span>
+        <div>
+          <h1>Faber Browser</h1>
+          <p id="statusText">Disconnected</p>
+        </div>
+      </div>
+      <button id="toggleBtn" class="btn-primary" type="button">Connect</button>
+    </header>
+
+    <section class="card">
+      <label class="label">Connection Mode</label>
+      <div class="segmented">
+        <button id="modeLocal" type="button">Local (127.0.0.1)</button>
+        <button id="modeRelay" type="button">Web Relay (wss://)</button>
+      </div>
+
+      <div id="localFields" class="field">
+        <label for="localPort">Local Bridge Port</label>
+        <input id="localPort" type="number" min="1024" max="65535" value="43110" />
+      </div>
+
+      <div id="relayFields" class="field hidden">
+        <label for="relayUrl">Web Relay URL</label>
+        <input id="relayUrl" type="url" placeholder="wss://fabermcp-jqic.onrender.com/ws/browser" />
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <label class="label" for="tokenInput">Pairing Token</label>
+        <button id="regenBtn" class="btn-link" type="button">Regenerate</button>
+      </div>
+      <div class="row">
+        <input id="tokenInput" type="text" readonly />
+        <button id="copyTokenBtn" class="btn-ghost" type="button">Copy</button>
+      </div>
+      <button id="copyMcpBtn" class="btn-subtle" type="button">Copy Web MCP URL (Claude / ChatGPT / Gemini)</button>
+    </section>
+
+    <section class="card">
+      <label class="switch-row">
+        <span>Pause AI Control</span>
+        <input id="pauseToggle" type="checkbox" />
+      </label>
+      <label class="switch-row">
+        <span>Require Confirm for JS Eval</span>
+        <input id="confirmToggle" type="checkbox" checked />
+      </label>
+      <div class="field">
+        <label for="blocklistInput">Blocked Domains (one per line)</label>
+        <textarea id="blocklistInput" rows="3"></textarea>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Last action: <strong id="lastAction">None yet</strong></span>
+      <button id="saveBtn" class="btn-ghost" type="button">Save</button>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

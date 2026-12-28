@@ -7,6 +7,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { detectClientLabel, getAnalyticsSummary, recordRequestTiming, requestClientContext } from "./analytics.js";
 import { applyCors, checkAuth, checkRateLimit } from "./auth.js";
+import { registerRemoteBrowserTools, RemoteBrowserRelay } from "./browserRelay.js";
 import { loadConfig } from "./config.js";
 import { loadAllSkills, LOCAL_ONLY_SKILLS, type SkillMeta } from "./skills.js";
 import { getScopedToolNames, registerHubTools, registerScopedSkillTools } from "./tools.js";
@@ -30,6 +31,7 @@ function loadLogoAsset(fileName: string): Buffer | null {
 
 const config = loadConfig();
 const skills = loadAllSkills(config.skillsDir, { webOnly: true });
+const browserRelay = new RemoteBrowserRelay();
 const logoSvg = loadLogoAsset("logo.svg");
 const logoPng = loadLogoAsset("logo.png");
 const logoIcons = [
@@ -42,7 +44,7 @@ const logoIcons = [
 
 const FABER_ABOUT_INSTRUCTIONS = [
   "Faber MCP (v2.0.0) — Created by alter-syno (https://github.com/alter-syno) | MIT License",
-  "All-in-one bundled MCP suite uniting 39 MCP & suite packages and 144 token-optimized AI agent skills (132 web-accessible here + 12 local-PC-only via installer).",
+  "All-in-one bundled MCP suite uniting 40 MCP & suite packages and 145 token-optimized AI agent skills (133 web-accessible here + 12 local-PC-only via installer).",
   "Links:",
   "  - GitHub Repository: https://github.com/alter-syno/faber-mcp",
   "  - Web Library: https://fabermcp.vercel.app",
@@ -50,7 +52,7 @@ const FABER_ABOUT_INSTRUCTIONS = [
   "  - Live Server Health & Usage: https://fabermcp.vercel.app/health",
   "  - Bundled Hub Endpoint: https://fabermcp.vercel.app/mcp",
   "  - Isolated Skill Endpoint Pattern: https://fabermcp.vercel.app/mcp/<skill-name>",
-  "Bundled Web Suites (132 skills available right here):",
+  "Bundled Web Suites (133 skills available right here):",
   "  - Faber Student (9), Faber Teacher (6), Faber Work & Gov (13)",
   "  - Faber Finance (10), Faber Creator (10), Faber Legal Plain (10), Faber Health Info (10), Faber Accessibility (10), Faber Translate (10), Faber Studio (11)",
   "  - Dev, Web, QA & Design (33, incl. /faber-literal)",
@@ -80,7 +82,7 @@ function createHubMcpInstance(): McpServer {
   return mcp;
 }
 
-function createScopedMcpInstance(skill: SkillMeta): McpServer {
+function createScopedMcpInstance(skill: SkillMeta, browserToken = ""): McpServer {
   const mcp = new McpServer(
     {
       name: skill.name,
@@ -93,6 +95,9 @@ function createScopedMcpInstance(skill: SkillMeta): McpServer {
     { instructions: FABER_ABOUT_INSTRUCTIONS },
   );
   registerScopedSkillTools(mcp, skill);
+  if (skill.name === "faber-browser") {
+    registerRemoteBrowserTools(mcp, browserRelay, browserToken);
+  }
   return mcp;
 }
 
@@ -239,7 +244,11 @@ const httpServer = http.createServer(async (req, res) => {
   const startedAt = performance.now();
   try {
     const clientLabel = detectClientLabel(req.headers["user-agent"]);
-    const mcp = scopedSkill ? createScopedMcpInstance(scopedSkill) : createHubMcpInstance();
+    const browserToken =
+      url.searchParams.get("token") ||
+      (req.headers["x-faber-browser-token"] as string | undefined) ||
+      "";
+    const mcp = scopedSkill ? createScopedMcpInstance(scopedSkill, browserToken) : createHubMcpInstance();
     const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: undefined,
     });
@@ -258,6 +267,12 @@ const httpServer = http.createServer(async (req, res) => {
       res.writeHead(500, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ error: err instanceof Error ? err.message : "Internal server error" }));
     }
+  }
+});
+
+httpServer.on("upgrade", (req, socket, head) => {
+  if (!browserRelay.handleUpgrade(req, socket, head)) {
+    socket.destroy();
   }
 });
 

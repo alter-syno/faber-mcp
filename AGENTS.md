@@ -1,6 +1,6 @@
 # AGENTS.md — Faber MCP Guide for AI Coding Agents
 
-This file tells AI coding agents how the **Faber MCP** monorepo (**39 MCP & suite packages**, **144 skills** — **132 web-accessible**, **12 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
+This file tells AI coding agents how the **Faber MCP** monorepo (**40 MCP & suite packages**, **145 skills** — **133 web-accessible**, **12 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
 
 ---
 
@@ -17,7 +17,7 @@ faber-mcp/
 ├── gemini-extension.json   # Gemini CLI extension manifest
 ├── rules/
 │   └── AGENTS.md           # Runtime safety, confirm-first & skill-routing rules
-├── skills/                 # 144 bundled skills (132 web-accessible, 12 local-only)
+├── skills/                 # 145 bundled skills (133 web-accessible, 12 local-only)
 ├── server/                 # Remote Streamable HTTP gateway (Render: /mcp, /mcp/<skill>, /skills)
 ├── client/                 # Next.js + Bun + TS web library (https://fabermcp.vercel.app)
 ├── PROMPTS.md              # Ready-to-use prompt library across all MCP suites
@@ -25,7 +25,7 @@ faber-mcp/
 ├── icons/
 │   ├── logo.svg            # Faber MCP master logo (+ logo.png 256×256)
 │   └── agents/             # Supported AI agent badges
-└── mcp/                    # 39 self-contained MCP & suite packages
+└── mcp/                    # 40 self-contained MCP & suite packages
 ```
 
 ---

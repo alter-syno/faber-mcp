@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Faber MCP",
   },
   description:
-    "Browse 144 AI agent skills (132 web, 12 local) and 39 MCP & suite packages created by alter-syno — covering Student, Teacher, Work & Gov, Finance, Creator, Legal Plain, Health Info, Accessibility, Translation, Studio, and Dev/Web/QA/Design.",
+    "Browse 145 AI agent skills (133 web, 12 local) and 40 MCP & suite packages created by alter-syno — covering Student, Teacher, Work & Gov, Finance, Creator, Legal Plain, Health Info, Accessibility, Translation, Studio, Browser, and Dev/Web/QA/Design.",
   keywords: [
     "Faber MCP",
     "MCP server",
@@ -54,13 +54,13 @@ export const metadata: Metadata = {
     siteName: "Faber MCP",
     title: "Faber MCP — AI Skills & MCP Server Library",
     description:
-      "144 skills and 39 MCP & suite packages by alter-syno for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
+      "145 skills and 40 MCP & suite packages by alter-syno for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Faber MCP — AI Skills & MCP Server Library",
     description:
-      "144 skills and 39 MCP & suite packages by alter-syno for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
+      "145 skills and 40 MCP & suite packages by alter-syno for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
   },
 };
 
@@ -72,14 +72,14 @@ const jsonLd = {
       name: "Faber MCP",
       url: SITE_URL,
       description:
-        "Browse 144 AI agent skills and 39 MCP & suite packages by alter-syno for local IDEs, CLIs, and web chats.",
+        "Browse 145 AI agent skills and 40 MCP & suite packages by alter-syno for local IDEs, CLIs, and web chats.",
     },
     {
       "@type": "SoftwareApplication",
       name: "Faber MCP Library",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Windows, macOS, Linux, Web",
-      softwareVersion: "5.1.0",
+      softwareVersion: "5.2.0",
       url: SITE_URL,
       codeRepository: "https://github.com/alter-syno/faber-mcp",
       license: "https://opensource.org/licenses/MIT",
@@ -92,7 +92,7 @@ const jsonLd = {
       sameAs: ["https://github.com/alter-syno/faber-mcp"],
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       description:
-        "Open-source suite of 39 MCP & suite packages and 144 AI agent skills (Student, Teacher, Work & Gov, Finance, Creator, Legal Plain, Health Info, Accessibility, Translation, Studio, Dev/Web/QA/Design).",
+        "Open-source suite of 40 MCP & suite packages and 145 AI agent skills (Student, Teacher, Work & Gov, Finance, Creator, Legal Plain, Health Info, Accessibility, Translation, Studio, Browser, Dev/Web/QA/Design).",
     },
   ],
 };

@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.2.0 — 2026-12-28
+
+- **Added `faber-browser` dual-mode MCP server + custom Chromium MV3 extension (40 MCP & suite packages · 145 total skills: 133 web / 12 local)**
+  - Custom unpacked Chromium extension (`mcp/faber-browser/extension/`) for Chrome, Edge, Brave, Arc, Opera & Vivaldi with Local Mode (`ws://127.0.0.1:43110/ws`) and Web Relay Mode (`wss://fabermcp-jqic.onrender.com/ws/browser`), pairing token, 1-click Pause toggle, editable domain blocklist, password-field protection, confirm-first JS eval, and live controlled-tab indicator.
+  - Added in-memory, zero-storage `RemoteBrowserRelay` to `server/` (`/ws/browser` + `/mcp/faber-browser?token=<PAIRING_CODE>`) so Claude Web, ChatGPT Web, and Gemini Web can control paired browser sessions securely.
+
 ## 5.1.0 — 2026-12-28
 
 - **Added `faber-studio` anti-slop generation suite (11 standalone skills → 39 MCP & suite packages · 144 total skills: 132 web / 12 local)**
