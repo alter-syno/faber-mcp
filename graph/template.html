@@ -248,6 +248,16 @@
             <input id="disableClickToggle" type="checkbox" class="accent-[#f3f2ee]" />
             <span>Disable Click</span>
           </label>
+          <label
+            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+            <input id="smoothScrollToggle" type="checkbox" class="accent-[#f3f2ee]" />
+            <span>Smooth Scrolling</span>
+          </label>
+          <label
+            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+            <input id="zoomParallaxToggle" type="checkbox" class="accent-[#f3f2ee]" />
+            <span>Zoom Parallax</span>
+          </label>
           <div id="featherSliderWrap" class="hidden col-span-2 pt-0.5">
             <div class="flex items-center justify-between mb-1">
               <label for="featherAmountInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Feather Amount</label>
@@ -374,6 +384,8 @@
         disableHover: false,
         disableClick: false,
         hideTopRanked: false,
+        smoothScroll: true,
+        zoomParallax: false,
         customColors: {
           hub: '#f3f2ee',
           mcp: '#ff7b00',
@@ -453,6 +465,8 @@
       const disableHoverToggle = document.getElementById('disableHoverToggle');
       const disableClickToggle = document.getElementById('disableClickToggle');
       const hideTopRankedToggle = document.getElementById('hideTopRankedToggle');
+      const smoothScrollToggle = document.getElementById('smoothScrollToggle');
+      const zoomParallaxToggle = document.getElementById('zoomParallaxToggle');
       const infoModal = document.getElementById('infoModal');
       const infoStatsGrid = document.getElementById('infoStatsGrid');
       const featherSliderWrap = document.getElementById('featherSliderWrap');
@@ -491,6 +505,9 @@
       let simAlpha = 1;
       let animTime = 0;
       let view = { scale: window.innerWidth < 768 ? 0.71 : 0.97, tx: 0, ty: 0 };
+      let targetView = { scale: view.scale, tx: 0, ty: 0 };
+      let zoomVelocity = 0;
+      let parallaxPointer = { x: 0, y: 0, tx: 0, ty: 0 };
       let hoveredNode = null;
       let selectedNode = null;
       let draggingNode = null;
@@ -501,7 +518,7 @@
       const stars = Array.from({ length: 340 }, (_, i) => {
         let s = (i + 1) * 2654435761;
         const r = () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 10000) / 10000; };
-        return { x: r(), y: r(), size: 0.4 + r() * 1.35, alpha: 0.14 + r() * 0.45, tint: i % 5 };
+        return { x: r(), y: r(), z: 0.25 + r() * 0.95, size: 0.4 + r() * 1.35, alpha: 0.14 + r() * 0.45, tint: i % 5 };
       });
 
       function fmtBytes(n) {
@@ -637,6 +654,8 @@
         disableHoverToggle.checked = Boolean(settings.disableHover);
         disableClickToggle.checked = Boolean(settings.disableClick);
         hideTopRankedToggle.checked = Boolean(settings.hideTopRanked);
+        smoothScrollToggle.checked = Boolean(settings.smoothScroll);
+        zoomParallaxToggle.checked = Boolean(settings.zoomParallax);
         featherAmountInput.value = String(settings.featherAmount ?? 1);
         featherAmountLabel.textContent = `${Math.round((settings.featherAmount ?? 1) * 100)}%`;
         featherSliderWrap.classList.toggle('hidden', !settings.featherSphere);
@@ -1038,18 +1057,48 @@
         const opMult = Number(settings.lineOpacity) || 1;
 
         if (settings.showStars) {
+          const baseScale = window.innerWidth < 768 ? 0.71 : 0.97;
+          const useParallax = Boolean(settings.zoomParallax);
+          const zoomDelta = view.scale / baseScale - 1;
+          const streakPower = useParallax ? Math.min(1, Math.abs(zoomVelocity) * 7.5) : 0;
+          const cx = cw / 2;
+          const cy = ch / 2;
           for (let i = 0; i < stars.length; i++) {
             const st = stars[i];
-            const sx = ((st.x * cw + view.tx * 0.03 + (settings.floating ? Math.sin(animTime * 0.25 + i) * 4 : 0)) % cw + cw) % cw;
-            const sy = ((st.y * ch + view.ty * 0.03 + (settings.floating ? Math.cos(animTime * 0.2 + i * 0.7) * 3 : 0)) % ch + ch) % ch;
+            const driftX = settings.floating ? Math.sin(animTime * 0.25 + i) * 4 : 0;
+            const driftY = settings.floating ? Math.cos(animTime * 0.2 + i * 0.7) * 3 : 0;
+            let sx = ((st.x * cw + view.tx * 0.03 + driftX) % cw + cw) % cw;
+            let sy = ((st.y * ch + view.ty * 0.03 + driftY) % ch + ch) % ch;
+            if (useParallax) {
+              const pScale = Math.max(0.25, 1 + zoomDelta * st.z * 0.65);
+              sx = cx + (sx - cx) * pScale + parallaxPointer.x * st.z * 38;
+              sy = cy + (sy - cy) * pScale + parallaxPointer.y * st.z * 38;
+              sx = (sx % cw + cw) % cw;
+              sy = (sy % ch + ch) % ch;
+            }
             const twinkle = settings.floating ? 0.72 + 0.28 * Math.sin(animTime * (0.6 + (i % 7) * 0.12) + i) : 1;
-            const a = st.alpha * twinkle;
-            ctx.fillStyle = !isMono && st.tint === 0
+            const a = Math.min(1, st.alpha * twinkle * (useParallax ? 0.8 + st.z * 0.45 : 1));
+            const col = !isMono && st.tint === 0
               ? `rgba(167,139,250,${a})`
               : !isMono && st.tint === 1
                 ? `rgba(56,189,248,${a})`
                 : `rgba(240,240,245,${a})`;
-            ctx.fillRect(sx, sy, st.size, st.size);
+            if (streakPower > 0.04) {
+              const dx = sx - cx;
+              const dy = sy - cy;
+              const dir = zoomVelocity >= 0 ? 1 : -1;
+              const len = Math.min(54, Math.hypot(dx, dy) * 0.18 * streakPower * st.z + 2.5 * streakPower);
+              const inv = 1 / Math.max(1, Math.hypot(dx, dy));
+              ctx.strokeStyle = col;
+              ctx.lineWidth = Math.max(0.6, st.size * 0.75);
+              ctx.beginPath();
+              ctx.moveTo(sx, sy);
+              ctx.lineTo(sx - dx * inv * len * dir, sy - dy * inv * len * dir);
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = col;
+              ctx.fillRect(sx, sy, st.size, st.size);
+            }
           }
         }
 
@@ -1057,33 +1106,59 @@
         ctx.translate(view.tx, view.ty);
         ctx.scale(view.scale, view.scale);
 
+        const baseScaleForParallax = window.innerWidth < 768 ? 0.71 : 0.97;
+        const pActive = Boolean(settings.zoomParallax);
+        const pZoomRatio = view.scale / baseScaleForParallax;
+        const pShiftFactor = pActive ? (pZoomRatio - 1) : 0;
+
         for (const g of ['hub', 'skills', 'mcp', 'docs']) {
           const c = clusterAnchor(g);
+          const depthMult = g === 'hub' ? 0.65 : g === 'docs' ? 0.85 : g === 'mcp' ? 1.1 : 1.25;
+          const cx = pActive ? c.x * (1 + pShiftFactor * (depthMult - 1) * 0.55) + parallaxPointer.x * (depthMult - 0.8) * 140 : c.x;
+          const cy = pActive ? c.y * (1 + pShiftFactor * (depthMult - 1) * 0.55) + parallaxPointer.y * (depthMult - 0.8) * 140 : c.y;
           const [cr, cg, cb] = groupRgb({ id: g.length * 13, group: g });
-          const rad = g === 'hub' ? 760 : g === 'docs' ? 920 : 1950;
-          const grad = ctx.createRadialGradient(c.x, c.y, 30, c.x, c.y, rad);
+          const rad = (g === 'hub' ? 760 : g === 'docs' ? 920 : 1950) * (pActive ? Math.max(0.6, 1 + pShiftFactor * (depthMult - 1) * 0.3) : 1);
+          const grad = ctx.createRadialGradient(cx, cy, 30, cx, cy, rad);
           const alphaCloud = isMono ? (g === 'hub' ? 0.06 : 0.03) : (g === 'hub' ? 0.1 : 0.095);
           grad.addColorStop(0, `rgba(${cr},${cg},${cb},${alphaCloud})`);
           grad.addColorStop(0.5, `rgba(${cr},${cg},${cb},${alphaCloud * 0.35})`);
           grad.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = grad;
           ctx.beginPath();
-          ctx.arc(c.x, c.y, rad, 0, Math.PI * 2);
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
           ctx.fill();
         }
 
         const focusNode = hoveredNode || selectedNode;
         const focusNeighbors = focusNode ? adj.get(focusNode.id) : null;
 
+        const nodeDepth = (n) => {
+          if (n.isHub) return 1.0;
+          if (typeof n._depth === 'number') return n._depth;
+          const seed = (((n.id + 1) * 2654435761) >>> 0) % 1000 / 1000;
+          const tier = n.group === 'mcp' ? 0.78 + seed * 0.62 : n.group === 'skills' ? 0.42 + seed * 1.55 : 0.55 + seed * 1.1;
+          n._depth = Math.max(0.35, Math.min(2.15, tier));
+          return n._depth;
+        };
+
         const getPos = (n) => {
-          if (n.isHub || n === draggingNode || !settings.floating || !simRunning) return { x: n.x, y: n.y };
-          const amp = n.driftAmp || 10;
-          const spd = n.driftSpd || 0.45;
-          const ph = n.phase || 0;
-          return {
-            x: n.x + Math.sin(animTime * spd + ph) * amp,
-            y: n.y + Math.cos(animTime * spd * 0.85 + ph * 1.3) * amp,
-          };
+          let px = n.x;
+          let py = n.y;
+          if (!n.isHub && n !== draggingNode && settings.floating && simRunning) {
+            const amp = n.driftAmp || 10;
+            const spd = n.driftSpd || 0.45;
+            const ph = n.phase || 0;
+            px += Math.sin(animTime * spd + ph) * amp;
+            py += Math.cos(animTime * spd * 0.85 + ph * 1.3) * amp;
+          }
+          if (pActive && !n.isHub && n !== draggingNode) {
+            const d = nodeDepth(n);
+            const radial = Math.pow(Math.max(0.18, pZoomRatio), (d - 1) * 0.68);
+            const burst = 1 + zoomVelocity * (d - 1) * 0.9;
+            px = px * radial * burst + parallaxPointer.x * (d - 1) * 165 / Math.max(0.45, Math.sqrt(view.scale));
+            py = py * radial * burst + parallaxPointer.y * (d - 1) * 165 / Math.max(0.45, Math.sqrt(view.scale));
+          }
+          return { x: px, y: py };
         };
 
         if (settings.structurePreset === 'hulls') {
@@ -1179,11 +1254,14 @@
           const n = nodes[i];
           if (!isVisible(n)) continue;
           const pn = getPos(n);
-          const r = nodeRadius(n);
+          const d = pActive && !n.isHub ? nodeDepth(n) : 1;
+          const depthScale = pActive && !n.isHub ? Math.max(0.58, Math.min(1.65, 1 + (d - 1) * Math.max(-0.32, Math.min(0.55, pShiftFactor * 0.38)))) : 1;
+          const r = nodeRadius(n) * depthScale;
           const [nr, ng, nb] = groupRgb(n);
           const isFocus = focusNode && n.id === focusNode.id;
           const isNbr = focusNeighbors && focusNeighbors.has(n.id);
           const dimmed = focusNode && !isFocus && !isNbr;
+          const depthAlpha = pActive && !n.isHub && !isFocus && !isNbr ? Math.max(0.38, Math.min(1, 0.55 + d * 0.32)) : 1;
 
           if (!dimmed && (n.isHub || isFocus || n.rank <= 35 || n.degree >= 5)) {
             const pulse = settings.floating ? 0.85 + 0.18 * Math.sin(animTime * 1.1 + (n.phase || 0)) : 1;
@@ -1201,8 +1279,8 @@
             const fAmt = Number(settings.featherAmount) || 0;
             const outerR = r * (1.1 + fAmt * 1.2);
             const fg = ctx.createRadialGradient(pn.x, pn.y, r * 0.05, pn.x, pn.y, outerR);
-            const coreA = dimmed ? 0.18 : 1;
-            const midA = dimmed ? 0.06 : 0.48;
+            const coreA = (dimmed ? 0.18 : 1) * depthAlpha;
+            const midA = (dimmed ? 0.06 : 0.48) * depthAlpha;
             fg.addColorStop(0, `rgba(${nr},${ng},${nb},${coreA})`);
             fg.addColorStop(0.45, `rgba(${nr},${ng},${nb},${midA})`);
             fg.addColorStop(1, `rgba(${nr},${ng},${nb},0)`);
@@ -1213,7 +1291,7 @@
           } else {
             ctx.beginPath();
             ctx.arc(pn.x, pn.y, r, 0, Math.PI * 2);
-            ctx.fillStyle = dimmed ? `rgba(${nr},${ng},${nb},0.16)` : `rgb(${nr},${ng},${nb})`;
+            ctx.fillStyle = dimmed ? `rgba(${nr},${ng},${nb},0.16)` : `rgba(${nr},${ng},${nb},${depthAlpha})`;
             ctx.fill();
           }
 
@@ -1314,6 +1392,10 @@
         view.scale = window.innerWidth < 768 ? 0.71 : 0.97;
         view.tx = cw / 2;
         view.ty = ch / 2;
+        targetView.scale = view.scale;
+        targetView.tx = view.tx;
+        targetView.ty = view.ty;
+        zoomVelocity = 0;
         render();
       }
 
@@ -1322,6 +1404,10 @@
         view.scale = Math.max(view.scale, targetScale);
         view.tx = rect.width / 2 - node.x * view.scale;
         view.ty = rect.height / 2 - node.y * view.scale;
+        targetView.scale = view.scale;
+        targetView.tx = view.tx;
+        targetView.ty = view.ty;
+        zoomVelocity = 0;
         render();
       }
 
@@ -1371,19 +1457,25 @@
 
       function zoomAt(factor, cx, cy) {
         const r = canvas.getBoundingClientRect();
+        const base = settings.smoothScroll ? targetView : view;
         const px = settings.centerZoom ? r.width / 2 : (cx != null ? cx - r.left : r.width / 2);
         const py = settings.centerZoom ? r.height / 2 : (cy != null ? cy - r.top : r.height / 2);
-        const newScale = Math.min(8, Math.max(0.12, view.scale * factor));
-        const ratio = newScale / view.scale;
-        if (settings.centerZoom) {
-          view.tx = r.width / 2;
-          view.ty = r.height / 2;
+        const newScale = Math.min(8, Math.max(0.12, base.scale * factor));
+        const ratio = newScale / base.scale;
+        const nextTx = settings.centerZoom ? r.width / 2 : px - (px - base.tx) * ratio;
+        const nextTy = settings.centerZoom ? r.height / 2 : py - (py - base.ty) * ratio;
+        targetView.scale = newScale;
+        targetView.tx = nextTx;
+        targetView.ty = nextTy;
+        if (settings.smoothScroll) {
+          zoomVelocity = Math.max(-0.45, Math.min(0.45, zoomVelocity + Math.log(factor) * 0.24));
         } else {
-          view.tx = px - (px - view.tx) * ratio;
-          view.ty = py - (py - view.ty) * ratio;
+          view.scale = newScale;
+          view.tx = nextTx;
+          view.ty = nextTy;
+          zoomVelocity = Math.max(-0.45, Math.min(0.45, Math.log(factor) * 0.35));
+          render();
         }
-        view.scale = newScale;
-        render();
       }
 
       canvas.addEventListener('pointerdown', (e) => {
@@ -1416,10 +1508,15 @@
           if (Math.hypot(dx, dy) > 4) dragMoved = true;
           view.tx = dragStart.tx + dx;
           view.ty = dragStart.ty + dy;
+          targetView.tx = view.tx;
+          targetView.ty = view.ty;
           tooltip.classList.add('hidden');
           render();
           return;
         }
+        const pr = canvas.getBoundingClientRect();
+        parallaxPointer.tx = ((e.clientX - pr.left) / Math.max(1, pr.width) - 0.5) * 2;
+        parallaxPointer.ty = ((e.clientY - pr.top) / Math.max(1, pr.height) - 0.5) * 2;
         if (settings.disableHover) {
           hoveredNode = null;
           tooltip.classList.add('hidden');
@@ -1457,6 +1554,8 @@
       });
 
       canvas.addEventListener('pointerleave', () => {
+        parallaxPointer.tx = 0;
+        parallaxPointer.ty = 0;
         if (!draggingNode && !panning) {
           hoveredNode = null;
           tooltip.classList.add('hidden');
@@ -1533,6 +1632,20 @@
         settings.hideTopRanked = hideTopRankedToggle.checked;
         hubList.style.display = fullView || settings.hideTopRanked ? 'none' : '';
         saveSettings();
+      });
+      smoothScrollToggle.addEventListener('change', () => {
+        settings.smoothScroll = smoothScrollToggle.checked;
+        if (!settings.smoothScroll) {
+          targetView.scale = view.scale;
+          targetView.tx = view.tx;
+          targetView.ty = view.ty;
+        }
+        saveSettings();
+      });
+      zoomParallaxToggle.addEventListener('change', () => {
+        settings.zoomParallax = zoomParallaxToggle.checked;
+        saveSettings();
+        render();
       });
       document.getElementById('closeSettingsBtn').onclick = () => settingsModal.classList.add('hidden');
       settingsModal.addEventListener('click', (e) => {
@@ -1643,13 +1756,47 @@
       window.addEventListener('resize', render);
 
       function tick() {
+        let needsRender = false;
+        if (settings.smoothScroll) {
+          const ds = targetView.scale - view.scale;
+          const dx = targetView.tx - view.tx;
+          const dy = targetView.ty - view.ty;
+          if (Math.abs(ds) > 0.0005 || Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
+            const ease = 0.14;
+            view.scale += ds * ease;
+            view.tx += dx * ease;
+            view.ty += dy * ease;
+            needsRender = true;
+          } else if (ds !== 0 || dx !== 0 || dy !== 0) {
+            view.scale = targetView.scale;
+            view.tx = targetView.tx;
+            view.ty = targetView.ty;
+            needsRender = true;
+          }
+        }
+        if (Math.abs(zoomVelocity) > 0.002) {
+          zoomVelocity *= 0.88;
+          needsRender = true;
+        } else {
+          zoomVelocity = 0;
+        }
+        if (settings.zoomParallax) {
+          const pdx = parallaxPointer.tx - parallaxPointer.x;
+          const pdy = parallaxPointer.ty - parallaxPointer.y;
+          if (Math.abs(pdx) > 0.001 || Math.abs(pdy) > 0.001) {
+            parallaxPointer.x += pdx * 0.08;
+            parallaxPointer.y += pdy * 0.08;
+            needsRender = true;
+          }
+        }
         if (simRunning) {
           animTime += 0.016;
           if (settings.structurePreset === 'scatter' && (simAlpha > 0.025 || draggingNode)) {
             stepPhysics();
           }
-          render();
+          needsRender = true;
         }
+        if (needsRender) render();
         requestAnimationFrame(tick);
       }
 
