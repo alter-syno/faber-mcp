@@ -202,6 +202,15 @@
             class="w-full accent-[#f3f2ee] cursor-pointer h-1.5" />
         </div>
 
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="nodeSizeInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Node Size</label>
+            <span id="nodeSizeLabel" class="font-mono text-[10px] text-[#f3f2ee]">100%</span>
+          </div>
+          <input id="nodeSizeInput" type="range" min="0.35" max="2.5" step="0.05" value="1"
+            class="w-full accent-[#f3f2ee] cursor-pointer h-1.5" />
+        </div>
+
         <div class="grid grid-cols-2 gap-1 pt-2 border-t border-[#242320]">
           <label
             class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
@@ -372,6 +381,7 @@
         structurePreset: 'obsidian',
         colorPreset: 'faber',
         lineOpacity: 0.15,
+        nodeSizeScale: 1.0,
         sizeMode: 'degree',
         activeGroup: 'all',
         floating: true,
@@ -456,6 +466,8 @@
       const presetGrid = document.getElementById('presetGrid');
       const lineOpacityInput = document.getElementById('lineOpacityInput');
       const lineOpacityLabel = document.getElementById('lineOpacityLabel');
+      const nodeSizeInput = document.getElementById('nodeSizeInput');
+      const nodeSizeLabel = document.getElementById('nodeSizeLabel');
       const floatingToggle = document.getElementById('floatingToggle');
       const starsToggle = document.getElementById('starsToggle');
       const randomizeToggle = document.getElementById('randomizeToggle');
@@ -508,6 +520,12 @@
       let targetView = { scale: view.scale, tx: 0, ty: 0 };
       let zoomVelocity = 0;
       let parallaxPointer = { x: 0, y: 0, tx: 0, ty: 0 };
+      let cachedCw = 0;
+      let cachedCh = 0;
+      let lastZoomText = '';
+      let posX = new Float32Array(0);
+      let posY = new Float32Array(0);
+      let visBuf = new Uint8Array(0);
       let hoveredNode = null;
       let selectedNode = null;
       let draggingNode = null;
@@ -619,8 +637,9 @@
       }
 
       function nodeRadius(n) {
-        if (n.isHub) return settings.structurePreset === 'mesh' ? 14 : 26;
-        const mult = settings.structurePreset === 'mesh' ? 0.52 : settings.structurePreset === 'galaxy' ? 0.72 : 1;
+        const userScale = Math.max(0.2, Number(settings.nodeSizeScale) || 1);
+        if (n.isHub) return (settings.structurePreset === 'mesh' ? 14 : 26) * userScale;
+        const mult = (settings.structurePreset === 'mesh' ? 0.52 : settings.structurePreset === 'galaxy' ? 0.72 : 1) * userScale;
         if (settings.randomizeSizes) {
           let h = (n.id + 1) * 2654435761;
           h ^= h >>> 15;
@@ -629,9 +648,9 @@
           const t = ((h >>> 0) % 10000) / 10000;
           return (2.1 + Math.pow(t, 1.35) * 16.5) * mult;
         }
-        if (settings.sizeMode === 'degree') return Math.min(20, (2.6 + Math.sqrt(n.degree || 0) * 2.0) * mult);
-        if (settings.sizeMode === 'lines') return Math.min(18, (2.4 + Math.sqrt(n.lines || 1) * 0.44) * mult);
-        return Math.min(18, (2.4 + Math.sqrt((n.bytes || 1) / 500) * 1.05) * mult);
+        if (settings.sizeMode === 'degree') return Math.min(20 * userScale, (2.6 + Math.sqrt(n.degree || 0) * 2.0) * mult);
+        if (settings.sizeMode === 'lines') return Math.min(18 * userScale, (2.4 + Math.sqrt(n.lines || 1) * 0.44) * mult);
+        return Math.min(18 * userScale, (2.4 + Math.sqrt((n.bytes || 1) / 500) * 1.05) * mult);
       }
 
       function isVisible(n) {
@@ -645,6 +664,9 @@
       function syncSettingsUi() {
         lineOpacityInput.value = String(settings.lineOpacity);
         lineOpacityLabel.textContent = `${Math.round(settings.lineOpacity * 100)}%`;
+        const nsVal = Number(settings.nodeSizeScale) || 1;
+        nodeSizeInput.value = String(nsVal);
+        nodeSizeLabel.textContent = `${Math.round(nsVal * 100)}%`;
         floatingToggle.checked = Boolean(settings.floating);
         starsToggle.checked = Boolean(settings.showStars);
         randomizeToggle.checked = Boolean(settings.randomizeSizes);
@@ -1038,15 +1060,23 @@
         simAlpha = Math.max(0.02, simAlpha * 0.992);
       }
 
-      function render() {
-        const dpr = window.devicePixelRatio || 1;
+      function syncCanvasSize() {
         const rect = canvasWrap.getBoundingClientRect();
-        const cw = Math.max(1, Math.floor(rect.width));
-        const ch = Math.max(1, Math.floor(rect.height));
+        cachedCw = Math.max(1, Math.floor(rect.width));
+        cachedCh = Math.max(1, Math.floor(rect.height));
+      }
 
-        if (canvas.width !== Math.floor(cw * dpr) || canvas.height !== Math.floor(ch * dpr)) {
-          canvas.width = Math.floor(cw * dpr);
-          canvas.height = Math.floor(ch * dpr);
+      function render() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (!cachedCw || !cachedCh) syncCanvasSize();
+        const cw = cachedCw;
+        const ch = cachedCh;
+
+        const targetW = Math.floor(cw * dpr);
+        const targetH = Math.floor(ch * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
         }
 
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1055,12 +1085,12 @@
 
         const isMono = settings.colorPreset === 'none';
         const opMult = Number(settings.lineOpacity) || 1;
+        const baseScale = window.innerWidth < 768 ? 0.71 : 0.97;
+        const pActive = Boolean(settings.zoomParallax);
+        const pZoomRatio = view.scale / baseScale;
+        const pShiftFactor = pActive ? (pZoomRatio - 1) : 0;
 
         if (settings.showStars) {
-          const baseScale = window.innerWidth < 768 ? 0.71 : 0.97;
-          const useParallax = Boolean(settings.zoomParallax);
-          const zoomDelta = view.scale / baseScale - 1;
-          const streakPower = useParallax ? Math.min(1, Math.abs(zoomVelocity) * 7.5) : 0;
           const cx = cw / 2;
           const cy = ch / 2;
           for (let i = 0; i < stars.length; i++) {
@@ -1069,47 +1099,28 @@
             const driftY = settings.floating ? Math.cos(animTime * 0.2 + i * 0.7) * 3 : 0;
             let sx = ((st.x * cw + view.tx * 0.03 + driftX) % cw + cw) % cw;
             let sy = ((st.y * ch + view.ty * 0.03 + driftY) % ch + ch) % ch;
-            if (useParallax) {
-              const pScale = Math.max(0.25, 1 + zoomDelta * st.z * 0.65);
-              sx = cx + (sx - cx) * pScale + parallaxPointer.x * st.z * 38;
-              sy = cy + (sy - cy) * pScale + parallaxPointer.y * st.z * 38;
+            if (pActive) {
+              const pScale = Math.max(0.25, 1 + pShiftFactor * st.z * 0.55);
+              sx = cx + (sx - cx) * pScale + parallaxPointer.x * st.z * 34;
+              sy = cy + (sy - cy) * pScale + parallaxPointer.y * st.z * 34;
               sx = (sx % cw + cw) % cw;
               sy = (sy % ch + ch) % ch;
             }
             const twinkle = settings.floating ? 0.72 + 0.28 * Math.sin(animTime * (0.6 + (i % 7) * 0.12) + i) : 1;
-            const a = Math.min(1, st.alpha * twinkle * (useParallax ? 0.8 + st.z * 0.45 : 1));
-            const col = !isMono && st.tint === 0
+            const a = Math.min(1, st.alpha * twinkle * (pActive ? 0.8 + st.z * 0.4 : 1));
+            ctx.fillStyle = !isMono && st.tint === 0
               ? `rgba(167,139,250,${a})`
               : !isMono && st.tint === 1
                 ? `rgba(56,189,248,${a})`
                 : `rgba(240,240,245,${a})`;
-            if (streakPower > 0.04) {
-              const dx = sx - cx;
-              const dy = sy - cy;
-              const dir = zoomVelocity >= 0 ? 1 : -1;
-              const len = Math.min(54, Math.hypot(dx, dy) * 0.18 * streakPower * st.z + 2.5 * streakPower);
-              const inv = 1 / Math.max(1, Math.hypot(dx, dy));
-              ctx.strokeStyle = col;
-              ctx.lineWidth = Math.max(0.6, st.size * 0.75);
-              ctx.beginPath();
-              ctx.moveTo(sx, sy);
-              ctx.lineTo(sx - dx * inv * len * dir, sy - dy * inv * len * dir);
-              ctx.stroke();
-            } else {
-              ctx.fillStyle = col;
-              ctx.fillRect(sx, sy, st.size, st.size);
-            }
+            const dotSize = pActive ? st.size * (0.85 + st.z * 0.35) : st.size;
+            ctx.fillRect(sx, sy, dotSize, dotSize);
           }
         }
 
         ctx.save();
         ctx.translate(view.tx, view.ty);
         ctx.scale(view.scale, view.scale);
-
-        const baseScaleForParallax = window.innerWidth < 768 ? 0.71 : 0.97;
-        const pActive = Boolean(settings.zoomParallax);
-        const pZoomRatio = view.scale / baseScaleForParallax;
-        const pShiftFactor = pActive ? (pZoomRatio - 1) : 0;
 
         for (const g of ['hub', 'skills', 'mcp', 'docs']) {
           const c = clusterAnchor(g);
@@ -1129,8 +1140,17 @@
           ctx.fill();
         }
 
-        const focusNode = hoveredNode || selectedNode;
-        const focusNeighbors = focusNode ? adj.get(focusNode.id) : null;
+        const nLen = nodes.length;
+        if (posX.length !== nLen) {
+          posX = new Float32Array(nLen);
+          posY = new Float32Array(nLen);
+          visBuf = new Uint8Array(nLen);
+        }
+
+        const qLower = filterText.trim().toLowerCase();
+        const activeGrp = settings.activeGroup;
+        const doFloat = settings.floating && simRunning;
+        const pPtrScale = pActive ? 165 / Math.max(0.45, Math.sqrt(view.scale)) : 0;
 
         const nodeDepth = (n) => {
           if (n.isHub) return 1.0;
@@ -1141,10 +1161,14 @@
           return n._depth;
         };
 
-        const getPos = (n) => {
+        for (let i = 0; i < nLen; i++) {
+          const n = nodes[i];
+          const vis = n.isHub || ((activeGrp === 'all' || n.group === activeGrp) && (!qLower || n.path.toLowerCase().includes(qLower) || n.label.toLowerCase().includes(qLower)));
+          visBuf[i] = vis ? 1 : 0;
+          if (!vis) continue;
           let px = n.x;
           let py = n.y;
-          if (!n.isHub && n !== draggingNode && settings.floating && simRunning) {
+          if (doFloat && !n.isHub && n !== draggingNode) {
             const amp = n.driftAmp || 10;
             const spd = n.driftSpd || 0.45;
             const ph = n.phase || 0;
@@ -1153,13 +1177,18 @@
           }
           if (pActive && !n.isHub && n !== draggingNode) {
             const d = nodeDepth(n);
-            const radial = Math.pow(Math.max(0.18, pZoomRatio), (d - 1) * 0.68);
-            const burst = 1 + zoomVelocity * (d - 1) * 0.9;
-            px = px * radial * burst + parallaxPointer.x * (d - 1) * 165 / Math.max(0.45, Math.sqrt(view.scale));
-            py = py * radial * burst + parallaxPointer.y * (d - 1) * 165 / Math.max(0.45, Math.sqrt(view.scale));
+            const radial = Math.pow(Math.max(0.18, pZoomRatio), (d - 1) * 0.62);
+            const burst = 1 + zoomVelocity * (d - 1) * 0.75;
+            px = px * radial * burst + parallaxPointer.x * (d - 1) * pPtrScale;
+            py = py * radial * burst + parallaxPointer.y * (d - 1) * pPtrScale;
           }
-          return { x: px, y: py };
-        };
+          posX[i] = px;
+          posY[i] = py;
+        }
+
+        const getPos = (n) => ({ x: posX[n.id], y: posY[n.id] });
+        const focusNode = hoveredNode || selectedNode;
+        const focusNeighbors = focusNode ? adj.get(focusNode.id) : null;
 
         if (settings.structurePreset === 'hulls') {
           const hullGroups = ['skills', 'mcp', 'docs'];
@@ -1196,113 +1225,235 @@
         }
 
         const straightLines = settings.structurePreset === 'obsidian' || settings.structurePreset === 'mesh';
+        const shimmerOn = Boolean(settings.graphLinesShimmer);
         ctx.lineCap = 'round';
+
+        const bucketOrder = ['mcp', 'skills', 'docs', 'hub'];
+        const bucketMap = { mcp: [], skills: [], docs: [], hub: [] };
+        const hotEdges = [];
+        const pulseEdges = [];
+
         for (let i = 0; i < edges.length; i++) {
           const e = edges[i];
-          const a = nodes[e.source];
-          const b = nodes[e.target];
-          if (!isVisible(a) || !isVisible(b)) continue;
-          const pa = getPos(a);
-          const pb = getPos(b);
+          if (!visBuf[e.source] || !visBuf[e.target]) continue;
           const isHot = focusNode && (e.source === focusNode.id || e.target === focusNode.id);
-          const [er, eg, eb] = groupRgb(b.isHub ? a : b);
-
-          if (focusNode && !isHot) {
-            ctx.strokeStyle = `rgba(150,150,160,${Math.min(1, 0.04 * opMult)})`;
-            ctx.lineWidth = 0.6 / view.scale;
-          } else if (isHot) {
-            ctx.strokeStyle = !isMono
-              ? `rgba(${er},${eg},${eb},${Math.min(1, 0.92 * opMult)})`
-              : `rgba(255,255,255,${Math.min(1, 0.9 * opMult)})`;
-            ctx.lineWidth = 1.6 / view.scale;
-          } else {
-            const baseA = e.kind === 'hub' ? 0.14 : e.kind === 'hierarchy' ? 0.36 : 0.22;
-            if (settings.graphLinesShimmer) {
-              const spd = 1.0 + ((i * 23) % 17) * 0.16;
-              const ph = i * 2.399963;
-              const wave = Math.pow(0.5 + 0.5 * Math.sin(animTime * spd + ph), 6);
-              const alpha = Math.min(1, (0.06 + wave * 1.15) * opMult);
-              ctx.strokeStyle = isMono
-                ? `rgba(255,255,255,${alpha})`
-                : `rgba(${Math.min(255, er + Math.round(wave * 70))},${Math.min(255, eg + Math.round(wave * 70))},${Math.min(255, eb + Math.round(wave * 70))},${alpha})`;
-              ctx.lineWidth = ((e.kind === 'hub' ? 0.65 : e.kind === 'hierarchy' ? 1.0 : 0.8) + wave * 1.35) / view.scale;
-            } else {
-              ctx.strokeStyle = `rgba(${er},${eg},${eb},${Math.min(1, baseA * opMult)})`;
-              ctx.lineWidth = (e.kind === 'hub' ? 0.65 : e.kind === 'hierarchy' ? 1.0 : 0.8) / view.scale;
+          if (isHot) {
+            hotEdges.push(e);
+            continue;
+          }
+          if (!focusNode && shimmerOn) {
+            const spd = 1.0 + ((i * 23) % 17) * 0.16;
+            const ph = i * 2.399963;
+            const s = 0.5 + 0.5 * Math.sin(animTime * spd + ph);
+            if (s > 0.82) {
+              const s2 = s * s;
+              const wave = s2 * s2 * s2;
+              if (wave > 0.25) {
+                pulseEdges.push(e, wave);
+                continue;
+              }
             }
           }
+          const grpNode = nodes[e.target].isHub ? nodes[e.source] : nodes[e.target];
+          const bKey = bucketMap[grpNode.group] ? grpNode.group : 'docs';
+          bucketMap[bKey].push(e);
+        }
 
-          const mx = (pa.x + pb.x) / 2;
-          const my = (pa.y + pb.y) / 2;
-          const dx = pb.x - pa.x;
-          const dy = pb.y - pa.y;
-          const curve = e.kind === 'hierarchy' ? 0.04 : e.kind === 'hub' ? 0.08 : 0.14;
-          const cpx = mx - dy * curve;
-          const cpy = my + dx * curve;
+        const baseEdgeAlpha = focusNode ? Math.min(1, 0.04 * opMult) : Math.min(1, (shimmerOn ? 0.12 : 0.22) * opMult);
+        ctx.lineWidth = (focusNode ? 0.6 : 0.8) / view.scale;
 
+        for (let bi = 0; bi < bucketOrder.length; bi++) {
+          const gk = bucketOrder[bi];
+          const list = bucketMap[gk];
+          if (!list.length) continue;
+          const [er, eg, eb] = focusNode ? [150, 150, 160] : groupRgb({ id: gk.length * 13, group: gk });
+          ctx.strokeStyle = `rgba(${er},${eg},${eb},${baseEdgeAlpha})`;
           ctx.beginPath();
-          ctx.moveTo(pa.x, pa.y);
-          if (straightLines) {
-            ctx.lineTo(pb.x, pb.y);
-          } else {
-            ctx.quadraticCurveTo(cpx, cpy, pb.x, pb.y);
+          for (let j = 0; j < list.length; j++) {
+            const e = list[j];
+            const ax = posX[e.source];
+            const ay = posY[e.source];
+            const bx = posX[e.target];
+            const by = posY[e.target];
+            ctx.moveTo(ax, ay);
+            if (straightLines) {
+              ctx.lineTo(bx, by);
+            } else {
+              const curve = e.kind === 'hierarchy' ? 0.04 : e.kind === 'hub' ? 0.08 : 0.14;
+              const mx = (ax + bx) * 0.5;
+              const my = (ay + by) * 0.5;
+              ctx.quadraticCurveTo(mx - (by - ay) * curve, my + (bx - ax) * curve, bx, by);
+            }
           }
           ctx.stroke();
         }
 
-        for (let i = 0; i < nodes.length; i++) {
-          const n = nodes[i];
-          if (!isVisible(n)) continue;
-          const pn = getPos(n);
-          const d = pActive && !n.isHub ? nodeDepth(n) : 1;
-          const depthScale = pActive && !n.isHub ? Math.max(0.58, Math.min(1.65, 1 + (d - 1) * Math.max(-0.32, Math.min(0.55, pShiftFactor * 0.38)))) : 1;
-          const r = nodeRadius(n) * depthScale;
-          const [nr, ng, nb] = groupRgb(n);
-          const isFocus = focusNode && n.id === focusNode.id;
-          const isNbr = focusNeighbors && focusNeighbors.has(n.id);
-          const dimmed = focusNode && !isFocus && !isNbr;
-          const depthAlpha = pActive && !n.isHub && !isFocus && !isNbr ? Math.max(0.38, Math.min(1, 0.55 + d * 0.32)) : 1;
+        for (let j = 0; j < pulseEdges.length; j += 2) {
+          const e = pulseEdges[j];
+          const wave = pulseEdges[j + 1];
+          const grpNode = nodes[e.target].isHub ? nodes[e.source] : nodes[e.target];
+          const [er, eg, eb] = groupRgb(grpNode);
+          const alpha = Math.min(1, (0.08 + wave * 1.1) * opMult);
+          ctx.strokeStyle = isMono
+            ? `rgba(255,255,255,${alpha})`
+            : `rgba(${Math.min(255, er + Math.round(wave * 70))},${Math.min(255, eg + Math.round(wave * 70))},${Math.min(255, eb + Math.round(wave * 70))},${alpha})`;
+          ctx.lineWidth = (0.8 + wave * 1.35) / view.scale;
+          const ax = posX[e.source];
+          const ay = posY[e.source];
+          const bx = posX[e.target];
+          const by = posY[e.target];
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          if (straightLines) {
+            ctx.lineTo(bx, by);
+          } else {
+            const curve = e.kind === 'hierarchy' ? 0.04 : e.kind === 'hub' ? 0.08 : 0.14;
+            ctx.quadraticCurveTo((ax + bx) * 0.5 - (by - ay) * curve, (ay + by) * 0.5 + (bx - ax) * curve, bx, by);
+          }
+          ctx.stroke();
+        }
 
-          if (!dimmed && (n.isHub || isFocus || n.rank <= 35 || n.degree >= 5)) {
-            const pulse = settings.floating ? 0.85 + 0.18 * Math.sin(animTime * 1.1 + (n.phase || 0)) : 1;
-            const haloR = r * (n.isHub ? 4.8 : isFocus ? 4.4 : 3.0) * pulse;
-            const hGrad = ctx.createRadialGradient(pn.x, pn.y, r * 0.2, pn.x, pn.y, haloR);
-            hGrad.addColorStop(0, `rgba(${nr},${ng},${nb},${n.isHub ? 0.55 : isFocus ? 0.62 : isMono ? 0.22 : 0.36})`);
+        if (hotEdges.length) {
+          ctx.lineWidth = 1.6 / view.scale;
+          for (let j = 0; j < hotEdges.length; j++) {
+            const e = hotEdges[j];
+            const grpNode = nodes[e.target].isHub ? nodes[e.source] : nodes[e.target];
+            const [er, eg, eb] = groupRgb(grpNode);
+            ctx.strokeStyle = !isMono
+              ? `rgba(${er},${eg},${eb},${Math.min(1, 0.92 * opMult)})`
+              : `rgba(255,255,255,${Math.min(1, 0.9 * opMult)})`;
+            const ax = posX[e.source];
+            const ay = posY[e.source];
+            const bx = posX[e.target];
+            const by = posY[e.target];
+            ctx.beginPath();
+            ctx.moveTo(ax, ay);
+            if (straightLines) {
+              ctx.lineTo(bx, by);
+            } else {
+              const curve = e.kind === 'hierarchy' ? 0.04 : e.kind === 'hub' ? 0.08 : 0.14;
+              ctx.quadraticCurveTo((ax + bx) * 0.5 - (by - ay) * curve, (ay + by) * 0.5 + (bx - ax) * curve, bx, by);
+            }
+            ctx.stroke();
+          }
+        }
+
+        const useFeather = settings.featherSphere && (Number(settings.featherAmount) || 0) > 0;
+        const canBatchNodes = !useFeather && !pActive && !focusNode;
+
+        if (canBatchNodes) {
+          const nBuckets = { mcp: [], skills: [], docs: [], hub: [] };
+          for (let i = 0; i < nLen; i++) {
+            if (!visBuf[i]) continue;
+            const n = nodes[i];
+            if (!n.isHub && (n.rank <= 25 || n.degree >= 6)) {
+              const [nr, ng, nb] = groupRgb(n);
+              const r = nodeRadius(n);
+              const pulse = settings.floating ? 0.85 + 0.18 * Math.sin(animTime * 1.1 + (n.phase || 0)) : 1;
+              const haloR = r * 3.0 * pulse;
+              const hGrad = ctx.createRadialGradient(posX[i], posY[i], r * 0.2, posX[i], posY[i], haloR);
+              hGrad.addColorStop(0, `rgba(${nr},${ng},${nb},${isMono ? 0.22 : 0.34})`);
+              hGrad.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = hGrad;
+              ctx.beginPath();
+              ctx.arc(posX[i], posY[i], haloR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            const bk = nBuckets[n.group] ? n.group : 'docs';
+            nBuckets[bk].push(i);
+          }
+          for (let bi = 0; bi < bucketOrder.length; bi++) {
+            const gk = bucketOrder[bi];
+            const list = nBuckets[gk];
+            if (!list.length) continue;
+            const [nr, ng, nb] = groupRgb({ id: gk.length * 13, group: gk });
+            ctx.fillStyle = `rgb(${nr},${ng},${nb})`;
+            ctx.beginPath();
+            for (let j = 0; j < list.length; j++) {
+              const idx = list[j];
+              const r = nodeRadius(nodes[idx]);
+              ctx.moveTo(posX[idx] + r, posY[idx]);
+              ctx.arc(posX[idx], posY[idx], r, 0, Math.PI * 2);
+            }
+            ctx.fill();
+          }
+          const hubNode = nodes.find((n) => n.isHub);
+          if (hubNode) {
+            const hr = nodeRadius(hubNode);
+            const [nr, ng, nb] = groupRgb(hubNode);
+            const pulse = settings.floating ? 0.85 + 0.18 * Math.sin(animTime * 1.1) : 1;
+            const haloR = hr * 4.8 * pulse;
+            const hGrad = ctx.createRadialGradient(posX[hubNode.id], posY[hubNode.id], hr * 0.2, posX[hubNode.id], posY[hubNode.id], haloR);
+            hGrad.addColorStop(0, `rgba(${nr},${ng},${nb},0.55)`);
             hGrad.addColorStop(1, 'rgba(0,0,0,0)');
             ctx.fillStyle = hGrad;
             ctx.beginPath();
-            ctx.arc(pn.x, pn.y, haloR, 0, Math.PI * 2);
+            ctx.arc(posX[hubNode.id], posY[hubNode.id], haloR, 0, Math.PI * 2);
             ctx.fill();
-          }
-
-          if (settings.featherSphere && (Number(settings.featherAmount) || 0) > 0) {
-            const fAmt = Number(settings.featherAmount) || 0;
-            const outerR = r * (1.1 + fAmt * 1.2);
-            const fg = ctx.createRadialGradient(pn.x, pn.y, r * 0.05, pn.x, pn.y, outerR);
-            const coreA = (dimmed ? 0.18 : 1) * depthAlpha;
-            const midA = (dimmed ? 0.06 : 0.48) * depthAlpha;
-            fg.addColorStop(0, `rgba(${nr},${ng},${nb},${coreA})`);
-            fg.addColorStop(0.45, `rgba(${nr},${ng},${nb},${midA})`);
-            fg.addColorStop(1, `rgba(${nr},${ng},${nb},0)`);
             ctx.beginPath();
-            ctx.arc(pn.x, pn.y, outerR, 0, Math.PI * 2);
-            ctx.fillStyle = fg;
+            ctx.arc(posX[hubNode.id], posY[hubNode.id], hr, 0, Math.PI * 2);
+            ctx.fillStyle = `rgb(${nr},${ng},${nb})`;
             ctx.fill();
-          } else {
-            ctx.beginPath();
-            ctx.arc(pn.x, pn.y, r, 0, Math.PI * 2);
-            ctx.fillStyle = dimmed ? `rgba(${nr},${ng},${nb},0.16)` : `rgba(${nr},${ng},${nb},${depthAlpha})`;
-            ctx.fill();
-          }
-
-          if (n.isHub || isFocus) {
-            ctx.lineWidth = (n.isHub ? 2.4 : 2.2) / view.scale;
+            ctx.lineWidth = 2.4 / view.scale;
             ctx.strokeStyle = '#ffffff';
             ctx.stroke();
-          } else if (isNbr) {
-            ctx.lineWidth = 1.1 / view.scale;
-            ctx.strokeStyle = 'rgba(240,240,240,0.9)';
-            ctx.stroke();
+          }
+        } else {
+          for (let i = 0; i < nLen; i++) {
+            if (!visBuf[i]) continue;
+            const n = nodes[i];
+            const px = posX[i];
+            const py = posY[i];
+            const d = pActive && !n.isHub ? nodeDepth(n) : 1;
+            const depthScale = pActive && !n.isHub ? Math.max(0.58, Math.min(1.65, 1 + (d - 1) * Math.max(-0.32, Math.min(0.55, pShiftFactor * 0.38)))) : 1;
+            const r = nodeRadius(n) * depthScale;
+            const [nr, ng, nb] = groupRgb(n);
+            const isFocus = focusNode && n.id === focusNode.id;
+            const isNbr = focusNeighbors && focusNeighbors.has(n.id);
+            const dimmed = focusNode && !isFocus && !isNbr;
+            const depthAlpha = pActive && !n.isHub && !isFocus && !isNbr ? Math.max(0.38, Math.min(1, 0.55 + d * 0.32)) : 1;
+
+            if (!dimmed && (n.isHub || isFocus || n.rank <= 25 || n.degree >= 6)) {
+              const pulse = settings.floating ? 0.85 + 0.18 * Math.sin(animTime * 1.1 + (n.phase || 0)) : 1;
+              const haloR = r * (n.isHub ? 4.8 : isFocus ? 4.4 : 3.0) * pulse;
+              const hGrad = ctx.createRadialGradient(px, py, r * 0.2, px, py, haloR);
+              hGrad.addColorStop(0, `rgba(${nr},${ng},${nb},${n.isHub ? 0.55 : isFocus ? 0.62 : isMono ? 0.22 : 0.36})`);
+              hGrad.addColorStop(1, 'rgba(0,0,0,0)');
+              ctx.fillStyle = hGrad;
+              ctx.beginPath();
+              ctx.arc(px, py, haloR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            if (useFeather) {
+              const fAmt = Number(settings.featherAmount) || 0;
+              const outerR = r * (1.1 + fAmt * 1.2);
+              const fg = ctx.createRadialGradient(px, py, r * 0.05, px, py, outerR);
+              const coreA = (dimmed ? 0.18 : 1) * depthAlpha;
+              const midA = (dimmed ? 0.06 : 0.48) * depthAlpha;
+              fg.addColorStop(0, `rgba(${nr},${ng},${nb},${coreA})`);
+              fg.addColorStop(0.45, `rgba(${nr},${ng},${nb},${midA})`);
+              fg.addColorStop(1, `rgba(${nr},${ng},${nb},0)`);
+              ctx.beginPath();
+              ctx.arc(px, py, outerR, 0, Math.PI * 2);
+              ctx.fillStyle = fg;
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.arc(px, py, r, 0, Math.PI * 2);
+              ctx.fillStyle = dimmed ? `rgba(${nr},${ng},${nb},0.16)` : `rgba(${nr},${ng},${nb},${depthAlpha})`;
+              ctx.fill();
+            }
+
+            if (n.isHub || isFocus) {
+              ctx.lineWidth = (n.isHub ? 2.4 : 2.2) / view.scale;
+              ctx.strokeStyle = '#ffffff';
+              ctx.stroke();
+            } else if (isNbr) {
+              ctx.lineWidth = 1.1 / view.scale;
+              ctx.strokeStyle = 'rgba(240,240,240,0.9)';
+              ctx.stroke();
+            }
           }
         }
 
@@ -1382,7 +1533,11 @@
         }
 
         ctx.restore();
-        zoomLabel.textContent = `${Math.round(view.scale * 100)}%`;
+        const nextZoomText = `${Math.round(view.scale * 100)}%`;
+        if (nextZoomText !== lastZoomText) {
+          lastZoomText = nextZoomText;
+          zoomLabel.textContent = nextZoomText;
+        }
       }
 
       function fitView() {
@@ -1659,6 +1814,13 @@
         render();
       });
 
+      nodeSizeInput.addEventListener('input', () => {
+        settings.nodeSizeScale = Number(nodeSizeInput.value);
+        nodeSizeLabel.textContent = `${Math.round(settings.nodeSizeScale * 100)}%`;
+        saveSettings();
+        render();
+      });
+
       floatingToggle.addEventListener('change', () => {
         settings.floating = floatingToggle.checked;
         saveSettings();
@@ -1753,7 +1915,10 @@
         }
       });
 
-      window.addEventListener('resize', render);
+      window.addEventListener('resize', () => {
+        syncCanvasSize();
+        render();
+      });
 
       function tick() {
         let needsRender = false;
