@@ -14,8 +14,12 @@ export class RemoteBrowserRelay {
   private readonly wss: WebSocketServer;
   private readonly clients = new Map<string, WebSocket>();
   private readonly pending = new Map<string, PendingCall>();
+  private readonly externalRelayUrl: string | null;
+  private readonly externalRelayKey: string | null;
 
   constructor(private readonly timeoutMs = 20_000) {
+    this.externalRelayUrl = (process.env.FABER_BROWSER_RELAY_URL || "").trim().replace(/\/+$/, "") || null;
+    this.externalRelayKey = (process.env.FABER_BROWSER_RELAY_KEY || "").trim() || null;
     this.wss = new WebSocketServer({ noServer: true, maxPayload: 10 * 1024 * 1024 });
 
     this.wss.on("connection", (socket: WebSocket, _req: http.IncomingMessage, token: string) => {
@@ -99,6 +103,24 @@ export class RemoteBrowserRelay {
         "PAIRING_TOKEN_REQUIRED: Ask the user to copy and paste their Pairing Token from the Faber Browser extension popup into chat, then pass it in the `pairingToken` parameter (no need to recreate the MCP connector).",
       );
     }
+
+    // If a dedicated Rust relay URL is configured, forward to it over fast HTTP
+    if (this.externalRelayUrl) {
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (this.externalRelayKey) headers["x-relay-key"] = this.externalRelayKey;
+      const resp = await fetch(`${this.externalRelayUrl}/command`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ token: clean, action, params, timeout_ms: this.timeoutMs }),
+        signal: AbortSignal.timeout(this.timeoutMs + 2000),
+      });
+      const data = (await resp.json().catch(() => ({}))) as { ok?: boolean; result?: unknown; error?: string };
+      if (!resp.ok || !data.ok) {
+        throw new Error(data.error || `Rust relay returned HTTP ${resp.status}`);
+      }
+      return data.result;
+    }
+
     const ws = this.clients.get(clean);
     if (!ws || ws.readyState !== WebSocket.OPEN) {
       throw new Error("Faber Browser extension is not connected for this pairing token. Open the extension popup, choose Web Relay, and click Connect.");

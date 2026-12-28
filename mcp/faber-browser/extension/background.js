@@ -27,6 +27,94 @@ let lastAction = "None yet";
 let splitWindowId = null;
 let splitOriginWindowId = null;
 const lastCursorByTab = new Map();
+const attachedDebuggers = new Map(); // tabId -> { timer }
+
+async function ensureDebuggerAttached(tabId) {
+  const existing = attachedDebuggers.get(tabId);
+  if (existing) {
+    clearTimeout(existing.timer);
+    existing.timer = setTimeout(() => detachDebugger(tabId), 15_000);
+    return { tabId };
+  }
+  const target = { tabId };
+  await chrome.debugger.attach(target, "1.3");
+  // Wait briefly for Chrome's "started debugging" infobar to finish shifting the viewport
+  await new Promise((r) => setTimeout(r, 140));
+  const timer = setTimeout(() => detachDebugger(tabId), 15_000);
+  attachedDebuggers.set(tabId, { timer });
+  return target;
+}
+
+async function detachDebugger(tabId) {
+  const existing = attachedDebuggers.get(tabId);
+  if (existing) {
+    clearTimeout(existing.timer);
+    attachedDebuggers.delete(tabId);
+  }
+  try {
+    await chrome.debugger.detach({ tabId });
+  } catch {
+    // already detached
+  }
+}
+
+chrome.debugger.onDetach.addListener((source) => {
+  if (typeof source.tabId === "number") {
+    const existing = attachedDebuggers.get(source.tabId);
+    if (existing) clearTimeout(existing.timer);
+    attachedDebuggers.delete(source.tabId);
+  }
+});
+
+async function withDebugger(tabId, fn) {
+  const target = await ensureDebuggerAttached(tabId);
+  return fn(target);
+}
+
+async function setEdgeGlow(tabId, active = true) {
+  try {
+    await chrome.scripting.executeScript({
+      target: { tabId },
+      args: [Boolean(active)],
+      func: (on) => {
+        const id = "__faber_edge_glow__";
+        const styleId = "__faber_edge_glow_style__";
+        if (!document.getElementById(styleId)) {
+          const st = document.createElement("style");
+          st.id = styleId;
+          st.textContent = `@keyframes faberGlowPulse{0%,100%{box-shadow:inset 0 0 28px 4px rgba(34,197,94,0.34),inset 0 0 64px 2px rgba(56,189,248,0.22)}50%{box-shadow:inset 0 0 42px 8px rgba(56,189,248,0.42),inset 0 0 88px 4px rgba(34,197,94,0.28)}}`;
+          document.head.appendChild(st);
+        }
+        let el = document.getElementById(id);
+        if (!el) {
+          el = document.createElement("div");
+          el.id = id;
+          Object.assign(el.style, {
+            position: "fixed",
+            inset: "0",
+            zIndex: "2147483644",
+            pointerEvents: "none",
+            borderRadius: "4px",
+            opacity: "0",
+            transition: "opacity 280ms ease",
+            animation: "faberGlowPulse 2.4s ease-in-out infinite",
+          });
+          document.documentElement.appendChild(el);
+        }
+        el.style.opacity = on ? "1" : "0";
+        clearTimeout(window.__faberGlowTimer);
+        if (on) {
+          window.__faberGlowTimer = setTimeout(() => {
+            const g = document.getElementById(id);
+            if (g) g.style.opacity = "0";
+          }, 4500);
+        }
+      },
+    });
+  } catch {
+    // ignore on restricted pages
+  }
+}
 
 function generateToken() {
   const bytes = new Uint8Array(24);
@@ -211,6 +299,7 @@ async function resolveTab(tabId, blocklist, allowBlocked = false) {
 }
 
 async function flashTabIndicator(tabId, label) {
+  await setEdgeGlow(tabId, true);
   try {
     await chrome.scripting.executeScript({
       target: { tabId },
@@ -249,24 +338,6 @@ async function flashTabIndicator(tabId, label) {
     });
   } catch {
     // ignore on pages that forbid script injection
-  }
-}
-
-async function withDebugger(tabId, fn) {
-  const target = { tabId };
-  let attached = false;
-  try {
-    await chrome.debugger.attach(target, "1.3");
-    attached = true;
-    return await fn(target);
-  } finally {
-    if (attached) {
-      try {
-        await chrome.debugger.detach(target);
-      } catch {
-        // ignore
-      }
-    }
   }
 }
 
@@ -677,6 +748,14 @@ async function executeCommand(action, params, settings) {
     await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {});
     await chrome.tabs.update(tab.id, { active: true }).catch(() => {});
     await flashTabIndicator(tab.id, "clicking");
+    // Attach debugger FIRST so Chrome's "started debugging" infobar shifts the viewport BEFORE measuring coordinates
+    let hasDebugger = false;
+    try {
+      await ensureDebuggerAttached(tab.id);
+      hasDebugger = true;
+    } catch {
+      hasDebugger = false;
+    }
     const targetRef = params.ref ? String(params.ref) : "";
     const targetSelector = params.selector ? String(params.selector) : "";
     const targetText = params.text ? String(params.text) : "";
@@ -862,6 +941,11 @@ async function executeCommand(action, params, settings) {
   if (action === "type_text") {
     const tab = await resolveTab(params.tabId, settings.blocklist);
     await flashTabIndicator(tab.id, "typing");
+    try {
+      await ensureDebuggerAttached(tab.id);
+    } catch {
+      // fall back to DOM typing below
+    }
     const targetRef = params.ref || "";
     const targetSelector = params.selector || "";
     const text = String(params.text || "");

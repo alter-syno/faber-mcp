@@ -1,0 +1,21 @@
+[package]
+name = "faber-browser-relay"
+version = "1.0.0"
+edition = "2021"
+description = "Ultra-fast, zero-storage in-memory WebSocket + HTTP relay for Faber Browser MCP"
+license = "MIT"
+
+[dependencies]
+axum = { version = "0.8", features = ["ws"] }
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tower-http = { version = "0.6", features = ["cors"] }
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

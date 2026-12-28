@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: faber-browser-relay
+    runtime: docker
+    rootDir: mcp/faber-browser/relay-rust
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: "8080"
