@@ -182,108 +182,164 @@
           class="rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-0.5 text-[10px] font-mono text-[#9e9d97] hover:text-[#f3f2ee] hover:bg-[#262522]">Close</button>
       </div>
 
-      <div class="p-3 space-y-3 text-xs max-h-[82vh] overflow-y-auto scroll-thin">
-        <div>
-          <label class="block text-[10px] font-mono uppercase tracking-wider text-[#9e9d97] mb-1.5">Structure</label>
-          <div id="structureGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1 font-mono text-[10px]"></div>
-        </div>
+      <div class="grid grid-cols-4 border-b border-[#242320] bg-[#181816] px-2 pt-1.5 gap-1 font-mono text-[10px]">
+        <button data-tab="layout" class="settings-tab rounded-t-md px-2 py-1.5 border border-b-0 border-[#2d2c28] bg-[#141413] text-[#f3f2ee] font-semibold">Layout</button>
+        <button data-tab="color" class="settings-tab rounded-t-md px-2 py-1.5 border border-b-0 border-transparent text-[#9e9d97] hover:text-[#f3f2ee]">Color</button>
+        <button data-tab="lines" class="settings-tab rounded-t-md px-2 py-1.5 border border-b-0 border-transparent text-[#9e9d97] hover:text-[#f3f2ee]">Lines</button>
+        <button data-tab="motion" class="settings-tab rounded-t-md px-2 py-1.5 border border-b-0 border-transparent text-[#9e9d97] hover:text-[#f3f2ee]">Motion</button>
+      </div>
 
-        <div>
-          <label class="block text-[10px] font-mono uppercase tracking-wider text-[#9e9d97] mb-1.5">Color Preset</label>
-          <div id="presetGrid" class="grid grid-cols-2 gap-1 font-mono text-[10px]"></div>
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label for="lineOpacityInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Line Opacity</label>
-            <span id="lineOpacityLabel" class="font-mono text-[10px] text-[#f3f2ee]">100%</span>
+      <div class="p-3 text-xs max-h-[66vh] overflow-y-auto scroll-thin space-y-3">
+        <div data-panel="layout" class="settings-panel space-y-3">
+          <div>
+            <label class="block text-[10px] font-mono uppercase tracking-wider text-[#9e9d97] mb-1.5">Structure Preset</label>
+            <div id="structureGrid" class="grid grid-cols-2 gap-1 font-mono text-[10px]"></div>
           </div>
-          <input id="lineOpacityInput" type="range" min="0.1" max="2.2" step="0.05" value="1"
-            class="w-full accent-[#f3f2ee] cursor-pointer h-1.5" />
-        </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label for="nodeSizeInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Node Size</label>
-            <span id="nodeSizeLabel" class="font-mono text-[10px] text-[#f3f2ee]">100%</span>
-          </div>
-          <input id="nodeSizeInput" type="range" min="0.35" max="2.5" step="0.05" value="1"
-            class="w-full accent-[#f3f2ee] cursor-pointer h-1.5" />
-        </div>
-
-        <div class="grid grid-cols-2 gap-1 pt-2 border-t border-[#242320]">
-          <label
-            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
-            <input id="floatingToggle" type="checkbox" class="accent-[#f3f2ee]" />
-            <span>Floating Dots</span>
-          </label>
-          <label
-            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
-            <input id="starsToggle" type="checkbox" class="accent-[#f3f2ee]" />
-            <span>Starfield</span>
-          </label>
-          <label
-            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
-            <input id="randomizeToggle" type="checkbox" class="accent-[#f3f2ee]" />
-            <span>Randomize Sizes</span>
-          </label>
-          <label
-            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
-            <input id="featherToggle" type="checkbox" class="accent-[#f3f2ee]" />
-            <span>Feather Sphere</span>
-          </label>
-          <label
-            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee] col-span-2">
-            <input id="lineShimmerToggle" type="checkbox" class="accent-[#f3f2ee]" />
-            <span>Graph Lines Shimmer (neuron pulse)</span>
-          </label>
-          <label
-            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
-            <input id="centerZoomToggle" type="checkbox" class="accent-[#f3f2ee]" />
-            <span>Center Zoom</span>
-          </label>
-          <label
-            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
-            <input id="hideTopRankedToggle" type="checkbox" class="accent-[#f3f2ee]" />
-            <span>Hide Top Ranked</span>
-          </label>
-          <label
-            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
-            <input id="disableHoverToggle" type="checkbox" class="accent-[#f3f2ee]" />
-            <span>Disable Hover</span>
-          </label>
-          <label
-            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
-            <input id="disableClickToggle" type="checkbox" class="accent-[#f3f2ee]" />
-            <span>Disable Click</span>
-          </label>
-          <label
-            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
-            <input id="smoothScrollToggle" type="checkbox" class="accent-[#f3f2ee]" />
-            <span>Smooth Scrolling</span>
-          </label>
-          <label
-            class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
-            <input id="zoomParallaxToggle" type="checkbox" class="accent-[#f3f2ee]" />
-            <span>Zoom Parallax</span>
-          </label>
-          <div id="featherSliderWrap" class="hidden col-span-2 pt-0.5">
-            <div class="flex items-center justify-between mb-1">
-              <label for="featherAmountInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Feather Amount</label>
-              <span id="featherAmountLabel" class="font-mono text-[10px] text-[#f3f2ee]">100%</span>
+          <div class="pt-2 border-t border-[#242320] space-y-2.5">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="nodeSizeInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Node Size</label>
+                <span id="nodeSizeLabel" class="font-mono text-[10px] text-[#f3f2ee]">100%</span>
+              </div>
+              <input id="nodeSizeInput" type="range" min="0.35" max="2.5" step="0.05" value="1"
+                class="w-full accent-[#f3f2ee] cursor-pointer h-1.5" />
             </div>
-            <input id="featherAmountInput" type="range" min="0" max="2.5" step="0.05" value="1"
+
+            <label
+              class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+              <input id="scatterToggle" type="checkbox" class="accent-[#f3f2ee]" />
+              <span>Scatter Nodes &amp; Lines</span>
+            </label>
+            <div id="scatterSliderWrap" class="hidden">
+              <div class="flex items-center justify-between mb-1">
+                <label for="scatterAmountInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Scatter Amount</label>
+                <span id="scatterAmountLabel" class="font-mono text-[10px] text-[#f3f2ee]">100%</span>
+              </div>
+              <input id="scatterAmountInput" type="range" min="0.2" max="3.0" step="0.05" value="1"
+                class="w-full accent-[#f3f2ee] cursor-pointer h-1.5" />
+            </div>
+          </div>
+        </div>
+
+        <div data-panel="color" class="settings-panel hidden space-y-3">
+          <div>
+            <label class="block text-[10px] font-mono uppercase tracking-wider text-[#9e9d97] mb-1.5">Color Preset</label>
+            <div id="presetGrid" class="grid grid-cols-2 gap-1 font-mono text-[10px]"></div>
+          </div>
+
+          <div class="pt-2 border-t border-[#242320] space-y-2.5">
+            <label
+              class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+              <input id="featherToggle" type="checkbox" class="accent-[#f3f2ee]" />
+              <span>Feather Sphere</span>
+            </label>
+            <div id="featherSliderWrap" class="hidden">
+              <div class="flex items-center justify-between mb-1">
+                <label for="featherAmountInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Feather Amount</label>
+                <span id="featherAmountLabel" class="font-mono text-[10px] text-[#f3f2ee]">100%</span>
+              </div>
+              <input id="featherAmountInput" type="range" min="0" max="2.5" step="0.05" value="1"
+                class="w-full accent-[#f3f2ee] cursor-pointer h-1.5" />
+            </div>
+          </div>
+        </div>
+
+        <div data-panel="lines" class="settings-panel hidden space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="lineOpacityInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Line Opacity</label>
+              <span id="lineOpacityLabel" class="font-mono text-[10px] text-[#f3f2ee]">15%</span>
+            </div>
+            <input id="lineOpacityInput" type="range" min="0.1" max="2.2" step="0.05" value="0.15"
               class="w-full accent-[#f3f2ee] cursor-pointer h-1.5" />
           </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="lineWidthInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Node Line Size</label>
+              <span id="lineWidthLabel" class="font-mono text-[10px] text-[#f3f2ee]">100%</span>
+            </div>
+            <input id="lineWidthInput" type="range" min="0.25" max="3.5" step="0.05" value="1"
+              class="w-full accent-[#f3f2ee] cursor-pointer h-1.5" />
+          </div>
+
+          <div class="grid grid-cols-1 gap-1 pt-2 border-t border-[#242320]">
+            <label
+              class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+              <input id="lineShimmerToggle" type="checkbox" class="accent-[#f3f2ee]" />
+              <span>Graph Lines Shimmer (neuron pulse)</span>
+            </label>
+            <label
+              class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+              <input id="randLineOpacityToggle" type="checkbox" class="accent-[#f3f2ee]" />
+              <span>Randomize Line Opacity</span>
+            </label>
+            <label
+              class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+              <input id="randLineSizeToggle" type="checkbox" class="accent-[#f3f2ee]" />
+              <span>Randomize Line Size</span>
+            </label>
+          </div>
         </div>
 
-        <div class="flex items-center justify-between pt-2 border-t border-[#242320]">
-          <span class="text-[10px] font-mono text-[#73726c]">Saved in localStorage</span>
-          <button id="resetSettingsBtn"
-            class="rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1 text-[10px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee] hover:bg-[#262522]">
-            Reset Defaults
-          </button>
+        <div data-panel="motion" class="settings-panel hidden">
+          <div class="grid grid-cols-2 gap-1">
+            <label
+              class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+              <input id="smoothScrollToggle" type="checkbox" class="accent-[#f3f2ee]" />
+              <span>Smooth Scrolling</span>
+            </label>
+            <label
+              class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+              <input id="zoomParallaxToggle" type="checkbox" class="accent-[#f3f2ee]" />
+              <span>Zoom Parallax</span>
+            </label>
+            <label
+              class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+              <input id="floatingToggle" type="checkbox" class="accent-[#f3f2ee]" />
+              <span>Floating Dots</span>
+            </label>
+            <label
+              class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+              <input id="starsToggle" type="checkbox" class="accent-[#f3f2ee]" />
+              <span>Starfield</span>
+            </label>
+            <label
+              class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+              <input id="randomizeToggle" type="checkbox" class="accent-[#f3f2ee]" />
+              <span>Randomize Sizes</span>
+            </label>
+            <label
+              class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+              <input id="centerZoomToggle" type="checkbox" class="accent-[#f3f2ee]" />
+              <span>Center Zoom</span>
+            </label>
+            <label
+              class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+              <input id="hideTopRankedToggle" type="checkbox" class="accent-[#f3f2ee]" />
+              <span>Hide Top Ranked</span>
+            </label>
+            <label
+              class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
+              <input id="disableHoverToggle" type="checkbox" class="accent-[#f3f2ee]" />
+              <span>Disable Hover</span>
+            </label>
+            <label
+              class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee] col-span-2">
+              <input id="disableClickToggle" type="checkbox" class="accent-[#f3f2ee]" />
+              <span>Disable Click</span>
+            </label>
+          </div>
         </div>
+      </div>
+
+      <div class="flex items-center justify-between px-3 py-2 border-t border-[#242320] bg-[#181816]">
+        <span class="text-[10px] font-mono text-[#73726c]">Saved in localStorage</span>
+        <button id="resetSettingsBtn"
+          class="rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1 text-[10px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee] hover:bg-[#262522]">
+          Reset Defaults
+        </button>
       </div>
     </div>
   </div>
@@ -381,7 +437,12 @@
         structurePreset: 'obsidian',
         colorPreset: 'faber',
         lineOpacity: 0.15,
+        lineWidthScale: 1.0,
+        randomizeLineOpacity: false,
+        randomizeLineSize: false,
         nodeSizeScale: 1.0,
+        scatterEnabled: false,
+        scatterAmount: 1.0,
         sizeMode: 'degree',
         activeGroup: 'all',
         floating: true,
@@ -411,6 +472,10 @@
         obsidian: { label: 'Obsidian Web', hint: 'Straight geometric web' },
         hulls: { label: 'Community Hulls', hint: 'Soft cluster zones' },
         mesh: { label: 'Fine Mesh', hint: 'Compact pinpoint filaments' },
+        spiral: { label: 'Spiral Galaxy', hint: 'Three sweeping arms' },
+        rings: { label: 'Orbital Rings', hint: 'Concentric group rings' },
+        helix: { label: 'Double Helix', hint: 'Twisted dual ribbon' },
+        lattice: { label: 'Crystal Lattice', hint: 'Geometric grid matrix' },
       };
 
       const PRESETS = {
@@ -422,6 +487,10 @@
         solar: { label: 'Solar Flare', swatches: ['#fbbf24', '#fb923c', '#f43f5e'] },
         cyber: { label: 'Cyber', swatches: ['#e879f9', '#22d3ee', '#a3e635'] },
         ocean: { label: 'Deep Ocean', swatches: ['#3b82f6', '#06b6d4', '#cbd5e1'] },
+        emerald: { label: 'Emerald Matrix', swatches: ['#ecfdf5', '#10b981', '#059669'] },
+        sakura: { label: 'Sakura', swatches: ['#fff1f2', '#fb7185', '#f472b6'] },
+        sunset: { label: 'Sunset Gold', swatches: ['#fef3c7', '#f59e0b', '#ec4899'] },
+        frost: { label: 'Arctic Frost', swatches: ['#f8fafc', '#7dd3fc', '#94a3b8'] },
         custom: { label: 'Custom…', swatches: ['#f3f2ee', '#38bdf8', '#a78bfa'] },
       };
 
@@ -466,8 +535,16 @@
       const presetGrid = document.getElementById('presetGrid');
       const lineOpacityInput = document.getElementById('lineOpacityInput');
       const lineOpacityLabel = document.getElementById('lineOpacityLabel');
+      const lineWidthInput = document.getElementById('lineWidthInput');
+      const lineWidthLabel = document.getElementById('lineWidthLabel');
+      const randLineOpacityToggle = document.getElementById('randLineOpacityToggle');
+      const randLineSizeToggle = document.getElementById('randLineSizeToggle');
       const nodeSizeInput = document.getElementById('nodeSizeInput');
       const nodeSizeLabel = document.getElementById('nodeSizeLabel');
+      const scatterToggle = document.getElementById('scatterToggle');
+      const scatterSliderWrap = document.getElementById('scatterSliderWrap');
+      const scatterAmountInput = document.getElementById('scatterAmountInput');
+      const scatterAmountLabel = document.getElementById('scatterAmountLabel');
       const floatingToggle = document.getElementById('floatingToggle');
       const starsToggle = document.getElementById('starsToggle');
       const randomizeToggle = document.getElementById('randomizeToggle');
@@ -615,6 +692,34 @@
           if (g === 'skills') return [52, 211, 153];
           return [96, 165, 250];
         }
+        if (p === 'emerald') {
+          if (g === 'hub') return [236, 253, 245];
+          if (g === 'docs') return [167, 243, 208];
+          if (g === 'mcp') return [16, 185, 129];
+          if (g === 'skills') return [5, 150, 105];
+          return [110, 231, 183];
+        }
+        if (p === 'sakura') {
+          if (g === 'hub') return [255, 241, 242];
+          if (g === 'docs') return [254, 205, 211];
+          if (g === 'mcp') return [251, 113, 133];
+          if (g === 'skills') return [244, 114, 182];
+          return [249, 168, 212];
+        }
+        if (p === 'sunset') {
+          if (g === 'hub') return [254, 243, 199];
+          if (g === 'docs') return [252, 211, 77];
+          if (g === 'mcp') return [245, 158, 11];
+          if (g === 'skills') return [236, 72, 153];
+          return [251, 146, 60];
+        }
+        if (p === 'frost') {
+          if (g === 'hub') return [248, 250, 252];
+          if (g === 'docs') return [224, 242, 254];
+          if (g === 'mcp') return [125, 211, 252];
+          if (g === 'skills') return [148, 163, 184];
+          return [203, 213, 225];
+        }
         if (p === 'solar') {
           if (g === 'hub') return [255, 251, 235];
           if (g === 'docs') return [253, 224, 71];
@@ -664,9 +769,19 @@
       function syncSettingsUi() {
         lineOpacityInput.value = String(settings.lineOpacity);
         lineOpacityLabel.textContent = `${Math.round(settings.lineOpacity * 100)}%`;
+        const lwVal = Number(settings.lineWidthScale) || 1;
+        lineWidthInput.value = String(lwVal);
+        lineWidthLabel.textContent = `${Math.round(lwVal * 100)}%`;
+        randLineOpacityToggle.checked = Boolean(settings.randomizeLineOpacity);
+        randLineSizeToggle.checked = Boolean(settings.randomizeLineSize);
         const nsVal = Number(settings.nodeSizeScale) || 1;
         nodeSizeInput.value = String(nsVal);
         nodeSizeLabel.textContent = `${Math.round(nsVal * 100)}%`;
+        scatterToggle.checked = Boolean(settings.scatterEnabled);
+        const scVal = Number(settings.scatterAmount) || 1;
+        scatterAmountInput.value = String(scVal);
+        scatterAmountLabel.textContent = `${Math.round(scVal * 100)}%`;
+        scatterSliderWrap.classList.toggle('hidden', !settings.scatterEnabled);
         floatingToggle.checked = Boolean(settings.floating);
         starsToggle.checked = Boolean(settings.showStars);
         randomizeToggle.checked = Boolean(settings.randomizeSizes);
@@ -827,6 +942,74 @@
             n.x = Math.cos(angle) * r;
             n.y = Math.sin(angle) * r;
             n.vx = 0; n.vy = 0;
+          });
+          simAlpha = 0;
+          return;
+        }
+        if (preset === 'spiral') {
+          nodes.forEach((n, i) => {
+            if (n.isHub) { n.x = 0; n.y = 0; return; }
+            const arm = i % 3;
+            const t = i / total;
+            const r = 160 + t * 1850;
+            const angle = arm * ((Math.PI * 2) / 3) + t * Math.PI * 5.2 + (((i * 37) % 100) / 100 - 0.5) * 0.34;
+            n.x = Math.cos(angle) * r;
+            n.y = Math.sin(angle) * r;
+            n.vx = 0; n.vy = 0;
+          });
+          simAlpha = 0;
+          return;
+        }
+        if (preset === 'rings') {
+          const ringMap = { docs: 480, mcp: 980, skills: 1520 };
+          const groupIdx = {};
+          const groupTot = {};
+          nodes.forEach((n) => {
+            if (n.isHub) return;
+            groupTot[n.group] = (groupTot[n.group] || 0) + 1;
+          });
+          nodes.forEach((n, i) => {
+            if (n.isHub) { n.x = 0; n.y = 0; return; }
+            const gi = (groupIdx[n.group] = (groupIdx[n.group] || 0) + 1) - 1;
+            const gt = Math.max(1, groupTot[n.group]);
+            const baseR = ringMap[n.group] || 1850;
+            const band = (gi % 4) * 95;
+            const angle = (gi / gt) * Math.PI * 2 + (i % 4) * 0.12;
+            n.x = Math.cos(angle) * (baseR + band);
+            n.y = Math.sin(angle) * (baseR + band);
+            n.vx = 0; n.vy = 0;
+          });
+          simAlpha = 0;
+          return;
+        }
+        if (preset === 'helix') {
+          nodes.forEach((n, i) => {
+            if (n.isHub) { n.x = 0; n.y = 0; return; }
+            const t = i / total - 0.5;
+            const strand = i % 2 === 0 ? 1 : -1;
+            const x = t * 3400;
+            const wave = Math.sin(t * Math.PI * 6) * 620 * strand;
+            const jitter = (((i * 53) % 100) / 100 - 0.5) * 190;
+            n.x = x;
+            n.y = wave + jitter;
+            n.vx = 0; n.vy = 0;
+          });
+          simAlpha = 0;
+          return;
+        }
+        if (preset === 'lattice') {
+          const cols = Math.ceil(Math.sqrt(total * 1.35));
+          const rows = Math.ceil(total / cols);
+          const spacing = 105;
+          let idx = 0;
+          nodes.forEach((n) => {
+            if (n.isHub) { n.x = 0; n.y = 0; return; }
+            const r = Math.floor(idx / cols);
+            const c = idx % cols;
+            n.x = (c - (cols - 1) / 2) * spacing + (r % 2 === 0 ? 0 : spacing * 0.5);
+            n.y = (r - (rows - 1) / 2) * (spacing * 0.866);
+            n.vx = 0; n.vy = 0;
+            idx++;
           });
           simAlpha = 0;
           return;
@@ -1151,6 +1334,8 @@
         const activeGrp = settings.activeGroup;
         const doFloat = settings.floating && simRunning;
         const pPtrScale = pActive ? 165 / Math.max(0.45, Math.sqrt(view.scale)) : 0;
+        const scatterOn = Boolean(settings.scatterEnabled);
+        const scatterMult = scatterOn ? (Number(settings.scatterAmount) || 1) : 0;
 
         const nodeDepth = (n) => {
           if (n.isHub) return 1.0;
@@ -1168,6 +1353,13 @@
           if (!vis) continue;
           let px = n.x;
           let py = n.y;
+          if (scatterOn && !n.isHub && n !== draggingNode) {
+            const sHash = (((n.id + 1) * 1597334677) >>> 0) % 1000 / 1000;
+            const sAng = (((n.id + 7) * 2246822519) >>> 0) % 6283 / 1000;
+            const sScale = 1 + (0.28 + sHash * 1.15) * scatterMult;
+            px = px * sScale + Math.cos(sAng) * 160 * scatterMult * sHash;
+            py = py * sScale + Math.sin(sAng) * 160 * scatterMult * sHash;
+          }
           if (doFloat && !n.isHub && n !== draggingNode) {
             const amp = n.driftAmp || 10;
             const spd = n.driftSpd || 0.45;
@@ -1226,6 +1418,11 @@
 
         const straightLines = settings.structurePreset === 'obsidian' || settings.structurePreset === 'mesh';
         const shimmerOn = Boolean(settings.graphLinesShimmer);
+        const lwMult = Math.max(0.15, Number(settings.lineWidthScale) || 1);
+        const randOpOn = Boolean(settings.randomizeLineOpacity);
+        const randSzOn = Boolean(settings.randomizeLineSize);
+        const edgeRand = (idx, salt) => ((((idx + 1) * salt) >>> 0) % 1000) / 1000;
+        const pLineShift = pActive ? (parallaxPointer.x * 26 + parallaxPointer.y * 18) : 0;
         ctx.lineCap = 'round';
 
         const bucketOrder = ['mcp', 'skills', 'docs', 'hub'];
@@ -1256,36 +1453,57 @@
           }
           const grpNode = nodes[e.target].isHub ? nodes[e.source] : nodes[e.target];
           const bKey = bucketMap[grpNode.group] ? grpNode.group : 'docs';
-          bucketMap[bKey].push(e);
+          bucketMap[bKey].push(i);
         }
 
         const baseEdgeAlpha = focusNode ? Math.min(1, 0.04 * opMult) : Math.min(1, (shimmerOn ? 0.12 : 0.22) * opMult);
-        ctx.lineWidth = (focusNode ? 0.6 : 0.8) / view.scale;
+        const drawEdgeSeg = (e, ax, ay, bx, by, idx) => {
+          ctx.moveTo(ax, ay);
+          if (straightLines && !pActive) {
+            ctx.lineTo(bx, by);
+          } else {
+            const curve = (straightLines ? 0 : (e.kind === 'hierarchy' ? 0.04 : e.kind === 'hub' ? 0.08 : 0.14));
+            const mx = (ax + bx) * 0.5;
+            const my = (ay + by) * 0.5;
+            const pBend = pActive ? (edgeRand(idx, 1103515245) - 0.5) * pLineShift * 1.4 : 0;
+            ctx.quadraticCurveTo(mx - (by - ay) * curve + pBend, my + (bx - ax) * curve - pBend * 0.7, bx, by);
+          }
+        };
 
-        for (let bi = 0; bi < bucketOrder.length; bi++) {
-          const gk = bucketOrder[bi];
-          const list = bucketMap[gk];
-          if (!list.length) continue;
-          const [er, eg, eb] = focusNode ? [150, 150, 160] : groupRgb({ id: gk.length * 13, group: gk });
-          ctx.strokeStyle = `rgba(${er},${eg},${eb},${baseEdgeAlpha})`;
-          ctx.beginPath();
-          for (let j = 0; j < list.length; j++) {
-            const e = list[j];
-            const ax = posX[e.source];
-            const ay = posY[e.source];
-            const bx = posX[e.target];
-            const by = posY[e.target];
-            ctx.moveTo(ax, ay);
-            if (straightLines) {
-              ctx.lineTo(bx, by);
-            } else {
-              const curve = e.kind === 'hierarchy' ? 0.04 : e.kind === 'hub' ? 0.08 : 0.14;
-              const mx = (ax + bx) * 0.5;
-              const my = (ay + by) * 0.5;
-              ctx.quadraticCurveTo(mx - (by - ay) * curve, my + (bx - ax) * curve, bx, by);
+        if (!randOpOn && !randSzOn) {
+          ctx.lineWidth = ((focusNode ? 0.6 : 0.8) * lwMult) / view.scale;
+          for (let bi = 0; bi < bucketOrder.length; bi++) {
+            const gk = bucketOrder[bi];
+            const list = bucketMap[gk];
+            if (!list.length) continue;
+            const [er, eg, eb] = focusNode ? [150, 150, 160] : groupRgb({ id: gk.length * 13, group: gk });
+            ctx.strokeStyle = `rgba(${er},${eg},${eb},${baseEdgeAlpha})`;
+            ctx.beginPath();
+            for (let j = 0; j < list.length; j++) {
+              const idx = list[j];
+              const e = edges[idx];
+              drawEdgeSeg(e, posX[e.source], posY[e.source], posX[e.target], posY[e.target], idx);
+            }
+            ctx.stroke();
+          }
+        } else {
+          for (let bi = 0; bi < bucketOrder.length; bi++) {
+            const gk = bucketOrder[bi];
+            const list = bucketMap[gk];
+            if (!list.length) continue;
+            const [er, eg, eb] = focusNode ? [150, 150, 160] : groupRgb({ id: gk.length * 13, group: gk });
+            for (let j = 0; j < list.length; j++) {
+              const idx = list[j];
+              const e = edges[idx];
+              const opVar = randOpOn ? 0.2 + edgeRand(idx, 2654435761) * 1.55 : 1;
+              const szVar = randSzOn ? 0.35 + edgeRand(idx, 2246822519) * 2.15 : 1;
+              ctx.strokeStyle = `rgba(${er},${eg},${eb},${Math.min(1, baseEdgeAlpha * opVar)})`;
+              ctx.lineWidth = ((focusNode ? 0.6 : 0.8) * lwMult * szVar) / view.scale;
+              ctx.beginPath();
+              drawEdgeSeg(e, posX[e.source], posY[e.source], posX[e.target], posY[e.target], idx);
+              ctx.stroke();
             }
           }
-          ctx.stroke();
         }
 
         for (let j = 0; j < pulseEdges.length; j += 2) {
@@ -1297,24 +1515,14 @@
           ctx.strokeStyle = isMono
             ? `rgba(255,255,255,${alpha})`
             : `rgba(${Math.min(255, er + Math.round(wave * 70))},${Math.min(255, eg + Math.round(wave * 70))},${Math.min(255, eb + Math.round(wave * 70))},${alpha})`;
-          ctx.lineWidth = (0.8 + wave * 1.35) / view.scale;
-          const ax = posX[e.source];
-          const ay = posY[e.source];
-          const bx = posX[e.target];
-          const by = posY[e.target];
+          ctx.lineWidth = ((0.8 + wave * 1.35) * lwMult) / view.scale;
           ctx.beginPath();
-          ctx.moveTo(ax, ay);
-          if (straightLines) {
-            ctx.lineTo(bx, by);
-          } else {
-            const curve = e.kind === 'hierarchy' ? 0.04 : e.kind === 'hub' ? 0.08 : 0.14;
-            ctx.quadraticCurveTo((ax + bx) * 0.5 - (by - ay) * curve, (ay + by) * 0.5 + (bx - ax) * curve, bx, by);
-          }
+          drawEdgeSeg(e, posX[e.source], posY[e.source], posX[e.target], posY[e.target], e.source + e.target);
           ctx.stroke();
         }
 
         if (hotEdges.length) {
-          ctx.lineWidth = 1.6 / view.scale;
+          ctx.lineWidth = (1.6 * lwMult) / view.scale;
           for (let j = 0; j < hotEdges.length; j++) {
             const e = hotEdges[j];
             const grpNode = nodes[e.target].isHub ? nodes[e.source] : nodes[e.target];
@@ -1322,24 +1530,33 @@
             ctx.strokeStyle = !isMono
               ? `rgba(${er},${eg},${eb},${Math.min(1, 0.92 * opMult)})`
               : `rgba(255,255,255,${Math.min(1, 0.9 * opMult)})`;
-            const ax = posX[e.source];
-            const ay = posY[e.source];
-            const bx = posX[e.target];
-            const by = posY[e.target];
             ctx.beginPath();
-            ctx.moveTo(ax, ay);
-            if (straightLines) {
-              ctx.lineTo(bx, by);
-            } else {
-              const curve = e.kind === 'hierarchy' ? 0.04 : e.kind === 'hub' ? 0.08 : 0.14;
-              ctx.quadraticCurveTo((ax + bx) * 0.5 - (by - ay) * curve, (ay + by) * 0.5 + (bx - ax) * curve, bx, by);
-            }
+            drawEdgeSeg(e, posX[e.source], posY[e.source], posX[e.target], posY[e.target], e.source + e.target);
             ctx.stroke();
           }
         }
 
         const useFeather = settings.featherSphere && (Number(settings.featherAmount) || 0) > 0;
         const canBatchNodes = !useFeather && !pActive && !focusNode;
+
+        const getFeatherSprite = (rgbKey, r, g, b) => {
+          if (!window.__faberFeatherSprites) window.__faberFeatherSprites = {};
+          const cache = window.__faberFeatherSprites;
+          if (cache[rgbKey]) return cache[rgbKey];
+          const sz = 96;
+          const off = document.createElement('canvas');
+          off.width = sz;
+          off.height = sz;
+          const octx = off.getContext('2d');
+          const fg = octx.createRadialGradient(sz / 2, sz / 2, sz * 0.04, sz / 2, sz / 2, sz / 2);
+          fg.addColorStop(0, `rgba(${r},${g},${b},1)`);
+          fg.addColorStop(0.45, `rgba(${r},${g},${b},0.46)`);
+          fg.addColorStop(1, `rgba(${r},${g},${b},0)`);
+          octx.fillStyle = fg;
+          octx.fillRect(0, 0, sz, sz);
+          cache[rgbKey] = off;
+          return off;
+        };
 
         if (canBatchNodes) {
           const nBuckets = { mcp: [], skills: [], docs: [], hub: [] };
@@ -1351,13 +1568,10 @@
               const r = nodeRadius(n);
               const pulse = settings.floating ? 0.85 + 0.18 * Math.sin(animTime * 1.1 + (n.phase || 0)) : 1;
               const haloR = r * 3.0 * pulse;
-              const hGrad = ctx.createRadialGradient(posX[i], posY[i], r * 0.2, posX[i], posY[i], haloR);
-              hGrad.addColorStop(0, `rgba(${nr},${ng},${nb},${isMono ? 0.22 : 0.34})`);
-              hGrad.addColorStop(1, 'rgba(0,0,0,0)');
-              ctx.fillStyle = hGrad;
-              ctx.beginPath();
-              ctx.arc(posX[i], posY[i], haloR, 0, Math.PI * 2);
-              ctx.fill();
+              const sp = getFeatherSprite(`${nr},${ng},${nb}`, nr, ng, nb);
+              ctx.globalAlpha = isMono ? 0.28 : 0.42;
+              ctx.drawImage(sp, posX[i] - haloR, posY[i] - haloR, haloR * 2, haloR * 2);
+              ctx.globalAlpha = 1;
             }
             const bk = nBuckets[n.group] ? n.group : 'docs';
             nBuckets[bk].push(i);
@@ -1383,13 +1597,10 @@
             const [nr, ng, nb] = groupRgb(hubNode);
             const pulse = settings.floating ? 0.85 + 0.18 * Math.sin(animTime * 1.1) : 1;
             const haloR = hr * 4.8 * pulse;
-            const hGrad = ctx.createRadialGradient(posX[hubNode.id], posY[hubNode.id], hr * 0.2, posX[hubNode.id], posY[hubNode.id], haloR);
-            hGrad.addColorStop(0, `rgba(${nr},${ng},${nb},0.55)`);
-            hGrad.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = hGrad;
-            ctx.beginPath();
-            ctx.arc(posX[hubNode.id], posY[hubNode.id], haloR, 0, Math.PI * 2);
-            ctx.fill();
+            const sp = getFeatherSprite(`${nr},${ng},${nb}`, nr, ng, nb);
+            ctx.globalAlpha = 0.62;
+            ctx.drawImage(sp, posX[hubNode.id] - haloR, posY[hubNode.id] - haloR, haloR * 2, haloR * 2);
+            ctx.globalAlpha = 1;
             ctx.beginPath();
             ctx.arc(posX[hubNode.id], posY[hubNode.id], hr, 0, Math.PI * 2);
             ctx.fillStyle = `rgb(${nr},${ng},${nb})`;
@@ -1399,6 +1610,7 @@
             ctx.stroke();
           }
         } else {
+          const fAmt = useFeather ? (Number(settings.featherAmount) || 0) : 0;
           for (let i = 0; i < nLen; i++) {
             if (!visBuf[i]) continue;
             const n = nodes[i];
@@ -1413,43 +1625,32 @@
             const dimmed = focusNode && !isFocus && !isNbr;
             const depthAlpha = pActive && !n.isHub && !isFocus && !isNbr ? Math.max(0.38, Math.min(1, 0.55 + d * 0.32)) : 1;
 
-            if (!dimmed && (n.isHub || isFocus || n.rank <= 25 || n.degree >= 6)) {
-              const pulse = settings.floating ? 0.85 + 0.18 * Math.sin(animTime * 1.1 + (n.phase || 0)) : 1;
-              const haloR = r * (n.isHub ? 4.8 : isFocus ? 4.4 : 3.0) * pulse;
-              const hGrad = ctx.createRadialGradient(px, py, r * 0.2, px, py, haloR);
-              hGrad.addColorStop(0, `rgba(${nr},${ng},${nb},${n.isHub ? 0.55 : isFocus ? 0.62 : isMono ? 0.22 : 0.36})`);
-              hGrad.addColorStop(1, 'rgba(0,0,0,0)');
-              ctx.fillStyle = hGrad;
-              ctx.beginPath();
-              ctx.arc(px, py, haloR, 0, Math.PI * 2);
-              ctx.fill();
-            }
-
             if (useFeather) {
-              const fAmt = Number(settings.featherAmount) || 0;
               const outerR = r * (1.1 + fAmt * 1.2);
-              const fg = ctx.createRadialGradient(px, py, r * 0.05, px, py, outerR);
-              const coreA = (dimmed ? 0.18 : 1) * depthAlpha;
-              const midA = (dimmed ? 0.06 : 0.48) * depthAlpha;
-              fg.addColorStop(0, `rgba(${nr},${ng},${nb},${coreA})`);
-              fg.addColorStop(0.45, `rgba(${nr},${ng},${nb},${midA})`);
-              fg.addColorStop(1, `rgba(${nr},${ng},${nb},0)`);
-              ctx.beginPath();
-              ctx.arc(px, py, outerR, 0, Math.PI * 2);
-              ctx.fillStyle = fg;
-              ctx.fill();
+              const sp = getFeatherSprite(`${nr},${ng},${nb}`, nr, ng, nb);
+              ctx.globalAlpha = (dimmed ? 0.18 : 1) * depthAlpha;
+              ctx.drawImage(sp, px - outerR, py - outerR, outerR * 2, outerR * 2);
+              ctx.globalAlpha = 1;
             } else {
+              if (!dimmed && (n.isHub || isFocus || n.rank <= 25 || n.degree >= 6)) {
+                const pulse = settings.floating ? 0.85 + 0.18 * Math.sin(animTime * 1.1 + (n.phase || 0)) : 1;
+                const haloR = r * (n.isHub ? 4.8 : isFocus ? 4.4 : 3.0) * pulse;
+                const sp = getFeatherSprite(`${nr},${ng},${nb}`, nr, ng, nb);
+                ctx.globalAlpha = n.isHub ? 0.6 : isFocus ? 0.66 : isMono ? 0.25 : 0.4;
+                ctx.drawImage(sp, px - haloR, py - haloR, haloR * 2, haloR * 2);
+                ctx.globalAlpha = 1;
+              }
               ctx.beginPath();
               ctx.arc(px, py, r, 0, Math.PI * 2);
               ctx.fillStyle = dimmed ? `rgba(${nr},${ng},${nb},0.16)` : `rgba(${nr},${ng},${nb},${depthAlpha})`;
               ctx.fill();
             }
 
-            if (n.isHub || isFocus) {
+            if (!useFeather && (n.isHub || isFocus)) {
               ctx.lineWidth = (n.isHub ? 2.4 : 2.2) / view.scale;
               ctx.strokeStyle = '#ffffff';
               ctx.stroke();
-            } else if (isNbr) {
+            } else if (!useFeather && isNbr) {
               ctx.lineWidth = 1.1 / view.scale;
               ctx.strokeStyle = 'rgba(240,240,240,0.9)';
               ctx.stroke();
@@ -1807,9 +2008,57 @@
         if (e.target === settingsModal) settingsModal.classList.add('hidden');
       });
 
+      document.querySelectorAll('.settings-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab;
+          document.querySelectorAll('.settings-tab').forEach((t) => {
+            const on = t.dataset.tab === target;
+            t.className = on
+              ? 'settings-tab rounded-t-md px-2 py-1.5 border border-b-0 border-[#2d2c28] bg-[#141413] text-[#f3f2ee] font-semibold'
+              : 'settings-tab rounded-t-md px-2 py-1.5 border border-b-0 border-transparent text-[#9e9d97] hover:text-[#f3f2ee]';
+          });
+          document.querySelectorAll('.settings-panel').forEach((p) => {
+            p.classList.toggle('hidden', p.dataset.panel !== target);
+          });
+        });
+      });
+
       lineOpacityInput.addEventListener('input', () => {
         settings.lineOpacity = Number(lineOpacityInput.value);
         lineOpacityLabel.textContent = `${Math.round(settings.lineOpacity * 100)}%`;
+        saveSettings();
+        render();
+      });
+
+      lineWidthInput.addEventListener('input', () => {
+        settings.lineWidthScale = Number(lineWidthInput.value);
+        lineWidthLabel.textContent = `${Math.round(settings.lineWidthScale * 100)}%`;
+        saveSettings();
+        render();
+      });
+
+      randLineOpacityToggle.addEventListener('change', () => {
+        settings.randomizeLineOpacity = randLineOpacityToggle.checked;
+        saveSettings();
+        render();
+      });
+
+      randLineSizeToggle.addEventListener('change', () => {
+        settings.randomizeLineSize = randLineSizeToggle.checked;
+        saveSettings();
+        render();
+      });
+
+      scatterToggle.addEventListener('change', () => {
+        settings.scatterEnabled = scatterToggle.checked;
+        scatterSliderWrap.classList.toggle('hidden', !settings.scatterEnabled);
+        saveSettings();
+        render();
+      });
+
+      scatterAmountInput.addEventListener('input', () => {
+        settings.scatterAmount = Number(scatterAmountInput.value);
+        scatterAmountLabel.textContent = `${Math.round(settings.scatterAmount * 100)}%`;
         saveSettings();
         render();
       });
