@@ -468,24 +468,34 @@ function withTimeout(promise, ms, fallbackValue = null) {
   ]);
 }
 
-async function ensureTabReady(tab, { allowRefresh = true, waitMs = 5000, reloadWaitMs = 6000 } = {}) {
+async function isTabDomInteractive(tabId) {
+  try {
+    const res = await withTimeout(
+      chrome.scripting.executeScript({
+        target: { tabId },
+        func: () => Boolean(document.body && (document.readyState === "interactive" || document.readyState === "complete") && document.body.children.length > 0),
+      }),
+      600,
+      null,
+    );
+    return Boolean(res?.[0]?.result);
+  } catch {
+    return false;
+  }
+}
+
+async function ensureTabReady(tab, { waitMs = 2500 } = {}) {
   if (!tab || typeof tab.id !== "number") return tab;
   if (tab.status !== "loading") return tab;
 
-  // Give a loading tab time to finish naturally first.
-  let updated = await waitForTabComplete(tab.id, waitMs);
-  if (updated && updated.status === "complete") return updated;
-
-  // If it is still loading/stuck, refresh the page once and wait for completion.
-  if (allowRefresh) {
-    try {
-      await chrome.tabs.reload(tab.id);
-      updated = await waitForTabComplete(tab.id, reloadWaitMs);
-      if (updated) return updated;
-    } catch {
-      // ignore reload errors on restricted/closed tabs
-    }
+  // Heavy SPAs (Facebook, YouTube, Gmail) often keep tab.status === "loading"
+  // while streaming background assets even though the DOM is already fully usable.
+  // Never auto-reload a tab here; proceed immediately once the DOM is interactive.
+  if (await isTabDomInteractive(tab.id)) {
+    return tab;
   }
+
+  const updated = await waitForTabComplete(tab.id, waitMs);
   return updated || tab;
 }
 
@@ -668,45 +678,87 @@ async function moveCursorSmooth(tabId, toX, toY, label = "", typing = false) {
     y: Math.max(24, toY - 120),
   };
   const dist = Math.hypot(toX - from.x, toY - from.y);
-  const steps = Math.min(10, Math.max(6, Math.round(dist / 55)));
-  // Subtle natural curved control point so motion feels like a real hand
+  const durationMs = Math.min(240, Math.max(90, Math.round(dist * 0.25)));
   const midX = (from.x + toX) / 2;
   const midY = (from.y + toY) / 2;
   const arcOffset = Math.min(48, dist * 0.14) * (toX >= from.x ? -1 : 1);
   const ctrlX = midX + arcOffset * 0.4;
   const ctrlY = midY + arcOffset;
 
-  let cdpTarget = null;
   try {
-    cdpTarget = await ensureDebuggerAttached(tabId);
+    await withTimeout(
+      chrome.scripting.executeScript({
+        target: { tabId },
+        args: [from.x, from.y, ctrlX, ctrlY, toX, toY, durationMs, String(label || ""), Boolean(typing)],
+        func: (fx, fy, cx, cy, tx, ty, dur, lblText, isTyping) => {
+          return new Promise((resolve) => {
+            const id = "__faber_ai_cursor__";
+            let el = document.getElementById(id);
+            if (!el) {
+              el = document.createElement("div");
+              el.id = id;
+              Object.assign(el.style, {
+                position: "fixed",
+                left: "0px",
+                top: "0px",
+                zIndex: "2147483647",
+                pointerEvents: "none",
+                willChange: "transform",
+                transform: `translate3d(${fx}px, ${fy}px, 0)`,
+              });
+              el.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="filter:drop-shadow(0 3px 8px rgba(0,0,0,0.5))"><path d="M5 3l14 8.5-6.2 1.7L9.8 19 5 3z" fill="#e11d48" stroke="#f3f2ee" stroke-width="1.5" stroke-linejoin="round"/></svg><span id="__faber_ai_cursor_label__" style="margin-left:14px;margin-top:-12px;display:inline-block;background:#141413;color:#f3f2ee;border:1px solid #403e39;border-radius:999px;padding:2px 8px;font:500 10px Inter,system-ui,sans-serif;white-space:nowrap;opacity:0;box-shadow:0 4px 14px rgba(0,0,0,0.45);transition:opacity 120ms ease"></span>`;
+              document.documentElement.appendChild(el);
+            }
+            el.style.transition = "opacity 200ms ease";
+            el.style.opacity = "1";
+            const start = performance.now();
+            const step = (now) => {
+              const rawT = Math.min(1, (now - start) / Math.max(1, dur));
+              const t = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
+              const inv = 1 - t;
+              const x = Math.round(inv * inv * fx + 2 * inv * t * cx + t * t * tx);
+              const y = Math.round(inv * inv * fy + 2 * inv * t * cy + t * t * ty);
+              el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+              el.dataset.x = String(x);
+              el.dataset.y = String(y);
+              if (rawT < 1) {
+                requestAnimationFrame(step);
+              } else {
+                const lbl = document.getElementById("__faber_ai_cursor_label__");
+                if (lbl) {
+                  if (lblText) {
+                    lbl.textContent = lblText;
+                    lbl.style.opacity = "1";
+                    lbl.style.borderColor = isTyping ? "#fda4af" : "#e11d48";
+                  } else {
+                    lbl.style.opacity = "0";
+                  }
+                }
+                clearTimeout(window.__faberCursorIdleTimer);
+                clearTimeout(window.__faberCursorRemoveTimer);
+                window.__faberCursorIdleTimer = setTimeout(() => {
+                  const cur = document.getElementById(id);
+                  if (!cur) return;
+                  cur.style.opacity = "0";
+                  const curLbl = document.getElementById("__faber_ai_cursor_label__");
+                  if (curLbl) curLbl.style.opacity = "0";
+                  window.__faberCursorRemoveTimer = setTimeout(() => {
+                    const stale = document.getElementById(id);
+                    if (stale && stale.style.opacity === "0") stale.remove();
+                  }, 340);
+                }, 3200);
+                resolve(true);
+              }
+            };
+            requestAnimationFrame(step);
+          });
+        },
+      }),
+      600,
+      null,
+    );
   } catch {
-    cdpTarget = null;
-  }
-
-  for (let i = 1; i <= steps; i++) {
-    const rawT = i / steps;
-    // Cubic ease-in-out
-    const t = rawT < 0.5 ? 4 * rawT * rawT * rawT : 1 - Math.pow(-2 * rawT + 2, 3) / 2;
-    const inv = 1 - t;
-    const x = Math.round(inv * inv * from.x + 2 * inv * t * ctrlX + t * t * toX);
-    const y = Math.round(inv * inv * from.y + 2 * inv * t * ctrlY + t * t * toY);
-    const isFinal = i === steps;
-    await updateVisualCursor(tabId, x, y, {
-      label: isFinal ? label : "",
-      typing: isFinal && typing,
-    });
-    if (cdpTarget) {
-      await chrome.debugger
-        .sendCommand(cdpTarget, "Input.dispatchMouseEvent", {
-          type: "mouseMoved",
-          x,
-          y,
-        })
-        .catch(() => {});
-    }
-    if (!isFinal) {
-      await new Promise((r) => setTimeout(r, 9));
-    }
+    // ignore on restricted pages
   }
   lastCursorByTab.set(tabId, { x: toX, y: toY });
 }
