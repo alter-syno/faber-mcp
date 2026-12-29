@@ -34,9 +34,9 @@
 
 ## Remote Web Gateway (Claude / ChatGPT / Gemini)
 
-Browse all **255 skills** and **50 MCP & suite packages** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **243 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
+Browse all **318 skills** and **58 MCP & suite packages** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **306 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
 
-- **All-in-One Hub (31 live tools: 3 skill routers + 28 `browser_*` tools + 243 MCP prompts):** `https://fabermcp.vercel.app/mcp`
+- **All-in-One Hub (31 live tools: 3 skill routers + 28 `browser_*` tools + 306 MCP prompts):** `https://fabermcp.vercel.app/mcp`
 - **Isolated Per-Skill URLs:** `https://fabermcp.vercel.app/mcp/<skill-name>` (e.g. `/mcp/faber-student`, `/mcp/faber-teacher`, `/mcp/faber-work`, `/mcp/faber-learn`, `/mcp/faber-literal`)
 - **Connect Guide (browser page):** `https://fabermcp.vercel.app/connect`
 - **Live Server Health & Usage:** `https://fabermcp.vercel.app/health` *(anonymous aggregate skill/tool counts only — never prompts, outputs, usernames, or IPs)*
@@ -141,11 +141,19 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-parent/icons/logo.svg" alt="Faber Parent" width="36" height="36" /> | **[`faber-parent`](./mcp/faber-parent/README.md)** | Ready (11 skills) | Homework coaching, screen rules, chores, bedtime, kids parties, child-proofing, allowance, indoor games, school prep & teen chats. |
 | <img src="./mcp/faber-nonprofit/icons/logo.svg" alt="Faber Nonprofit" width="36" height="36" /> | **[`faber-nonprofit`](./mcp/faber-nonprofit/README.md)** | Ready (11 skills) | Grant drafts, donor pitches, volunteers, impact reports, fundraisers, board packs, MOUs, surveys, event safety & org budgets. |
 | <img src="./mcp/faber-music/icons/logo.svg" alt="Faber Music" width="36" height="36" /> | **[`faber-music`](./mcp/faber-music/README.md)** | Ready (11 skills) | Chord progressions, practice plans, song structure, lyric editing, mix checks, mastering prep, gig sheets, release rollouts & studio gear. |
+| <img src="./mcp/faber-files/icons/logo.svg" alt="Faber Files" width="36" height="36" /> | **[`faber-files`](./mcp/faber-files/README.md)** | Ready (6 skills) | File organization, SHA-256 deduplication, dry-run batch renaming, disk-hog audits, folder cleanup & Zip-Slip safe archive packaging. |
+| <img src="./mcp/faber-convert/icons/logo.svg" alt="Faber Convert" width="36" height="36" /> | **[`faber-convert`](./mcp/faber-convert/README.md)** | Ready (6 skills) | Lossless CSV/JSON/YAML/TOML conversion, GFM tables, ReDoS-safe regexes, cron expressions & IANA timezone/epoch math. |
+| <img src="./mcp/faber-pdf/icons/logo.svg" alt="Faber PDF" width="36" height="36" /> | **[`faber-pdf`](./mcp/faber-pdf/README.md)** | Ready (6 skills) | PDF text/table extraction, lossless merging/splitting, AcroForm filling, metadata scrubbing, compression & print-ready export. |
+| <img src="./mcp/faber-clip/icons/logo.svg" alt="Faber Clip" width="36" height="36" /> | **[`faber-clip`](./mcp/faber-clip/README.md)** | Ready (6 skills) | Reusable snippet vaults, semantic text diffs, paste/Unicode cleanup, automatic PII/secret redaction & structured quick notes. |
+| <img src="./mcp/faber-qr/icons/logo.svg" alt="Faber QR" width="36" height="36" /> | **[`faber-qr`](./mcp/faber-qr/README.md)** | Ready (6 skills) | Spec-compliant QR payloads & sizing, Wi-Fi QR cards, cross-platform vCards, GA4 UTM link builders & dead-link auditing. |
+| <img src="./mcp/faber-pkm/icons/logo.svg" alt="Faber PKM" width="36" height="36" /> | **[`faber-pkm`](./mcp/faber-pkm/README.md)** | Ready (11 skills) | Second-brain PKM: atomic notes, vault MOCs, book/podcast synthesis, ADRs, weekly reviews, OKRs, reading queues, flashcards & gap maps. |
+| <img src="./mcp/faber-focus/icons/logo.svg" alt="Faber Focus" width="36" height="36" /> | **[`faber-focus`](./mcp/faber-focus/README.md)** | Ready (11 skills) | Deep work & anti-overwhelm: task triage, time-blocking, Pomodoro sprints, inbox zero, energy mapping, scope cutting, meeting pruning & shutdowns. |
+| <img src="./mcp/faber-automate/icons/logo.svg" alt="Faber Automate" width="36" height="36" /> | **[`faber-automate`](./mcp/faber-automate/README.md)** | Ready (11 skills) | Workflow automation: Zapier/Make, n8n, Sheets Apps Script, email rules, form pipelines, HMAC webhooks, 3-2-1 backups, calendar sync, Notion DBs & prompt chains. |
 | <img src="./mcp/faber-browser/icons/logo.svg" alt="Faber Browser" width="36" height="36" /> | **[`faber-browser`](./mcp/faber-browser/README.md)** | Ready (`v4.3.0`, MV3 ext + 28 tools) | Dual-mode (local stdio + dedicated **[`faber-browser-server/`](./faber-browser-server/README.md)** relay) browser controller with format-preserving multi-line typing/pasting, paragraph format verification, auto-refresh on stuck loading tabs, auto-hiding cursor, clean screenshots with download, universal `browser_open_site`, split-screen & upfront allow-all + critical-task gate. |
 
 ---
 
-## Skills, Rules & Prompts (255 Skills)
+## Skills, Rules & Prompts (318 Skills)
 
 Everything an AI agent (or human developer) needs lives centrally at the repo root and is automatically bundled into the **Antigravity plugin** (`~/.gemini/config/plugins/faber-mcp/skills/`) and synced to **Claude Code** (`~/.claude/skills/`) and **Codex** (`~/.agents/skills/`) by `install.ps1` / `install.sh`:
 

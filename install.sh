@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student faber-teacher faber-work faber-browser faber-finance faber-creator faber-legal-plain faber-health-info faber-accessibility faber-translate faber-studio faber-hardware faber-agri faber-pets faber-auto faber-food faber-realty faber-games faber-parent faber-nonprofit faber-music)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student faber-teacher faber-work faber-browser faber-finance faber-creator faber-legal-plain faber-health-info faber-accessibility faber-translate faber-studio faber-hardware faber-agri faber-pets faber-auto faber-food faber-realty faber-games faber-parent faber-nonprofit faber-music faber-files faber-convert faber-pdf faber-clip faber-qr faber-pkm faber-focus faber-automate)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -163,6 +163,14 @@ server_desc() {
     faber-parent)        echo "Parenting suite (11 skills): homework, screens, chores, safety, allowance & teens" ;;
     faber-nonprofit)     echo "Nonprofit suite (11 skills): grants, donors, volunteers, impact reports & budgets" ;;
     faber-music)         echo "Music suite (11 skills): chords, practice, mix checks, mastering, gigs & rollout" ;;
+    faber-files)         echo "Files utility (6 skills): SHA-256 dedupe, batch rename, disk audit, folder clean & zip" ;;
+    faber-convert)       echo "Convert utility (6 skills): CSV/JSON/YAML/TOML, MD tables, regex, cron & IANA timezones" ;;
+    faber-pdf)           echo "PDF utility (6 skills): extract text/tables, merge, split, AcroForms & compression" ;;
+    faber-clip)          echo "Clip utility (6 skills): snippets, text diff, paste clean, PII scrubber & quick notes" ;;
+    faber-qr)            echo "QR utility (6 skills): QR payloads, Wi-Fi QR, vCards, UTM builder & link checker" ;;
+    faber-pkm)           echo "PKM suite (11 skills): atomic notes, vault MOCs, book notes, ADRs, OKRs & flashcards" ;;
+    faber-focus)         echo "Focus suite (11 skills): triage, time-block, sprints, inbox zero, scope cut & shutdown" ;;
+    faber-automate)      echo "Automate suite (11 skills): Zapier/Make, n8n, Sheets, webhooks, 3-2-1 backups & chains" ;;
   esac
 }
 
@@ -226,6 +234,14 @@ resolve_servers() {
       48|parent|faber-parent)                   out+=(faber-parent) ;;
       49|nonprofit|faber-nonprofit)             out+=(faber-nonprofit) ;;
       50|music|faber-music)                     out+=(faber-music) ;;
+      51|files|faber-files)                     out+=(faber-files) ;;
+      52|convert|faber-convert)                 out+=(faber-convert) ;;
+      53|pdf|faber-pdf)                         out+=(faber-pdf) ;;
+      54|clip|faber-clip)                       out+=(faber-clip) ;;
+      55|qr|faber-qr)                           out+=(faber-qr) ;;
+      56|pkm|faber-pkm)                         out+=(faber-pkm) ;;
+      57|focus|faber-focus)                     out+=(faber-focus) ;;
+      58|automate|faber-automate)               out+=(faber-automate) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")

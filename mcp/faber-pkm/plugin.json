@@ -1,0 +1,20 @@
+{
+  "name": "faber-pkm",
+  "version": "1.0.0",
+  "description": "Faber PKM (11 skills) \u2014 Second-brain & personal knowledge management: atomic notes, vault architecture, book/podcast synthesis, decision logs, weekly reviews, OKRs, reading queues, flashcards, and knowledge-gap audits.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-pkm",
+    "faber-note-atomic",
+    "faber-vault-map",
+    "faber-book-notes",
+    "faber-podcast-notes",
+    "faber-decision-log",
+    "faber-weekly-review",
+    "faber-goal-okr",
+    "faber-read-queue",
+    "faber-flashcards",
+    "faber-knowledge-gap"
+  ]
+}

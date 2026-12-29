@@ -1,0 +1,7 @@
+{
+  "name": "faber-qr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber QR \u2014 Spec-compliant QR code payloads (SVG/print sizing), Wi-Fi QR cards, vCard contacts, UTM campaign link builders, and Markdown/HTML dead-link auditing."
+}

@@ -1,8 +1,8 @@
 {
   "name": "faber-mcp",
   "displayName": "Faber MCP",
-  "version": "5.4.0",
-  "description": "All-in-one suite of 50 MCP & suite packages and 255 token-optimized AI agent skills (243 web-accessible, 12 local-only) covering Databases, Dev/QA/Web/Deploy, Browser Control (v4.3.0), Student, Teacher, Work & Gov, Finance, Creator, Legal Plain, Health Info, Accessibility, Translation, Studio, Hardware, Agri, Pets, Auto, Food, Realty, Games, Parent, Nonprofit, and Music.",
+  "version": "5.5.0",
+  "description": "All-in-one suite of 58 MCP & suite packages and 318 token-optimized AI agent skills (306 web-accessible, 12 local-only) covering Databases, Dev/QA/Web/Deploy, Browser Control (v4.3.0), Utilities (Files, Convert, PDF, Clip, QR), Productivity (PKM, Focus, Automate), Student, Teacher, Work & Gov, Finance, Creator, Legal Plain, Health Info, Accessibility, Translation, Studio, Hardware, Agri, Pets, Auto, Food, Realty, Games, Parent, Nonprofit, and Music.",
   "logo": "icons/logo.svg",
   "author": {
     "name": "alter-syno",

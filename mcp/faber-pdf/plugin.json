@@ -1,0 +1,15 @@
+{
+  "name": "faber-pdf",
+  "version": "1.0.0",
+  "description": "Faber PDF (6 skills) \u2014 PDF text/table extraction, merging, splitting, form field handling, metadata stripping, compression, and print-ready Markdown/HTML-to-PDF.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-pdf",
+    "faber-pdf-extract",
+    "faber-pdf-merge",
+    "faber-pdf-split",
+    "faber-pdf-forms",
+    "faber-pdf-clean"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "faber-pdf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber PDF \u2014 PDF text/table extraction, merging, splitting, form field handling, metadata stripping, compression, and print-ready Markdown/HTML-to-PDF."
+}

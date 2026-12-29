@@ -1,7 +1,7 @@
 {
   "name": "faber-mcp",
-  "version": "5.4.0",
-  "description": "All-in-one suite of 50 MCP & suite packages and 255 AI agent skills (243 web-accessible, 12 local-only) for local IDEs, CLIs, and web chats.",
+  "version": "5.5.0",
+  "description": "All-in-one suite of 58 MCP & suite packages and 318 AI agent skills (306 web-accessible, 12 local-only) for local IDEs, CLIs, and web chats.",
   "author": { "name": "alter-syno", "url": "https://github.com/alter-syno" },
   "repository": "https://github.com/alter-syno/faber-mcp"
 }

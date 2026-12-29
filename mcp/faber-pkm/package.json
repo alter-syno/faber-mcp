@@ -1,0 +1,7 @@
+{
+  "name": "faber-pkm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber PKM \u2014 Second-brain & personal knowledge management: atomic notes, vault architecture, book/podcast synthesis, decision logs, weekly reviews, OKRs, reading queues, flashcards, and knowledge-gap audits."
+}

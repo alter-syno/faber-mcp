@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.5.0 — 2026-12-30
+
+- **Added 8 Productivity & Utility MCP suites (`63` new skills → `58` MCP & suite packages · `318` total skills: `306` web / `12` local):**
+  - **Utility Suites (5):** `faber-files` (6), `faber-convert` (6), `faber-pdf` (6), `faber-clip` (6), `faber-qr` (6).
+  - **Productivity Suites (3):** `faber-pkm` (11), `faber-focus` (11), `faber-automate` (11).
+  - Every specialist skill ships **200+ combined lines** of structured `SKILL.md` + `references/rules.md`, interactive Ask-First Q&A Gate with optional free-text input, strict online fact-checking mandate, and zero AI slop.
+- **Synced entire monorepo:** Updated `install.ps1` / `install.sh` (items `51–58`), `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`, `rules/AGENTS.md`, `AGENTS.md`, `README.md`, `server/src/test/smoke.ts`, `client/src/data/catalog.json`, `client/src/Tests/Catalog.test.ts`, `client/` SEO/OG metadata, and rebuilt **Faber Brain** (`graph/index.html`).
+
 ## 5.4.2 — 2026-12-30
 
 - **Fixed `faber-browser` multi-line typing & pasting in rich editors (`contenteditable`):**

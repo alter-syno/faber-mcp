@@ -1,0 +1,7 @@
+{
+  "name": "faber-focus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Focus \u2014 Deep work & anti-overwhelm toolkit: task triage, time blocking, Pomodoro sprints, inbox zero, energy mapping, scope cutting, blocker unsticking, daily shutdown, meeting pruning, and context-switch recovery."
+}

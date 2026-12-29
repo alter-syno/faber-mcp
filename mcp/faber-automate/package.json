@@ -1,0 +1,7 @@
+{
+  "name": "faber-automate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Automate \u2014 No-code & workflow automation architecture: Zapier/Make, n8n, Sheets Apps Script, email rules, form pipelines, webhook contracts, 3-2-1 backups, calendar sync, Notion databases, and prompt chains."
+}

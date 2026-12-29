@@ -1,0 +1,20 @@
+{
+  "name": "faber-focus",
+  "version": "1.0.0",
+  "description": "Faber Focus (11 skills) \u2014 Deep work & anti-overwhelm toolkit: task triage, time blocking, Pomodoro sprints, inbox zero, energy mapping, scope cutting, blocker unsticking, daily shutdown, meeting pruning, and context-switch recovery.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-focus",
+    "faber-task-triage",
+    "faber-time-block",
+    "faber-pomo-plan",
+    "faber-inbox-zero",
+    "faber-energy-map",
+    "faber-scope-cut",
+    "faber-blocker-fix",
+    "faber-daily-shutdown",
+    "faber-meeting-cut",
+    "faber-context-switch"
+  ]
+}

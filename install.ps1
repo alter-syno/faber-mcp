@@ -101,6 +101,14 @@ $ServerCatalog = @(
     @{ Name = 'faber-parent';        Alias = 'parent';        Desc = 'Parenting suite (11 skills): homework, screens, chores, safety, allowance & teens' }
     @{ Name = 'faber-nonprofit';     Alias = 'nonprofit';     Desc = 'Nonprofit suite (11 skills): grants, donors, volunteers, impact reports & budgets' }
     @{ Name = 'faber-music';         Alias = 'music';         Desc = 'Music suite (11 skills): chords, practice, mix checks, mastering, gigs & rollout' }
+    @{ Name = 'faber-files';         Alias = 'files';         Desc = 'Files utility (6 skills): SHA-256 dedupe, batch rename, disk audit, folder clean & zip' }
+    @{ Name = 'faber-convert';       Alias = 'convert';       Desc = 'Convert utility (6 skills): CSV/JSON/YAML/TOML, MD tables, regex, cron & IANA timezones' }
+    @{ Name = 'faber-pdf';           Alias = 'pdf';           Desc = 'PDF utility (6 skills): extract text/tables, merge, split, AcroForms & compression' }
+    @{ Name = 'faber-clip';          Alias = 'clip';          Desc = 'Clip utility (6 skills): snippets, text diff, paste clean, PII scrubber & quick notes' }
+    @{ Name = 'faber-qr';            Alias = 'qr';            Desc = 'QR utility (6 skills): QR payloads, Wi-Fi QR, vCards, UTM builder & link checker' }
+    @{ Name = 'faber-pkm';           Alias = 'pkm';           Desc = 'PKM suite (11 skills): atomic notes, vault MOCs, book notes, ADRs, OKRs & flashcards' }
+    @{ Name = 'faber-focus';         Alias = 'focus';         Desc = 'Focus suite (11 skills): triage, time-block, sprints, inbox zero, scope cut & shutdown' }
+    @{ Name = 'faber-automate';      Alias = 'automate';      Desc = 'Automate suite (11 skills): Zapier/Make, n8n, Sheets, webhooks, 3-2-1 backups & chains' }
 )
 
 $AllAgents = @(

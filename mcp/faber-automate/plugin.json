@@ -1,0 +1,20 @@
+{
+  "name": "faber-automate",
+  "version": "1.0.0",
+  "description": "Faber Automate (11 skills) \u2014 No-code & workflow automation architecture: Zapier/Make, n8n, Sheets Apps Script, email rules, form pipelines, webhook contracts, 3-2-1 backups, calendar sync, Notion databases, and prompt chains.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-automate",
+    "faber-zap-design",
+    "faber-n8n-flow",
+    "faber-sheet-auto",
+    "faber-email-rules",
+    "faber-form-pipe",
+    "faber-webhook-map",
+    "faber-backup-plan",
+    "faber-calendar-sync",
+    "faber-notion-db",
+    "faber-prompt-chain"
+  ]
+}
