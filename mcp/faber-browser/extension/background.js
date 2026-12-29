@@ -372,15 +372,22 @@ async function waitForTabComplete(tabId, timeoutMs = 6000) {
   });
 }
 
-async function ensureTabReady(tab, { allowRefresh = true, waitMs = 3500, reloadWaitMs = 7000 } = {}) {
+function withTimeout(promise, ms, fallbackValue = null) {
+  return Promise.race([
+    promise,
+    new Promise((resolve) => setTimeout(() => resolve(fallbackValue), ms)),
+  ]);
+}
+
+async function ensureTabReady(tab, { allowRefresh = true, waitMs = 5000, reloadWaitMs = 6000 } = {}) {
   if (!tab || typeof tab.id !== "number") return tab;
   if (tab.status !== "loading") return tab;
 
-  // Give a loading tab a moment to finish naturally first.
+  // Give a loading tab time to finish naturally first.
   let updated = await waitForTabComplete(tab.id, waitMs);
   if (updated && updated.status === "complete") return updated;
 
-  // If it is still loading/stuck, refresh the page first and wait for completion.
+  // If it is still loading/stuck, refresh the page once and wait for completion.
   if (allowRefresh) {
     try {
       await chrome.tabs.reload(tab.id);
@@ -840,14 +847,24 @@ async function executeCommand(action, params, settings) {
       throw new Error(`USER_ACTION_REQUIRED: This page is blocked for your safety (${url}).`);
     }
     const tab = await chrome.tabs.create({ url, active: params.active !== false });
+    let splitResult = { split: false };
     if (settings.autoSplit !== false && url !== "about:blank" && typeof tab.id === "number") {
       try {
-        await arrangeSplitScreen(tab.id, true);
+        splitResult = await withTimeout(
+          arrangeSplitScreen(tab.id, true),
+          2500,
+          { split: "pending", note: "Split screen is still arranging in the background." },
+        );
       } catch {
-        // ignore if single-window or restricted
+        splitResult = { split: false };
       }
     }
-    return { id: tab.id, url: tab.url || url, title: tab.title || "", split: settings.autoSplit !== false };
+    return {
+      id: tab.id,
+      url: tab.url || url,
+      title: tab.title || "",
+      split: splitResult?.split ?? false,
+    };
   }
 
   if (action === "close_tab") {
@@ -1332,7 +1349,11 @@ async function executeCommand(action, params, settings) {
   if (action === "split_screen") {
     const enabled = params.enabled !== false;
     const tab = await resolveTab(params.tabId, settings.blocklist, true);
-    return arrangeSplitScreen(tab.id, enabled);
+    return withTimeout(
+      arrangeSplitScreen(tab.id, enabled),
+      3500,
+      { split: "pending", tabId: tab.id },
+    );
   }
 
   if (action === "type_text") {
