@@ -1,0 +1,20 @@
+{
+  "name": "faber-civic",
+  "version": "1.0.0",
+  "description": "Faber Civic (11 skills) \u2014 Local community & org governance: plain bylaws, Robert's Rules, factual petitions, budget audits, calm town halls, FOI/public-records requests, fair elections, co-op starters, disaster drills, and neighbor safety.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-civic",
+    "faber-bylaws-plain",
+    "faber-roberts-rules",
+    "faber-petition-draft",
+    "faber-public-budget",
+    "faber-townhall-plan",
+    "faber-foi-request",
+    "faber-election-fair",
+    "faber-coop-start",
+    "faber-disaster-drill",
+    "faber-neighbor-watch"
+  ]
+}

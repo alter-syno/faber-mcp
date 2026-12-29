@@ -1,0 +1,20 @@
+{
+  "name": "faber-debunk",
+  "version": "1.0.0",
+  "description": "Faber Debunk (11 skills) \u2014 Fact-checking & media literacy: viral claim audits, misleading stats, clickbait headlines, image context checks, study reading, bias mapping, ad decoding, quote tracing, deceptive charts, and calm family rumor replies.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-debunk",
+    "faber-claim-check",
+    "faber-stat-bs",
+    "faber-headline-audit",
+    "faber-image-verify",
+    "faber-study-read",
+    "faber-bias-map",
+    "faber-ad-decode",
+    "faber-quote-trace",
+    "faber-chart-lie",
+    "faber-rumor-check"
+  ]
+}

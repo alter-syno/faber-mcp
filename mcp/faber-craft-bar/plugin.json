@@ -1,0 +1,20 @@
+{
+  "name": "faber-craft-bar",
+  "version": "1.0.0",
+  "description": "Faber Craft Bar (11 skills) \u2014 Sensory kitchen & beverage craft: espresso dialing, pour-over tuning, tea steeping, coffee water, bean selection, craft mocktails, cheese boards, spice blends, whetstone knife sharpening, and cast-iron care.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-craft-bar",
+    "faber-espresso-dial",
+    "faber-pourover-fix",
+    "faber-tea-steep",
+    "faber-coffee-water",
+    "faber-bean-pick",
+    "faber-mocktail-bal",
+    "faber-cheese-pair",
+    "faber-spice-blend",
+    "faber-knife-sharpen",
+    "faber-cast-iron"
+  ]
+}

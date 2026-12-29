@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.7.0 — 2026-12-30
+
+- **Added 10 unique specialist suites (`110` new skills → `84` MCP & suite packages · `604` total skills: `592` web / `12` local):** `faber-debunk`, `faber-think`, `faber-story`, `faber-memory`, `faber-spaces`, `faber-civic`, `faber-vintage`, `faber-sky`, `faber-craft-bar`, and `faber-green` (1 router + 10 specialist skills each, **200+ combined lines** per specialist skill, interactive Ask-First Q&A Gate with optional free-text input, strict online fact-checking mandate, zero AI slop).
+- **Synced entire monorepo:** Updated `install.ps1` / `install.sh` (items `75–84`), `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`, `rules/AGENTS.md`, `AGENTS.md`, `README.md`, `server/src/test/smoke.ts` (`592` web skills), `client/src/data/catalog.json`, `client/src/Tests/Catalog.test.ts`, `client/` SEO/OG metadata, and rebuilt **Faber Brain** (`graph/index.html`).
+
 ## 5.6.0 — 2026-12-30
 
 - **Added 16 Everyday Life, Product, Data, Career, Writing, Cyber, Home, Comm & DevOps suites (`176` new skills → `74` MCP & suite packages · `494` total skills: `482` web / `12` local):**

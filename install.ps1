@@ -125,6 +125,16 @@ $ServerCatalog = @(
     @{ Name = 'faber-home';          Alias = 'home';          Desc = 'Home suite (11 skills): AC sizing/care, plumbing, electric bills, mold, pest IPM & appliances' }
     @{ Name = 'faber-comm';          Alias = 'comm';          Desc = 'Comm suite (11 skills): hard talks, SBI feedback, conflict, boundaries, BATNA & 1:1s' }
     @{ Name = 'faber-devops';        Alias = 'devops';        Desc = 'DevOps suite (11 skills): Linux triage, Nginx, SSL/TLS, DNS, cloud bills, k8s, SSH & systemd' }
+    @{ Name = 'faber-debunk';        Alias = 'debunk';        Desc = 'Debunk suite (11 skills): SIFT fact-checks, stat BS, clickbait, studies, quotes & rumor replies' }
+    @{ Name = 'faber-think';         Alias = 'think';         Desc = 'Think suite (11 skills): Fermi math, Bayes, EV, game theory, 2nd-order, pre-mortems & TOC' }
+    @{ Name = 'faber-story';         Alias = 'story';         Desc = 'Story suite (11 skills): world bibles, character arcs, plot holes, RPG NPCs & mystery clues' }
+    @{ Name = 'faber-memory';        Alias = 'memory';        Desc = 'Memory suite (11 skills): elder interviews, family trees, photo archives, heirlooms & tributes' }
+    @{ Name = 'faber-spaces';        Alias = 'spaces';        Desc = 'Spaces suite (11 skills): desk ergo, micro-apartments, acoustics, lighting, airflow & studios' }
+    @{ Name = 'faber-civic';         Alias = 'civic';         Desc = 'Civic suite (11 skills): HOA/org bylaws, Robert Rules, petitions, FOI, fair elections & drills' }
+    @{ Name = 'faber-vintage';       Alias = 'vintage';       Desc = 'Vintage suite (11 skills): thrifting, watches, vinyl, wood restore, 35mm film & card grading' }
+    @{ Name = 'faber-sky';           Alias = 'sky';           Desc = 'Sky suite (11 skills): Bortle stargazing, telescopes, eclipses, clouds, tides, radar & AQI' }
+    @{ Name = 'faber-craft-bar';     Alias = 'craft-bar';     Desc = 'Craft Bar suite (11 skills): espresso dial, V60, tea, mocktails, spices, whetstones & cast iron' }
+    @{ Name = 'faber-green';         Alias = 'green';         Desc = 'Green suite (11 skills): repair-first, fire-safe e-waste, water/food cuts, mending & greenwash' }
 )
 
 $AllAgents = @(

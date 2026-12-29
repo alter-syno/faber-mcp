@@ -1,0 +1,20 @@
+{
+  "name": "faber-story",
+  "version": "1.0.0",
+  "description": "Faber Story (11 skills) \u2014 Fiction craft & tabletop RPG toolkit: world bibles, character arcs, plot-hole audits, scene tension, magic/tech rules, RPG NPCs, 30-min session prep, mystery clues, dialogue voice, and lore timelines.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-story",
+    "faber-world-bible",
+    "faber-char-arc",
+    "faber-plot-holes",
+    "faber-scene-tension",
+    "faber-magic-rules",
+    "faber-npc-forge",
+    "faber-session-prep",
+    "faber-mystery-clues",
+    "faber-dialogue-voice",
+    "faber-lore-timeline"
+  ]
+}

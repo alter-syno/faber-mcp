@@ -1,0 +1,20 @@
+{
+  "name": "faber-green",
+  "version": "1.0.0",
+  "description": "Faber Green (11 skills) \u2014 No-guilt practical sustainability: repair-first triage, fire-safe e-waste disposal, money-saving plastic swaps, water-bill cuts, zero-waste food scraps, greenwash spotting, garment mending, rain harvesting, commute math, and top-3 home eco audits.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-green",
+    "faber-repair-first",
+    "faber-ewaste-safe",
+    "faber-plastic-swap",
+    "faber-water-save",
+    "faber-food-scrap",
+    "faber-greenwash-spot",
+    "faber-thrift-care",
+    "faber-rain-harvest",
+    "faber-commute-calc",
+    "faber-home-audit-eco"
+  ]
+}

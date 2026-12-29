@@ -1,0 +1,20 @@
+{
+  "name": "faber-vintage",
+  "version": "1.0.0",
+  "description": "Faber Vintage (11 skills) \u2014 Thrifting, restoration & collecting: thrift quality spotting, mechanical watch checks, vinyl grading, wood restoration, 35mm film cameras, book editions, card grading prep, rust removal, estate sorting, and collection logs.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-vintage",
+    "faber-thrift-flip",
+    "faber-watch-check",
+    "faber-vinyl-grade",
+    "faber-wood-restore",
+    "faber-film-cam",
+    "faber-book-edition",
+    "faber-card-grade",
+    "faber-rust-remove",
+    "faber-estate-sort",
+    "faber-collection-log"
+  ]
+}

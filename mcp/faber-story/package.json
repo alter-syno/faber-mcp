@@ -1,0 +1,7 @@
+{
+  "name": "faber-story",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Story \u2014 Fiction craft & tabletop RPG toolkit: world bibles, character arcs, plot-hole audits, scene tension, magic/tech rules, RPG NPCs, 30-min session prep, mystery clues, dialogue voice, and lore timelines."
+}

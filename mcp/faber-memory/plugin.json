@@ -1,0 +1,20 @@
+{
+  "name": "faber-memory",
+  "version": "1.0.0",
+  "description": "Faber Memory (11 skills) \u2014 Family history & legacy preservation: grandparent interviews, family trees, photo-album archiving, heirloom stories, family recipe books, life timelines, voice recording, tape digitization, time capsules, and tributes.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-memory",
+    "faber-elder-interview",
+    "faber-family-tree",
+    "faber-photo-archive",
+    "faber-heirloom-story",
+    "faber-recipe-book",
+    "faber-life-timeline",
+    "faber-voice-preserve",
+    "faber-home-movie",
+    "faber-time-capsule",
+    "faber-tribute-bio"
+  ]
+}

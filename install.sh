@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student faber-teacher faber-work faber-browser faber-finance faber-creator faber-legal-plain faber-health-info faber-accessibility faber-translate faber-studio faber-hardware faber-agri faber-pets faber-auto faber-food faber-realty faber-games faber-parent faber-nonprofit faber-music faber-files faber-convert faber-pdf faber-clip faber-qr faber-pkm faber-focus faber-automate faber-shop faber-life-admin faber-social faber-mind faber-style faber-elder faber-lang-learn faber-hobby faber-product faber-data faber-career faber-writing faber-cyber faber-home faber-comm faber-devops)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student faber-teacher faber-work faber-browser faber-finance faber-creator faber-legal-plain faber-health-info faber-accessibility faber-translate faber-studio faber-hardware faber-agri faber-pets faber-auto faber-food faber-realty faber-games faber-parent faber-nonprofit faber-music faber-files faber-convert faber-pdf faber-clip faber-qr faber-pkm faber-focus faber-automate faber-shop faber-life-admin faber-social faber-mind faber-style faber-elder faber-lang-learn faber-hobby faber-product faber-data faber-career faber-writing faber-cyber faber-home faber-comm faber-devops faber-debunk faber-think faber-story faber-memory faber-spaces faber-civic faber-vintage faber-sky faber-craft-bar faber-green)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -187,6 +187,16 @@ server_desc() {
     faber-home)          echo "Home suite (11 skills): AC sizing/care, plumbing, electric bills, mold, pest IPM & appliances" ;;
     faber-comm)          echo "Comm suite (11 skills): hard talks, SBI feedback, conflict, boundaries, BATNA & 1:1s" ;;
     faber-devops)        echo "DevOps suite (11 skills): Linux triage, Nginx, SSL/TLS, DNS, cloud bills, k8s, SSH & systemd" ;;
+    faber-debunk)        echo "Debunk suite (11 skills): SIFT fact-checks, stat BS, clickbait, studies, quotes & rumor replies" ;;
+    faber-think)         echo "Think suite (11 skills): Fermi math, Bayes, EV, game theory, 2nd-order, pre-mortems & TOC" ;;
+    faber-story)         echo "Story suite (11 skills): world bibles, character arcs, plot holes, RPG NPCs & mystery clues" ;;
+    faber-memory)        echo "Memory suite (11 skills): elder interviews, family trees, photo archives, heirlooms & tributes" ;;
+    faber-spaces)        echo "Spaces suite (11 skills): desk ergo, micro-apartments, acoustics, lighting, airflow & studios" ;;
+    faber-civic)         echo "Civic suite (11 skills): HOA/org bylaws, Robert Rules, petitions, FOI, fair elections & drills" ;;
+    faber-vintage)       echo "Vintage suite (11 skills): thrifting, watches, vinyl, wood restore, 35mm film & card grading" ;;
+    faber-sky)           echo "Sky suite (11 skills): Bortle stargazing, telescopes, eclipses, clouds, tides, radar & AQI" ;;
+    faber-craft-bar)     echo "Craft Bar suite (11 skills): espresso dial, V60, tea, mocktails, spices, whetstones & cast iron" ;;
+    faber-green)         echo "Green suite (11 skills): repair-first, fire-safe e-waste, water/food cuts, mending & greenwash" ;;
   esac
 }
 
@@ -274,6 +284,16 @@ resolve_servers() {
       72|home|faber-home)                       out+=(faber-home) ;;
       73|comm|faber-comm)                       out+=(faber-comm) ;;
       74|devops|faber-devops)                   out+=(faber-devops) ;;
+      75|debunk|faber-debunk)                   out+=(faber-debunk) ;;
+      76|think|faber-think)                     out+=(faber-think) ;;
+      77|story|faber-story)                     out+=(faber-story) ;;
+      78|memory|faber-memory)                   out+=(faber-memory) ;;
+      79|spaces|faber-spaces)                   out+=(faber-spaces) ;;
+      80|civic|faber-civic)                     out+=(faber-civic) ;;
+      81|vintage|faber-vintage)                 out+=(faber-vintage) ;;
+      82|sky|faber-sky)                         out+=(faber-sky) ;;
+      83|craft-bar|faber-craft-bar)             out+=(faber-craft-bar) ;;
+      84|green|faber-green)                     out+=(faber-green) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")

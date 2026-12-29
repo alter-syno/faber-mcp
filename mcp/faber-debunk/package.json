@@ -1,0 +1,7 @@
+{
+  "name": "faber-debunk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Debunk \u2014 Fact-checking & media literacy: viral claim audits, misleading stats, clickbait headlines, image context checks, study reading, bias mapping, ad decoding, quote tracing, deceptive charts, and calm family rumor replies."
+}
