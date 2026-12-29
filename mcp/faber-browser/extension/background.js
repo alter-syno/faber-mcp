@@ -1218,22 +1218,34 @@ async function executeCommand(action, params, settings) {
         if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
         if (!el && sel) el = document.querySelector(sel);
         if (!el && txt) {
-          const lower = txt.toLowerCase();
-          const candidates = Array.from(document.querySelectorAll("button, a, [role='button'], input[type='submit']"));
-          el = candidates.find((c) => (c.innerText || c.value || c.getAttribute("aria-label") || "").toLowerCase().includes(lower));
+          const lower = txt.trim().toLowerCase();
+          const candidates = Array.from(document.querySelectorAll("button, a, [role='button'], [role='menuitem'], [role='option'], [role='radio'], [role='tab'], input[type='submit'], [aria-label]"));
+          const labelOf = (c) => (c.getAttribute("aria-label") || c.innerText || c.value || "").trim().toLowerCase();
+          const visible = (c) => {
+            const r = c.getBoundingClientRect();
+            return r.width > 2 && r.height > 2;
+          };
+          el =
+            candidates.find((c) => visible(c) && labelOf(c) === lower) ||
+            candidates.find((c) => visible(c) && labelOf(c).includes(lower)) ||
+            candidates.find((c) => labelOf(c).includes(lower));
         }
         if (!el) return { found: false, error: "Element not found." };
-        el.scrollIntoView({ behavior: "instant", block: "center" });
         let node = el;
         let rect = el.getBoundingClientRect();
         while ((rect.width < 4 || rect.height < 4) && node.parentElement && node.parentElement !== document.body) {
           node = node.parentElement;
           rect = node.getBoundingClientRect();
         }
+        const inViewport = rect.top >= 0 && rect.left >= 0 && rect.bottom <= window.innerHeight && rect.right <= window.innerWidth;
+        if (!inViewport) {
+          el.scrollIntoView({ behavior: "instant", block: "center" });
+          rect = node.getBoundingClientRect();
+        }
         return {
           found: true,
           tag: el.tagName.toLowerCase(),
-          text: (el.innerText || el.getAttribute("aria-label") || "").trim().slice(0, 80),
+          text: (el.getAttribute("aria-label") || el.innerText || "").trim().slice(0, 80),
           x: Math.round(rect.left + rect.width / 2),
           y: Math.round(rect.top + rect.height / 2),
         };
@@ -1253,26 +1265,51 @@ async function executeCommand(action, params, settings) {
         if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
         if (!el && sel) el = document.querySelector(sel);
         if (!el && txt) {
-          const lower = txt.toLowerCase();
-          const candidates = Array.from(document.querySelectorAll("button, a, [role='button'], input[type='submit']"));
-          el = candidates.find((c) => (c.innerText || c.value || c.getAttribute("aria-label") || "").toLowerCase().includes(lower));
+          const lower = txt.trim().toLowerCase();
+          const candidates = Array.from(document.querySelectorAll("button, a, [role='button'], [role='menuitem'], [role='option'], [role='radio'], [role='tab'], input[type='submit'], [aria-label]"));
+          const labelOf = (c) => (c.getAttribute("aria-label") || c.innerText || c.value || "").trim().toLowerCase();
+          const visible = (c) => {
+            const r = c.getBoundingClientRect();
+            return r.width > 2 && r.height > 2;
+          };
+          el =
+            candidates.find((c) => visible(c) && labelOf(c) === lower) ||
+            candidates.find((c) => visible(c) && labelOf(c).includes(lower)) ||
+            candidates.find((c) => labelOf(c).includes(lower));
         }
         if (!el) return;
         const rect = el.getBoundingClientRect();
-        const opts = {
+        const cx = Math.round(rect.left + rect.width / 2);
+        const cy = Math.round(rect.top + rect.height / 2);
+        const hit = document.elementFromPoint(cx, cy);
+        const target = hit && el.contains(hit) ? hit : el;
+        const baseOpts = {
           bubbles: true,
           cancelable: true,
+          composed: true,
           view: window,
-          clientX: Math.round(rect.left + rect.width / 2),
-          clientY: Math.round(rect.top + rect.height / 2),
+          clientX: cx,
+          clientY: cy,
+          screenX: Math.round(window.screenX + cx),
+          screenY: Math.round(window.screenY + cy),
           button: 0,
         };
-        el.dispatchEvent(new PointerEvent("pointerdown", opts));
-        el.dispatchEvent(new MouseEvent("mousedown", opts));
+        const ptrBase = { ...baseOpts, pointerId: 1, pointerType: "mouse", isPrimary: true };
+        target.dispatchEvent(new PointerEvent("pointerover", ptrBase));
+        target.dispatchEvent(new MouseEvent("mouseover", baseOpts));
+        target.dispatchEvent(new PointerEvent("pointerenter", { ...ptrBase, bubbles: false }));
+        target.dispatchEvent(new MouseEvent("mouseenter", { ...baseOpts, bubbles: false }));
+        target.dispatchEvent(new PointerEvent("pointermove", ptrBase));
+        target.dispatchEvent(new MouseEvent("mousemove", baseOpts));
+        target.dispatchEvent(new PointerEvent("pointerdown", { ...ptrBase, buttons: 1 }));
+        target.dispatchEvent(new MouseEvent("mousedown", { ...baseOpts, buttons: 1, detail: 1 }));
         el.focus?.();
-        el.dispatchEvent(new PointerEvent("pointerup", opts));
-        el.dispatchEvent(new MouseEvent("mouseup", opts));
-        el.click();
+        target.dispatchEvent(new PointerEvent("pointerup", { ...ptrBase, buttons: 0 }));
+        target.dispatchEvent(new MouseEvent("mouseup", { ...baseOpts, buttons: 0, detail: 1 }));
+        target.dispatchEvent(new MouseEvent("click", { ...baseOpts, buttons: 0, detail: 1 }));
+        if (target !== el && typeof el.click === "function") {
+          el.click();
+        }
       },
     });
     return { clicked: true, mode: "exact_element", tag: info.tag, text: info.text, x: info.x, y: info.y };
@@ -1301,8 +1338,12 @@ async function executeCommand(action, params, settings) {
             el = candidates.find((c) => (c.innerText || c.getAttribute("aria-label") || "").toLowerCase().includes(lower));
           }
           if (!el) return { found: false, error: "Target element not found for cursor move." };
-          el.scrollIntoView({ behavior: "instant", block: "center" });
-          const rect = el.getBoundingClientRect();
+          let rect = el.getBoundingClientRect();
+          const inViewport = rect.top >= 0 && rect.left >= 0 && rect.bottom <= window.innerHeight && rect.right <= window.innerWidth;
+          if (!inViewport) {
+            el.scrollIntoView({ behavior: "instant", block: "center" });
+            rect = el.getBoundingClientRect();
+          }
           return {
             found: true,
             x: Math.round(rect.left + rect.width / 2),
