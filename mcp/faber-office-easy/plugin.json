@@ -1,0 +1,20 @@
+{
+  "name": "faber-office-easy",
+  "version": "1.0.0",
+  "description": "Faber Office Easy (11 skills) \u2014 Everyday Google & Office made easy: Docs/Word formatting, simple Sheets/Excel totals, safe Drive sharing, Gmail tips, clean Slides, easy Forms, signing PDFs, phone scanning, calendars, and freeing full cloud storage.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-office-easy",
+    "faber-gdocs-easy",
+    "faber-gsheets-easy",
+    "faber-gdrive-share",
+    "faber-gmail-easy",
+    "faber-slides-easy",
+    "faber-gforms-easy",
+    "faber-pdf-sign",
+    "faber-scan-phone",
+    "faber-calendar-easy",
+    "faber-cloud-full"
+  ]
+}

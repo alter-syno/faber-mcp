@@ -1,0 +1,20 @@
+{
+  "name": "faber-wedding",
+  "version": "1.0.0",
+  "description": "Faber Wedding (11 skills) \u2014 Practical wedding planning: line-item budgets, 12-month & day-of timelines, sincere vows, wedding toasts, vendor vetting, guest-list math, drama-free seating, entourage sheets, final-week kits, and honeymoons.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-wedding",
+    "faber-wed-budget",
+    "faber-wed-timeline",
+    "faber-vow-write",
+    "faber-speech-toast",
+    "faber-wed-vendors",
+    "faber-wed-guestlist",
+    "faber-wed-seating",
+    "faber-wed-entourage",
+    "faber-wed-checklist",
+    "faber-honeymoon"
+  ]
+}

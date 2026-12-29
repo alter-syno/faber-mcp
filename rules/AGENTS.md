@@ -8,7 +8,7 @@ These rules load with the **Faber MCP** plugin and apply whenever an agent uses 
 - **Web Library:** `https://fabermcp.vercel.app`
 - **Remote MCP Gateway:** `https://fabermcp.vercel.app/mcp`
 - **License:** MIT
-- **Description:** Open-source suite of **84** MCP & suite packages and **604** token-optimized skills (**592** web-accessible, **12** local-only) covering Databases, Dev/QA/Web/Deploy/DevOps, Browser Control (`faber-browser`), Utilities, Productivity, Everyday Life, Critical Thinking (`faber-debunk`, `faber-think`), Story, Memory, Spaces, Civic, Vintage, Sky, Craft Bar, Green, Product/Data/Career/Writing/Cyber/Home/Comm, Education & Work packs, and Real-World Domains.
+- **Description:** Open-source suite of **97** MCP & suite packages and **747** token-optimized skills (**735** web-accessible, **12** local-only) covering Databases, Dev/QA/Web/Deploy/DevOps, Browser Control (`faber-browser`), Utilities, Productivity, Non-Tech Beginner Guides (`faber-phone-help`, `faber-pc-help`, `faber-office-easy`, `faber-ai-easy`, `faber-online-life`), Everyday Life (`faber-travel`, `faber-wedding`, `faber-beauty`, `faber-baby`, `faber-host`, `faber-biz-local`, `faber-speak`, `faber-commute`), Critical Thinking (`faber-debunk`, `faber-think`), Story, Memory, Spaces, Civic, Vintage, Sky, Craft Bar, Green, Product/Data/Career/Writing/Cyber/Home/Comm, Education & Work packs, and Real-World Domains.
 
 **Words:** an *MCP server* gives the agent tools. A *skill* is a `SKILL.md` file with instructions. A *confirm flag* is a setting that unlocks a risky tool.
 

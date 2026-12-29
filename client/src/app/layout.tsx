@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Faber MCP",
   },
   description:
-    "Browse 604 AI agent skills (592 web, 12 local) and 84 MCP & suite packages created by alter-syno — covering Debunk, Think, Story, Memory, Spaces, Civic, Vintage, Sky, Craft Bar, Green, Everyday Life, Product, Data, Career, Writing, Cyber, Home, Comm, DevOps, Utilities, Productivity, Student, Teacher, Work & Gov, Finance, Creator, Legal Plain, Health Info, Studio, Real-World Domains, Browser, and Dev/Web/QA.",
+    "Browse 747 AI agent skills (735 web, 12 local) and 97 MCP & suite packages created by alter-syno — covering Non-Tech Beginner Guides (Phone, PC, Office, AI, Online Life), Travel, Wedding, Beauty, Baby, Host, Local Biz, Speak, Commute, Debunk, Think, Story, Memory, Spaces, Civic, Vintage, Sky, Craft Bar, Green, Everyday Life, Product, Data, Career, Writing, Cyber, Home, Comm, DevOps, Utilities, Productivity, Student, Teacher, Work & Gov, Finance, Creator, Legal Plain, Health Info, Studio, Real-World Domains, Browser, and Dev/Web/QA.",
   keywords: [
     "Faber MCP",
     "MCP server",
@@ -54,13 +54,13 @@ export const metadata: Metadata = {
     siteName: "Faber MCP",
     title: "Faber MCP — AI Skills & MCP Server Library",
     description:
-      "604 skills and 84 MCP & suite packages by alter-syno for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
+      "747 skills and 97 MCP & suite packages by alter-syno for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Faber MCP — AI Skills & MCP Server Library",
     description:
-      "604 skills and 84 MCP & suite packages by alter-syno for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
+      "747 skills and 97 MCP & suite packages by alter-syno for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
   },
 };
 
@@ -72,14 +72,14 @@ const jsonLd = {
       name: "Faber MCP",
       url: SITE_URL,
       description:
-        "Browse 604 AI agent skills and 84 MCP & suite packages by alter-syno for local IDEs, CLIs, and web chats.",
+        "Browse 747 AI agent skills and 97 MCP & suite packages by alter-syno for local IDEs, CLIs, and web chats.",
     },
     {
       "@type": "SoftwareApplication",
       name: "Faber MCP Library",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Windows, macOS, Linux, Web",
-      softwareVersion: "5.7.0",
+      softwareVersion: "5.8.0",
       url: SITE_URL,
       codeRepository: "https://github.com/alter-syno/faber-mcp",
       license: "https://opensource.org/licenses/MIT",
@@ -92,7 +92,7 @@ const jsonLd = {
       sameAs: ["https://github.com/alter-syno/faber-mcp"],
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       description:
-        "Open-source suite of 84 MCP & suite packages and 604 AI agent skills covering Debunk, Think, Story, Memory, Spaces, Civic, Vintage, Sky, Craft Bar, Green, Everyday Life, Product, Data, Career, Writing, Cyber, Home, Comm, DevOps, Utilities, Productivity, Education, Work, Finance, Creator, Legal Plain, Health Info, Real-World Domains, Browser, and Dev/Web/QA.",
+        "Open-source suite of 97 MCP & suite packages and 747 AI agent skills covering Non-Tech Beginner Guides (Phone, PC, Office, AI, Online Life), Travel, Wedding, Beauty, Baby, Host, Local Biz, Speak, Commute, Debunk, Think, Story, Memory, Spaces, Civic, Vintage, Sky, Craft Bar, Green, Everyday Life, Product, Data, Career, Writing, Cyber, Home, Comm, DevOps, Utilities, Productivity, Education, Work, Finance, Creator, Legal Plain, Health Info, Real-World Domains, Browser, and Dev/Web/QA.",
     },
   ],
 };

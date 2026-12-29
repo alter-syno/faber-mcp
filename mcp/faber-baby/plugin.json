@@ -1,0 +1,20 @@
+{
+  "name": "faber-baby",
+  "version": "1.0.0",
+  "description": "Faber Baby (11 skills) \u2014 First-year baby organization (non-medical): hospital bags, safe nursery prep, no-bloat registries, feed/diaper logs, diaper bags, starting-solids logs, stroller comparisons, newborn budgets, postpartum help, and milestone notebooks.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-baby",
+    "faber-hospital-bag",
+    "faber-nursery-prep",
+    "faber-baby-registry",
+    "faber-feeding-log",
+    "faber-diaper-bag",
+    "faber-first-foods",
+    "faber-stroller-pick",
+    "faber-newborn-budget",
+    "faber-postpartum-help",
+    "faber-milestone-log"
+  ]
+}

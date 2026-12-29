@@ -135,6 +135,19 @@ $ServerCatalog = @(
     @{ Name = 'faber-sky';           Alias = 'sky';           Desc = 'Sky suite (11 skills): Bortle stargazing, telescopes, eclipses, clouds, tides, radar & AQI' }
     @{ Name = 'faber-craft-bar';     Alias = 'craft-bar';     Desc = 'Craft Bar suite (11 skills): espresso dial, V60, tea, mocktails, spices, whetstones & cast iron' }
     @{ Name = 'faber-green';         Alias = 'green';         Desc = 'Green suite (11 skills): repair-first, fire-safe e-waste, water/food cuts, mending & greenwash' }
+    @{ Name = 'faber-travel';        Alias = 'travel';        Desc = 'Travel suite (11 skills): neighborhood itineraries, visa prep, 7kg packing, flights, transit & jet lag' }
+    @{ Name = 'faber-wedding';       Alias = 'wedding';       Desc = 'Wedding suite (11 skills): hidden-fee budget, run sheets, vows, toasts, vendors, seating & honeymoon' }
+    @{ Name = 'faber-beauty';        Alias = 'beauty';        Desc = 'Beauty suite (11 skills, non-medical): 3-step skin, active combos, humid SPF, hair, scalp & salon briefs' }
+    @{ Name = 'faber-baby';          Alias = 'baby';          Desc = 'Baby suite (11 skills, non-medical): hospital bag, safe sleep, registry, feed logs, solids & stroller' }
+    @{ Name = 'faber-host';          Alias = 'host';          Desc = 'Host suite (11 skills): make-ahead dinners, table flow, guest room, ice/drink math, allergies & cleanup' }
+    @{ Name = 'faber-biz-local';     Alias = 'biz-local';     Desc = 'Local Biz suite (11 skills): shop launch, margin/break-even, FIFO stock, listings, cashbox & PH permits' }
+    @{ Name = 'faber-speak';         Alias = 'speak';         Desc = 'Speak suite (11 skills): emcee scripts, 3-min talks, toasts, nerves calm, Q&A, eulogies & 30-sec intros' }
+    @{ Name = 'faber-commute';       Alias = 'commute';       Desc = 'Commute suite (11 skills): routes, bag kit, road trips, fuel splits, flood safety, night rides & PIR claims' }
+    @{ Name = 'faber-phone-help';    Alias = 'phone-help';    Desc = 'Phone Help suite (11 skills): storage, battery, phone transfer, lag, backups, spam, hotspot & lost phone' }
+    @{ Name = 'faber-pc-help';       Alias = 'pc-help';       Desc = 'PC Help suite (11 skills): slow laptop, offline printer, Wi-Fi, downloads, updates, TV/Zoom & scam popups' }
+    @{ Name = 'faber-office-easy';   Alias = 'office-easy';   Desc = 'Office Easy suite (11 skills): Docs/Word, Sheets/Excel, Drive share, Gmail, Slides, Forms, PDF sign & scan' }
+    @{ Name = 'faber-ai-easy';       Alias = 'ai-easy';       Desc = 'AI Easy suite (11 skills): beginner prompts, privacy rules, fact-checking, photos, voice, study & work' }
+    @{ Name = 'faber-online-life';   Alias = 'online-life';   Desc = 'Online Life suite (11 skills): e-wallets, safe cards, recovery, Smart TV, gov portals, social & deliveries' }
 )
 
 $AllAgents = @(

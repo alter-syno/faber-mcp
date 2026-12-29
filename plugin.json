@@ -1,8 +1,8 @@
 {
   "name": "faber-mcp",
   "displayName": "Faber MCP",
-  "version": "5.7.0",
-  "description": "All-in-one suite of 84 MCP & suite packages and 604 token-optimized AI agent skills (592 web-accessible, 12 local-only) covering Databases, Dev/QA/Web/Deploy/DevOps, Browser Control, Utilities, Productivity, Everyday Life, Critical Thinking (Debunk, Think), Creative Story, Family Memory, Small Spaces, Civic, Vintage, Sky/Weather, Craft Bar, Practical Sustainability, Product/Data/Career/Writing/Cyber/Home/Comm, Education & Work, and Real-World Domains.",
+  "version": "5.8.0",
+  "description": "All-in-one suite of 97 MCP & suite packages and 747 token-optimized AI agent skills (735 web-accessible, 12 local-only) covering Databases, Dev/QA/Web/Deploy/DevOps, Browser Control, Utilities, Productivity, Non-Tech Beginner Guides (Phone, PC, Office, AI, Online Life), Everyday Life (Travel, Wedding, Beauty, Baby, Host, Local Biz, Speak, Commute), Critical Thinking (Debunk, Think), Creative Story, Family Memory, Small Spaces, Civic, Vintage, Sky/Weather, Craft Bar, Practical Sustainability, Product/Data/Career/Writing/Cyber/Home/Comm, Education & Work, and Real-World Domains.",
   "logo": "icons/logo.svg",
   "author": {
     "name": "alter-syno",

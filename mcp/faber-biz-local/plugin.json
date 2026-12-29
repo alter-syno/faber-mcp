@@ -1,0 +1,20 @@
+{
+  "name": "faber-biz-local",
+  "version": "1.0.0",
+  "description": "Faber Local Biz (11 skills) \u2014 Small-shop & home-business ops: store launch checks, margin/break-even math, simple stock trackers, supplier vetting, honest product listings, customer-service scripts, promo ROI, daily cashbox, PH permits, and review replies.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-biz-local",
+    "faber-store-launch",
+    "faber-margin-calc",
+    "faber-inventory",
+    "faber-supplier-vet",
+    "faber-shop-listing",
+    "faber-cs-scripts",
+    "faber-promo-calc",
+    "faber-cashflow-day",
+    "faber-permits-ph",
+    "faber-review-reply"
+  ]
+}

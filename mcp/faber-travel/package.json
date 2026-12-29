@@ -1,0 +1,7 @@
+{
+  "name": "faber-travel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Travel \u2014 Stress-free trip planning: neighborhood itineraries, visa prep, airline-weight packing, all-in flight comparisons, daily budgets, local transit, solo safety, layovers, jet lag, and offline trip backups."
+}

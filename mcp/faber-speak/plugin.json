@@ -1,0 +1,20 @@
+{
+  "name": "faber-speak",
+  "version": "1.0.0",
+  "description": "Faber Speak (11 skills) \u2014 Everyday public speaking & hosting: emcee scripts, 3-min speeches, 60-sec toasts, pre-stage nerve resets, story hooks, voice/pause pacing, tough Q&A handling, eulogy delivery, panel moderation, and 30-sec intros.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-speak",
+    "faber-emcee-host",
+    "faber-speech-3min",
+    "faber-toast-write",
+    "faber-nerves-calm",
+    "faber-story-hook",
+    "faber-voice-pace",
+    "faber-qna-handle",
+    "faber-eulogy-deliver",
+    "faber-panel-mod",
+    "faber-intro-30sec"
+  ]
+}

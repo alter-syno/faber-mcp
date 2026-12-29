@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student faber-teacher faber-work faber-browser faber-finance faber-creator faber-legal-plain faber-health-info faber-accessibility faber-translate faber-studio faber-hardware faber-agri faber-pets faber-auto faber-food faber-realty faber-games faber-parent faber-nonprofit faber-music faber-files faber-convert faber-pdf faber-clip faber-qr faber-pkm faber-focus faber-automate faber-shop faber-life-admin faber-social faber-mind faber-style faber-elder faber-lang-learn faber-hobby faber-product faber-data faber-career faber-writing faber-cyber faber-home faber-comm faber-devops faber-debunk faber-think faber-story faber-memory faber-spaces faber-civic faber-vintage faber-sky faber-craft-bar faber-green)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student faber-teacher faber-work faber-browser faber-finance faber-creator faber-legal-plain faber-health-info faber-accessibility faber-translate faber-studio faber-hardware faber-agri faber-pets faber-auto faber-food faber-realty faber-games faber-parent faber-nonprofit faber-music faber-files faber-convert faber-pdf faber-clip faber-qr faber-pkm faber-focus faber-automate faber-shop faber-life-admin faber-social faber-mind faber-style faber-elder faber-lang-learn faber-hobby faber-product faber-data faber-career faber-writing faber-cyber faber-home faber-comm faber-devops faber-debunk faber-think faber-story faber-memory faber-spaces faber-civic faber-vintage faber-sky faber-craft-bar faber-green faber-travel faber-wedding faber-beauty faber-baby faber-host faber-biz-local faber-speak faber-commute faber-phone-help faber-pc-help faber-office-easy faber-ai-easy faber-online-life)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -197,6 +197,19 @@ server_desc() {
     faber-sky)           echo "Sky suite (11 skills): Bortle stargazing, telescopes, eclipses, clouds, tides, radar & AQI" ;;
     faber-craft-bar)     echo "Craft Bar suite (11 skills): espresso dial, V60, tea, mocktails, spices, whetstones & cast iron" ;;
     faber-green)         echo "Green suite (11 skills): repair-first, fire-safe e-waste, water/food cuts, mending & greenwash" ;;
+    faber-travel)        echo "Travel suite (11 skills): neighborhood itineraries, visa prep, 7kg packing, flights, transit & jet lag" ;;
+    faber-wedding)       echo "Wedding suite (11 skills): hidden-fee budget, run sheets, vows, toasts, vendors, seating & honeymoon" ;;
+    faber-beauty)        echo "Beauty suite (11 skills, non-medical): 3-step skin, active combos, humid SPF, hair, scalp & salon briefs" ;;
+    faber-baby)          echo "Baby suite (11 skills, non-medical): hospital bag, safe sleep, registry, feed logs, solids & stroller" ;;
+    faber-host)          echo "Host suite (11 skills): make-ahead dinners, table flow, guest room, ice/drink math, allergies & cleanup" ;;
+    faber-biz-local)     echo "Local Biz suite (11 skills): shop launch, margin/break-even, FIFO stock, listings, cashbox & PH permits" ;;
+    faber-speak)         echo "Speak suite (11 skills): emcee scripts, 3-min talks, toasts, nerves calm, Q&A, eulogies & 30-sec intros" ;;
+    faber-commute)       echo "Commute suite (11 skills): routes, bag kit, road trips, fuel splits, flood safety, night rides & PIR claims" ;;
+    faber-phone-help)    echo "Phone Help suite (11 skills): storage, battery, phone transfer, lag, backups, spam, hotspot & lost phone" ;;
+    faber-pc-help)       echo "PC Help suite (11 skills): slow laptop, offline printer, Wi-Fi, downloads, updates, TV/Zoom & scam popups" ;;
+    faber-office-easy)   echo "Office Easy suite (11 skills): Docs/Word, Sheets/Excel, Drive share, Gmail, Slides, Forms, PDF sign & scan" ;;
+    faber-ai-easy)       echo "AI Easy suite (11 skills): beginner prompts, privacy rules, fact-checking, photos, voice, study & work" ;;
+    faber-online-life)   echo "Online Life suite (11 skills): e-wallets, safe cards, recovery, Smart TV, gov portals, social & deliveries" ;;
   esac
 }
 
@@ -294,6 +307,19 @@ resolve_servers() {
       82|sky|faber-sky)                         out+=(faber-sky) ;;
       83|craft-bar|faber-craft-bar)             out+=(faber-craft-bar) ;;
       84|green|faber-green)                     out+=(faber-green) ;;
+      85|travel|faber-travel)                   out+=(faber-travel) ;;
+      86|wedding|faber-wedding)                 out+=(faber-wedding) ;;
+      87|beauty|faber-beauty)                   out+=(faber-beauty) ;;
+      88|baby|faber-baby)                       out+=(faber-baby) ;;
+      89|host|faber-host)                       out+=(faber-host) ;;
+      90|biz-local|faber-biz-local)             out+=(faber-biz-local) ;;
+      91|speak|faber-speak)                     out+=(faber-speak) ;;
+      92|commute|faber-commute)                 out+=(faber-commute) ;;
+      93|phone-help|faber-phone-help)           out+=(faber-phone-help) ;;
+      94|pc-help|faber-pc-help)                 out+=(faber-pc-help) ;;
+      95|office-easy|faber-office-easy)         out+=(faber-office-easy) ;;
+      96|ai-easy|faber-ai-easy)                 out+=(faber-ai-easy) ;;
+      97|online-life|faber-online-life)         out+=(faber-online-life) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")

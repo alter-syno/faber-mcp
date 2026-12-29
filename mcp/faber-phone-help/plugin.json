@@ -1,0 +1,20 @@
+{
+  "name": "faber-phone-help",
+  "version": "1.0.0",
+  "description": "Faber Phone Help (11 skills) \u2014 Smartphone guides made simple (iPhone & Android): fixing full storage, battery drain, moving to a new phone, speeding up lag, photo backups, spam blocking, hotspots, app cleanup, call audio, and lost-phone recovery.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-phone-help",
+    "faber-phone-storage",
+    "faber-phone-battery",
+    "faber-phone-transfer",
+    "faber-phone-slow",
+    "faber-phone-backup",
+    "faber-phone-spam",
+    "faber-phone-hotspot",
+    "faber-phone-apps",
+    "faber-phone-calls",
+    "faber-phone-lost"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "faber-commute",
+  "version": "1.0.0",
+  "description": "Faber Commute (11 skills) \u2014 Everyday getting-around ops: route comparisons, compact commute kits, road-trip plans, fair fuel splits, rain/flood commutes, late-night safety, airport flows, parking plans, ride safety, and lost-bag claims.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-commute",
+    "faber-route-plan",
+    "faber-commute-kit",
+    "faber-roadtrip-plan",
+    "faber-fuel-split",
+    "faber-rain-commute",
+    "faber-night-safe",
+    "faber-airport-flow",
+    "faber-parking-plan",
+    "faber-ride-safety",
+    "faber-luggage-claim"
+  ]
+}
