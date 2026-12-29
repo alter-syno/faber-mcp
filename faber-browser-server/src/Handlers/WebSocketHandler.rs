@@ -97,6 +97,10 @@ async fn handle_socket(
             }
             continue;
         }
+        if matches!(parsed.msg_type.as_deref(), Some("ping")) {
+            let _ = tx.send(Message::Text(r#"{"type":"pong"}"#.into()));
+            continue;
+        }
         if matches!(parsed.msg_type.as_deref(), Some("pong")) {
             continue;
         }

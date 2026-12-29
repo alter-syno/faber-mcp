@@ -21,6 +21,8 @@ const DEFAULT_SETTINGS = {
 let ws = null;
 let reconnectTimer = null;
 let reconnectAttempt = 0;
+let lastServerMessageAt = 0;
+let heartbeatTimer = null;
 let connectionState = "disconnected"; // disconnected | connecting | connected | error
 let lastStatusMessage = "Disconnected";
 let lastAction = "None yet";
@@ -255,6 +257,73 @@ function scheduleReconnect() {
   }, delay);
 }
 
+function stopHeartbeat() {
+  if (heartbeatTimer) {
+    clearInterval(heartbeatTimer);
+    heartbeatTimer = null;
+  }
+}
+
+function startHeartbeat() {
+  stopHeartbeat();
+  heartbeatTimer = setInterval(async () => {
+    if (!ws || ws.readyState !== WebSocket.OPEN) return;
+    if (lastServerMessageAt > 0 && Date.now() - lastServerMessageAt > 50_000) {
+      const stale = ws;
+      ws = null;
+      try { stale.close(); } catch {}
+      const s = await getSettings();
+      if (s.enabled && !s.paused) connect();
+      return;
+    }
+    try {
+      ws.send(JSON.stringify({ type: "ping" }));
+    } catch {
+      const stale = ws;
+      ws = null;
+      try { stale.close(); } catch {}
+      const s = await getSettings();
+      if (s.enabled && !s.paused) connect();
+    }
+  }, 18_000);
+}
+
+async function safeSendReply(socket, payloadObj) {
+  const encoded = JSON.stringify(payloadObj);
+  if (socket && socket.readyState === WebSocket.OPEN) {
+    try {
+      socket.send(encoded);
+      return true;
+    } catch {
+      // fall through to active socket / reconnect
+    }
+  }
+  if (ws && ws !== socket && ws.readyState === WebSocket.OPEN) {
+    try {
+      ws.send(encoded);
+      return true;
+    } catch {
+      // fall through to reconnect wait
+    }
+  }
+  const s = await getSettings();
+  if (!s.enabled || s.paused) return false;
+  if (!ws || ws.readyState === WebSocket.CLOSED) connect();
+  const deadline = Date.now() + 2500;
+  while (Date.now() < deadline) {
+    if (ws && ws.readyState === WebSocket.OPEN) {
+      try {
+        ws.send(encoded);
+        return true;
+      } catch {
+        // keep trying until deadline
+      }
+    }
+    await new Promise((r) => setTimeout(r, 120));
+  }
+  return false;
+}
+
 async function connect() {
   const settings = await getSettings();
   if (!settings.enabled || settings.paused) {
@@ -276,26 +345,38 @@ async function connect() {
   }
   await setState("connecting", `Connecting (${settings.mode})...`);
 
+  let socket;
   try {
-    ws = new WebSocket(targetUrl);
+    socket = new WebSocket(targetUrl);
+    ws = socket;
   } catch (err) {
     await setState("error", String(err?.message || err));
     scheduleReconnect();
     return;
   }
 
-  ws.onopen = async () => {
+  socket.onopen = async () => {
+    if (ws !== socket) {
+      try { socket.close(); } catch {}
+      return;
+    }
     reconnectAttempt = 0;
+    lastServerMessageAt = Date.now();
+    startHeartbeat();
     await setState("connected", `Connected (${settings.mode})`);
     try {
       const browser = await detectBrowserName();
-      ws.send(JSON.stringify({ type: "hello", role: "extension", version: "4.2.0", browser }));
+      if (socket.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({ type: "hello", role: "extension", version: "4.2.0", browser }));
+      }
     } catch {
       // ignore
     }
   };
 
-  ws.onmessage = async (event) => {
+  socket.onmessage = async (event) => {
+    if (ws !== socket) return;
+    lastServerMessageAt = Date.now();
     let msg;
     try {
       msg = JSON.parse(String(event.data));
@@ -303,28 +384,35 @@ async function connect() {
       return;
     }
     if (msg.type === "ping") {
-      ws?.send(JSON.stringify({ type: "pong" }));
+      try {
+        if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: "pong" }));
+      } catch {}
+      return;
+    }
+    if (msg.type === "pong") {
       return;
     }
     if (!msg.id || !msg.action) return;
 
     const currentSettings = await getSettings();
     if (currentSettings.paused || !currentSettings.enabled) {
-      ws?.send(JSON.stringify({ id: msg.id, ok: false, error: "Faber Browser is paused by the user." }));
+      await safeSendReply(socket, { id: msg.id, ok: false, error: "Faber Browser is paused by the user." });
       return;
     }
 
     lastAction = msg.action;
     try {
       const result = await executeCommand(msg.action, msg.params || {}, currentSettings);
-      ws?.send(JSON.stringify({ id: msg.id, ok: true, result }));
+      await safeSendReply(socket, { id: msg.id, ok: true, result });
     } catch (err) {
-      ws?.send(JSON.stringify({ id: msg.id, ok: false, error: String(err?.message || err) }));
+      await safeSendReply(socket, { id: msg.id, ok: false, error: String(err?.message || err) });
     }
   };
 
-  ws.onclose = async () => {
+  socket.onclose = async () => {
+    if (ws !== socket) return;
     ws = null;
+    stopHeartbeat();
     const current = await getSettings();
     if (current.enabled && !current.paused) {
       await setState("disconnected", "Reconnecting...");
@@ -334,7 +422,8 @@ async function connect() {
     }
   };
 
-  ws.onerror = async () => {
+  socket.onerror = async () => {
+    if (ws !== socket) return;
     await setState("error", `Connection error (${settings.mode})`);
   };
 }
@@ -852,7 +941,7 @@ async function executeCommand(action, params, settings) {
       try {
         splitResult = await withTimeout(
           arrangeSplitScreen(tab.id, true),
-          2500,
+          1500,
           { split: "pending", note: "Split screen is still arranging in the background." },
         );
       } catch {
@@ -1988,8 +2077,29 @@ chrome.alarms.create("faber-browser-keepalive", { periodInMinutes: 0.5 });
 chrome.alarms.onAlarm.addListener(async (alarm) => {
   if (alarm.name !== "faber-browser-keepalive") return;
   const settings = await getSettings();
-  if (settings.enabled && !settings.paused && (!ws || ws.readyState === WebSocket.CLOSED)) {
+  if (!settings.enabled || settings.paused) return;
+  if (!ws || ws.readyState === WebSocket.CLOSED) {
     connect();
+    return;
+  }
+  if (ws.readyState === WebSocket.OPEN) {
+    if (lastServerMessageAt > 0 && Date.now() - lastServerMessageAt > 50_000) {
+      const stale = ws;
+      ws = null;
+      stopHeartbeat();
+      try { stale.close(); } catch {}
+      connect();
+      return;
+    }
+    try {
+      ws.send(JSON.stringify({ type: "ping" }));
+    } catch {
+      const stale = ws;
+      ws = null;
+      stopHeartbeat();
+      try { stale.close(); } catch {}
+      connect();
+    }
   }
 });
 

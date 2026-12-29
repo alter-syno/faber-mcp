@@ -133,6 +133,22 @@ export class RemoteBrowserRelay {
       );
     }
 
+    const safeToRetry = new Set(["list_tabs", "get_page_snapshot", "extract_text", "list_images"]);
+    try {
+      return await this.sendCommandOnce(clean, action, params);
+    } catch (err) {
+      const msg = String(err instanceof Error ? err.message : err);
+      const transient = /timed out|disconnected|socket|502|504/i.test(msg);
+      if (transient && safeToRetry.has(action)) {
+        await new Promise((r) => setTimeout(r, 400));
+        return this.sendCommandOnce(clean, action, params);
+      }
+      throw err;
+    }
+  }
+
+  private async sendCommandOnce(clean: string, action: string, params: Record<string, unknown> = {}): Promise<unknown> {
+
     // 1. If a direct Rust relay URL is configured in env, call it directly
     if (this.externalRelayUrl) {
       const headers: Record<string, string> = { "Content-Type": "application/json" };
