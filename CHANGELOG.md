@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.6.0 — 2026-12-30
+
+- **Added 16 Everyday Life, Product, Data, Career, Writing, Cyber, Home, Comm & DevOps suites (`176` new skills → `74` MCP & suite packages · `494` total skills: `482` web / `12` local):**
+  - **Everyday People Suites (8):** `faber-shop` (11), `faber-life-admin` (11), `faber-social` (11), `faber-mind` (11), `faber-style` (11), `faber-elder` (11), `faber-lang-learn` (11), `faber-hobby` (11).
+  - **Product, Career, Home & Ops Suites (8):** `faber-product` (11), `faber-data` (11), `faber-career` (11), `faber-writing` (11), `faber-cyber` (11), `faber-home` (11), `faber-comm` (11), `faber-devops` (11).
+  - Every specialist skill ships **200+ combined lines** of structured `SKILL.md` + `references/rules.md`, interactive Ask-First Q&A Gate with optional free-text input, strict online fact-checking mandate, and zero AI slop.
+- **Synced entire monorepo:** Updated `install.ps1` / `install.sh` (items `59–74`), `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`, `rules/AGENTS.md`, `AGENTS.md`, `README.md`, `server/src/test/smoke.ts` (`482` web skills), `client/src/data/catalog.json`, `client/src/Tests/Catalog.test.ts`, `client/` SEO/OG metadata, and rebuilt **Faber Brain** (`graph/index.html`).
+
 ## 5.5.0 — 2026-12-30
 
 - **Added 8 Productivity & Utility MCP suites (`63` new skills → `58` MCP & suite packages · `318` total skills: `306` web / `12` local):**

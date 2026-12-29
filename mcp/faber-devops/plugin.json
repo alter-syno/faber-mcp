@@ -1,0 +1,20 @@
+{
+  "name": "faber-devops",
+  "version": "1.0.0",
+  "description": "Faber DevOps (11 skills) \u2014 Production ops & server troubleshooting: Linux diagnostics, Nginx configs, SSL/TLS, DNS debugging, cloud bill audits, incident runbooks, blameless postmortems, Kubernetes triage, SSH hardening, and systemd services.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-devops",
+    "faber-linux-diag",
+    "faber-nginx-cfg",
+    "faber-ssl-tls",
+    "faber-dns-debug",
+    "faber-cloud-bill",
+    "faber-incident-run",
+    "faber-postmortem",
+    "faber-k8s-debug",
+    "faber-ssh-harden",
+    "faber-systemd-svc"
+  ]
+}

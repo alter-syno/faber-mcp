@@ -1,0 +1,20 @@
+{
+  "name": "faber-data",
+  "version": "1.0.0",
+  "description": "Faber Data (11 skills) \u2014 Practical analytics & BI: KPI dashboards, cohort tables, funnel drop-offs, data cleaning, chart selection, unbiased surveys, A/B stats, analytical SQL, anomaly triage, and 1-page executive briefs.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-data",
+    "faber-kpi-dash",
+    "faber-cohort",
+    "faber-funnel-drop",
+    "faber-data-clean",
+    "faber-chart-pick",
+    "faber-survey-bias",
+    "faber-ab-stats",
+    "faber-sql-report",
+    "faber-anomaly",
+    "faber-exec-brief"
+  ]
+}

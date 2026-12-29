@@ -1,0 +1,7 @@
+{
+  "name": "faber-shop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Shop \u2014 Smart buying, fake-listing detection, warranty logs, return claims, aisle grocery lists, unit-price math, subscription audits, gifts, secondhand inspections, and size conversions."
+}

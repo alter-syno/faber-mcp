@@ -1,0 +1,20 @@
+{
+  "name": "faber-mind",
+  "version": "1.0.0",
+  "description": "Faber Mind (11 skills) \u2014 Grounded everyday clarity (non-clinical): brain dumps, worry sorting, 10-10-10 decisions, burnout resets, digital detox, realistic mornings, reflection, habit resets, Sunday prep, and overthinking breakers.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-mind",
+    "faber-brain-dump",
+    "faber-worry-sort",
+    "faber-decision-coin",
+    "faber-burnout-check",
+    "faber-digital-detox",
+    "faber-morning-start",
+    "faber-gratitude-log",
+    "faber-habit-reset",
+    "faber-sunday-prep",
+    "faber-overthink-stop"
+  ]
+}

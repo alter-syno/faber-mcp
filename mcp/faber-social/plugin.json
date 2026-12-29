@@ -1,0 +1,20 @@
+{
+  "name": "faber-social",
+  "version": "1.0.0",
+  "description": "Faber Social (11 skills) \u2014 Real-life messaging & etiquette: tone checks, non-clich\u00e9 congrats & condolences, graceful RSVPs, group plans, polite favors, kind declines, neighbor notes, dates, and family coordination.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-social",
+    "faber-msg-tone",
+    "faber-congrats-note",
+    "faber-condolence",
+    "faber-rsvp-reply",
+    "faber-group-plan",
+    "faber-favor-ask",
+    "faber-polite-no",
+    "faber-neighbor-msg",
+    "faber-date-plan",
+    "faber-family-coord"
+  ]
+}

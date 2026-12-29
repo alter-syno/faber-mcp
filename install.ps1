@@ -109,6 +109,22 @@ $ServerCatalog = @(
     @{ Name = 'faber-pkm';           Alias = 'pkm';           Desc = 'PKM suite (11 skills): atomic notes, vault MOCs, book notes, ADRs, OKRs & flashcards' }
     @{ Name = 'faber-focus';         Alias = 'focus';         Desc = 'Focus suite (11 skills): triage, time-block, sprints, inbox zero, scope cut & shutdown' }
     @{ Name = 'faber-automate';      Alias = 'automate';      Desc = 'Automate suite (11 skills): Zapier/Make, n8n, Sheets, webhooks, 3-2-1 backups & chains' }
+    @{ Name = 'faber-shop';          Alias = 'shop';          Desc = 'Shop suite (11 skills): product compare, fake-spot, warranties, returns, bulk math & sizing' }
+    @{ Name = 'faber-life-admin';    Alias = 'life-admin';    Desc = 'Life Admin suite (11 skills): ID renewals, bill calendars, doc vaults, bank/telco disputes' }
+    @{ Name = 'faber-social';        Alias = 'social';        Desc = 'Social suite (11 skills): message tone, congrats, condolences, RSVPs, polite no & group plans' }
+    @{ Name = 'faber-mind';          Alias = 'mind';          Desc = 'Mind suite (11 skills): brain dumps, worry sorting, burnout resets, detox & habit restarts' }
+    @{ Name = 'faber-style';         Alias = 'style';         Desc = 'Style suite (11 skills): capsule wardrobes, dress codes, fabric/shoe care & carry-on packing' }
+    @{ Name = 'faber-elder';         Alias = 'elder';         Desc = 'Elder Care suite (11 skills): med charts, fall audits, doctor prep, scam shield & handoffs' }
+    @{ Name = 'faber-lang-learn';    Alias = 'lang-learn';    Desc = 'Language suite (11 skills): survival phrases, roleplay, plain grammar, shadowing & travel' }
+    @{ Name = 'faber-hobby';         Alias = 'hobby';         Desc = 'Hobby suite (11 skills): book/movie/boardgame picks, DIY crafts, 30-day skills & clubs' }
+    @{ Name = 'faber-product';       Alias = 'product';       Desc = 'Product suite (11 skills): PRDs, user stories, roadmaps, pricing, churn, onboarding & A/B' }
+    @{ Name = 'faber-data';          Alias = 'data';          Desc = 'Data suite (11 skills): KPI dashboards, cohorts, funnels, cleaning, SQL & executive briefs' }
+    @{ Name = 'faber-career';        Alias = 'career';        Desc = 'Career suite (11 skills): LinkedIn, portfolio, salary neg, promo packets, 30-60-90 & proposals' }
+    @{ Name = 'faber-writing';       Alias = 'writing';       Desc = 'Writing suite (11 skills): tech/API docs, case studies, UX microcopy, FAQs & proofing' }
+    @{ Name = 'faber-cyber';         Alias = 'cyber';         Desc = 'Cyber suite (11 skills): passkeys, phishing checks, 2FA, Wi-Fi hardening, breach & scam checks' }
+    @{ Name = 'faber-home';          Alias = 'home';          Desc = 'Home suite (11 skills): AC sizing/care, plumbing, electric bills, mold, pest IPM & appliances' }
+    @{ Name = 'faber-comm';          Alias = 'comm';          Desc = 'Comm suite (11 skills): hard talks, SBI feedback, conflict, boundaries, BATNA & 1:1s' }
+    @{ Name = 'faber-devops';        Alias = 'devops';        Desc = 'DevOps suite (11 skills): Linux triage, Nginx, SSL/TLS, DNS, cloud bills, k8s, SSH & systemd' }
 )
 
 $AllAgents = @(

@@ -1,6 +1,6 @@
 # AGENTS.md — Faber MCP Guide for AI Coding Agents
 
-This file tells AI coding agents how the **Faber MCP** monorepo (**58 MCP & suite packages**, **318 skills** — **306 web-accessible**, **12 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
+This file tells AI coding agents how the **Faber MCP** monorepo (**74 MCP & suite packages**, **494 skills** — **482 web-accessible**, **12 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
 
 ---
 
@@ -17,7 +17,7 @@ faber-mcp/
 ├── gemini-extension.json   # Gemini CLI extension manifest
 ├── rules/
 │   └── AGENTS.md           # Runtime safety, confirm-first & skill-routing rules
-├── skills/                 # 318 bundled skills (306 web-accessible, 12 local-only)
+├── skills/                 # 494 bundled skills (482 web-accessible, 12 local-only)
 ├── server/                 # Remote Streamable HTTP gateway (/mcp, /mcp/<skill>, /skills)
 ├── faber-browser-server/            # Dedicated Rust/Axum WebSocket relay for Faber Browser
 ├── client/                 # Next.js + Bun + TS web library (https://fabermcp.vercel.app)
@@ -27,7 +27,7 @@ faber-mcp/
 ├── icons/
 │   ├── logo.svg            # Faber MCP master logo (+ logo.png 256×256)
 │   └── agents/             # Supported AI agent badges
-└── mcp/                    # 58 self-contained MCP & suite packages
+└── mcp/                    # 74 self-contained MCP & suite packages
 ```
 
 ---
@@ -46,6 +46,8 @@ faber-mcp/
 | **Real-World Domain Suites (10)** | `faber-hardware` (11), `faber-agri` (11), `faber-pets` (11), `faber-auto` (11), `faber-food` (11), `faber-realty` (11), `faber-games` (11), `faber-parent` (11), `faber-nonprofit` (11), `faber-music` (11) |
 | **Utility Suites (5)** | `faber-files` (6), `faber-convert` (6), `faber-pdf` (6), `faber-clip` (6), `faber-qr` (6) |
 | **Productivity Suites (3)** | `faber-pkm` (11), `faber-focus` (11), `faber-automate` (11) |
+| **Everyday People Suites (8)** | `faber-shop` (11), `faber-life-admin` (11), `faber-social` (11), `faber-mind` (11), `faber-style` (11), `faber-elder` (11), `faber-lang-learn` (11), `faber-hobby` (11) |
+| **Product, Career, Home & Ops Suites (8)** | `faber-product` (11), `faber-data` (11), `faber-career` (11), `faber-writing` (11), `faber-cyber` (11), `faber-home` (11), `faber-comm` (11), `faber-devops` (11) |
 
 ---
 

@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student faber-teacher faber-work faber-browser faber-finance faber-creator faber-legal-plain faber-health-info faber-accessibility faber-translate faber-studio faber-hardware faber-agri faber-pets faber-auto faber-food faber-realty faber-games faber-parent faber-nonprofit faber-music faber-files faber-convert faber-pdf faber-clip faber-qr faber-pkm faber-focus faber-automate)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student faber-teacher faber-work faber-browser faber-finance faber-creator faber-legal-plain faber-health-info faber-accessibility faber-translate faber-studio faber-hardware faber-agri faber-pets faber-auto faber-food faber-realty faber-games faber-parent faber-nonprofit faber-music faber-files faber-convert faber-pdf faber-clip faber-qr faber-pkm faber-focus faber-automate faber-shop faber-life-admin faber-social faber-mind faber-style faber-elder faber-lang-learn faber-hobby faber-product faber-data faber-career faber-writing faber-cyber faber-home faber-comm faber-devops)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -171,6 +171,22 @@ server_desc() {
     faber-pkm)           echo "PKM suite (11 skills): atomic notes, vault MOCs, book notes, ADRs, OKRs & flashcards" ;;
     faber-focus)         echo "Focus suite (11 skills): triage, time-block, sprints, inbox zero, scope cut & shutdown" ;;
     faber-automate)      echo "Automate suite (11 skills): Zapier/Make, n8n, Sheets, webhooks, 3-2-1 backups & chains" ;;
+    faber-shop)          echo "Shop suite (11 skills): product compare, fake-spot, warranties, returns, bulk math & sizing" ;;
+    faber-life-admin)    echo "Life Admin suite (11 skills): ID renewals, bill calendars, doc vaults, bank/telco disputes" ;;
+    faber-social)        echo "Social suite (11 skills): message tone, congrats, condolences, RSVPs, polite no & group plans" ;;
+    faber-mind)          echo "Mind suite (11 skills): brain dumps, worry sorting, burnout resets, detox & habit restarts" ;;
+    faber-style)         echo "Style suite (11 skills): capsule wardrobes, dress codes, fabric/shoe care & carry-on packing" ;;
+    faber-elder)         echo "Elder Care suite (11 skills): med charts, fall audits, doctor prep, scam shield & handoffs" ;;
+    faber-lang-learn)    echo "Language suite (11 skills): survival phrases, roleplay, plain grammar, shadowing & travel" ;;
+    faber-hobby)         echo "Hobby suite (11 skills): book/movie/boardgame picks, DIY crafts, 30-day skills & clubs" ;;
+    faber-product)       echo "Product suite (11 skills): PRDs, user stories, roadmaps, pricing, churn, onboarding & A/B" ;;
+    faber-data)          echo "Data suite (11 skills): KPI dashboards, cohorts, funnels, cleaning, SQL & executive briefs" ;;
+    faber-career)        echo "Career suite (11 skills): LinkedIn, portfolio, salary neg, promo packets, 30-60-90 & proposals" ;;
+    faber-writing)       echo "Writing suite (11 skills): tech/API docs, case studies, UX microcopy, FAQs & proofing" ;;
+    faber-cyber)         echo "Cyber suite (11 skills): passkeys, phishing checks, 2FA, Wi-Fi hardening, breach & scam checks" ;;
+    faber-home)          echo "Home suite (11 skills): AC sizing/care, plumbing, electric bills, mold, pest IPM & appliances" ;;
+    faber-comm)          echo "Comm suite (11 skills): hard talks, SBI feedback, conflict, boundaries, BATNA & 1:1s" ;;
+    faber-devops)        echo "DevOps suite (11 skills): Linux triage, Nginx, SSL/TLS, DNS, cloud bills, k8s, SSH & systemd" ;;
   esac
 }
 
@@ -242,6 +258,22 @@ resolve_servers() {
       56|pkm|faber-pkm)                         out+=(faber-pkm) ;;
       57|focus|faber-focus)                     out+=(faber-focus) ;;
       58|automate|faber-automate)               out+=(faber-automate) ;;
+      59|shop|faber-shop)                       out+=(faber-shop) ;;
+      60|life-admin|faber-life-admin)           out+=(faber-life-admin) ;;
+      61|social|faber-social)                   out+=(faber-social) ;;
+      62|mind|faber-mind)                       out+=(faber-mind) ;;
+      63|style|faber-style)                     out+=(faber-style) ;;
+      64|elder|faber-elder)                     out+=(faber-elder) ;;
+      65|lang-learn|faber-lang-learn)           out+=(faber-lang-learn) ;;
+      66|hobby|faber-hobby)                     out+=(faber-hobby) ;;
+      67|product|faber-product)                 out+=(faber-product) ;;
+      68|data|faber-data)                       out+=(faber-data) ;;
+      69|career|faber-career)                   out+=(faber-career) ;;
+      70|writing|faber-writing)                 out+=(faber-writing) ;;
+      71|cyber|faber-cyber)                     out+=(faber-cyber) ;;
+      72|home|faber-home)                       out+=(faber-home) ;;
+      73|comm|faber-comm)                       out+=(faber-comm) ;;
+      74|devops|faber-devops)                   out+=(faber-devops) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")

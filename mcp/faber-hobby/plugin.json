@@ -1,0 +1,20 @@
+{
+  "name": "faber-hobby",
+  "version": "1.0.0",
+  "description": "Faber Hobby (11 skills) \u2014 Everyday leisure & personal fun: book/movie/boardgame pickers, DIY crafts, staycation weekends, beginner sports, 30-day skill plans, journaling prompts, local clubs, and doable bucket lists.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-hobby",
+    "faber-book-pick",
+    "faber-movie-night",
+    "faber-boardgame-pick",
+    "faber-diy-craft",
+    "faber-weekend-plan",
+    "faber-sport-start",
+    "faber-skill-30day",
+    "faber-journal-prompt",
+    "faber-club-start",
+    "faber-bucket-plan"
+  ]
+}

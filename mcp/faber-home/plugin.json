@@ -1,0 +1,20 @@
+{
+  "name": "faber-home",
+  "version": "1.0.0",
+  "description": "Faber Home (11 skills) \u2014 Practical home care & savings: aircon care/sizing, plumbing basics, electric-bill audits, mold fixes, household pest IPM, appliance triage, water heaters, stain removal, decluttering, and moving checklists.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-home",
+    "faber-ac-care",
+    "faber-plumb-fix",
+    "faber-elec-bill",
+    "faber-mold-fix",
+    "faber-pest-home",
+    "faber-appliance-diag",
+    "faber-water-heater",
+    "faber-laundry-stain",
+    "faber-declutter",
+    "faber-move-check"
+  ]
+}

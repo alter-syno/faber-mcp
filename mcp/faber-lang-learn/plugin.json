@@ -1,0 +1,20 @@
+{
+  "name": "faber-lang-learn",
+  "version": "1.0.0",
+  "description": "Faber Lang Learn (11 skills) \u2014 Practical language learning: survival phrase packs, live conversation drills, plain grammar, pronunciation tips, context vocab, shadowing plans, writing feedback, travel/work phrases, and 15-min daily routines.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-lang-learn",
+    "faber-phrase-pack",
+    "faber-conv-drill",
+    "faber-grammar-plain",
+    "faber-pronounce-tip",
+    "faber-vocab-context",
+    "faber-shadow-plan",
+    "faber-mistake-fix",
+    "faber-travel-phrases",
+    "faber-work-phrases",
+    "faber-daily-15min"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "faber-shop",
+  "version": "1.0.0",
+  "description": "Faber Shop (11 skills) \u2014 Smart buying, fake-listing detection, warranty logs, return claims, aisle grocery lists, unit-price math, subscription audits, gifts, secondhand inspections, and size conversions.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-shop",
+    "faber-buy-compare",
+    "faber-fake-spot",
+    "faber-warranty-log",
+    "faber-return-claim",
+    "faber-grocery-list",
+    "faber-bulk-math",
+    "faber-sub-audit",
+    "faber-gift-pick",
+    "faber-secondhand",
+    "faber-size-fit"
+  ]
+}

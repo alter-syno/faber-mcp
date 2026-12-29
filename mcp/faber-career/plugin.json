@@ -1,0 +1,20 @@
+{
+  "name": "faber-career",
+  "version": "1.0.0",
+  "description": "Faber Career (11 skills) \u2014 Career growth & freelancing: LinkedIn optimization, portfolio case studies, salary negotiation, cold outreach, promotion packets, 30-60-90 plans, perf reviews, freelance proposals, client onboarding, and career pivots.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-career",
+    "faber-linkedin-opt",
+    "faber-portfolio-dev",
+    "faber-salary-neg",
+    "faber-cold-outreach",
+    "faber-promo-case",
+    "faber-30-60-90",
+    "faber-perf-review",
+    "faber-freelance-prop",
+    "faber-client-onboard",
+    "faber-career-pivot"
+  ]
+}

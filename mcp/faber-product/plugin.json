@@ -1,0 +1,20 @@
+{
+  "name": "faber-product",
+  "version": "1.0.0",
+  "description": "Faber Product (11 skills) \u2014 Product management & strategy: crisp PRDs, INVEST stories, roadmaps, competitor tear-downs, pricing tiers, churn diagnosis, onboarding audits, A/B tests, release notes, and KPI trees.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-product",
+    "faber-prd-write",
+    "faber-user-story",
+    "faber-roadmap",
+    "faber-comp-audit",
+    "faber-pricing-tier",
+    "faber-churn-diag",
+    "faber-onboarding",
+    "faber-ab-test",
+    "faber-release-note",
+    "faber-kpi-tree"
+  ]
+}

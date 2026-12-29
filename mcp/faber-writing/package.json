@@ -1,0 +1,7 @@
+{
+  "name": "faber-writing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Writing \u2014 High-craft writing & docs: technical docs, API references, case studies, whitepapers, UX microcopy, plain-language rewrites, press releases, FAQs, style guides, and multi-pass proofing."
+}

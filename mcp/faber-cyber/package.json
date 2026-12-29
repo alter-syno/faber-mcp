@@ -1,0 +1,7 @@
+{
+  "name": "faber-cyber",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Cyber \u2014 Personal cybersecurity & privacy: password/passkey audits, phishing checks, 2FA migration, device privacy hardening, router Wi-Fi security, breach response, scam detection, safe device wiping, family safety, and basic OPSEC."
+}

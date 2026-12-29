@@ -1,0 +1,20 @@
+{
+  "name": "faber-elder",
+  "version": "1.0.0",
+  "description": "Faber Elder (11 skills) \u2014 Practical family caregiving (non-medical): large-print med trackers, fall-safe home audits, doctor-visit prep, caregiver handoff sheets, simple tech guides, senior scam shields, mobility checks, care budgets, ICE cards, and respite planning.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-elder",
+    "faber-med-schedule",
+    "faber-senior-home",
+    "faber-doctor-visit",
+    "faber-care-handoff",
+    "faber-tech-simple",
+    "faber-senior-scam",
+    "faber-mobility-aid",
+    "faber-care-budget",
+    "faber-emergency-card",
+    "faber-caregiver-rest"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "faber-writing",
+  "version": "1.0.0",
+  "description": "Faber Writing (11 skills) \u2014 High-craft writing & docs: technical docs, API references, case studies, whitepapers, UX microcopy, plain-language rewrites, press releases, FAQs, style guides, and multi-pass proofing.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-writing",
+    "faber-tech-doc",
+    "faber-api-doc",
+    "faber-case-study",
+    "faber-whitepaper",
+    "faber-ux-microcopy",
+    "faber-plain-rewrite",
+    "faber-press-rel",
+    "faber-faq-build",
+    "faber-style-guide",
+    "faber-proof-pass"
+  ]
+}

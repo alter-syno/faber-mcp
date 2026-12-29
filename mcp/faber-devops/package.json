@@ -1,0 +1,7 @@
+{
+  "name": "faber-devops",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber DevOps \u2014 Production ops & server troubleshooting: Linux diagnostics, Nginx configs, SSL/TLS, DNS debugging, cloud bill audits, incident runbooks, blameless postmortems, Kubernetes triage, SSH hardening, and systemd services."
+}

@@ -1,0 +1,7 @@
+{
+  "name": "faber-data",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Faber Data \u2014 Practical analytics & BI: KPI dashboards, cohort tables, funnel drop-offs, data cleaning, chart selection, unbiased surveys, A/B stats, analytical SQL, anomaly triage, and 1-page executive briefs."
+}

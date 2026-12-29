@@ -1,0 +1,20 @@
+{
+  "name": "faber-style",
+  "version": "1.0.0",
+  "description": "Faber Style (11 skills) \u2014 Practical wardrobe & care: capsule wardrobes, dress-code decoding, ISO fabric care, shoe care, closet edits, carry-on packing, color matching, tailoring checks, weather layering, and uniform prep.",
+  "author": "alter-syno",
+  "repository": "https://github.com/alter-syno/faber-mcp",
+  "skills": [
+    "faber-style",
+    "faber-capsule-wardrobe",
+    "faber-outfit-event",
+    "faber-fabric-care",
+    "faber-shoe-care",
+    "faber-closet-audit",
+    "faber-pack-capsule",
+    "faber-color-match",
+    "faber-tailor-fit",
+    "faber-weather-dress",
+    "faber-uniform-prep"
+  ]
+}
