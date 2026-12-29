@@ -40,6 +40,11 @@ Works with **Chrome, Edge, Brave, Arc, Opera, and Vivaldi** — and supports **l
 2. Click **Connect**.
 3. Click **Copy Web MCP URL** and paste it as a custom MCP connector in Claude Web, ChatGPT Web, or Gemini Web.
 
+## Reliability & Formatting Safeguards
+- **Format-preserving multi-line typing & pasting:** On rich `contenteditable` editors (Facebook/Lexical, X/Draft.js, LinkedIn, Gmail, Notion, ProseMirror, Slate), `browser_type` and `browser_paste` clear via `Selection` + `execCommand("delete")`, send a synthetic `ClipboardEvent("paste")` with `DataTransfer`, and fall back to line-by-line paragraph/line-break insertion instead of flattening newlines.
+- **Paragraph format verification:** Both `browser_type` and `browser_paste` return `valueAfter`, `expectedNewlines`, `actualNewlines`, `expectedLines`, `actualLines`, `formatPreserved`, and `formatWarning` (if breaks were lost) so the AI checks formatting before posting or sending.
+- **Auto-wait & refresh on stuck loading tabs:** Before reading or interacting with a tab still in `status === "loading"`, the extension waits briefly and refreshes the page once (`chrome.tabs.reload`) if it stays stuck loading. `navigate` and `reload` also wait for load completion before returning.
+
 ## Security Guardrails
 - **Pairing token** required on every WebSocket upgrade and MCP command (click **Regenerate** to revoke immediately).
 - **Zero storage relay** — commands forward strictly in memory; no screenshots, DOM, typed text, or tokens are logged or persisted.

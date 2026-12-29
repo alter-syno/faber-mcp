@@ -25,8 +25,9 @@ Read `references/rules.md` first. Use the connected `faber-browser` MCP tools to
 2. **Use `browser_batch` for 2+ sequential steps** (cuts `"Connecting to Faber MCP"` prompts and speeds up tasks 5×). Do NOT ask unnecessary questions between safe intermediate steps — execute the whole flow continuously, ending with `get_page_snapshot` to verify every field stuck.
 3. Call `browser_split_screen(enabled: true, tabId)` when working on a website alongside the AI chat tab so the user can watch live.
 4. For email/tag/recipient chips (like Gmail `To`), pass `pressEnter: true` inside `type_text`.
-5. Only pause for explicit confirmation before **irreversible** actions (clicking `Send` on an email, posting publicly, submitting payments/orders, deleting items, or calling `browser_eval_js`).
-6. **Verify-Before-Done:** Check the final snapshot/screenshot before claiming a draft or form is complete. If any field is blank, fix it immediately and re-verify!
+5. **Refresh stuck/loading pages first:** If a tab is still loading or stuck loading, refresh it first (`browser_reload`) and wait until it finishes loading before snapshotting, clicking, or typing. (The extension also automatically waits for loading tabs and refreshes once if stuck.)
+6. Only pause for explicit confirmation before **irreversible** actions (clicking `Send` on an email, posting publicly, submitting payments/orders, deleting items, or calling `browser_eval_js`).
+7. **Verify-Before-Done & Check Paragraph Formatting:** After typing or pasting multi-line text / paragraphs (e.g., Facebook, LinkedIn, X, Gmail), **ALWAYS inspect `valueAfter`, `expectedNewlines`/`actualNewlines`, and `formatPreserved`** — and take a `browser_screenshot` or `browser_snapshot` for rich editors — to make sure paragraph breaks, blank lines, and numbered/bulleted lists are cleanly formatted and NOT jammed into one block. If `formatPreserved` is `false` or spacing looks wrong, fix it and re-verify before asking to post or claiming done!
 ## User Handoff Protocol (When You Cannot Do a Step)
 If you hit a **password field**, **Google/account sign-in** (`accounts.google.com`), **2FA/OTP prompt**, **CAPTCHA/anti-bot check**, **blocked domain**, **native browser/OS dialog**, or any `USER_ACTION_REQUIRED:` error:
 1. **STOP immediately** — do not retry, work around, or guess credentials.

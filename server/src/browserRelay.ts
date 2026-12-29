@@ -352,14 +352,14 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     selector: z.string().optional(),
     ...tokenField,
   }, async ({ pairingToken, ...p }) => run("copy_to_clipboard", p, pairingToken));
-  server.tool("browser_paste", "Paste the current clipboard text into the active/target element (refuses password fields).", {
+  server.tool("browser_paste", "Paste the current clipboard text into the active/target element while preserving line breaks and paragraph spacing. Returns valueAfter, expectedNewlines, actualNewlines, and formatPreserved so you MUST verify formatting looks right before posting/sending. Refuses password fields.", {
     tabId: z.number().int().optional(),
     ref: z.string().optional(),
     selector: z.string().optional(),
     pressEnter: z.boolean().optional(),
     ...tokenField,
   }, async ({ pairingToken, ...p }) => run("paste_from_clipboard", p, pairingToken));
-  server.tool("browser_type", "Type text into an input/textarea/contenteditable element. For email/tag/recipient chips (like Gmail To), pass pressEnter: true so the chip commits. Returns valueAfter so you can verify. Refuses password fields (USER_ACTION_REQUIRED).", {
+  server.tool("browser_type", "Type text into an input/textarea/contenteditable element while preserving line breaks and paragraph spacing (synthetic paste + line-by-line fallback for rich editors like Facebook/LinkedIn/X). For email/tag/recipient chips (like Gmail To), pass pressEnter: true so the chip commits. Returns valueAfter, expectedNewlines, actualNewlines, and formatPreserved — ALWAYS check that paragraph formatting is clean and intact before posting or sending. Refuses password fields (USER_ACTION_REQUIRED).", {
     text: z.string(),
     tabId: z.number().int().optional(),
     ref: z.string().optional(),

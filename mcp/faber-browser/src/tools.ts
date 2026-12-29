@@ -217,7 +217,7 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
 
   server.tool(
     "browser_paste",
-    "Paste the current system clipboard text into the active or target input/textarea/contenteditable element (refuses password fields).",
+    "Paste the current system clipboard text into the active or target input/textarea/contenteditable element while preserving line breaks and paragraph spacing (uses synthetic paste + line-by-line fallback for rich editors like Facebook/LinkedIn/X). Returns valueAfter, expectedNewlines, actualNewlines, and formatPreserved so you MUST check that formatting looks right before posting/sending. Refuses password fields.",
     {
       tabId: z.number().int().optional(),
       ref: z.string().optional(),
@@ -231,7 +231,7 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
 
   server.tool(
     "browser_type",
-    "Type text into an input, textarea, or contenteditable element. For email/tag/recipient chips (like Gmail To), pass pressEnter: true so the chip commits. Returns valueAfter so you can verify. Refuses password fields (USER_ACTION_REQUIRED).",
+    "Type text into an input, textarea, or contenteditable element while preserving line breaks and paragraph spacing (uses synthetic paste + line-by-line fallback for rich editors like Facebook/LinkedIn/X). For email/tag/recipient chips (like Gmail To), pass pressEnter: true so the chip commits. Returns valueAfter, expectedNewlines, actualNewlines, and formatPreserved — ALWAYS inspect valueAfter (and browser_screenshot/browser_snapshot for multi-paragraph posts) to verify formatting is clean and intact before posting or sending. Refuses password fields (USER_ACTION_REQUIRED).",
     {
       text: z.string(),
       tabId: z.number().int().optional(),

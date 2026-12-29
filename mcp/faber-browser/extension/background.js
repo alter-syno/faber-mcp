@@ -339,7 +339,61 @@ async function connect() {
   };
 }
 
-async function resolveTab(tabId, blocklist, allowBlocked = false) {
+async function waitForTabComplete(tabId, timeoutMs = 6000) {
+  try {
+    const current = await chrome.tabs.get(tabId);
+    if (current?.status === "complete") return current;
+  } catch {
+    return null;
+  }
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (tab) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      chrome.tabs.onUpdated.removeListener(onUpdated);
+      resolve(tab);
+    };
+    const onUpdated = (updatedId, changeInfo, tab) => {
+      if (updatedId === tabId && changeInfo.status === "complete") {
+        finish(tab);
+      }
+    };
+    const timer = setTimeout(async () => {
+      try {
+        const latest = await chrome.tabs.get(tabId);
+        finish(latest);
+      } catch {
+        finish(null);
+      }
+    }, Math.max(500, timeoutMs));
+    chrome.tabs.onUpdated.addListener(onUpdated);
+  });
+}
+
+async function ensureTabReady(tab, { allowRefresh = true, waitMs = 3500, reloadWaitMs = 7000 } = {}) {
+  if (!tab || typeof tab.id !== "number") return tab;
+  if (tab.status !== "loading") return tab;
+
+  // Give a loading tab a moment to finish naturally first.
+  let updated = await waitForTabComplete(tab.id, waitMs);
+  if (updated && updated.status === "complete") return updated;
+
+  // If it is still loading/stuck, refresh the page first and wait for completion.
+  if (allowRefresh) {
+    try {
+      await chrome.tabs.reload(tab.id);
+      updated = await waitForTabComplete(tab.id, reloadWaitMs);
+      if (updated) return updated;
+    } catch {
+      // ignore reload errors on restricted/closed tabs
+    }
+  }
+  return updated || tab;
+}
+
+async function resolveTab(tabId, blocklist, allowBlocked = false, waitIfLoading = !allowBlocked) {
   let tab;
   if (typeof tabId === "number") {
     tab = await chrome.tabs.get(tabId);
@@ -352,6 +406,9 @@ async function resolveTab(tabId, blocklist, allowBlocked = false) {
   }
   if (!allowBlocked && isUrlBlocked(tab.url, blocklist)) {
     throw new Error(`USER_ACTION_REQUIRED: This page is blocked for your safety (${tab.url}). Inform the user clearly that you cannot act on this page, ask them to complete the step directly in their browser first, and wait for them to reply 'done' or 'proceed' before continuing.`);
+  }
+  if (waitIfLoading && tab.status === "loading") {
+    tab = await ensureTabReady(tab);
   }
   return tab;
 }
@@ -812,6 +869,7 @@ async function executeCommand(action, params, settings) {
     if (isUrlBlocked(url, settings.blocklist)) throw new Error(`Blocked URL for safety: ${url}`);
     const tab = await resolveTab(params.tabId, settings.blocklist, true);
     await chrome.tabs.update(tab.id, { url });
+    await waitForTabComplete(tab.id, 6000);
     return { tabId: tab.id, url };
   }
 
@@ -837,7 +895,8 @@ async function executeCommand(action, params, settings) {
   if (action === "reload") {
     const tab = await resolveTab(params.tabId, settings.blocklist, true);
     await chrome.tabs.reload(tab.id, { bypassCache: Boolean(params.bypassCache) });
-    return { tabId: tab.id };
+    await waitForTabComplete(tab.id, 7000);
+    return { tabId: tab.id, status: "complete" };
   }
 
   if (action === "screenshot") {
@@ -1180,13 +1239,59 @@ async function executeCommand(action, params, settings) {
           return { pasted: false, error: "USER_ACTION_REQUIRED: Cannot paste into password fields. Ask the user to paste directly." };
         }
         el.focus?.();
+        let insertMethod = "input_value";
+        const normalized = String(text || "").replace(/\r\n?/g, "\n");
         if (el.isContentEditable) {
-          document.execCommand("insertText", false, text);
+          if (normalized.includes("\n")) {
+            let pasteWorked = false;
+            try {
+              const dt = new DataTransfer();
+              dt.setData("text/plain", normalized);
+              const pasteEv = new ClipboardEvent("paste", {
+                bubbles: true,
+                cancelable: true,
+                clipboardData: dt,
+              });
+              const beforePaste = String(el.innerText || "");
+              const notCanceled = el.dispatchEvent(pasteEv);
+              await new Promise((r) => setTimeout(r, 90));
+              const afterPaste = String(el.innerText || "").replace(/\r\n?/g, "\n");
+              const firstLine = normalized.split("\n").find((l) => l.trim().length > 0) || "";
+              if ((!notCanceled || afterPaste !== beforePaste) && (!firstLine || afterPaste.includes(firstLine.trim().slice(0, 24)))) {
+                pasteWorked = true;
+                insertMethod = "synthetic_paste";
+              }
+            } catch {
+              pasteWorked = false;
+            }
+            if (!pasteWorked) {
+              insertMethod = "line_by_line";
+              const lines = normalized.split("\n");
+              for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                if (line.length > 0) document.execCommand("insertText", false, line);
+                if (i < lines.length - 1) {
+                  const beforeBr = String(el.innerText || "");
+                  const okPara = document.execCommand("insertParagraph", false);
+                  if (!okPara || String(el.innerText || "") === beforeBr) {
+                    const okBr = document.execCommand("insertLineBreak", false);
+                    if (!okBr || String(el.innerText || "") === beforeBr) {
+                      el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+                      el.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true }));
+                    }
+                  }
+                }
+              }
+            }
+          } else {
+            insertMethod = "exec_insert_text";
+            document.execCommand("insertText", false, normalized);
+          }
         } else if ("value" in el) {
           const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
           const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
-          if (setter) setter.call(el, text);
-          else el.value = text;
+          if (setter) setter.call(el, normalized);
+          else el.value = normalized;
           el.dispatchEvent(new Event("input", { bubbles: true }));
           el.dispatchEvent(new Event("change", { bubbles: true }));
         }
@@ -1194,7 +1299,30 @@ async function executeCommand(action, params, settings) {
           el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
           el.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
         }
-        return { pasted: true, length: text.length };
+        await new Promise((r) => setTimeout(r, 60));
+        const actualText = String(el.isContentEditable ? (el.innerText || "") : (el.value || "")).replace(/\r\n?/g, "\n");
+        const expectedNewlines = (normalized.match(/\n/g) || []).length;
+        const actualNewlines = (actualText.match(/\n/g) || []).length;
+        const expectedNonEmptyLines = normalized.split("\n").filter((l) => l.trim().length > 0).length;
+        const actualNonEmptyLines = actualText.split("\n").filter((l) => l.trim().length > 0).length;
+        const formatPreserved = expectedNewlines === 0
+          ? actualText.trim().length > 0
+          : actualNewlines >= Math.min(expectedNewlines, Math.max(0, expectedNonEmptyLines - 1)) || actualNonEmptyLines >= expectedNonEmptyLines;
+        return {
+          pasted: true,
+          insertMethod,
+          length: normalized.length,
+          valueAfter: actualText.trim().slice(0, 1500),
+          expectedNewlines,
+          actualNewlines,
+          expectedLines: expectedNonEmptyLines,
+          actualLines: actualNonEmptyLines,
+          formatPreserved,
+          ...(formatPreserved ? {} : {
+            formatWarning: "FORMATTING_CHECK_FAILED: Line breaks or paragraph spacing may have been stripped. Check valueAfter and call browser_snapshot or browser_screenshot before posting or sending.",
+          }),
+          verifyHint: "Verify paragraph breaks, line breaks, and spacing in valueAfter (and call browser_screenshot or browser_snapshot for rich editors) before asking to post or send.",
+        };
       },
     });
     if (!result?.pasted) throw new Error(result?.error || "Paste failed.");
@@ -1309,7 +1437,7 @@ async function executeCommand(action, params, settings) {
       const [{ result }] = await chrome.scripting.executeScript({
         target: { tabId: tab.id },
         args: [targetRef, targetSelector, text, shouldClear, pressEnter],
-        func: (ref, sel, txt, clear, enter) => {
+        func: async (ref, sel, txt, clear, enter) => {
           let el = null;
           if (ref) el = document.querySelector(`[data-faber-ref="${CSS.escape(ref)}"]`);
           if (!el && sel) el = document.querySelector(sel);
@@ -1319,13 +1447,79 @@ async function executeCommand(action, params, settings) {
           if (!el) el = document.activeElement;
           if (!el) return { typed: false, error: "No input element found." };
           el.focus?.();
+          const normalized = String(txt || "").replace(/\r\n?/g, "\n");
+          let insertMethod = "input_value";
           if (el.isContentEditable) {
-            if (clear) el.textContent = "";
-            document.execCommand("insertText", false, txt);
+            if (clear) {
+              // Use Selection + execCommand delete so Lexical/Draft.js/ProseMirror internal state stays in sync
+              try {
+                const range = document.createRange();
+                range.selectNodeContents(el);
+                const selection = window.getSelection();
+                if (selection) {
+                  selection.removeAllRanges();
+                  selection.addRange(range);
+                }
+                document.execCommand("delete", false);
+              } catch {
+                document.execCommand("selectAll", false);
+                document.execCommand("delete", false);
+              }
+              await new Promise((r) => setTimeout(r, 40));
+            }
+            if (normalized.includes("\n")) {
+              // 1) Try synthetic paste event first — Facebook (Lexical), X (Draft.js), LinkedIn, Notion handle it natively
+              let pasteWorked = false;
+              try {
+                const dt = new DataTransfer();
+                dt.setData("text/plain", normalized);
+                const pasteEv = new ClipboardEvent("paste", {
+                  bubbles: true,
+                  cancelable: true,
+                  clipboardData: dt,
+                });
+                const beforePaste = String(el.innerText || "");
+                const notCanceled = el.dispatchEvent(pasteEv);
+                await new Promise((r) => setTimeout(r, 90));
+                const afterPaste = String(el.innerText || "").replace(/\r\n?/g, "\n");
+                const firstLine = normalized.split("\n").find((l) => l.trim().length > 0) || "";
+                if ((!notCanceled || afterPaste !== beforePaste) && (!firstLine || afterPaste.includes(firstLine.trim().slice(0, 24)))) {
+                  pasteWorked = true;
+                  insertMethod = "synthetic_paste";
+                }
+              } catch {
+                pasteWorked = false;
+              }
+              // 2) Fallback: line-by-line insertion with real paragraph/line breaks
+              if (!pasteWorked) {
+                insertMethod = "line_by_line";
+                const lines = normalized.split("\n");
+                for (let i = 0; i < lines.length; i++) {
+                  const line = lines[i];
+                  if (line.length > 0) {
+                    document.execCommand("insertText", false, line);
+                  }
+                  if (i < lines.length - 1) {
+                    const beforeBr = String(el.innerText || "");
+                    const okPara = document.execCommand("insertParagraph", false);
+                    if (!okPara || String(el.innerText || "") === beforeBr) {
+                      const okBr = document.execCommand("insertLineBreak", false);
+                      if (!okBr || String(el.innerText || "") === beforeBr) {
+                        el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true, cancelable: true }));
+                        el.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true }));
+                      }
+                    }
+                  }
+                }
+              }
+            } else {
+              insertMethod = "exec_insert_text";
+              document.execCommand("insertText", false, normalized);
+            }
           } else if ("value" in el) {
             const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
             const setter = Object.getOwnPropertyDescriptor(proto, "value")?.set;
-            const next = clear ? txt : String(el.value || "") + txt;
+            const next = clear ? normalized : String(el.value || "") + normalized;
             if (setter) setter.call(el, next);
             else el.value = next;
             el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -1335,7 +1529,31 @@ async function executeCommand(action, params, settings) {
             el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
             el.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
           }
-          return { typed: true, mode: "dom_fallback", length: txt.length };
+          await new Promise((r) => setTimeout(r, 60));
+          const actualText = String(el.isContentEditable ? (el.innerText || "") : (el.value || "")).replace(/\r\n?/g, "\n");
+          const expectedNewlines = (normalized.match(/\n/g) || []).length;
+          const actualNewlines = (actualText.match(/\n/g) || []).length;
+          const expectedNonEmptyLines = normalized.split("\n").filter((l) => l.trim().length > 0).length;
+          const actualNonEmptyLines = actualText.split("\n").filter((l) => l.trim().length > 0).length;
+          const formatPreserved = expectedNewlines === 0
+            ? actualText.trim().length > 0
+            : actualNewlines >= Math.min(expectedNewlines, Math.max(0, expectedNonEmptyLines - 1)) || actualNonEmptyLines >= expectedNonEmptyLines;
+          return {
+            typed: true,
+            mode: "dom_fallback",
+            insertMethod,
+            length: normalized.length,
+            valueAfter: actualText.trim().slice(0, 1500),
+            expectedNewlines,
+            actualNewlines,
+            expectedLines: expectedNonEmptyLines,
+            actualLines: actualNonEmptyLines,
+            formatPreserved,
+            ...(formatPreserved ? {} : {
+              formatWarning: "FORMATTING_CHECK_FAILED: Line breaks or paragraph spacing may have been stripped. Inspect valueAfter and call browser_snapshot or browser_screenshot to verify before posting or sending.",
+            }),
+            verifyHint: "Verify paragraph breaks, line breaks, and spacing in valueAfter (and call browser_screenshot or browser_snapshot for rich editors) before asking to post or send.",
+          };
         },
       });
       if (!result?.typed) throw new Error(result?.error || "Typing failed.");

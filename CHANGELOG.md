@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.4.2 — 2026-12-30
+
+- **Fixed `faber-browser` multi-line typing & pasting in rich editors (`contenteditable`):**
+  - `type_text` (DOM fallback) and `paste_from_clipboard` now clear via `Selection` + `execCommand("delete")` (instead of wiping `textContent`), normalize line endings, dispatch a synthetic `ClipboardEvent("paste")` with `DataTransfer` for rich editors (Facebook/Lexical, X/Draft.js, LinkedIn, Gmail, ProseMirror, Slate, Quill, Notion), and fall back to line-by-line insertion with `insertParagraph` / `insertLineBreak` / `Enter` events so paragraph breaks and lists stay intact.
+- **Added paragraph format verification:**
+  - `type_text` and `paste_from_clipboard` return `valueAfter` (preserving `\n`), `expectedNewlines`, `actualNewlines`, `expectedLines`, `actualLines`, `formatPreserved`, a `formatWarning` when breaks are lost, and `verifyHint`.
+  - Updated `browser_type` / `browser_paste` tool descriptions (`mcp/faber-browser/src/tools.ts`, `server/src/browserRelay.ts`) and `faber-browser` skill/rules docs to instruct the AI to verify paragraph formatting before posting or sending.
+- **Auto-refresh stuck loading tabs:**
+  - Added `waitForTabComplete()` and `ensureTabReady()` in `mcp/faber-browser/extension/background.js`; page-reading/interaction actions wait briefly when a tab is `loading` and refresh once (`chrome.tabs.reload`) if stuck, and `navigate`/`reload` wait for completion.
+- Updated `README.md`, `mcp/faber-browser/README.md`, and `CHANGELOG.md`.
+
 ## 5.4.1 — 2026-12-28
 
 - **Added Faber Brain (`graph/` → [`https://faber-brain.vercel.app`](https://faber-brain.vercel.app)):** Zero-dependency Python + Tailwind interactive knowledge graph covering all **1,111 `.md` files** inside `mcp/` and `skills/` (`1,817` links, `68,908` lines), centered on the `Faber MCP` hub node.
