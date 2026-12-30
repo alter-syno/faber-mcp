@@ -11,8 +11,8 @@ description: "Shrinks oversized scanned PDFs and document photos to strict gover
 ## 1. When to Activate
 Activate `faber-doc-compress` whenever the user requests **crisp portal-ready pdf & document image compression** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
-## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+## 2. Step 1 — Interactive Ask-First Q&A Gate (STOP ON TURN 1!)
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP IMMEDIATELY and ask FIRST — DO NOT run Python code or generate files on Turn 1 until the user answers!**
 - **Use your host's native clickable interactive choice widget + custom text input** whenever available.
 - **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
@@ -58,9 +58,13 @@ Once the user answers (or provides all inputs), deliver a concise, immediately a
 > **CRITICAL ANTI-REFUSAL & ANTI-HALLUCINATION RULE:** **NEVER** send photographed contracts, forms, letters, IDs, or signed documents to a generative image-editing model (Imagen / DALL-E / Nano Banana). Generative image models both **hallucinate/garble text** AND trigger **safety refusals** (*"I don't seem to have access to that content"*) on real signed documents!
 
 Instead, ALWAYS digitize physical documents using one of these **2 deterministic, 100% reliable methods**:
-1. **Flat 300 DPI Scanner-Grade PNG / PDF (Deterministic Python Code Execution):**
-   When running in Gemini, ChatGPT, or a local agent with Python (`Pillow` / `OpenCV` / `numpy` / `reportlab` / `img2pdf`):
-   - Detect the 4 page corners (or crop desk margins), apply deterministic perspective dewarp, divide by a smoothed background illumination map to remove shadows & yellow cast while **preserving 100% of real ink, text, stamps, and handwritten signatures pixel-for-pixel**, and save as crisp `300 DPI` `PNG` (`2480×3508 px` A4) and/or multi-page `PDF`.
+1. **Flat 300 DPI Scanner-Grade PNG / PDF (Deterministic Python — NEVER Binary `adaptiveThreshold`!):**
+   When running in Gemini, ChatGPT, or a local agent with Python (`Pillow` / `OpenCV` / `numpy` / `reportlab` / `img2pdf`) AFTER the user answers the Ask-First Q&A Gate:
+   - **Step A — Sort & Deduplicate Pages FIRST:** Visually read page headings/clause numbers (`1.`, `14.`, `Page 1`, `Signature`) to skip duplicate uploads and order strictly **Page 1 -> Page 2 -> ...** (NEVER trust raw upload order!).
+   - **Step B — Clean Dewarp & Inset Border Crop:** Perspective-dewarp to a flat rectangle, then **crop 1.5–2% inset** inside detected paper edges so **zero dark table border lines or corner shadow strips** survive.
+   - **Step C — Smooth Anti-Aliased Background-Division Normalization (BANNED: `cv2.adaptiveThreshold` / 1-bit B&W!):**
+     Never binarize into 1-bit black & white (which breaks thin handwritten pen strokes, creates jagged pixelated letters, and sprays black speckle dust!). Instead, estimate the smooth background illumination (`cv2.GaussianBlur` / large morphological close `ksize=51–101` per channel or L-channel), compute `norm = np.clip((img.astype(np.float32) / np.maximum(bg, 1.0)) * 255.0, 0, 255)`, gently lift bright paper `>= 235` to clean `#FFFFFF`, and smoothly darken ink (`gamma ~1.2`) while keeping full **256-level anti-aliased RGB/grayscale**.
+   - **Step D — Zero-Clip 300 DPI Canvas Framing:** Resize cleanly (`INTER_CUBIC` / `LANCZOS`) and center inside a `300 DPI` white canvas (`A4 2480×3508 px`, `Letter 2550×3300 px`, `Legal 2550×4200 px`) with generous `12–15 mm` clean white margins so **no top or bottom lines ever clip**, then save lossless `PNG` and/or `PDF`.
 2. **Editable Verbatim Digital Copy (Print-Ready HTML/CSS `@page` / `.docx` / Markdown):**
    - Transcribe every clause, table, heading, date, and signatory block verbatim (marking any unclear word `[ILLEGIBLE]`) into a clean standalone **A4/Letter print-ready HTML file** (Ctrl+P -> Save as crisp vector PDF) or `.docx` / Markdown file.
 

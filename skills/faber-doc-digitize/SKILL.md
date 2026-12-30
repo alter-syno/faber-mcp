@@ -26,19 +26,36 @@ Route immediately to the matching specialist skill below — never guess specs o
 | `faber-book-deskew` | Curved Book Page, Gutter Shadow & Spread Cleanup | Flattens curved book spines, removes dark center gutter shadows, and splits double-page phone photos into crisp, non-pixelated single pages. |
 | `faber-doc-compare` | Physical Printed/Signed Document vs Digital Draft Diff | Compares a photographed physical printed or signed copy against a digital draft to catch missing paragraphs, altered figures, or handwritten margin edits. |
 
-## 2. Mandatory Interactive Ask-First Gate
-Before generating layouts, extraction scripts, or document replicas, **STOP and ask** any missing key inputs using your host's native clickable interactive choice widget + custom input when available, or clean structured numbered questions with A / B / C / D choices + Optional custom input: ____ in plain chat, unless the user already supplied all details or explicitly wrote `"skip"` / `"use defaults"`:
+## 2. Mandatory Interactive Ask-First Gate (STOP ON TURN 1!)
+Before running ANY Python code or generating ANY file, **STOP on Turn 1 and ask** any missing preferences using your host's native clickable interactive choice widget + custom input when available, or clean structured numbered questions with **`A / B / C / D` choices + `Optional custom input: ____`** in plain chat — **DO NOT execute code or generate outputs until the user answers** (unless they already gave all details or explicitly wrote `"skip"` / `"use defaults"`):
 
-1. **Source Document & Goal** — `Flatten phone scan` / `Extract my own signature` / `Retype to editable copy` / `Extract table to CSV` / `Redact / Compress / Watermark` (Optional custom goal: `____`)
-2. **Target Paper Size** — `A4 (210×297 mm)` / `US Letter (8.5×11 in)` / `US Legal (8.5×14 in)` / `CR80 ID / Custom` (Optional size: `____`)
-3. **Output Format** — `Crisp Vector PDF / Printable HTML` / `Lossless 300-600 DPI PNG` / `Transparent SVG + PNG (signatures)` / `Editable Word / Markdown / CSV` (Optional format: `____`)
-4. **Special Handling** — `Keep color stamps & blue ink` / `Add security watermark` / `Strict portal file-size cap` (Optional notes: `____`)
+1. **Digitization Type**
+   - `A)` **Flat Scanner-Grade Copy** — Dewarp, remove shadows & table background into a smooth anti-aliased 300 DPI scan (preserves real handwriting & signatures)
+   - `B)` **Editable Retyped Replica** — Faithful verbatim editable Word (`.docx`) / printable Vector PDF / HTML copy
+   - `C)` **Both** — Flattened scan + editable document
+   - *Optional custom goal:* `____`
+2. **Target Paper Size**
+   - `A)` A4 (`210 × 297 mm`)
+   - `B)` US Letter / Short Bond (`8.5 × 11 in`)
+   - `C)` US Legal / Long Bond (`8.5 × 14 in`)
+   - *Optional size:* `____`
+3. **Output Format**
+   - `A)` PDF (`.pdf`)
+   - `B)` Editable Word Document (`.docx`)
+   - `C)` High-Res PNG Images (`300 DPI` `.png`)
+   - *Optional format:* `____`
+4. **Special Handling (Optional)**
+   - `A)` Keep original ink color (blue/black pen & colored stamps)
+   - `B)` Clean anti-aliased grayscale scan (NEVER jagged 1-bit binary)
+   - `C)` Strict portal file-size cap (e.g., `<= 2 MB`)
+   - *Optional notes:* `____`
 
-## 3. Non-Negotiable Quality, High-Res & Authenticity Rules
-1. **High-Resolution & Zero-Pixelation Mandate:** Never output blurry, low-res, or JPEG-blocky document images. Enforce **vector text/SVG/PDF** wherever possible, **`300 DPI` minimum** for full-page scans (`2480×3508 px` A4, `2550×3300 px` Letter, `2550×4200 px` Legal), and **`600 DPI` (`2000+ px` wide)** for transparent signature PNGs.
-2. **Zero-Hallucination Transcription:** Transcribe names, dates, numbers, and clauses verbatim. Mark unreadable words `[ILLEGIBLE]` or `[?]` — NEVER invent text or numbers.
-3. **Strict Anti-Forgery & Integrity Guardrail:** Only digitize the user's own signature or clean/retype the user's legitimate documents. NEVER forge another person's signature, transplant official seals onto unrelated documents, or alter signed legal/government records.
-4. **Strict Online Fact-Checking:** Verify live agency upload caps, notarization rules, and legal exceptions online before quoting them; tag unverified local rules `[VERIFY]`.
+## 3. Non-Negotiable Quality, High-Res & Anti-Speckle Scan Rules
+1. **Scanner-Grade Smooth Normalization (NEVER Binary `adaptiveThreshold`!):** When flattening physical document photos with Python, **NEVER use `cv2.adaptiveThreshold` / 1-bit binary B&W** (which breaks thin handwriting strokes, adds jagged pixelation, and creates black speckle dust). Always: (a) read headings/clause numbers to **deduplicate and sort strictly Page 1 → Page 2 → ...**; (b) perspective-dewarp + **inset-crop 1.5–2%** inside detected paper corners so zero dark table-border strips remain; (c) divide by a smooth background illumination map (`img / smooth_bg * 255`), gently push paper `>= 235` to `#FFFFFF`, and smoothly darken ink (`gamma ~1.2`) keeping full smooth anti-aliased RGB/grayscale; (d) center cleanly onto a `300 DPI` A4/Letter/Legal canvas with generous white margins so zero text clips!
+2. **NEVER Use Generative Image AI on Text Documents:** Never send photographed contracts, forms, letters, or IDs to generative image models (they hallucinate text and trigger safety refusals). Use deterministic Python processing or verbatim HTML/DOCX/PDF transcription.
+3. **Zero-Hallucination Transcription:** Transcribe names, dates, numbers, and clauses verbatim. Mark unreadable words `[ILLEGIBLE]` or `[?]` — NEVER invent text or numbers.
+4. **Strict Anti-Forgery & Integrity Guardrail:** Only digitize the user's own signature or clean/retype the user's legitimate documents. NEVER forge another person's signature, transplant official seals onto unrelated documents, or alter signed legal/government records.
+5. **Strict Online Fact-Checking:** Verify live agency upload caps, notarization rules, and legal exceptions online before quoting them; tag unverified local rules `[VERIFY]`.
 
 ## 4. Verified Paper & Archival Reference Table (ISO 216 & ISO 19005)
 | Standard | Physical Size | Pixels @ 300 DPI | Native PDF Points | Key Use |
