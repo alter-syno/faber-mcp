@@ -26,7 +26,7 @@
 
 ## 4. Interactive Q&A Gate Enforcement
 1. **Ask Before Generating:** If required inputs (size, attire/color, background, output format) are missing, stop and present concise clickable/numbered options plus an optional free-text input line (`____`).
-2. **Native Interactive UI First (NO `1A, 2B` Codes!):** Always trigger the host's native clickable interactive question/choice widget + optional custom text input. NEVER print `1A, 2B, 3C` letter-coded quizzes that force users to type manual codes; if a host has no clickable widget, ask in 1–2 natural conversational sentences.
+2. **Interactive Q&A Format:** Always use your host's native clickable interactive question/choice widget + optional custom text input when available; on plain-chat hosts (like Gemini Web), present clean structured numbered questions with `A / B / C / D` choices plus `Optional custom input: ____`.
 3. **Respect Fast-Track Requests:** If the user already provided all details or says `"skip"` / `"use defaults"`, do not stall — generate immediately and list the defaults used in one compact line.
 4. **Keep Questions Tight:** Limit to 3–4 essential questions maximum; never overwhelm the user with a 12-question survey.
 

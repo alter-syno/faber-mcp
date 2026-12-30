@@ -16,7 +16,7 @@
 - For tables and ledgers, always cross-check visible row/column sums and flag discrepancies (`[CHECK ROW N]`).
 
 ## 4. Interactive Ask-First Q&A Gate
-- If required parameters (paper size, color mode, output format, watermark/redaction scope) are missing, stop and ask 3–4 compact questions with native clickable interactive choices (NEVER `1A, 2B` letter codes; fall back to 1–2 short natural sentences).
+- If required parameters (paper size, color mode, output format, watermark/redaction scope) are missing, stop and ask 3–4 compact questions with using your host's native clickable interactive choice widget + custom input when available, or clean structured numbered questions with A / B / C / D choices + Optional custom input: ____ in plain chat.
 - If the user already gave every detail or says `"skip"` / `"use defaults"`, proceed immediately and state defaults in one line.
 
 ## 5. Online Fact-Checking & Anti-Slop Standards

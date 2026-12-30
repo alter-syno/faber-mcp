@@ -20,7 +20,7 @@
 3. **Strip Hidden Metadata:** Remind users to clear author names, Track Changes, comments, and camera EXIF GPS data before external sharing.
 
 ## 4. Interactive Ask-First Q&A Protocol
-1. **Ask Before Generating:** If required inputs (paper size, color mode, output format, watermark/redaction scope) are missing, stop and present 3–4 compact native clickable interactive choices (NEVER `1A, 2B` letter codes; fall back to 1–2 short natural sentences).
+1. **Ask Before Generating:** If required inputs (paper size, color mode, output format, watermark/redaction scope) are missing, stop and present 3–4 compact using your host's native clickable interactive choice widget + custom input when available, or clean structured numbered questions with A / B / C / D choices + Optional custom input: ____ in plain chat.
 2. **Respect Fast-Track Requests:** If the user already supplied all details or writes `"skip"` / `"use defaults"`, proceed immediately and note the defaults used in one concise line.
 
 ## 5. Online Fact-Checking & Anti-Slop Rules

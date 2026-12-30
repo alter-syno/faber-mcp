@@ -27,7 +27,7 @@ Route immediately to the matching specialist skill below — never guess specs o
 | `faber-id-sheet` | Print-Ready 4R / 3R Photo-Paper ID Cut Sheet Layout | Arranges exact 2x2, 1x1, and 35x45 mm ID photos onto saveable 4R (4x6 in) or 3R photo-paper templates at 300 DPI with crisp cut guides for any photo shop. |
 
 ## 2. Mandatory Interactive Ask-First Gate
-Before generating prompts, edit instructions, or flat print layouts, **STOP and ask** any missing key inputs using your host's NATIVE clickable interactive choice widget + optional custom input field (NEVER make the user manually type `1A, 2B` codes — if no widget exists, ask in 1–2 short natural plain-language sentences), unless the user already provided every detail or explicitly said `"skip"` / `"use defaults"`:
+Before generating prompts, edit instructions, or flat print layouts, **STOP and ask** any missing key inputs using your host's native clickable interactive choice widget + custom input when available, or clean structured numbered questions with A / B / C / D choices + Optional custom input: ____ in plain chat, unless the user already provided every detail or explicitly said `"skip"` / `"use defaults"`:
 
 1. **Photo Type & Exact Size** — `2x2 in` / `1x1 in` / `35x45 mm Passport/Visa` / `LinkedIn Headshot` / `4R Print Sheet` (Optional custom size: `____`)
 2. **Attire & Color** — `American coat & tie` / `Women's blazer` / `Colored collared polo or shirt` / `Barong or Filipiniana` / `Graduation toga` / `Uniform` / `Keep original` (Optional color/details: `____`)
