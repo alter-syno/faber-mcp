@@ -1,0 +1,13 @@
+{
+  "name": "faber-podcast",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Podcast — Podcast production & hosting: show concepts, episode outlines, guest prep, mic/audio chains, timestamped show notes, clip selection, sponsor kits, RSS launch, co-host flow, and repurposing.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

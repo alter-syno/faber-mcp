@@ -1,6 +1,6 @@
 # AGENTS.md — Faber MCP Guide for AI Coding Agents
 
-This file tells AI coding agents how the **Faber MCP** monorepo (**97 MCP & suite packages**, **747 skills** — **735 web-accessible**, **12 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
+This file tells AI coding agents how the **Faber MCP** monorepo (**131 MCP & suite packages**, **981 skills** — **955 web-accessible**, **26 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
 
 ---
 
@@ -17,7 +17,7 @@ faber-mcp/
 ├── gemini-extension.json   # Gemini CLI extension manifest
 ├── rules/
 │   └── AGENTS.md           # Runtime safety, confirm-first & skill-routing rules
-├── skills/                 # 747 bundled skills (735 web-accessible, 12 local-only)
+├── skills/                 # 981 bundled skills (955 web-accessible, 26 local-only)
 ├── server/                 # Remote Streamable HTTP gateway (/mcp, /mcp/<skill>, /skills)
 ├── faber-browser-server/            # Dedicated Rust/Axum WebSocket relay for Faber Browser
 ├── client/                 # Next.js + Bun + TS web library (https://fabermcp.vercel.app)
@@ -27,7 +27,7 @@ faber-mcp/
 ├── icons/
 │   ├── logo.svg            # Faber MCP master logo (+ logo.png 256×256)
 │   └── agents/             # Supported AI agent badges
-└── mcp/                    # 97 self-contained MCP & suite packages
+└── mcp/                    # 131 self-contained MCP & suite packages
 ```
 
 ---
@@ -51,6 +51,10 @@ faber-mcp/
 | **Unique Specialist Suites (10)** | `faber-debunk` (11), `faber-think` (11), `faber-story` (11), `faber-memory` (11), `faber-spaces` (11), `faber-civic` (11), `faber-vintage` (11), `faber-sky` (11), `faber-craft-bar` (11), `faber-green` (11) |
 | **Non-Tech Everyday Suites (8)** | `faber-travel` (11), `faber-wedding` (11), `faber-beauty` (11), `faber-baby` (11), `faber-host` (11), `faber-biz-local` (11), `faber-speak` (11), `faber-commute` (11) |
 | **Non-Techy Guide Suites (5)** | `faber-phone-help` (11), `faber-pc-help` (11), `faber-office-easy` (11), `faber-ai-easy` (11), `faber-online-life` (11) |
+| **Local Dev & Ops MCPs (14, local-only)** | `faber-git`, `faber-test`, `faber-deps`, `faber-perf`, `faber-mock`, `faber-media`, `faber-ssh`, `faber-cron`, `faber-ast`, `faber-schema`, `faber-cert`, `faber-bench-db`, `faber-i18n`, `faber-backup` |
+| **Engineering & Design Suites (6)** | `faber-arch` (11), `faber-sec-dev` (11), `faber-ai-eng` (11), `faber-mobile` (11), `faber-qa-auto` (11), `faber-design-sys` (11) |
+| **Growth, Media & Education Suites (7)** | `faber-marketing` (11), `faber-ecom` (11), `faber-sales` (11), `faber-photo` (11), `faber-video` (11), `faber-podcast` (11), `faber-events` (11), `faber-teach-tech` (11) |
+| **Fitness, Outdoor & Craft Suites (6)** | `faber-fitness` (11), `faber-outdoor` (11), `faber-diy-wood` (11), `faber-cycling` (11), `faber-chess` (11), `faber-baking` (11) |
 
 ---
 

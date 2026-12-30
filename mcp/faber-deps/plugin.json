@@ -1,0 +1,11 @@
+{
+  "name": "faber-deps",
+  "displayName": "Faber Deps",
+  "version": "1.0.0",
+  "description": "Local Dependency & Security Auditor MCP server: inspects npm/bun/pnpm/pip/Cargo/Go manifests and lockfiles, flags vulnerabilities, outdated majors, and unused bloat.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

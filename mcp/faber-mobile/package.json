@@ -1,0 +1,13 @@
+{
+  "name": "faber-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Mobile — Mobile engineering: React Native performance, Flutter architecture, App Store & Play Store review prep, push notifications, offline sync, deep links, navigation, crash triage, and in-app purchases.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

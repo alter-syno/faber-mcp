@@ -1,0 +1,11 @@
+{
+  "name": "faber-events",
+  "displayName": "Faber Events",
+  "version": "1.0.0",
+  "description": "Live event & conference ops: event briefs, run-of-show sheets, blind CFP reviews, venue vetting, AV checks, registration flow, sponsor decks, hands-on workshops, hackathons, and post-event wrap-ups.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "faber-arch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Arch — System design & distributed architecture: system blueprints, data modeling, caching strategies, queues, rate limiting, idempotency, event-driven flows, API versioning, multi-tenancy, and ADRs.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

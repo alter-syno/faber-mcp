@@ -1,0 +1,13 @@
+{
+  "name": "faber-cycling",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Cycling — Bicycle commuting & maintenance: ergonomic bike fit, chain cleaning/lube, roadside flat fixes, brake tuning, derailleur indexing, bike buying, touring packs, night lights, wet rides, and wheel checks.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

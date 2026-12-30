@@ -1,0 +1,11 @@
+{
+  "name": "faber-video",
+  "displayName": "Faber Video",
+  "version": "1.0.0",
+  "description": "Video production & editing: shot lists, edit pacing, B-roll plans, dialogue audio cleanup, short-form hooks, YouTube retention, 3-point lighting, color/LUTs, export specs, and mini-doc structure.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

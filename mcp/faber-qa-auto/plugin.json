@@ -1,0 +1,11 @@
+{
+  "name": "faber-qa-auto",
+  "displayName": "Faber QA Auto",
+  "version": "1.0.0",
+  "description": "Automated QA & testing engineering: risk-based test plans, unit test design, Playwright E2E, API contract testing, flaky-test elimination, k6 load testing, regression suites, bug triage, release gates, and test data.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "faber-teach-tech",
+  "displayName": "Faber Teach Tech",
+  "version": "1.0.0",
+  "description": "Tech education & course design: backward-designed curricula, runnable code labs, objective code rubrics, live-demo prep, capstone specs, debugging quizzes, cohort pacing, office hours, PR feedback, and course launches.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

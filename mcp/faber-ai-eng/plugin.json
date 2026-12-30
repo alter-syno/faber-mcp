@@ -1,0 +1,11 @@
+{
+  "name": "faber-ai-eng",
+  "displayName": "Faber AI Eng",
+  "version": "1.0.0",
+  "description": "Production LLM & agent engineering: RAG architectures, automated evals, RAG vs fine-tuning decisions, tool schemas, context-window optimization, guardrails, agent loops, embeddings, cost routing, and structured outputs.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

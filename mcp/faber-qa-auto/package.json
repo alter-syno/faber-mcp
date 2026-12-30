@@ -1,0 +1,13 @@
+{
+  "name": "faber-qa-auto",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber QA Auto — Automated QA & testing engineering: risk-based test plans, unit test design, Playwright E2E, API contract testing, flaky-test elimination, k6 load testing, regression suites, bug triage, release gates, and test data.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

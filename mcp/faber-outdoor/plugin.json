@@ -1,0 +1,11 @@
+{
+  "name": "faber-outdoor",
+  "displayName": "Faber Outdoor",
+  "version": "1.0.0",
+  "description": "Hiking, camping & trail safety: hike plans, camp packing, Ten Essentials, offline trail navigation, water treatment, Leave No Trace, camp cooking, weather turnarounds, pack-weight trims, and solo trail safety.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

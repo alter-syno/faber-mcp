@@ -1,0 +1,11 @@
+{
+  "name": "faber-arch",
+  "displayName": "Faber Arch",
+  "version": "1.0.0",
+  "description": "System design & distributed architecture: system blueprints, data modeling, caching strategies, queues, rate limiting, idempotency, event-driven flows, API versioning, multi-tenancy, and ADRs.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

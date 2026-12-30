@@ -1,0 +1,13 @@
+{
+  "name": "faber-cert",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Cert — Local HTTPS & Dev Cert MCP server: inspects TLS certificate chains, SANs, and expiry countdowns via Node TLS, and guides clean `mkcert` local HTTPS setup.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

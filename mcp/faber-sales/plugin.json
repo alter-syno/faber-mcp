@@ -1,0 +1,11 @@
+{
+  "name": "faber-sales",
+  "displayName": "Faber Sales",
+  "version": "1.0.0",
+  "description": "Consultative B2B & freelance sales: discovery calls, calm objection handling, tailored demos, non-spammy follow-ups, qualification, pipeline reviews, renewals, upsells, RFP replies, and win/loss reviews.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

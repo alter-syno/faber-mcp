@@ -1,0 +1,11 @@
+{
+  "name": "faber-ssh",
+  "displayName": "Faber SSH",
+  "version": "1.0.0",
+  "description": "Local SSH & Remote Diagnostics MCP server: lists `~/.ssh/config` host aliases safely and guides zero-risk remote disk/RAM/port/log checks.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

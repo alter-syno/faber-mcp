@@ -1,0 +1,11 @@
+{
+  "name": "faber-mobile",
+  "displayName": "Faber Mobile",
+  "version": "1.0.0",
+  "description": "Mobile engineering: React Native performance, Flutter architecture, App Store & Play Store review prep, push notifications, offline sync, deep links, navigation, crash triage, and in-app purchases.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

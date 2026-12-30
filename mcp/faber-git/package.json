@@ -1,0 +1,13 @@
+{
+  "name": "faber-git",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Git — Local Git & Worktree MCP server: branch/status/diff summaries, stash inspection, conflict triage, hunk staging workflows, and safe commit/PR prep.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

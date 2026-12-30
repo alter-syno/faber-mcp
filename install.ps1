@@ -148,6 +148,40 @@ $ServerCatalog = @(
     @{ Name = 'faber-office-easy';   Alias = 'office-easy';   Desc = 'Office Easy suite (11 skills): Docs/Word, Sheets/Excel, Drive share, Gmail, Slides, Forms, PDF sign & scan' }
     @{ Name = 'faber-ai-easy';       Alias = 'ai-easy';       Desc = 'AI Easy suite (11 skills): beginner prompts, privacy rules, fact-checking, photos, voice, study & work' }
     @{ Name = 'faber-online-life';   Alias = 'online-life';   Desc = 'Online Life suite (11 skills): e-wallets, safe cards, recovery, Smart TV, gov portals, social & deliveries' }
+    @{ Name = 'faber-git';           Alias = 'git';           Desc = 'Local Git MCP: status, branch/stash inspector, diff stat, conflict & commit prep (local-only)' }
+    @{ Name = 'faber-test';          Alias = 'test';          Desc = 'Local Test Runner MCP: auto-detect Vitest/Jest/Pytest/Go/Cargo/Playwright & test files (local-only)' }
+    @{ Name = 'faber-deps';          Alias = 'deps';          Desc = 'Local Dependency Auditor MCP: manifests, lockfiles, CVEs & safe semver upgrades (local-only)' }
+    @{ Name = 'faber-perf';          Alias = 'perf';          Desc = 'Local Benchmark & Profiler MCP: localhost HTTP p50/p95/p99 latency bench & profiling (local-only)' }
+    @{ Name = 'faber-mock';          Alias = 'mock';          Desc = 'Local Mock API MCP: scan OpenAPI/JSON specs for offline mock routes & error testing (local-only)' }
+    @{ Name = 'faber-media';         Alias = 'media';         Desc = 'Local Media Pipeline MCP: scan oversized images/videos & guide FFmpeg/Sharp optimization (local-only)' }
+    @{ Name = 'faber-ssh';           Alias = 'ssh';           Desc = 'Local SSH Diagnostics MCP: safely list ~/.ssh/config hosts & read-only remote checks (local-only)' }
+    @{ Name = 'faber-cron';          Alias = 'cron';          Desc = 'Local Scheduler MCP: detect project/OS cron, Task Scheduler, launchd & systemd timers (local-only)' }
+    @{ Name = 'faber-ast';           Alias = 'ast';           Desc = 'Local Codebase AST MCP: scan TS/JS/Py/Go/Rust files for size hotspots & exports (local-only)' }
+    @{ Name = 'faber-schema';        Alias = 'schema';        Desc = 'Local Schema Diff MCP: discover OpenAPI/GraphQL/Prisma/JSON schemas & catch breaks (local-only)' }
+    @{ Name = 'faber-cert';          Alias = 'cert';          Desc = 'Local HTTPS/TLS Cert MCP: inspect peer cert expiry/SANs & guide mkcert dev certs (local-only)' }
+    @{ Name = 'faber-bench-db';      Alias = 'bench-db';      Desc = 'Local SQL Query-Plan MCP: lint slow SQL anti-patterns & guide EXPLAIN ANALYZE (local-only)' }
+    @{ Name = 'faber-i18n';          Alias = 'i18n';          Desc = 'Local i18n Key Auditor MCP: compare locale JSONs for missing/extra keys & variables (local-only)' }
+    @{ Name = 'faber-backup';        Alias = 'backup';        Desc = 'Local Snapshot & Checksum MCP: SHA-256 project manifests & clean pre-refactor backups (local-only)' }
+    @{ Name = 'faber-arch';          Alias = 'arch';          Desc = 'Arch suite (11 skills): system design, DB modeling, cache, queues, rate limits, outbox & ADRs' }
+    @{ Name = 'faber-sec-dev';       Alias = 'sec-dev';       Desc = 'Sec Dev suite (11 skills): OWASP audit, STRIDE, Argon2id/AES-GCM, RBAC, CSP, SSRF & incidents' }
+    @{ Name = 'faber-ai-eng';        Alias = 'ai-eng';        Desc = 'AI Eng suite (11 skills): RAG, LLM evals, fine-tuning, tool schemas, caching, guardrails & agents' }
+    @{ Name = 'faber-mobile';        Alias = 'mobile';        Desc = 'Mobile suite (11 skills): RN perf, Flutter arch, App/Play Store, push, offline sync, deep links & IAP' }
+    @{ Name = 'faber-qa-auto';       Alias = 'qa-auto';       Desc = 'QA Auto suite (11 skills): test plans, units, Playwright E2E, contracts, flaky fix, k6 & release gates' }
+    @{ Name = 'faber-marketing';     Alias = 'marketing';     Desc = 'Marketing suite (11 skills): ICP, landing copy, ad angles, emails, launches, copy audits & positioning' }
+    @{ Name = 'faber-photo';         Alias = 'photo';         Desc = 'Photo suite (11 skills): exposure, portrait light, product shoots, phone photo, grading, RAW & print' }
+    @{ Name = 'faber-video';         Alias = 'video';         Desc = 'Video suite (11 skills): shot lists, edit pacing, B-roll, -14 LUFS audio, Shorts, YT retention & LUTs' }
+    @{ Name = 'faber-fitness';       Alias = 'fitness';       Desc = 'Fitness suite (11 skills, non-medical): lifting, 5K run, mobility, warmups, home gym, protein & races' }
+    @{ Name = 'faber-outdoor';       Alias = 'outdoor';       Desc = 'Outdoor suite (11 skills): hike plans, camp packing, Ten Essentials, offline maps, water & LNT' }
+    @{ Name = 'faber-design-sys';    Alias = 'design-sys';    Desc = 'Design Sys suite (11 skills): tokens, type scale, grids, component APIs, dark mode, icons & motion' }
+    @{ Name = 'faber-ecom';          Alias = 'ecom';          Desc = 'Ecom suite (11 skills): PDP conversion, cart recovery, SKUs, fulfillment, bundles, UGC & unit econ' }
+    @{ Name = 'faber-sales';         Alias = 'sales';         Desc = 'Sales suite (11 skills): discovery, objections, demos, follow-ups, BANT, renewals, RFPs & win/loss' }
+    @{ Name = 'faber-podcast';       Alias = 'podcast';       Desc = 'Podcast suite (11 skills): show concept, outlines, guest prep, -16 LUFS chain, clips, RSS & sponsors' }
+    @{ Name = 'faber-events';        Alias = 'events';        Desc = 'Events suite (11 skills): briefs, run-of-show, blind CFP, venues, AV check, check-in & hackathons' }
+    @{ Name = 'faber-teach-tech';    Alias = 'teach-tech';    Desc = 'Teach Tech suite (11 skills): curricula, code labs, rubrics, live demos, capstones & PR feedback' }
+    @{ Name = 'faber-diy-wood';      Alias = 'diy-wood';      Desc = 'DIY Wood suite (11 skills): cut lists, joinery, species, finishes, saw safety, jigs & shelf sag' }
+    @{ Name = 'faber-cycling';       Alias = 'cycling';       Desc = 'Cycling suite (11 skills): bike fit, chain lube, flats, brakes, indexing, touring & night lights' }
+    @{ Name = 'faber-chess';         Alias = 'chess';         Desc = 'Chess suite (11 skills): game reviews, tactics, openings, endgames, blunder fix, clocks & OTB prep' }
+    @{ Name = 'faber-baking';        Alias = 'baking';        Desc = 'Baking suite (11 skills): baker pct, starter, bulk ferm, crumb read, lamination, choux & tempering' }
 )
 
 $AllAgents = @(

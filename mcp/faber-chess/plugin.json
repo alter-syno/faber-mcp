@@ -1,0 +1,11 @@
+{
+  "name": "faber-chess",
+  "displayName": "Faber Chess",
+  "version": "1.0.0",
+  "description": "Chess improvement: self-guided game postmortems, tactical training, practical opening repertoires, must-know endgames, blunder elimination, time control, pawn structures, study plans, OTB prep, and plateau breaks.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

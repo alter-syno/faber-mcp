@@ -1,0 +1,11 @@
+{
+  "name": "faber-baking",
+  "displayName": "Faber Baking",
+  "version": "1.0.0",
+  "description": "Artisan bread & pastry science: baker's percentages, sourdough starter care, bulk fermentation, crumb diagnosis, croissant lamination, choux troubleshooting, chocolate tempering, oven spring, flour blends, and bakery schedules.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

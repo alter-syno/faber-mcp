@@ -1,0 +1,13 @@
+{
+  "name": "faber-events",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Events — Live event & conference ops: event briefs, run-of-show sheets, blind CFP reviews, venue vetting, AV checks, registration flow, sponsor decks, hands-on workshops, hackathons, and post-event wrap-ups.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

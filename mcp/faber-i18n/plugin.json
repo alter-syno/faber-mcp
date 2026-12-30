@@ -1,0 +1,11 @@
+{
+  "name": "faber-i18n",
+  "displayName": "Faber i18n",
+  "version": "1.0.0",
+  "description": "Local Translation Key Auditor MCP server: compares `locales/*.json` against your base locale to catch missing keys, dead keys, and placeholder bugs offline.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

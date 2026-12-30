@@ -1,0 +1,11 @@
+{
+  "name": "faber-test",
+  "displayName": "Faber Test",
+  "version": "1.0.0",
+  "description": "Local Test Runner & Coverage MCP server: auto-detects Vitest/Jest/Pytest/Go/Cargo/Playwright, locates test files, triages failing assertions, and eliminates flaky tests.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

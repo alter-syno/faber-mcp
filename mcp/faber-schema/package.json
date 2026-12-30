@@ -1,0 +1,13 @@
+{
+  "name": "faber-schema",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Schema — Local Schema Diff & Validator MCP server: discovers local OpenAPI/GraphQL/Prisma/JSON schemas, detects breaking field removals/type shifts, and validates payloads.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

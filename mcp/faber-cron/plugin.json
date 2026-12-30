@@ -1,0 +1,11 @@
+{
+  "name": "faber-cron",
+  "displayName": "Faber Cron",
+  "version": "1.0.0",
+  "description": "Local Scheduler & Background Jobs MCP server: discovers local/project cron configs, troubleshoots missed runs, and enforces overlap locks & log rotation.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

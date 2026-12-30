@@ -1,0 +1,11 @@
+{
+  "name": "faber-marketing",
+  "displayName": "Faber Marketing",
+  "version": "1.0.0",
+  "description": "Growth & marketing ops: ICP mapping, landing-page copy, ad creative angles, lifecycle email sequences, launch plans, conversion copy audits, lead magnets, retargeting, affiliate kits, and brand positioning.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

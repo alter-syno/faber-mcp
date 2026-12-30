@@ -1,0 +1,11 @@
+{
+  "name": "faber-photo",
+  "displayName": "Faber Photo",
+  "version": "1.0.0",
+  "description": "Photography & lighting craft: exposure triangle, portrait lighting, DIY product shoots, phone photography, color grading, lens selection, composition, RAW workflow, event shoots, and print prep.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

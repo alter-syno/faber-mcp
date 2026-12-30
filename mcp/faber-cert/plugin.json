@@ -1,0 +1,11 @@
+{
+  "name": "faber-cert",
+  "displayName": "Faber Cert",
+  "version": "1.0.0",
+  "description": "Local HTTPS & Dev Cert MCP server: inspects TLS certificate chains, SANs, and expiry countdowns via Node TLS, and guides clean `mkcert` local HTTPS setup.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

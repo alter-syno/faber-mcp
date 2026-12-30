@@ -1,0 +1,13 @@
+{
+  "name": "faber-i18n",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber i18n — Local Translation Key Auditor MCP server: compares `locales/*.json` against your base locale to catch missing keys, dead keys, and placeholder bugs offline.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

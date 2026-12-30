@@ -1,0 +1,11 @@
+{
+  "name": "faber-sec-dev",
+  "displayName": "Faber Sec Dev",
+  "version": "1.0.0",
+  "description": "AppSec & secure engineering: OWASP audits, STRIDE threat models, safe crypto/hashing, RBAC/ABAC design, CSP headers, strict input validation, secret hygiene, supply-chain security, SSRF defense, and incident playbooks.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

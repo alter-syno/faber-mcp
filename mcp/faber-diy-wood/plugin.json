@@ -1,0 +1,11 @@
+{
+  "name": "faber-diy-wood",
+  "displayName": "Faber DIY Wood",
+  "version": "1.0.0",
+  "description": "Woodworking & home carpentry: optimized cut lists, joinery selection, lumber/plywood species, finishes, saw safety, simple jigs, shelf sag math, sanding grits, glue-ups, and small-shop layouts.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

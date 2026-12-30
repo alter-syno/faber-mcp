@@ -1,0 +1,11 @@
+{
+  "name": "faber-ecom",
+  "displayName": "Faber Ecom",
+  "version": "1.0.0",
+  "description": "E-commerce store ops: product-page optimization, cart recovery, SKU architecture, fulfillment SOPs, return policies, bundle math, UGC briefs, store speed, seasonal calendars, and unit economics.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

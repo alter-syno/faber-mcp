@@ -1,0 +1,11 @@
+{
+  "name": "faber-schema",
+  "displayName": "Faber Schema",
+  "version": "1.0.0",
+  "description": "Local Schema Diff & Validator MCP server: discovers local OpenAPI/GraphQL/Prisma/JSON schemas, detects breaking field removals/type shifts, and validates payloads.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

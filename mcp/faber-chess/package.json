@@ -1,0 +1,13 @@
+{
+  "name": "faber-chess",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Chess — Chess improvement: self-guided game postmortems, tactical training, practical opening repertoires, must-know endgames, blunder elimination, time control, pawn structures, study plans, OTB prep, and plateau breaks.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

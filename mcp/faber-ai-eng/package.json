@@ -1,0 +1,13 @@
+{
+  "name": "faber-ai-eng",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber AI Eng — Production LLM & agent engineering: RAG architectures, automated evals, RAG vs fine-tuning decisions, tool schemas, context-window optimization, guardrails, agent loops, embeddings, cost routing, and structured outputs.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

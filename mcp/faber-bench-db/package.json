@@ -1,0 +1,13 @@
+{
+  "name": "faber-bench-db",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Bench DB — Local SQL Query-Plan & Index Bench MCP server: lints SQL anti-patterns, guides safe `EXPLAIN ANALYZE` benchmarking, and designs covering/composite indexes.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

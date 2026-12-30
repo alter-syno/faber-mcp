@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.0.0 — 2026-12-30
+
+- **Added 14 Local-PC Dev/Ops MCP Servers + 20 Web & Local Skill Suites (`234` new skills → `131` MCP & suite packages · `981` total skills: `955` web / `26` local-only):**
+  - **14 Local-PC MCP Servers (real local stdio tools in `server/src/localSuite.ts`, local-only):** `faber-git`, `faber-test`, `faber-deps`, `faber-perf`, `faber-mock`, `faber-media`, `faber-ssh`, `faber-cron`, `faber-ast`, `faber-schema`, `faber-cert`, `faber-bench-db`, `faber-i18n`, and `faber-backup`.
+  - **20 Web + Local Skill Suites (`220` skills, runnable both on `/mcp` AND locally over stdio):** `faber-arch`, `faber-sec-dev`, `faber-ai-eng`, `faber-mobile`, `faber-qa-auto`, `faber-marketing`, `faber-photo`, `faber-video`, `faber-fitness`, `faber-outdoor`, `faber-design-sys`, `faber-ecom`, `faber-sales`, `faber-podcast`, `faber-events`, `faber-teach-tech`, `faber-diy-wood`, `faber-cycling`, `faber-chess`, and `faber-baking`.
+  - Every new local MCP and specialist skill meets **200+ combined lines** (`SKILL.md` + `references/rules.md`), BOM-free UTF-8, with an interactive Ask-First Q&A Gate (clickable options + optional free-text `____` input), strict online fact-checking (`[VERIFY]`), and zero AI slop.
+- **Synced entire monorepo:** Updated `install.ps1` / `install.sh` (items `98–131`), `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`, `server/src/skills.ts` (`26` local-only skills), `server/src/localSuite.ts`, `server/src/test/smoke.ts` (`955` web skills), `client/src/data/catalog.json`, `client/src/Tests/Catalog.test.ts`, `client/` SEO/OG metadata, `README.md`, `AGENTS.md`, `rules/AGENTS.md`, and rebuilt **Faber Brain** (`graph/index.html`).
+
 ## 5.8.0 — 2026-12-30
 
 - **Added 13 Non-Tech Everyday Life & Non-Techy Plain-Language Guide suites (`143` new skills → `97` MCP & suite packages · `747` total skills: `735` web / `12` local):**

@@ -1,0 +1,11 @@
+{
+  "name": "faber-bench-db",
+  "displayName": "Faber Bench DB",
+  "version": "1.0.0",
+  "description": "Local SQL Query-Plan & Index Bench MCP server: lints SQL anti-patterns, guides safe `EXPLAIN ANALYZE` benchmarking, and designs covering/composite indexes.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

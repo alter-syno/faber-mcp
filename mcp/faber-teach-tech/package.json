@@ -1,0 +1,13 @@
+{
+  "name": "faber-teach-tech",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Teach Tech — Tech education & course design: backward-designed curricula, runnable code labs, objective code rubrics, live-demo prep, capstone specs, debugging quizzes, cohort pacing, office hours, PR feedback, and course launches.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

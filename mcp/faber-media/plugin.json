@@ -1,0 +1,11 @@
+{
+  "name": "faber-media",
+  "displayName": "Faber Media",
+  "version": "1.0.0",
+  "description": "Local Media Pipeline MCP server: scans local image/video/audio folders for oversized assets and guides exact FFmpeg/Sharp WebP/AVIF/MP4 optimization commands.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "faber-mcp",
-  "version": "5.8.0",
-  "description": "All-in-one suite of 97 MCP & suite packages and 747 AI agent skills (735 web-accessible, 12 local-only) for Gemini CLI, IDEs, and web chats.",
+  "version": "6.0.0",
+  "description": "All-in-one suite of 131 MCP & suite packages and 981 AI agent skills (955 web-accessible, 26 local-only) for Gemini CLI, IDEs, and web chats.",
   "contextFileName": "AGENTS.md"
 }

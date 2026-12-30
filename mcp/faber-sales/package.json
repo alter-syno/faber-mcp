@@ -1,0 +1,13 @@
+{
+  "name": "faber-sales",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Sales — Consultative B2B & freelance sales: discovery calls, calm objection handling, tailored demos, non-spammy follow-ups, qualification, pipeline reviews, renewals, upsells, RFP replies, and win/loss reviews.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

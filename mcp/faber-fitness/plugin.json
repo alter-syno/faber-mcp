@@ -1,0 +1,11 @@
+{
+  "name": "faber-fitness",
+  "displayName": "Faber Fitness",
+  "version": "1.0.0",
+  "description": "Practical training & mobility (non-medical): progressive lifting plans, 5K running ramp-ups, 10-min mobility, warm-ups, home-gym budgets, form cues, protein/macro math, deloads, desk stretches, and race prep.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

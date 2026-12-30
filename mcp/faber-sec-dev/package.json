@@ -1,0 +1,13 @@
+{
+  "name": "faber-sec-dev",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Sec Dev — AppSec & secure engineering: OWASP audits, STRIDE threat models, safe crypto/hashing, RBAC/ABAC design, CSP headers, strict input validation, secret hygiene, supply-chain security, SSRF defense, and incident playbooks.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "faber-baking",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Baking — Artisan bread & pastry science: baker's percentages, sourdough starter care, bulk fermentation, crumb diagnosis, croissant lamination, choux troubleshooting, chocolate tempering, oven spring, flour blends, and bakery schedules.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "faber-outdoor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Outdoor — Hiking, camping & trail safety: hike plans, camp packing, Ten Essentials, offline trail navigation, water treatment, Leave No Trace, camp cooking, weather turnarounds, pack-weight trims, and solo trail safety.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

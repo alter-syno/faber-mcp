@@ -1,0 +1,13 @@
+{
+  "name": "faber-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Video — Video production & editing: shot lists, edit pacing, B-roll plans, dialogue audio cleanup, short-form hooks, YouTube retention, 3-point lighting, color/LUTs, export specs, and mini-doc structure.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

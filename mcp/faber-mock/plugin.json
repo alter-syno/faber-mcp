@@ -1,0 +1,11 @@
+{
+  "name": "faber-mock",
+  "displayName": "Faber Mock",
+  "version": "1.0.0",
+  "description": "Local Mock API & Webhook Replay MCP server: discovers local OpenAPI/JSON specs, designs deterministic mock servers, and tests error/timeout resilience offline.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

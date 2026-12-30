@@ -1,0 +1,13 @@
+{
+  "name": "faber-media",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Media — Local Media Pipeline MCP server: scans local image/video/audio folders for oversized assets and guides exact FFmpeg/Sharp WebP/AVIF/MP4 optimization commands.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

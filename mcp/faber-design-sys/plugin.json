@@ -1,0 +1,11 @@
+{
+  "name": "faber-design-sys",
+  "displayName": "Faber Design Sys",
+  "version": "1.0.0",
+  "description": "UI design systems & tokens: token architecture, type scales, grid specs, component APIs, interaction state matrices, dark mode, icon grids, dev handoffs, system audits, and motion specs.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

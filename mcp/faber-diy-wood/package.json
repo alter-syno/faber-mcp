@@ -1,0 +1,13 @@
+{
+  "name": "faber-diy-wood",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber DIY Wood — Woodworking & home carpentry: optimized cut lists, joinery selection, lumber/plywood species, finishes, saw safety, simple jigs, shelf sag math, sanding grits, glue-ups, and small-shop layouts.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

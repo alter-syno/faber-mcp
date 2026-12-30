@@ -1,0 +1,11 @@
+{
+  "name": "faber-cycling",
+  "displayName": "Faber Cycling",
+  "version": "1.0.0",
+  "description": "Bicycle commuting & maintenance: ergonomic bike fit, chain cleaning/lube, roadside flat fixes, brake tuning, derailleur indexing, bike buying, touring packs, night lights, wet rides, and wheel checks.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

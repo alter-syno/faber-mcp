@@ -1,0 +1,13 @@
+{
+  "name": "faber-backup",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Backup — Local Project Snapshot & Checksum MCP server: computes SHA-256 file manifests, detects silent drift, and plans clean 3-2-1 backups before risky refactors.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

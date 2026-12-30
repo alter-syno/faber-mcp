@@ -1,0 +1,11 @@
+{
+  "name": "faber-podcast",
+  "displayName": "Faber Podcast",
+  "version": "1.0.0",
+  "description": "Podcast production & hosting: show concepts, episode outlines, guest prep, mic/audio chains, timestamped show notes, clip selection, sponsor kits, RSS launch, co-host flow, and repurposing.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "faber-cron",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Cron — Local Scheduler & Background Jobs MCP server: discovers local/project cron configs, troubleshoots missed runs, and enforces overlap locks & log rotation.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

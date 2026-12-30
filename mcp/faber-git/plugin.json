@@ -1,0 +1,11 @@
+{
+  "name": "faber-git",
+  "displayName": "Faber Git",
+  "version": "1.0.0",
+  "description": "Local Git & Worktree MCP server: branch/status/diff summaries, stash inspection, conflict triage, hunk staging workflows, and safe commit/PR prep.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

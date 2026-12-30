@@ -6,7 +6,27 @@ import { getScopedToolNames, registerHubTools, registerScopedSkillTools } from "
 
 const cfg = loadConfig();
 const skills = loadAllSkills(cfg.skillsDir, { webOnly: true });
-assert.equal(skills.size, 735, `Expected 735 web-accessible skills, got ${skills.size}`);
+assert.equal(skills.size, 955, `Expected 955 web-accessible skills, got ${skills.size}`);
+assert.ok(skills.has("faber-arch"), "Expected faber-arch skill");
+assert.ok(skills.has("faber-sec-dev"), "Expected faber-sec-dev skill");
+assert.ok(skills.has("faber-ai-eng"), "Expected faber-ai-eng skill");
+assert.ok(skills.has("faber-mobile"), "Expected faber-mobile skill");
+assert.ok(skills.has("faber-qa-auto"), "Expected faber-qa-auto skill");
+assert.ok(skills.has("faber-marketing"), "Expected faber-marketing skill");
+assert.ok(skills.has("faber-photo"), "Expected faber-photo skill");
+assert.ok(skills.has("faber-video"), "Expected faber-video skill");
+assert.ok(skills.has("faber-fitness"), "Expected faber-fitness skill");
+assert.ok(skills.has("faber-outdoor"), "Expected faber-outdoor skill");
+assert.ok(skills.has("faber-design-sys"), "Expected faber-design-sys skill");
+assert.ok(skills.has("faber-ecom"), "Expected faber-ecom skill");
+assert.ok(skills.has("faber-sales"), "Expected faber-sales skill");
+assert.ok(skills.has("faber-podcast"), "Expected faber-podcast skill");
+assert.ok(skills.has("faber-events"), "Expected faber-events skill");
+assert.ok(skills.has("faber-teach-tech"), "Expected faber-teach-tech skill");
+assert.ok(skills.has("faber-diy-wood"), "Expected faber-diy-wood skill");
+assert.ok(skills.has("faber-cycling"), "Expected faber-cycling skill");
+assert.ok(skills.has("faber-chess"), "Expected faber-chess skill");
+assert.ok(skills.has("faber-baking"), "Expected faber-baking skill");
 assert.ok(skills.has("faber-travel"), "Expected faber-travel skill");
 assert.ok(skills.has("faber-wedding"), "Expected faber-wedding skill");
 assert.ok(skills.has("faber-beauty"), "Expected faber-beauty skill");

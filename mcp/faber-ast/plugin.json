@@ -1,0 +1,11 @@
+{
+  "name": "faber-ast",
+  "displayName": "Faber AST",
+  "version": "1.0.0",
+  "description": "Local Codebase AST & Dead-Code MCP server: scans TS/JS/Python/Go/Rust files for size hotspots, export counts, circular dependencies, and refactor plans.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "faber-perf",
+  "displayName": "Faber Perf",
+  "version": "1.0.0",
+  "description": "Local Benchmark & Profiler MCP server: benchmarks localhost HTTP endpoints (`min/p50/p95/max` ms), guides CPU/heap profiling, and isolates real bottlenecks.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

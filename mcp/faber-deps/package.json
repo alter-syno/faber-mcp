@@ -1,0 +1,13 @@
+{
+  "name": "faber-deps",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Deps — Local Dependency & Security Auditor MCP server: inspects npm/bun/pnpm/pip/Cargo/Go manifests and lockfiles, flags vulnerabilities, outdated majors, and unused bloat.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

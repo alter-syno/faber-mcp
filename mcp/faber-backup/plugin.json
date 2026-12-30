@@ -1,0 +1,11 @@
+{
+  "name": "faber-backup",
+  "displayName": "Faber Backup",
+  "version": "1.0.0",
+  "description": "Local Project Snapshot & Checksum MCP server: computes SHA-256 file manifests, detects silent drift, and plans clean 3-2-1 backups before risky refactors.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

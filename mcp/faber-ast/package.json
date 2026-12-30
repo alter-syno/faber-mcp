@@ -1,0 +1,13 @@
+{
+  "name": "faber-ast",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber AST — Local Codebase AST & Dead-Code MCP server: scans TS/JS/Python/Go/Rust files for size hotspots, export counts, circular dependencies, and refactor plans.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

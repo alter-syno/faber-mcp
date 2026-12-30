@@ -1,0 +1,13 @@
+{
+  "name": "faber-ecom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Ecom — E-commerce store ops: product-page optimization, cart recovery, SKU architecture, fulfillment SOPs, return policies, bundle math, UGC briefs, store speed, seasonal calendars, and unit economics.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}
