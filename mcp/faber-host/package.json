@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Host \u2014 Calm home entertaining: make-ahead dinner menus, table setups, 15-min guest rooms, drink/ice math, natural icebreakers, allergy-safe hosting, kitchen countdowns, overnight guides, playlists, and 20-min cleanups."
+  "description": "Faber Host — Calm home entertaining: make-ahead dinner menus, table setups, 15-min guest rooms, drink/ice math, natural icebreakers, allergy-safe hosting, kitchen countdowns, overnight guides, playlists, and 20-min cleanups.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

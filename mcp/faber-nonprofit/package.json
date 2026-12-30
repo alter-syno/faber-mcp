@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Nonprofit — Grant drafts, donor/sponsor pitches, volunteer rosters, impact reports, fundraisers, board packs, outreach MOUs, beneficiary surveys, event safety, and org budgets."
+  "description": "Faber Nonprofit — Grant drafts, donor/sponsor pitches, volunteer rosters, impact reports, fundraisers, board packs, outreach MOUs, beneficiary surveys, event safety, and org budgets.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

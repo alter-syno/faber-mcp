@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Shop \u2014 Smart buying, fake-listing detection, warranty logs, return claims, aisle grocery lists, unit-price math, subscription audits, gifts, secondhand inspections, and size conversions."
+  "description": "Faber Shop — Smart buying, fake-listing detection, warranty logs, return claims, aisle grocery lists, unit-price math, subscription audits, gifts, secondhand inspections, and size conversions.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

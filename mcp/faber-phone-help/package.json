@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Phone Help \u2014 Smartphone guides made simple (iPhone & Android): fixing full storage, battery drain, moving to a new phone, speeding up lag, photo backups, spam blocking, hotspots, app cleanup, call audio, and lost-phone recovery."
+  "description": "Faber Phone Help — Smartphone guides made simple (iPhone & Android): fixing full storage, battery drain, moving to a new phone, speeding up lag, photo backups, spam blocking, hotspots, app cleanup, call audio, and lost-phone recovery.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

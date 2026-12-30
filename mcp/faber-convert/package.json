@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Convert \u2014 Lossless CSV/JSON/YAML/TOML conversion, Markdown table formatting, regex debugging, cron building, and IANA timezone math."
+  "description": "Faber Convert — Lossless CSV/JSON/YAML/TOML conversion, Markdown table formatting, regex debugging, cron building, and IANA timezone math.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

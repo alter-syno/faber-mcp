@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber PDF \u2014 PDF text/table extraction, merging, splitting, form field handling, metadata stripping, compression, and print-ready Markdown/HTML-to-PDF."
+  "description": "Faber PDF — PDF text/table extraction, merging, splitting, form field handling, metadata stripping, compression, and print-ready Markdown/HTML-to-PDF.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

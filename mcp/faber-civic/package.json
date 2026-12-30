@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Civic \u2014 Local community & org governance: plain bylaws, Robert's Rules, factual petitions, budget audits, calm town halls, FOI/public-records requests, fair elections, co-op starters, disaster drills, and neighbor safety."
+  "description": "Faber Civic — Local community & org governance: plain bylaws, Robert's Rules, factual petitions, budget audits, calm town halls, FOI/public-records requests, fair elections, co-op starters, disaster drills, and neighbor safety.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

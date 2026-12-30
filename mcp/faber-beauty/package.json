@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Beauty \u2014 No-hype everyday grooming & care (non-medical): 3-step skincare, label/combo checks, humid-weather SPF, hair/scalp basics, budget shelf trims, fragrance picks, 5-min makeup, salon briefs, and carry-on toiletries."
+  "description": "Faber Beauty — No-hype everyday grooming & care (non-medical): 3-step skincare, label/combo checks, humid-weather SPF, hair/scalp basics, budget shelf trims, fragrance picks, 5-min makeup, salon briefs, and carry-on toiletries.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

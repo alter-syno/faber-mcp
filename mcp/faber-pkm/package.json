@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber PKM \u2014 Second-brain & personal knowledge management: atomic notes, vault architecture, book/podcast synthesis, decision logs, weekly reviews, OKRs, reading queues, flashcards, and knowledge-gap audits."
+  "description": "Faber PKM — Second-brain & personal knowledge management: atomic notes, vault architecture, book/podcast synthesis, decision logs, weekly reviews, OKRs, reading queues, flashcards, and knowledge-gap audits.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

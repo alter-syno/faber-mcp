@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Focus \u2014 Deep work & anti-overwhelm toolkit: task triage, time blocking, Pomodoro sprints, inbox zero, energy mapping, scope cutting, blocker unsticking, daily shutdown, meeting pruning, and context-switch recovery."
+  "description": "Faber Focus — Deep work & anti-overwhelm toolkit: task triage, time blocking, Pomodoro sprints, inbox zero, energy mapping, scope cutting, blocker unsticking, daily shutdown, meeting pruning, and context-switch recovery.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

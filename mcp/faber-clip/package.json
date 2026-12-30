@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Clip \u2014 Reusable snippet vaults, side-by-side text diffing, paste/Unicode cleanup, automatic PII/secret redaction, and structured quick notes."
+  "description": "Faber Clip — Reusable snippet vaults, side-by-side text diffing, paste/Unicode cleanup, automatic PII/secret redaction, and structured quick notes.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

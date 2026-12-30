@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Writing \u2014 High-craft writing & docs: technical docs, API references, case studies, whitepapers, UX microcopy, plain-language rewrites, press releases, FAQs, style guides, and multi-pass proofing."
+  "description": "Faber Writing — High-craft writing & docs: technical docs, API references, case studies, whitepapers, UX microcopy, plain-language rewrites, press releases, FAQs, style guides, and multi-pass proofing.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

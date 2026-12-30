@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Wedding \u2014 Practical wedding planning: line-item budgets, 12-month & day-of timelines, sincere vows, wedding toasts, vendor vetting, guest-list math, drama-free seating, entourage sheets, final-week kits, and honeymoons."
+  "description": "Faber Wedding — Practical wedding planning: line-item budgets, 12-month & day-of timelines, sincere vows, wedding toasts, vendor vetting, guest-list math, drama-free seating, entourage sheets, final-week kits, and honeymoons.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

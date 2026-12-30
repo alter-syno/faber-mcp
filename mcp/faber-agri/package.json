@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Agri — Soil health, planting calendars, hydroponics, organic pest care, drip irrigation, composting, containers, livestock logs, and farm yield tracking."
+  "description": "Faber Agri — Soil health, planting calendars, hydroponics, organic pest care, drip irrigation, composting, containers, livestock logs, and farm yield tracking.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

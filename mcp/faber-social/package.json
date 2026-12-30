@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Social \u2014 Real-life messaging & etiquette: tone checks, non-clich\u00e9 congrats & condolences, graceful RSVPs, group plans, polite favors, kind declines, neighbor notes, dates, and family coordination."
+  "description": "Faber Social — Real-life messaging & etiquette: tone checks, non-cliché congrats & condolences, graceful RSVPs, group plans, polite favors, kind declines, neighbor notes, dates, and family coordination.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Music — Chord progressions, practice plans, song structure, lyric editing, mix checks, mastering prep, gig sheets, release rollouts, ear training, and budget studio buying."
+  "description": "Faber Music — Chord progressions, practice plans, song structure, lyric editing, mix checks, mastering prep, gig sheets, release rollouts, ear training, and budget studio buying.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

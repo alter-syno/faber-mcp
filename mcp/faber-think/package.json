@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Think \u2014 Structured mental models & decision science: Fermi estimation, Bayesian updates, expected value, game-theory matrices, 2nd-order effects, base rates, pre-mortems, incentive mapping, Theory of Constraints, and ruin-risk analysis."
+  "description": "Faber Think — Structured mental models & decision science: Fermi estimation, Bayesian updates, expected value, game-theory matrices, 2nd-order effects, base rates, pre-mortems, incentive mapping, Theory of Constraints, and ruin-risk analysis.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

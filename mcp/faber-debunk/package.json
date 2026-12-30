@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Debunk \u2014 Fact-checking & media literacy: viral claim audits, misleading stats, clickbait headlines, image context checks, study reading, bias mapping, ad decoding, quote tracing, deceptive charts, and calm family rumor replies."
+  "description": "Faber Debunk — Fact-checking & media literacy: viral claim audits, misleading stats, clickbait headlines, image context checks, study reading, bias mapping, ad decoding, quote tracing, deceptive charts, and calm family rumor replies.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

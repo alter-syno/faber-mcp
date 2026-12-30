@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Home \u2014 Practical home care & savings: aircon care/sizing, plumbing basics, electric-bill audits, mold fixes, household pest IPM, appliance triage, water heaters, stain removal, decluttering, and moving checklists."
+  "description": "Faber Home — Practical home care & savings: aircon care/sizing, plumbing basics, electric-bill audits, mold fixes, household pest IPM, appliance triage, water heaters, stain removal, decluttering, and moving checklists.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

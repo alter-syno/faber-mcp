@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Local Biz \u2014 Small-shop & home-business ops: store launch checks, margin/break-even math, simple stock trackers, supplier vetting, honest product listings, customer-service scripts, promo ROI, daily cashbox, PH permits, and review replies."
+  "description": "Faber Local Biz — Small-shop & home-business ops: store launch checks, margin/break-even math, simple stock trackers, supplier vetting, honest product listings, customer-service scripts, promo ROI, daily cashbox, PH permits, and review replies.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

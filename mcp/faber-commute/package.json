@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Commute \u2014 Everyday getting-around ops: route comparisons, compact commute kits, road-trip plans, fair fuel splits, rain/flood commutes, late-night safety, airport flows, parking plans, ride safety, and lost-bag claims."
+  "description": "Faber Commute — Everyday getting-around ops: route comparisons, compact commute kits, road-trip plans, fair fuel splits, rain/flood commutes, late-night safety, airport flows, parking plans, ride safety, and lost-bag claims.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

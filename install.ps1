@@ -298,9 +298,50 @@ function Ensure-RepoSource {
     }
 }
 
+$script:SharedRunnerBuilt = $false
+
+function Build-SharedSuiteRunner {
+    if ($script:SharedRunnerBuilt) { return }
+    $serverDir = Join-Path $InstallDir 'server'
+    if (-not (Test-Path (Join-Path $serverDir 'package.json'))) { return }
+    Write-Host "  [faber-shared-runner] Building shared local suite runner (once for all suite packs)..." -ForegroundColor Cyan
+    if ($DryRun) { $script:SharedRunnerBuilt = $true; return }
+    Push-Location $serverDir
+    try {
+        if (Get-Command bun -ErrorAction SilentlyContinue) {
+            bun install
+            if ($LASTEXITCODE -ne 0) { throw "[faber-shared-runner] Dependency installation failed." }
+            bun run build
+        } else {
+            npm install
+            if ($LASTEXITCODE -ne 0) { throw "[faber-shared-runner] Dependency installation failed." }
+            npm run build
+        }
+        if ($LASTEXITCODE -ne 0) { throw "[faber-shared-runner] TypeScript build failed." }
+        $script:SharedRunnerBuilt = $true
+    } finally {
+        Pop-Location
+    }
+}
+
 function Build-Server {
     param([string]$ServerName)
     $pkgDir = Get-ServerPackageDir -ServerName $ServerName
+    $pkgFile = Join-Path $pkgDir 'package.json'
+    if (Test-Path $pkgFile) {
+        $pkgMeta = Get-Content $pkgFile -Raw | ConvertFrom-Json
+        if ($pkgMeta.faberSharedRunner -eq $true) {
+            Build-SharedSuiteRunner
+            if (-not $DryRun) {
+                $distDir = Join-Path $pkgDir 'dist'
+                New-Item -ItemType Directory -Force -Path $distDir | Out-Null
+                $wrapper = "#!/usr/bin/env node`nimport { runLocalSuiteServer } from `"../../../server/dist/localSuite.js`";`nrunLocalSuiteServer(import.meta.url).catch((err) => { console.error(err); process.exit(1); });`n"
+                [System.IO.File]::WriteAllText((Join-Path $distDir 'index.js'), $wrapper, (New-Object System.Text.UTF8Encoding($false)))
+            }
+            Write-Host "  [$ServerName] Ready (uses shared local MCP stdio runner)." -ForegroundColor Green
+            return
+        }
+    }
     Write-Host "  [$ServerName] Installing dependencies and building..." -ForegroundColor Cyan
     if ($DryRun) { return }
 

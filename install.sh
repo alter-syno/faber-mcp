@@ -414,9 +414,40 @@ ensure_repo_source() {
   fi
 }
 
+SHARED_RUNNER_BUILT=false
+
+build_shared_runner() {
+  [[ "$SHARED_RUNNER_BUILT" == true ]] && return
+  local srv_dir="$INSTALL_DIR/server"
+  [[ ! -f "$srv_dir/package.json" ]] && return
+  echo "  [faber-shared-runner] Building shared local suite runner (once for all suite packs)..."
+  if [[ "$DRY_RUN" == true ]]; then
+    SHARED_RUNNER_BUILT=true
+    return
+  fi
+  (
+    cd "$srv_dir"
+    if command -v bun >/dev/null 2>&1; then bun install && bun run build; else npm install && npm run build; fi
+  )
+  SHARED_RUNNER_BUILT=true
+}
+
 build_server() {
   local srv="$1"
   local pkg="$INSTALL_DIR/mcp/$srv"
+  if [[ -f "$pkg/package.json" ]] && grep -q '"faberSharedRunner":[[:space:]]*true' "$pkg/package.json"; then
+    build_shared_runner
+    if [[ "$DRY_RUN" != true ]]; then
+      mkdir -p "$pkg/dist"
+      cat > "$pkg/dist/index.js" <<'EOF'
+#!/usr/bin/env node
+import { runLocalSuiteServer } from "../../../server/dist/localSuite.js";
+runLocalSuiteServer(import.meta.url).catch((err) => { console.error(err); process.exit(1); });
+EOF
+    fi
+    echo "  [$srv] Ready (uses shared local MCP stdio runner)."
+    return
+  fi
   echo "  [$srv] Installing dependencies and building..."
   [[ "$DRY_RUN" == true ]] && return
   (

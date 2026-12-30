@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Baby \u2014 First-year baby organization (non-medical): hospital bags, safe nursery prep, no-bloat registries, feed/diaper logs, diaper bags, starting-solids logs, stroller comparisons, newborn budgets, postpartum help, and milestone notebooks."
+  "description": "Faber Baby — First-year baby organization (non-medical): hospital bags, safe nursery prep, no-bloat registries, feed/diaper logs, diaper bags, starting-solids logs, stroller comparisons, newborn budgets, postpartum help, and milestone notebooks.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

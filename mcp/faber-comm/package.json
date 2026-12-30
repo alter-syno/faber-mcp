@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Comm \u2014 High-stakes communication: difficult talks, SBI feedback, conflict resolution, firm boundaries, BATNA negotiation, stakeholder alignment, 1:1 agendas, delegation briefs, accountable apologies, and pitch Q&A."
+  "description": "Faber Comm — High-stakes communication: difficult talks, SBI feedback, conflict resolution, firm boundaries, BATNA negotiation, stakeholder alignment, 1:1 agendas, delegation briefs, accountable apologies, and pitch Q&A.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

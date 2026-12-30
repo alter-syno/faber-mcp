@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Speak \u2014 Everyday public speaking & hosting: emcee scripts, 3-min speeches, 60-sec toasts, pre-stage nerve resets, story hooks, voice/pause pacing, tough Q&A handling, eulogy delivery, panel moderation, and 30-sec intros."
+  "description": "Faber Speak — Everyday public speaking & hosting: emcee scripts, 3-min speeches, 60-sec toasts, pre-stage nerve resets, story hooks, voice/pause pacing, tough Q&A handling, eulogy delivery, panel moderation, and 30-sec intros.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

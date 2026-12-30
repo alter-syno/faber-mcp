@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Life Admin \u2014 Everyday paperwork & adulting ops: ID renewals, payday bill calendars, vital document vaults, insurance comparisons, ICE binders, bank/telco disputes, moving checklists, appointment prep, and tax folders."
+  "description": "Faber Life Admin — Everyday paperwork & adulting ops: ID renewals, payday bill calendars, vital document vaults, insurance comparisons, ICE binders, bank/telco disputes, moving checklists, appointment prep, and tax folders.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

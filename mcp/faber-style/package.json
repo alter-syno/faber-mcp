@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Style \u2014 Practical wardrobe & care: capsule wardrobes, dress-code decoding, ISO fabric care, shoe care, closet edits, carry-on packing, color matching, tailoring checks, weather layering, and uniform prep."
+  "description": "Faber Style — Practical wardrobe & care: capsule wardrobes, dress-code decoding, ISO fabric care, shoe care, closet edits, carry-on packing, color matching, tailoring checks, weather layering, and uniform prep.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

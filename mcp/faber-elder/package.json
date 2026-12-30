@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Elder \u2014 Practical family caregiving (non-medical): large-print med trackers, fall-safe home audits, doctor-visit prep, caregiver handoff sheets, simple tech guides, senior scam shields, mobility checks, care budgets, ICE cards, and respite planning."
+  "description": "Faber Elder — Practical family caregiving (non-medical): large-print med trackers, fall-safe home audits, doctor-visit prep, caregiver handoff sheets, simple tech guides, senior scam shields, mobility checks, care budgets, ICE cards, and respite planning.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

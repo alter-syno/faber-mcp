@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Sky \u2014 Sky, astronomy & weather literacy: Bortle stargazing, telescope buying, safe eclipse prep, cloud reading, tide/rip safety, heat index, radar/typhoon reading, astrophotography math, golden hour, and AQI air safety."
+  "description": "Faber Sky — Sky, astronomy & weather literacy: Bortle stargazing, telescope buying, safe eclipse prep, cloud reading, tide/rip safety, heat index, radar/typhoon reading, astrophotography math, golden hour, and AQI air safety.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

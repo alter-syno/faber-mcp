@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Office Easy \u2014 Everyday Google & Office made easy: Docs/Word formatting, simple Sheets/Excel totals, safe Drive sharing, Gmail tips, clean Slides, easy Forms, signing PDFs, phone scanning, calendars, and freeing full cloud storage."
+  "description": "Faber Office Easy — Everyday Google & Office made easy: Docs/Word formatting, simple Sheets/Excel totals, safe Drive sharing, Gmail tips, clean Slides, easy Forms, signing PDFs, phone scanning, calendars, and freeing full cloud storage.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

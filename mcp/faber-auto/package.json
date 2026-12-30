@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Auto — Used-car buying checks, maintenance schedules, OBD-II codes, tire/noise diagnostics, fuel tracking, quote checks, EVs, moto gear, and accident prep."
+  "description": "Faber Auto — Used-car buying checks, maintenance schedules, OBD-II codes, tire/noise diagnostics, fuel tracking, quote checks, EVs, moto gear, and accident prep.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

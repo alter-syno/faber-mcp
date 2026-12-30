@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Lang Learn \u2014 Practical language learning: survival phrase packs, live conversation drills, plain grammar, pronunciation tips, context vocab, shadowing plans, writing feedback, travel/work phrases, and 15-min daily routines."
+  "description": "Faber Lang Learn — Practical language learning: survival phrase packs, live conversation drills, plain grammar, pronunciation tips, context vocab, shadowing plans, writing feedback, travel/work phrases, and 15-min daily routines.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

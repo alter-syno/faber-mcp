@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Online Life \u2014 Everyday digital life made simple: e-wallets & QR pay, safer online checkout, locked-account recovery, Smart TV/streaming setup, easy smart-home plugs, surviving clunky gov portals, social cleanup, deliveries, simple passwords, and asking for tech help."
+  "description": "Faber Online Life — Everyday digital life made simple: e-wallets & QR pay, safer online checkout, locked-account recovery, Smart TV/streaming setup, easy smart-home plugs, surviving clunky gov portals, social cleanup, deliveries, simple passwords, and asking for tech help.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

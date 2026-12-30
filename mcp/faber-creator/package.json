@@ -16,5 +16,11 @@
   "bugs": {
     "url": "https://github.com/alter-syno/faber-mcp/issues"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

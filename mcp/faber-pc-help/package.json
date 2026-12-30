@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber PC Help \u2014 Plain-English Windows & Mac help: slow laptops, offline printers, Wi-Fi fixes, finding downloads, safe updates, TV/projector screens, Zoom/Meet audio, fake virus popups, USB drives, and simple laptop buying."
+  "description": "Faber PC Help — Plain-English Windows & Mac help: slow laptops, offline printers, Wi-Fi fixes, finding downloads, safe updates, TV/projector screens, Zoom/Meet audio, fake virus popups, USB drives, and simple laptop buying.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

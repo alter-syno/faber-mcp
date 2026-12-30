@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Files \u2014 File organization, SHA-256 deduplication, dry-run batch renaming, disk-hog audits, folder cleanup, and safe archive packaging."
+  "description": "Faber Files — File organization, SHA-256 deduplication, dry-run batch renaming, disk-hog audits, folder cleanup, and safe archive packaging.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }

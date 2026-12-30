@@ -3,5 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Faber Product \u2014 Product management & strategy: crisp PRDs, INVEST stories, roadmaps, competitor tear-downs, pricing tiers, churn diagnosis, onboarding audits, A/B tests, release notes, and KPI trees."
+  "description": "Faber Product — Product management & strategy: crisp PRDs, INVEST stories, roadmaps, competitor tear-downs, pricing tiers, churn diagnosis, onboarding audits, A/B tests, release notes, and KPI trees.",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
 }
