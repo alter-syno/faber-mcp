@@ -4,10 +4,10 @@
   "skillsDirectoryUrl": "https://fabermcp.vercel.app/skills",
   "bundleZipUrl": "https://fabermcp.vercel.app/downloads/faber-web-skills.zip",
   "counts": {
-    "totalSkills": 981,
-    "webSkills": 955,
-    "localSkills": 26,
-    "mcpServers": 131
+    "totalSkills": 1097,
+    "webSkills": 1065,
+    "localSkills": 32,
+    "mcpServers": 147
   },
   "skills": [
     {
@@ -127,6 +127,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-3d-art",
+      "description": "3D modeling & Blender craft: clean topology, UV unwrapping, PBR texturing, rigging/weights, normal-map baking, LOD optimization, studio lighting, camera/renders, game exports, and sculpt blockouts.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-3d-art.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-3d-art",
+      "zipUrl": "/api/skill-zip?skill=faber-3d-art",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-3d-art",
+      "suite": "Faber 3D Art"
     },
     {
       "name": "faber-3d-scene",
@@ -344,6 +355,17 @@
       "suite": "Faber Marketing"
     },
     {
+      "name": "faber-agency-cap",
+      "description": "Maps active projects, retainers, admin time, and buffer against real available hours so you stop overbooking and missing deadlines. Part of Faber Freelance (Work).",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-agency-cap.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-agency-cap",
+      "zipUrl": "/api/skill-zip?skill=faber-agency-cap",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-agency-cap",
+      "suite": "Faber Freelance"
+    },
+    {
       "name": "faber-agent-loop",
       "description": "Architects bounded agent loops with explicit step limits, loop-detection, checkpointing, and graceful human handoffs. Part of Faber AI Eng (Programming & Engineering).",
       "category": "Programming & Engineering",
@@ -522,6 +544,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-airflow-dag",
+      "description": "Eliminates brittle monolithic DAGs using atomic idempotent tasks, logical-date templating, retries, and clean sensor timeouts. Part of Faber Data Eng (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-airflow-dag.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-airflow-dag",
+      "zipUrl": "/api/skill-zip?skill=faber-airflow-dag",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-airflow-dag",
+      "suite": "Faber Data Eng"
+    },
+    {
       "name": "faber-airport-flow",
       "description": "Maps exact arrival buffers, online check-in, security-tray prep, and gate boarding flow so you never sprint down Terminal 3. Part of Faber Commute (Everyday).",
       "category": "Everyday",
@@ -533,6 +566,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-algae-fix",
+      "description": "Identifies diatoms, green dust, hair/staghorn, black beard (BBA), and cyanobacteria (BGA) and fixes the real light/flow/CO2 imbalance. Part of Faber Aquatic (Pets).",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-algae-fix.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-algae-fix",
+      "zipUrl": "/api/skill-zip?skill=faber-algae-fix",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-algae-fix",
+      "suite": "Faber Aquatic"
     },
     {
       "name": "faber-allergy-host",
@@ -696,6 +740,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-aqua-scape",
+      "description": "Designs depth, hardscape flow, and easy-care foreground/midground/background plant lists matched to your tank size and light. Part of Faber Aquatic (Pets).",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-aqua-scape.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-aqua-scape",
+      "zipUrl": "/api/skill-zip?skill=faber-aqua-scape",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-aqua-scape",
+      "suite": "Faber Aquatic"
+    },
+    {
       "name": "faber-aquarium-cycle",
       "description": "Walks through fishless nitrogen cycling, water parameter testing, safe water changes, and realistic bioload stocking checks. Part of Faber Pets.",
       "category": "Pets",
@@ -707,6 +762,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-aquatic",
+      "description": "Planted aquariums & ponds: aquascaping, low-tech vs CO2 plants, algae root-cause fixes, species compatibility, bio-filtration, water chemistry, dwarf shrimp tanks, quarantine, ponds, and safe tank moves.",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-aquatic.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-aquatic",
+      "zipUrl": "/api/skill-zip?skill=faber-aquatic",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-aquatic",
+      "suite": "Faber Aquatic"
     },
     {
       "name": "faber-arch",
@@ -759,6 +825,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-asset-exp",
+      "description": "Stops rotated meshes, giant 100× scales, missing textures, and broken animations when exporting from Blender to Unity, Unreal, Godot, or Three.js. Part of Faber 3D Art (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-asset-exp.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-asset-exp",
+      "zipUrl": "/api/skill-zip?skill=faber-asset-exp",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-asset-exp",
+      "suite": "Faber 3D Art"
+    },
+    {
       "name": "faber-assets",
       "description": "Scan local images, SVGs, logos, and icons via the faber-assets MCP server — ensures known brand marks (Google, GitHub, Stripe, etc.) use their real official logo instead of fake letter badges or generic icons, minifies SVGs, audits alt text, and checks favicons/OG images. Use when the user types /faber-assets.",
       "category": "Design & Media",
@@ -795,6 +872,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-async-rt",
+      "description": "Prevents Tokio executor starvation, lock-across-await deadlocks, and ungraceful shutdowns in async Rust services. Part of Faber Rust & Go (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-async-rt.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-async-rt",
+      "zipUrl": "/api/skill-zip?skill=faber-async-rt",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-async-rt",
+      "suite": "Faber Rust & Go"
     },
     {
       "name": "faber-attendance",
@@ -899,6 +987,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-backfill-op",
+      "description": "Reprocesses months of historical data cleanly in controlled chunks without overwhelming production DBs or blowing warehouse budgets. Part of Faber Data Eng (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-backfill-op.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-backfill-op",
+      "zipUrl": "/api/skill-zip?skill=faber-backfill-op",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-backfill-op",
+      "suite": "Faber Data Eng"
+    },
+    {
       "name": "faber-background",
       "description": "Generates clean, ready-to-use CSS, SVG, and canvas backgrounds (subtle grids, paper grain, mesh light, waves) with zero external APIs and dark/light theme support.",
       "category": "Studio",
@@ -934,6 +1033,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-bake-maps",
+      "description": "Eliminates ray-miss black spots, skewed cylinder normals, and harsh seam lines when baking high-poly detail onto game meshes. Part of Faber 3D Art (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-bake-maps.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-bake-maps",
+      "zipUrl": "/api/skill-zip?skill=faber-bake-maps",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-bake-maps",
+      "suite": "Faber 3D Art"
     },
     {
       "name": "faber-bake-trouble",
@@ -1073,6 +1183,39 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-bg-math",
+      "description": "Calculates dice distributions (`2d6` bell curve vs `1d20` flat), draw probabilities, and action-point value curves to kill broken runaway strategies. Part of Faber Board & RPG (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-bg-math.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-bg-math",
+      "zipUrl": "/api/skill-zip?skill=faber-bg-math",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-bg-math",
+      "suite": "Faber Board & RPG"
+    },
+    {
+      "name": "faber-bg-proto",
+      "description": "Gets a playable board or card game onto the table in 2 hours using index cards and coins before spending a dollar on art. Part of Faber Board & RPG (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-bg-proto.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-bg-proto",
+      "zipUrl": "/api/skill-zip?skill=faber-bg-proto",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-bg-proto",
+      "suite": "Faber Board & RPG"
+    },
+    {
+      "name": "faber-bi-semantic",
+      "description": "Stops 'Marketing says revenue is $120k, Finance says $98k' fights by defining canonical metrics once in code. Part of Faber Data Eng (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-bi-semantic.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-bi-semantic",
+      "zipUrl": "/api/skill-zip?skill=faber-bi-semantic",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-bi-semantic",
+      "suite": "Faber Data Eng"
+    },
+    {
       "name": "faber-bias-map",
       "description": "Strips emotional framing out of news/opinion pieces to show verifiable facts vs editorial spin side-by-side. Part of Faber Debunk (Critical Thinking).",
       "category": "Critical Thinking",
@@ -1119,6 +1262,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-bin-shrink",
+      "description": "Builds static, stripped, multi-arch Rust & Go release binaries (Linux/macOS/Windows) and tiny distroless/scratch Docker images. Part of Faber Rust & Go (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-bin-shrink.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-bin-shrink",
+      "zipUrl": "/api/skill-zip?skill=faber-bin-shrink",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-bin-shrink",
+      "suite": "Faber Rust & Go"
     },
     {
       "name": "faber-bisaya",
@@ -1208,6 +1362,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-board-rpg",
+      "description": "Tabletop design, mini-painting & RPG hosting: board-game prototypes, probability/economy math, clear rulebooks, miniature priming/painting/basing, RPG Session Zero, pacing, solo board gaming, and game nights.",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-board-rpg.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-board-rpg",
+      "zipUrl": "/api/skill-zip?skill=faber-board-rpg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-board-rpg",
+      "suite": "Faber Board & RPG"
     },
     {
       "name": "faber-boardgame-pick",
@@ -1349,6 +1514,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-breath-bilat",
+      "description": "Teaches rhythmic underwater exhalation, 1-goggle-in-water head turn, and comfortable every-2 / every-3 breathing without panic. Part of Faber Swim & Tri (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-breath-bilat.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-breath-bilat",
+      "zipUrl": "/api/skill-zip?skill=faber-breath-bilat",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-breath-bilat",
+      "suite": "Faber Swim & Tri"
+    },
+    {
       "name": "faber-brevo",
       "description": "Enforce Brevo for all project email services, inspect masked Brevo env keys, generate non-generic HTML email templates, and run strict Email QA against AI slop and emoji icons. Use when the user types /faber-brevo.",
       "category": "Shipping & Ops",
@@ -1361,6 +1537,17 @@
         "brevo_generate_template"
       ],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-brick-sess",
+      "description": "Teaches your legs and pacing to switch smoothly from cycling cadence to running stride without overtraining. Part of Faber Swim & Tri (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-brick-sess.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-brick-sess",
+      "zipUrl": "/api/skill-zip?skill=faber-brick-sess",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-brick-sess",
+      "suite": "Faber Swim & Tri"
     },
     {
       "name": "faber-broll-plan",
@@ -1565,6 +1752,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-cam-render",
+      "description": "Cuts Cycles/path-tracer render times 3–5× using noise thresholds, denoiser passes, light bounces, and crisp lens framing. Part of Faber 3D Art (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-cam-render.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-cam-render",
+      "zipUrl": "/api/skill-zip?skill=faber-cam-render",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-cam-render",
+      "suite": "Faber 3D Art"
+    },
+    {
       "name": "faber-camp-cook",
       "description": "Plans lightweight, low-dishwashing camp meals with exact fuel estimates and wildlife-safe food storage. Part of Faber Outdoor (Everyday).",
       "category": "Everyday",
@@ -1674,6 +1872,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-card-sort",
+      "description": "Designs a 25–45 card sorting exercise to discover how real users mentally group menus, settings, and help-center topics. Part of Faber UX Res (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-card-sort.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-card-sort",
+      "zipUrl": "/api/skill-zip?skill=faber-card-sort",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-card-sort",
+      "suite": "Faber UX Res"
     },
     {
       "name": "faber-care-budget",
@@ -1828,6 +2037,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-cdc-stream",
+      "description": "Designs Debezium/logical-replication CDC pipelines cleanly with schema evolution, tombstone deletes, and ordering guarantees. Part of Faber Data Eng (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-cdc-stream.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-cdc-stream",
+      "zipUrl": "/api/skill-zip?skill=faber-cdc-stream",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-cdc-stream",
+      "suite": "Faber Data Eng"
     },
     {
       "name": "faber-cert",
@@ -2066,6 +2286,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-cli-design",
+      "description": "Builds fast CLIs with clean subcommands, `--json` machine output, exit codes, `NO_COLOR`, and helpful error messages. Part of Faber Rust & Go (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-cli-design.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-cli-design",
+      "zipUrl": "/api/skill-zip?skill=faber-cli-design",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-cli-design",
+      "suite": "Faber Rust & Go"
+    },
+    {
       "name": "faber-client-onboard",
       "description": "Builds a clean kickoff questionnaire, communication rules, asset checklist, and handoff plan so client projects stay calm. Part of Faber Career (Work).",
       "category": "Work",
@@ -2077,6 +2308,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-client-red",
+      "description": "Scores prospective clients honestly before you sign so you avoid nightmare projects, scope traps, and non-payers. Part of Faber Freelance (Work).",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-client-red.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-client-red",
+      "zipUrl": "/api/skill-zip?skill=faber-client-red",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-client-red",
+      "suite": "Faber Freelance"
     },
     {
       "name": "faber-clip",
@@ -2114,6 +2356,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-cloud",
+      "description": "Cloud infrastructure & FinOps: least-privilege IAM, VPC networking, S3/R2 bucket security, CDN caching, serverless limits, Terraform IaC, DR backups, observability, zero-trust, and cost tagging.",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-cloud.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-cloud",
+      "zipUrl": "/api/skill-zip?skill=faber-cloud",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-cloud",
+      "suite": "Faber Cloud"
     },
     {
       "name": "faber-cloud-bill",
@@ -2856,6 +3109,28 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-data-eng",
+      "description": "Data engineering & pipelines: ETL/ELT design, dbt modeling, CDC streaming, Parquet/partition tuning, data quality gates, lakehouse setups, Airflow DAGs, semantic layers, lineage, and safe backfills.",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-data-eng.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-data-eng",
+      "zipUrl": "/api/skill-zip?skill=faber-data-eng",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-data-eng",
+      "suite": "Faber Data Eng"
+    },
+    {
+      "name": "faber-data-qual",
+      "description": "Catches broken upstream APIs, null spikes, schema drift, and stale tables BEFORE stakeholders open Monday dashboards. Part of Faber Data Eng (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-data-qual.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-data-qual",
+      "zipUrl": "/api/skill-zip?skill=faber-data-qual",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-data-qual",
+      "suite": "Faber Data Eng"
+    },
+    {
       "name": "faber-date-plan",
       "description": "Plans memorable, low-stress dates tailored to both people's vibe, budget, weather, and travel time. Part of Faber Social (Everyday).",
       "category": "Everyday",
@@ -2891,6 +3166,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-db-model",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-db-model",
       "suite": "Faber Arch"
+    },
+    {
+      "name": "faber-dbt-model",
+      "description": "Structures maintainable dbt projects with consistent naming, incremental models, primary-key tests, and zero spaghetti SQL. Part of Faber Data Eng (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-dbt-model.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-dbt-model",
+      "zipUrl": "/api/skill-zip?skill=faber-dbt-model",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-dbt-model",
+      "suite": "Faber Data Eng"
     },
     {
       "name": "faber-deal-review",
@@ -3189,6 +3475,28 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-diary-study",
+      "description": "Captures real in-the-moment habits, triggers, and workarounds over time that 30-minute lab interviews miss. Part of Faber UX Res (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-diary-study.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-diary-study",
+      "zipUrl": "/api/skill-zip?skill=faber-diary-study",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-diary-study",
+      "suite": "Faber UX Res"
+    },
+    {
+      "name": "faber-diff",
+      "description": "Local Config & JSON Diff MCP server: structurally compares two local JSON configs (added, removed, changed keys) while masking secret values automatically.",
+      "category": "DevOps & Local Tools",
+      "scope": "local",
+      "icon": "/icons/skills/faber-diff.svg",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-diff",
+      "suite": "Faber Diff"
+    },
+    {
       "name": "faber-digital-detox",
       "description": "Cuts mindless doomscrolling using environment friction instead of fragile willpower. Part of Faber Mind (Everyday).",
       "category": "Everyday",
@@ -3376,6 +3684,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-dr-backup",
+      "description": "Defines honest RPO/RTO targets, automated encrypted backups, cross-region copies, and quarterly restore drills. Part of Faber Cloud (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-dr-backup.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-dr-backup",
+      "zipUrl": "/api/skill-zip?skill=faber-dr-backup",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-dr-backup",
+      "suite": "Faber Cloud"
+    },
+    {
       "name": "faber-drink-calc",
       "description": "Calculates realistic non-alcoholic and alcoholic drink + ice totals by guest count, weather, and party hours. Part of Faber Host (Everyday).",
       "category": "Everyday",
@@ -3459,6 +3778,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-ecom",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-ecom",
       "suite": "Faber Ecom"
+    },
+    {
+      "name": "faber-edge-cdn",
+      "description": "Configures `s-maxage`, `stale-while-revalidate`, immutable hashed assets, and cache-key isolation without leaking private pages. Part of Faber Cloud (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-edge-cdn.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-edge-cdn",
+      "zipUrl": "/api/skill-zip?skill=faber-edge-cdn",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-edge-cdn",
+      "suite": "Faber Cloud"
     },
     {
       "name": "faber-edit-pace",
@@ -3705,6 +4035,17 @@
       "suite": "Faber Podcast"
     },
     {
+      "name": "faber-err-design",
+      "description": "Structures actionable, debuggable errors that preserve root context for operators without leaking internal stack traces to end users. Part of Faber Rust & Go (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-err-design.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-err-design",
+      "zipUrl": "/api/skill-zip?skill=faber-err-design",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-err-design",
+      "suite": "Faber Rust & Go"
+    },
+    {
       "name": "faber-esp32-iot",
       "description": "Plans reliable ESP32/ESP32-S3/C3 IoT sensor nodes with strapping-pin safety, ADC2 Wi-Fi conflicts, MQTT topics, and battery life math. Part of Faber Hardware.",
       "category": "Hardware",
@@ -3755,6 +4096,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-etl-design",
+      "description": "Designs reliable batch or incremental pipelines with clear watermarks, late-arriving data handling, and zero duplicate rows on retry. Part of Faber Data Eng (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-etl-design.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-etl-design",
+      "zipUrl": "/api/skill-zip?skill=faber-etl-design",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-etl-design",
+      "suite": "Faber Data Eng"
     },
     {
       "name": "faber-eulogy-deliver",
@@ -4107,6 +4459,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-ffi-bridge",
+      "description": "Designs minimal, panic-safe FFI boundaries (`extern \"C\"`, `cgo`, `napi-rs`, `PyO3`) without memory leaks or UB. Part of Faber Rust & Go (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-ffi-bridge.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-ffi-bridge",
+      "zipUrl": "/api/skill-zip?skill=faber-ffi-bridge",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-ffi-bridge",
+      "suite": "Faber Rust & Go"
+    },
+    {
       "name": "faber-file-dedupe",
       "description": "Finds exact duplicate files by size pre-filter + SHA-256 hash, previews keep-vs-remove rules, and never deletes without explicit confirmation. Part of Faber Files (Utilities).",
       "category": "Utilities",
@@ -4172,6 +4535,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-filter-bio",
+      "description": "Protects beneficial nitrifying bacteria in sponge, HOB, and canister filters while keeping crystal-clear water and gentle Betta/shrimp flow. Part of Faber Aquatic (Pets).",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-filter-bio.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-filter-bio",
+      "zipUrl": "/api/skill-zip?skill=faber-filter-bio",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-filter-bio",
+      "suite": "Faber Aquatic"
+    },
+    {
       "name": "faber-finance",
       "description": "Router for Faber Finance — picks the right money, budgeting, expense, pricing, cashflow, or PH tax-basics skill. Use when the request is in this area but the specific task is unclear.",
       "category": "Finance",
@@ -4207,6 +4581,17 @@
       "suite": "Faber DIY Wood"
     },
     {
+      "name": "faber-finops-tag",
+      "description": "Cuts 20–50% off monthly cloud bills with strict resource tagging, budget alerts, right-sizing, and non-prod auto-shutdown. Part of Faber Cloud (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-finops-tag.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-finops-tag",
+      "zipUrl": "/api/skill-zip?skill=faber-finops-tag",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-finops-tag",
+      "suite": "Faber Cloud"
+    },
+    {
       "name": "faber-first-aid-info",
       "description": "Summarizes verified basic first-aid steps from official sources (Red Cross/WHO) and clearly highlights when to call emergency services. Use for first aid, burn, cut, choking, fainting.",
       "category": "Health Info",
@@ -4231,6 +4616,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-fish-compat",
+      "description": "Checks adult fish size, temperature overlap, water hardness, schooling minimums, and aggression before you buy impulse store fish. Part of Faber Aquatic (Pets).",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-fish-compat.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-fish-compat",
+      "zipUrl": "/api/skill-zip?skill=faber-fish-compat",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-fish-compat",
+      "suite": "Faber Aquatic"
     },
     {
       "name": "faber-fitness",
@@ -4364,6 +4760,17 @@
       "suite": "Faber Sales"
     },
     {
+      "name": "faber-fonts",
+      "description": "Local Typography & Font Asset MCP server: scans local `.woff2`/`.ttf`/`.otf` files, flags bloated unsubsetted fonts (>100 KB), and builds clean `@font-face` rules.",
+      "category": "DevOps & Local Tools",
+      "scope": "local",
+      "icon": "/icons/skills/faber-fonts.svg",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-fonts",
+      "suite": "Faber Fonts"
+    },
+    {
       "name": "faber-food",
       "description": "Router for Faber Food — Recipe scaling, ingredient swaps, food safety temps, baking fixes, food costing, menu engineering, batch prep, fermentation, pantries, and catering math.",
       "category": "Food & Kitchen",
@@ -4466,6 +4873,28 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-free-form",
+      "description": "Fixes sinking legs, gasping after 50m, and windmill arms by focusing on head position, body rotation, and high-elbow catch. Part of Faber Swim & Tri (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-free-form.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-free-form",
+      "zipUrl": "/api/skill-zip?skill=faber-free-form",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-free-form",
+      "suite": "Faber Swim & Tri"
+    },
+    {
+      "name": "faber-freelance",
+      "description": "Solo-studio & consulting ops: monthly retainers, scope-change orders, true hourly/project rate math, crisp SOWs, kickoff docs, client red-flag triage, clean offboarding, capacity planning, subcontractors, and tax reserves.",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-freelance.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-freelance",
+      "zipUrl": "/api/skill-zip?skill=faber-freelance",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-freelance",
+      "suite": "Faber Freelance"
+    },
+    {
       "name": "faber-freelance-prop",
       "description": "Writes clear, scope-protected proposals with deliverables, out-of-scope exclusions, revision caps, and milestone billing. Part of Faber Career (Work).",
       "category": "Work",
@@ -4566,6 +4995,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-game-night",
+      "description": "Picks the right game sequence for mixed experience groups and teaches rules in 5 minutes without losing the table. Part of Faber Board & RPG (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-game-night.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-game-night",
+      "zipUrl": "/api/skill-zip?skill=faber-game-night",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-game-night",
+      "suite": "Faber Board & RPG"
     },
     {
       "name": "faber-game-post",
@@ -4740,6 +5180,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-go-concur",
+      "description": "Designs bounded goroutine pools, `errgroup`, graceful shutdown, and race-free state verified with `go test -race`. Part of Faber Rust & Go (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-go-concur.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-go-concur",
+      "zipUrl": "/api/skill-zip?skill=faber-go-concur",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-go-concur",
+      "suite": "Faber Rust & Go"
+    },
+    {
       "name": "faber-goal-okr",
       "description": "Translates ambitious goals into crisp Objectives, quantifiable Key Results (with baselines & targets), and weekly leading indicators. Part of Faber PKM (Productivity).",
       "category": "Productivity",
@@ -4764,6 +5215,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-goggle-gear",
+      "description": "Picks leak-free goggles, chlorine-proof PBT suits, and affordable tri essentials without wasting money on aero gimmicks. Part of Faber Swim & Tri (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-goggle-gear.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-goggle-gear",
+      "zipUrl": "/api/skill-zip?skill=faber-goggle-gear",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-goggle-gear",
+      "suite": "Faber Swim & Tri"
     },
     {
       "name": "faber-gov",
@@ -4933,6 +5395,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-grpc-proto",
+      "description": "Designs backward-compatible `.proto` files, per-call deadlines, status codes, and safe server/client streaming. Part of Faber Rust & Go (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-grpc-proto.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-grpc-proto",
+      "zipUrl": "/api/skill-zip?skill=faber-grpc-proto",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-grpc-proto",
+      "suite": "Faber Rust & Go"
+    },
+    {
       "name": "faber-gsheets-easy",
       "description": "Teaches the 6 everyday spreadsheet tricks (`SUM`, `AVERAGE`, Freeze Header, Currency Format, Dropdowns, Sort/Filter) with zero scary code. Part of Faber Office Easy (Non-Tech Guides).",
       "category": "Non-Tech Guides",
@@ -5029,6 +5502,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-handoff-end",
+      "description": "Closes projects cleanly with organized credentials/docs, 14-day bug-warranty window, final invoice, and an effortless testimonial/referral ask. Part of Faber Freelance (Work).",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-handoff-end.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-handoff-end",
+      "zipUrl": "/api/skill-zip?skill=faber-handoff-end",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-handoff-end",
+      "suite": "Faber Freelance"
     },
     {
       "name": "faber-handoff-spec",
@@ -5131,6 +5615,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-heur-eval",
+      "description": "Evaluates an existing app screen or flow systematically against Jakob Nielsen's 10 Usability Heuristics with severity ratings (0–4). Part of Faber UX Res (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-heur-eval.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-heur-eval",
+      "zipUrl": "/api/skill-zip?skill=faber-heur-eval",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-heur-eval",
+      "suite": "Faber UX Res"
     },
     {
       "name": "faber-hike-plan",
@@ -5322,6 +5817,39 @@
       "suite": "Faber i18n"
     },
     {
+      "name": "faber-ia-sitemap",
+      "description": "Organizes top-level navigation, URL hierarchy, search/filters, and cross-links so users always know where they are and where to go next. Part of Faber UX Res (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-ia-sitemap.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-ia-sitemap",
+      "zipUrl": "/api/skill-zip?skill=faber-ia-sitemap",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-ia-sitemap",
+      "suite": "Faber UX Res"
+    },
+    {
+      "name": "faber-iac-tf",
+      "description": "Structures remote state locking, environment separation, drift checks, and zero-surprise `plan` reviews. Part of Faber Cloud (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-iac-tf.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-iac-tf",
+      "zipUrl": "/api/skill-zip?skill=faber-iac-tf",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-iac-tf",
+      "suite": "Faber Cloud"
+    },
+    {
+      "name": "faber-iam-least",
+      "description": "Replaces wildcard `AdministratorAccess` and long-lived static cloud keys with scoped roles and short-lived GitHub/CI OIDC tokens. Part of Faber Cloud (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-iam-least.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-iam-least",
+      "zipUrl": "/api/skill-zip?skill=faber-iam-least",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-iam-least",
+      "suite": "Faber Cloud"
+    },
+    {
       "name": "faber-iap-flow",
       "description": "Implements App Store / Google Play subscriptions safely using server-side receipt/webhook verification, restore purchases, and grace periods. Part of Faber Mobile (Programming & Engineering).",
       "category": "Programming & Engineering",
@@ -5509,6 +6037,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-indoor-pest",
+      "description": "Separates harmless soil dwellers from fungus gnats, spider mites, mealybugs, thrips, and scale with safe, repeatable eradication plans. Part of Faber Plant In (Home & DIY).",
+      "category": "Home & DIY",
+      "scope": "web",
+      "icon": "/icons/skills/faber-indoor-pest.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-indoor-pest",
+      "zipUrl": "/api/skill-zip?skill=faber-indoor-pest",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-indoor-pest",
+      "suite": "Faber Plant In"
+    },
+    {
       "name": "faber-ingred-check",
       "description": "Reads pasted ingredient lists in plain English and flags irritation-prone active stacking before you burn your skin barrier. Part of Faber Beauty (Everyday).",
       "category": "Everyday",
@@ -5659,6 +6198,28 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-journey-map",
+      "description": "Maps user stages, actions, thoughts, emotions, touchpoints, and backstage gaps from real research data (zero fictional fluff). Part of Faber UX Res (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-journey-map.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-journey-map",
+      "zipUrl": "/api/skill-zip?skill=faber-journey-map",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-journey-map",
+      "suite": "Faber UX Res"
+    },
+    {
+      "name": "faber-jtbd-map",
+      "description": "Uncovers the real functional, emotional, and social job users 'hire' your product for, plus the 4 Forces of Progress. Part of Faber UX Res (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-jtbd-map.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-jtbd-map",
+      "zipUrl": "/api/skill-zip?skill=faber-jtbd-map",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-jtbd-map",
+      "suite": "Faber UX Res"
+    },
+    {
       "name": "faber-k8s-debug",
       "description": "Gives exact read-only `kubectl` triage paths for `CrashLoopBackOff`, `ImagePullBackOff`, `Pending`, `OOMKilled`, and 502/503 Ingress errors. Part of Faber DevOps (Security & Ops).",
       "category": "Security & Ops",
@@ -5683,6 +6244,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-kickoff-doc",
+      "description": "Collects logins, brand assets, decision-maker signoff, communication channels, and milestone dates cleanly on Day 1. Part of Faber Freelance (Work).",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-kickoff-doc.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-kickoff-doc",
+      "zipUrl": "/api/skill-zip?skill=faber-kickoff-doc",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-kickoff-doc",
+      "suite": "Faber Freelance"
     },
     {
       "name": "faber-kitchen-prep",
@@ -5774,6 +6346,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-lakehouse",
+      "description": "Chooses the simplest modern analytics stack (DuckDB/Postgres vs Iceberg/Delta Lake vs BigQuery/Snowflake) matched to actual data size. Part of Faber Data Eng (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-lakehouse.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-lakehouse",
+      "zipUrl": "/api/skill-zip?skill=faber-lakehouse",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-lakehouse",
+      "suite": "Faber Data Eng"
     },
     {
       "name": "faber-lamination",
@@ -5983,6 +6566,17 @@
       "suite": "Faber Fitness"
     },
     {
+      "name": "faber-light-meter",
+      "description": "Translates vague plant tags into real window direction, distance drop-off, phone lux readings, and affordable grow-light sizing. Part of Faber Plant In (Home & DIY).",
+      "category": "Home & DIY",
+      "scope": "web",
+      "icon": "/icons/skills/faber-light-meter.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-light-meter",
+      "zipUrl": "/api/skill-zip?skill=faber-light-meter",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-light-meter",
+      "suite": "Faber Plant In"
+    },
+    {
       "name": "faber-lighting-3pt",
       "description": "Sets up Key, Fill, Hair/Rim, and warm practical background lights for crisp depth even in tiny bedrooms. Part of Faber Video (Creative & Media).",
       "category": "Creative & Media",
@@ -5992,6 +6586,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-lighting-3pt",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-lighting-3pt",
       "suite": "Faber Video"
+    },
+    {
+      "name": "faber-lineage-doc",
+      "description": "Documents where critical tables come from, who owns them, PII sensitivity, and downstream dashboards in lightweight markdown/YAML. Part of Faber Data Eng (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-lineage-doc.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-lineage-doc",
+      "zipUrl": "/api/skill-zip?skill=faber-lineage-doc",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-lineage-doc",
+      "suite": "Faber Data Eng"
     },
     {
       "name": "faber-link-check",
@@ -6103,6 +6708,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-lod-opt",
+      "description": "Prepares smooth 60fps 3D assets for web (Three.js/glTF), mobile, and PC games by trimming hidden faces, atlasing materials, and generating LODs. Part of Faber 3D Art (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-lod-opt.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-lod-opt",
+      "zipUrl": "/api/skill-zip?skill=faber-lod-opt",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-lod-opt",
+      "suite": "Faber 3D Art"
     },
     {
       "name": "faber-logs",
@@ -6342,6 +6958,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-mem-layout",
+      "description": "Cuts GC pauses (Go) and heap churn (Rust) by pre-allocating slices/Vecs, aligning struct fields, and using `pprof`/`criterion`. Part of Faber Rust & Go (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-mem-layout.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mem-layout",
+      "zipUrl": "/api/skill-zip?skill=faber-mem-layout",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-mem-layout",
+      "suite": "Faber Rust & Go"
+    },
+    {
       "name": "faber-memory",
       "description": "Entry point and router for Faber Memory (10 specialist skills) — Family history & legacy preservation: grandparent interviews, family trees, photo-album archiving, heirloom stories, family recipe books, life timelines, voice recording, tape digitization, time capsules, and tributes.",
       "category": "Everyday",
@@ -6414,6 +7041,39 @@
         "get_skill"
       ],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-mini-base",
+      "description": "Turns plain black plastic discs into cohesive stone, mud, grass, or sci-fi bases in 5 minutes and seals paint against table handling. Part of Faber Board & RPG (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-mini-base.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mini-base",
+      "zipUrl": "/api/skill-zip?skill=faber-mini-base",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-mini-base",
+      "suite": "Faber Board & RPG"
+    },
+    {
+      "name": "faber-mini-paint",
+      "description": "Guides two-thin-coats acrylic control, wet palettes, wash/drybrush contrast, and clean tabletop-ready finishes without perfection paralysis. Part of Faber Board & RPG (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-mini-paint.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mini-paint",
+      "zipUrl": "/api/skill-zip?skill=faber-mini-paint",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-mini-paint",
+      "suite": "Faber Board & RPG"
+    },
+    {
+      "name": "faber-mini-prime",
+      "description": "Eliminates chalky fuzzy primer, visible mold lines, and peeling paint on plastic, resin, and metal tabletop minis. Part of Faber Board & RPG (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-mini-prime.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mini-prime",
+      "zipUrl": "/api/skill-zip?skill=faber-mini-prime",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-mini-prime",
+      "suite": "Faber Board & RPG"
     },
     {
       "name": "faber-mistake-fix",
@@ -6983,6 +7643,17 @@
       "suite": "Faber Sales"
     },
     {
+      "name": "faber-obs-stack",
+      "description": "Sets up JSON structured logs, latency/error/saturation dashboards, and low-noise actionable alerts without $2,000/mo observability bills. Part of Faber Cloud (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-obs-stack.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-obs-stack",
+      "zipUrl": "/api/skill-zip?skill=faber-obs-stack",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-obs-stack",
+      "suite": "Faber Cloud"
+    },
+    {
       "name": "faber-office-easy",
       "description": "Entry point and router for Faber Office Easy (10 specialist skills) — Everyday Google & Office made easy: Docs/Word formatting, simple Sheets/Excel totals, safe Drive sharing, Gmail tips, clean Slides, easy Forms, signing PDFs, phone scanning, calendars, and freeing full cloud storage.",
       "category": "Non-Tech Guides",
@@ -7057,6 +7728,28 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-open-water",
+      "description": "Prepares pool swimmers for lakes/oceans with sighting technique, tow-float buoys, rip-current awareness, and zero-panic starts. Part of Faber Swim & Tri (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-open-water.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-open-water",
+      "zipUrl": "/api/skill-zip?skill=faber-open-water",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-open-water",
+      "suite": "Faber Swim & Tri"
+    },
+    {
+      "name": "faber-openapi",
+      "description": "Local OpenAPI Client & Snippet MCP server: parses local OpenAPI/Swagger JSON specs, lists all routes/methods, and generates typed fetch/curl clients offline.",
+      "category": "DevOps & Local Tools",
+      "scope": "local",
+      "icon": "/icons/skills/faber-openapi.svg",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-openapi",
+      "suite": "Faber OpenAPI"
+    },
+    {
       "name": "faber-opening-rep",
       "description": "Builds a clean, cohesive repertoire (1 White setup + 2 Black replies vs `1.e4` & `1.d4`) anchored to plans and pawn structures rather than 20-move memorization. Part of Faber Chess (Everyday).",
       "category": "Everyday",
@@ -7079,6 +7772,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-orchid-care",
+      "description": "Ditches the '3 ice cubes' myth and teaches clear-pot root reading, chunky bark watering, and triggering a fresh flower spike. Part of Faber Plant In (Home & DIY).",
+      "category": "Home & DIY",
+      "scope": "web",
+      "icon": "/icons/skills/faber-orchid-care.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-orchid-care",
+      "zipUrl": "/api/skill-zip?skill=faber-orchid-care",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-orchid-care",
+      "suite": "Faber Plant In"
     },
     {
       "name": "faber-org-budget",
@@ -7177,6 +7881,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-overwater",
+      "description": "Replaces blind 'water every Sunday' habits with finger/chopstick moisture checks, drainage basics, and root-rot rescue. Part of Faber Plant In (Home & DIY).",
+      "category": "Home & DIY",
+      "scope": "web",
+      "icon": "/icons/skills/faber-overwater.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-overwater",
+      "zipUrl": "/api/skill-zip?skill=faber-overwater",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-overwater",
+      "suite": "Faber Plant In"
     },
     {
       "name": "faber-owasp-audit",
@@ -7294,6 +8009,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-parquet-opt",
+      "description": "Cuts BigQuery/Snowflake/Athena/DuckDB scan costs 5–20× using proper Parquet file sizing, date partitioning, and clustering keys. Part of Faber Data Eng (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-parquet-opt.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-parquet-opt",
+      "zipUrl": "/api/skill-zip?skill=faber-parquet-opt",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-parquet-opt",
+      "suite": "Faber Data Eng"
+    },
+    {
       "name": "faber-party-kids",
       "description": "Plans a joyful, low-stress, allergy-aware birthday party with simple timeline, budget, 3 games, and realistic cleanup. Part of Faber Parent.",
       "category": "Parenting",
@@ -7379,6 +8105,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-pawn-struct",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-pawn-struct",
       "suite": "Faber Chess"
+    },
+    {
+      "name": "faber-pbr-tex",
+      "description": "Builds believable materials (wood, painted metal, plastic, fabric, glass) using realistic albedo ranges, roughness variation, and subtle wear. Part of Faber 3D Art (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pbr-tex.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pbr-tex",
+      "zipUrl": "/api/skill-zip?skill=faber-pbr-tex",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-pbr-tex",
+      "suite": "Faber 3D Art"
     },
     {
       "name": "faber-pc-buy-simple",
@@ -7754,6 +8491,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-pet-safe-pl",
+      "description": "Picks lush, non-toxic indoor plants for homes with curious cats/dogs and flags toxic lookalikes honestly (`[VERIFY]` ASPCA database). Part of Faber Plant In (Home & DIY).",
+      "category": "Home & DIY",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pet-safe-pl.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pet-safe-pl",
+      "zipUrl": "/api/skill-zip?skill=faber-pet-safe-pl",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-pet-safe-pl",
+      "suite": "Faber Plant In"
+    },
+    {
       "name": "faber-pet-sitter",
       "description": "Generates a clear, printable emergency and daily-care instruction sheet for pet sitters, boarding staff, or family helpers. Part of Faber Pets.",
       "category": "Pets",
@@ -8103,6 +8851,28 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-plant-co2",
+      "description": "Tunes light intensity, 6–8 hr photoperiod, CO2 drop-checker (`~30 ppm` lime green), and macro/micro ferts without gassing fish. Part of Faber Aquatic (Pets).",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-plant-co2.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-plant-co2",
+      "zipUrl": "/api/skill-zip?skill=faber-plant-co2",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-plant-co2",
+      "suite": "Faber Aquatic"
+    },
+    {
+      "name": "faber-plant-in",
+      "description": "Indoor houseplant care: real light measurement, fixing overwatering, chunky aroid soil, node propagation, repotting/root rot, indoor pests, orchids, closed terrariums, pet-safe plants, and vacation watering.",
+      "category": "Home & DIY",
+      "scope": "web",
+      "icon": "/icons/skills/faber-plant-in.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-plant-in",
+      "zipUrl": "/api/skill-zip?skill=faber-plant-in",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-plant-in",
+      "suite": "Faber Plant In"
+    },
+    {
       "name": "faber-plastic-swap",
       "description": "Focuses ONLY on practical everyday swaps that actually pay for themselves and get used daily — skipping green consumerism. Part of Faber Green (Everyday).",
       "category": "Everyday",
@@ -8214,6 +8984,28 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-pond-setup",
+      "description": "Sizes pond depth, mechanical/bio filtration, turnover rate, and heron/cat protection realistically before digging. Part of Faber Aquatic (Pets).",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pond-setup.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pond-setup",
+      "zipUrl": "/api/skill-zip?skill=faber-pond-setup",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-pond-setup",
+      "suite": "Faber Aquatic"
+    },
+    {
+      "name": "faber-pool-etiq",
+      "description": "Eliminates first-time lap-pool anxiety with clear lane-speed selection, circle-swimming vs splitting, and passing rules. Part of Faber Swim & Tri (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pool-etiq.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pool-etiq",
+      "zipUrl": "/api/skill-zip?skill=faber-pool-etiq",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-pool-etiq",
+      "suite": "Faber Swim & Tri"
     },
     {
       "name": "faber-portfolio-dev",
@@ -8544,6 +9336,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-prop-cut",
+      "description": "Shows exact node identification, clean-blade cuts, water vs sphagnum/perlite rooting, and smooth transition to soil without shock. Part of Faber Plant In (Home & DIY).",
+      "category": "Home & DIY",
+      "scope": "web",
+      "icon": "/icons/skills/faber-prop-cut.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-prop-cut",
+      "zipUrl": "/api/skill-zip?skill=faber-prop-cut",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-prop-cut",
+      "suite": "Faber Plant In"
+    },
+    {
       "name": "faber-protein-math",
       "description": "Calculates realistic evidence-based protein and calorie ranges matched to body weight, activity level, and goal without obsessive tracking. Part of Faber Fitness (Everyday).",
       "category": "Everyday",
@@ -8553,6 +9356,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-protein-math",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-protein-math",
       "suite": "Faber Fitness"
+    },
+    {
+      "name": "faber-proto-test",
+      "description": "Tests rough wireframes/clickable prototypes in 48 hours to validate flow clarity before writing a single line of production code. Part of Faber UX Res (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-proto-test.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-proto-test",
+      "zipUrl": "/api/skill-zip?skill=faber-proto-test",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-proto-test",
+      "suite": "Faber UX Res"
     },
     {
       "name": "faber-public-budget",
@@ -8695,6 +9509,17 @@
       "suite": "Faber Sales"
     },
     {
+      "name": "faber-quarantine",
+      "description": "Prevents Ich, velvet, and parasites from wiping out an established display tank using a $20 bare-bottom quarantine tub. Part of Faber Aquatic (Pets).",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-quarantine.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-quarantine",
+      "zipUrl": "/api/skill-zip?skill=faber-quarantine",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-quarantine",
+      "suite": "Faber Aquatic"
+    },
+    {
       "name": "faber-queue-design",
       "description": "Moves slow emails, webhooks, PDFs, and AI calls off HTTP request paths using safe retries, backoff, and DLQs. Part of Faber Arch (Programming & Engineering).",
       "category": "Programming & Engineering",
@@ -8826,6 +9651,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-rain-ride",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-rain-ride",
       "suite": "Faber Cycling"
+    },
+    {
+      "name": "faber-rate-calc",
+      "description": "Computes your real sustainable minimum rate from target take-home income, non-billable admin time, taxes, healthcare/PTO, and overhead. Part of Faber Freelance (Work).",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-rate-calc.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-rate-calc",
+      "zipUrl": "/api/skill-zip?skill=faber-rate-calc",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-rate-calc",
+      "suite": "Faber Freelance"
     },
     {
       "name": "faber-rate-limit",
@@ -8963,6 +9799,17 @@
       "suite": "Faber Events"
     },
     {
+      "name": "faber-regex",
+      "description": "Local Live Regex & Log-Pattern MCP server: tests regexes on real local files/samples with capture groups, flags ReDoS risks, and previews safe replacements.",
+      "category": "DevOps & Local Tools",
+      "scope": "local",
+      "icon": "/icons/skills/faber-regex.svg",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-regex",
+      "suite": "Faber Regex"
+    },
+    {
       "name": "faber-regex-lab",
       "description": "Writes and debugs exact regular expressions for JS, Python, PCRE2, Rust, or RE2 with edge-case test suites and backtracking safety checks. Part of Faber Convert (Utilities).",
       "category": "Utilities",
@@ -9087,6 +9934,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-repot-root",
+      "description": "Tells honestly when a plant actually needs repotting, picks the exact `+2–5 cm` pot upsize, and cleans mushy root rot safely. Part of Faber Plant In (Home & DIY).",
+      "category": "Home & DIY",
+      "scope": "web",
+      "icon": "/icons/skills/faber-repot-root.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-repot-root",
+      "zipUrl": "/api/skill-zip?skill=faber-repot-root",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-repot-root",
+      "suite": "Faber Plant In"
+    },
+    {
       "name": "faber-repurpose",
       "description": "Turns one long video, thread, or article into tailored posts for multiple platforms without copy-paste repetition. Use for repurpose, turn a video or article into posts.",
       "category": "Creator",
@@ -9098,6 +9956,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-res-synth",
+      "description": "Turns messy interview transcripts and test notes into a tight 1-page affinity readout linking verbatim quotes directly to product decisions. Part of Faber UX Res (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-res-synth.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-res-synth",
+      "zipUrl": "/api/skill-zip?skill=faber-res-synth",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-res-synth",
+      "suite": "Faber UX Res"
     },
     {
       "name": "faber-research",
@@ -9124,6 +9993,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-retainer-op",
+      "description": "Designs predictable monthly advisory or execution retainers with clear deliverables, response SLAs, and anti-burnout boundaries. Part of Faber Freelance (Work).",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-retainer-op.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-retainer-op",
+      "zipUrl": "/api/skill-zip?skill=faber-retainer-op",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-retainer-op",
+      "suite": "Faber Freelance"
     },
     {
       "name": "faber-retarget-plan",
@@ -9196,6 +10076,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-rig-weight",
+      "description": "Solves collapsed elbows, floating vertices, gimbal flips, and broken bone roll in Blender/Maya rigs. Part of Faber 3D Art (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-rig-weight.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-rig-weight",
+      "zipUrl": "/api/skill-zip?skill=faber-rig-weight",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-rig-weight",
+      "suite": "Faber 3D Art"
     },
     {
       "name": "faber-risk-matrix",
@@ -9287,6 +10178,28 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-rpg-pacing",
+      "description": "Keeps tabletop sessions punchy, gives quiet players natural spotlight moments, and cuts sluggish 90-minute combat rounds in half. Part of Faber Board & RPG (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-rpg-pacing.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-rpg-pacing",
+      "zipUrl": "/api/skill-zip?skill=faber-rpg-pacing",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-rpg-pacing",
+      "suite": "Faber Board & RPG"
+    },
+    {
+      "name": "faber-rpg-zero",
+      "description": "Aligns campaign tone, scheduling rules, character ties, and comfort boundaries in 45 minutes so campaigns actually survive past Session 3. Part of Faber Board & RPG (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-rpg-zero.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-rpg-zero",
+      "zipUrl": "/api/skill-zip?skill=faber-rpg-zero",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-rpg-zero",
+      "suite": "Faber Board & RPG"
+    },
+    {
       "name": "faber-rss-launch",
       "description": "Walks through hosting, `3000×3000` cover art specs, ID3 tags, trailer episode, and Apple/Spotify/YouTube submission. Part of Faber Podcast (Creative & Media).",
       "category": "Creative & Media",
@@ -9320,6 +10233,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-rubric-code",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-rubric-code",
       "suite": "Faber Teach Tech"
+    },
+    {
+      "name": "faber-rulebook",
+      "description": "Organizes board-game rules in true teaching order (Theme → Goal → Setup → Turn Loop → End/Scoring) with visual examples and zero ambiguity. Part of Faber Board & RPG (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-rulebook.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-rulebook",
+      "zipUrl": "/api/skill-zip?skill=faber-rulebook",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-rulebook",
+      "suite": "Faber Board & RPG"
     },
     {
       "name": "faber-rumor-check",
@@ -9368,6 +10292,28 @@
       "suite": "Faber Events"
     },
     {
+      "name": "faber-rust-borrow",
+      "description": "Solves borrow-checker fights cleanly using indices, borrowing splits, `Cow`, `Arc`, and clear ownership boundaries instead of blind `.clone()`. Part of Faber Rust & Go (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-rust-borrow.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-rust-borrow",
+      "zipUrl": "/api/skill-zip?skill=faber-rust-borrow",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-rust-borrow",
+      "suite": "Faber Rust & Go"
+    },
+    {
+      "name": "faber-rust-go",
+      "description": "Systems programming in Rust & Go: borrow-checker patterns, Go concurrency, WebAssembly builds, crisp CLI design, gRPC/Protobuf, memory layout, async runtimes, error design, FFI, and tiny binaries.",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-rust-go.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-rust-go",
+      "zipUrl": "/api/skill-zip?skill=faber-rust-go",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-rust-go",
+      "suite": "Faber Rust & Go"
+    },
+    {
       "name": "faber-rust-remove",
       "description": "Picks the gentlest effective rust-removal method (evapo-rust/chelating, white vinegar, mechanical wire brush, oil passivation) per metal type. Part of Faber Vintage (Everyday).",
       "category": "Everyday",
@@ -9379,6 +10325,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-s3-secure",
+      "description": "Locks down public-access blocks, CORS, lifecycle expiry, and direct browser presigned uploads safely. Part of Faber Cloud (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-s3-secure.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-s3-secure",
+      "zipUrl": "/api/skill-zip?skill=faber-s3-secure",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-s3-secure",
+      "suite": "Faber Cloud"
     },
     {
       "name": "faber-salary-neg",
@@ -9453,6 +10410,17 @@
       "suite": "Faber DIY Wood"
     },
     {
+      "name": "faber-scaffold",
+      "description": "Local Project Hygiene & Blueprint MCP server: audits missing `README`, `LICENSE`, `.gitignore`, `.editorconfig`, `.env.example`, and CI files cleanly.",
+      "category": "DevOps & Local Tools",
+      "scope": "local",
+      "icon": "/icons/skills/faber-scaffold.svg",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-scaffold",
+      "suite": "Faber Scaffold"
+    },
+    {
       "name": "faber-scalp-care",
       "description": "Separates simple product buildup or mild flakes from persistent scalp conditions that need a dermatologist. Part of Faber Beauty (Everyday).",
       "category": "Everyday",
@@ -9490,6 +10458,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-scene-lit",
+      "description": "Lights 3D renders cleanly using 1–3 motivated lights, subtle HDRI fill, and rim separation so silhouettes pop without washed-out gray flatness. Part of Faber 3D Art (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-scene-lit.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-scene-lit",
+      "zipUrl": "/api/skill-zip?skill=faber-scene-lit",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-scene-lit",
+      "suite": "Faber 3D Art"
     },
     {
       "name": "faber-scene-tension",
@@ -9542,6 +10521,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-scope-chg",
+      "description": "Turns 'quick little extra tweaks' into calm, professional Change Orders with exact cost and timeline impact — zero awkwardness. Part of Faber Freelance (Work).",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-scope-chg.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-scope-chg",
+      "zipUrl": "/api/skill-zip?skill=faber-scope-chg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-scope-chg",
+      "suite": "Faber Freelance"
+    },
+    {
       "name": "faber-scope-cut",
       "description": "Trims bloated project, thesis, or feature scopes down to a shippable Minimum Viable Version that hits the real deadline. Part of Faber Focus (Productivity).",
       "category": "Productivity",
@@ -9592,6 +10582,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-sculpt-blk",
+      "description": "Guides sculpting from primitive blockouts → primary proportions → secondary muscles/folds → fine surface details in the right order. Part of Faber 3D Art (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-sculpt-blk.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-sculpt-blk",
+      "zipUrl": "/api/skill-zip?skill=faber-sculpt-blk",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-sculpt-blk",
+      "suite": "Faber 3D Art"
     },
     {
       "name": "faber-seasonal-cal",
@@ -9712,6 +10713,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-serverless",
+      "description": "Prevents connection-pool exhaustion, cold-start spikes, and runaway recursion in AWS Lambda, Cloudflare Workers, and Vercel Functions. Part of Faber Cloud (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-serverless.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-serverless",
+      "zipUrl": "/api/skill-zip?skill=faber-serverless",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-serverless",
+      "suite": "Faber Cloud"
     },
     {
       "name": "faber-session-prep",
@@ -9869,6 +10881,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-show-notes",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-show-notes",
       "suite": "Faber Podcast"
+    },
+    {
+      "name": "faber-shrimp-tank",
+      "description": "Nails GH/KH molting minerals, mature biofilm cycling, zero-copper safety, and slow drip acclimation so shrimp stop dying after Week 1. Part of Faber Aquatic (Pets).",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-shrimp-tank.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-shrimp-tank",
+      "zipUrl": "/api/skill-zip?skill=faber-shrimp-tank",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-shrimp-tank",
+      "suite": "Faber Aquatic"
     },
     {
       "name": "faber-simplify",
@@ -10051,6 +11074,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-soil-aroid",
+      "description": "Blends airy, rot-proof potting mixes (bark, perlite, pumice, coco coir) tailored to Monstera/Philodendron, cacti/succulents, or moisture-loving ferns. Part of Faber Plant In (Home & DIY).",
+      "category": "Home & DIY",
+      "scope": "web",
+      "icon": "/icons/skills/faber-soil-aroid.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-soil-aroid",
+      "zipUrl": "/api/skill-zip?skill=faber-soil-aroid",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-soil-aroid",
+      "suite": "Faber Plant In"
+    },
+    {
       "name": "faber-soil-check",
       "description": "Interprets soil texture, drainage, pH, and organic matter with practical amendment ratios without over-fertilizing. Part of Faber Agri.",
       "category": "Agriculture",
@@ -10088,6 +11122,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-solo-board",
+      "description": "Matches genuinely rewarding solo tabletop games (built-in automas, beat-your-score, or campaign puzzles) to your actual table space and setup patience. Part of Faber Board & RPG (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-solo-board.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-solo-board",
+      "zipUrl": "/api/skill-zip?skill=faber-solo-board",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-solo-board",
+      "suite": "Faber Board & RPG"
     },
     {
       "name": "faber-solo-safety",
@@ -10138,6 +11183,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-sow-draft",
+      "description": "Drafts clear deliverables, exclusions, revision caps, client-input deadlines, payment milestones, and IP-transfer triggers (non-legal template). Part of Faber Freelance (Work).",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-sow-draft.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-sow-draft",
+      "zipUrl": "/api/skill-zip?skill=faber-sow-draft",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-sow-draft",
+      "suite": "Faber Freelance"
     },
     {
       "name": "faber-spaces",
@@ -10614,6 +11670,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-subcon-vet",
+      "description": "Helps solo consultants delegate work cleanly to trusted subcontractors with clear briefs, IP assignment, QA buffers, and healthy margin. Part of Faber Freelance (Work).",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-subcon-vet.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-subcon-vet",
+      "zipUrl": "/api/skill-zip?skill=faber-subcon-vet",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-subcon-vet",
+      "suite": "Faber Freelance"
+    },
+    {
       "name": "faber-summarizer",
       "description": "Summarizes stories, long lessons, lecture notes, PDFs, research papers, articles, transcripts, or chapters into clear study notes, key takeaways, definitions, and review questions without inventing facts.",
       "category": "Student",
@@ -10692,6 +11759,28 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-swim-drills",
+      "description": "Replaces mindless nonstop 1,000m thrashing with structured warm-up, 2 purposeful drills (catch-up, fingertip drag, side-kick), and crisp main sets. Part of Faber Swim & Tri (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-swim-drills.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-swim-drills",
+      "zipUrl": "/api/skill-zip?skill=faber-swim-drills",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-swim-drills",
+      "suite": "Faber Swim & Tri"
+    },
+    {
+      "name": "faber-swim-tri",
+      "description": "Swimming & triathlon prep (non-medical): freestyle form, bilateral breathing, swim drills, open-water safety, sprint triathlon plans, T1/T2 transitions, brick workouts, race fueling, gear, and pool etiquette.",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-swim-tri.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-swim-tri",
+      "zipUrl": "/api/skill-zip?skill=faber-swim-tri",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-swim-tri",
+      "suite": "Faber Swim & Tri"
+    },
+    {
       "name": "faber-symptom-prep",
       "description": "Organizes symptoms, dates, and questions into a clean checklist to bring to a doctor appointment (never diagnoses). Use for prepare for a doctor visit.",
       "category": "Health Info",
@@ -10716,6 +11805,17 @@
       "suite": "Faber Arch"
     },
     {
+      "name": "faber-sysinfo",
+      "description": "Local System & Dev-Runtime MCP server: reports OS, CPU/RAM, installed Node/Bun/Python/Go/Rust/Docker/Git versions, and guides safe disk-cache cleanup.",
+      "category": "DevOps & Local Tools",
+      "scope": "local",
+      "icon": "/icons/skills/faber-sysinfo.svg",
+      "mcpUrl": null,
+      "zipUrl": null,
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-sysinfo",
+      "suite": "Faber SysInfo"
+    },
+    {
       "name": "faber-systemd-svc",
       "description": "Writes reliable, least-privilege `systemd` unit files for Node, Bun, Python, Go, or Rust daemons with clean logging and graceful restarts. Part of Faber DevOps (Security & Ops).",
       "category": "Security & Ops",
@@ -10727,6 +11827,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-t1-t2-trans",
+      "description": "Cuts 2–4 minutes of fumbling in transition with an organized towel layout, helmet-first rule, and elastic run laces. Part of Faber Swim & Tri (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-t1-t2-trans.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-t1-t2-trans",
+      "zipUrl": "/api/skill-zip?skill=faber-t1-t2-trans",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-t1-t2-trans",
+      "suite": "Faber Swim & Tri"
     },
     {
       "name": "faber-table-set",
@@ -10779,6 +11890,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-tank-move",
+      "description": "Moves fish, plants, and live biological filter bacteria safely across town without cracking glass or crashing the cycle. Part of Faber Aquatic (Pets).",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-tank-move.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-tank-move",
+      "zipUrl": "/api/skill-zip?skill=faber-tank-move",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-tank-move",
+      "suite": "Faber Aquatic"
+    },
+    {
       "name": "faber-task-triage",
       "description": "Turns an overwhelming 20-item to-do dump into a ruthless 4-bucket action plan (Do Now / Schedule / Delegate / Drop) in minutes. Part of Faber Focus (Productivity).",
       "category": "Productivity",
@@ -10816,6 +11938,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-tax-reserve",
+      "description": "Sets up an automatic per-invoice percentage split (Taxes / Operating / Owner Pay / Emergency Buffer) so tax season never blindsides you (not CPA advice). Part of Faber Freelance (Work).",
+      "category": "Work",
+      "scope": "web",
+      "icon": "/icons/skills/faber-tax-reserve.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-tax-reserve",
+      "zipUrl": "/api/skill-zip?skill=faber-tax-reserve",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-tax-reserve",
+      "suite": "Faber Freelance"
     },
     {
       "name": "faber-tea-steep",
@@ -10968,6 +12101,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-terrarium",
+      "description": "Builds layered false-bottom drainage, activated charcoal, airy substrate, and slow-growing humidity-loving plants that thrive under glass. Part of Faber Plant In (Home & DIY).",
+      "category": "Home & DIY",
+      "scope": "web",
+      "icon": "/icons/skills/faber-terrarium.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-terrarium",
+      "zipUrl": "/api/skill-zip?skill=faber-terrarium",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-terrarium",
+      "suite": "Faber Plant In"
     },
     {
       "name": "faber-test",
@@ -11242,6 +12386,17 @@
       "suite": "Faber AI Eng"
     },
     {
+      "name": "faber-topo-clean",
+      "description": "Fixes shading pinching, n-gon artifacts, and messy deformation loops on hard-surface and character meshes. Part of Faber 3D Art (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-topo-clean.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-topo-clean",
+      "zipUrl": "/api/skill-zip?skill=faber-topo-clean",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-topo-clean",
+      "suite": "Faber 3D Art"
+    },
+    {
       "name": "faber-tour-pack",
       "description": "Packs repair kit, rain layers, nutrition, and weight-balanced panniers/bags for multi-day rides without overloading the rear wheel. Part of Faber Cycling (Everyday).",
       "category": "Everyday",
@@ -11366,6 +12521,28 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-tri-fuel",
+      "description": "Matches water, electrolytes, and easy-to-digest carbs to race duration (`<75 min` Sprint vs `2–3 hr` Olympic) tested in training. Part of Faber Swim & Tri (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-tri-fuel.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-tri-fuel",
+      "zipUrl": "/api/skill-zip?skill=faber-tri-fuel",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-tri-fuel",
+      "suite": "Faber Swim & Tri"
+    },
+    {
+      "name": "faber-tri-sprint",
+      "description": "Balances 2 swims, 2 bikes, and 2 runs/week (4–6 hrs total) so busy beginners cross the Sprint finish line smiling and uninjured. Part of Faber Swim & Tri (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-tri-sprint.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-tri-sprint",
+      "zipUrl": "/api/skill-zip?skill=faber-tri-sprint",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-tri-sprint",
+      "suite": "Faber Swim & Tri"
     },
     {
       "name": "faber-tribute-bio",
@@ -11501,6 +12678,28 @@
       "suite": "Faber Sales"
     },
     {
+      "name": "faber-usab-test",
+      "description": "Creates realistic, non-hinting task scenarios, think-aloud instructions, and severity scoring to catch 80% of UX blockers fast. Part of Faber UX Res (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-usab-test.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-usab-test",
+      "zipUrl": "/api/skill-zip?skill=faber-usab-test",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-usab-test",
+      "suite": "Faber UX Res"
+    },
+    {
+      "name": "faber-user-intv",
+      "description": "Writes 8–10 past-behavior interview questions that uncover real workflows and pain instead of polite fake compliments. Part of Faber UX Res (Product & Data).",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-user-intv.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-user-intv",
+      "zipUrl": "/api/skill-zip?skill=faber-user-intv",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-user-intv",
+      "suite": "Faber UX Res"
+    },
+    {
       "name": "faber-user-story",
       "description": "Breaks epics into thin, vertical, testable user stories with crisp Given/When/Then acceptance criteria. Part of Faber Product (Product & Data).",
       "category": "Product & Data",
@@ -11527,6 +12726,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-uv-unwrap",
+      "description": "Places hidden seams, eliminates stretching, maximizes UV packing efficiency, and keeps texel density consistent across props. Part of Faber 3D Art (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-uv-unwrap.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-uv-unwrap",
+      "zipUrl": "/api/skill-zip?skill=faber-uv-unwrap",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-uv-unwrap",
+      "suite": "Faber 3D Art"
+    },
+    {
       "name": "faber-ux-microcopy",
       "description": "Writes clear, human, action-oriented interface copy that prevents user mistakes and guides recovery cleanly. Part of Faber Writing (Writing & Comms).",
       "category": "Writing & Comms",
@@ -11538,6 +12748,28 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-ux-res",
+      "description": "UX research & IA: non-leading user interviews, 5-user usability tests, card sorting, journey maps, sitemaps, JTBD mapping, heuristic evaluations, prototype tests, diary studies, and insight synthesis.",
+      "category": "Product & Data",
+      "scope": "web",
+      "icon": "/icons/skills/faber-ux-res.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-ux-res",
+      "zipUrl": "/api/skill-zip?skill=faber-ux-res",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-ux-res",
+      "suite": "Faber UX Res"
+    },
+    {
+      "name": "faber-vacay-water",
+      "description": "Keeps houseplants alive while you travel without flooding roots using pre-trip light pullback, capillary wicks, and clear sitter notes. Part of Faber Plant In (Home & DIY).",
+      "category": "Home & DIY",
+      "scope": "web",
+      "icon": "/icons/skills/faber-vacay-water.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-vacay-water",
+      "zipUrl": "/api/skill-zip?skill=faber-vacay-water",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-vacay-water",
+      "suite": "Faber Plant In"
     },
     {
       "name": "faber-vault-map",
@@ -11731,6 +12963,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-vpc-net",
+      "description": "Designs public/private subnets, security groups, and VPC endpoints without surprise NAT Gateway egress bills. Part of Faber Cloud (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-vpc-net.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-vpc-net",
+      "zipUrl": "/api/skill-zip?skill=faber-vpc-net",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-vpc-net",
+      "suite": "Faber Cloud"
+    },
+    {
       "name": "faber-wallpaper",
       "description": "Designs cohesive desktop, ultrawide, and phone wallpaper specs with real resolutions, clock/icon safe zones, and non-generic visual prompts.",
       "category": "Studio",
@@ -11768,6 +13011,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-wasm-build",
+      "description": "Compiles fast, small `.wasm` modules with clean JS/TS bindings, minimal boundary copies, and `wasm-opt` size trimming. Part of Faber Rust & Go (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-wasm-build.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-wasm-build",
+      "zipUrl": "/api/skill-zip?skill=faber-wasm-build",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-wasm-build",
+      "suite": "Faber Rust & Go"
+    },
+    {
       "name": "faber-watch-check",
       "description": "Covers lug-to-lug wrist fit, movement basics, redial/frankenwatch traps, and service-cost math before buying. Part of Faber Vintage (Everyday).",
       "category": "Everyday",
@@ -11779,6 +13033,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-water-chem",
+      "description": "Explains ammonia/nitrite/nitrate, water-change conditioning, and why stable pH beats chasing textbook numbers with bottled pH-Down. Part of Faber Aquatic (Pets).",
+      "category": "Pets",
+      "scope": "web",
+      "icon": "/icons/skills/faber-water-chem.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-water-chem",
+      "zipUrl": "/api/skill-zip?skill=faber-water-chem",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-water-chem",
+      "suite": "Faber Aquatic"
     },
     {
       "name": "faber-water-heater",
@@ -12198,6 +13463,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-zero-trust",
+      "description": "Eliminates exposed SSH port 22 and public admin panels using identity-aware proxies and private mesh VPNs. Part of Faber Cloud (Programming & Engineering).",
+      "category": "Programming & Engineering",
+      "scope": "web",
+      "icon": "/icons/skills/faber-zero-trust.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-zero-trust",
+      "zipUrl": "/api/skill-zip?skill=faber-zero-trust",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-zero-trust",
+      "suite": "Faber Cloud"
     },
     {
       "name": "git-astra",
@@ -13510,6 +14786,150 @@
       "category": "Everyday",
       "icon": "/icons/mcp/faber-baking.svg",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-baking",
+      "scope": "web"
+    },
+    {
+      "name": "faber-sysinfo",
+      "displayName": "Faber SysInfo",
+      "description": "Local System & Dev-Runtime MCP server: reports OS, CPU/RAM, installed Node/Bun/Python/Go/Rust/Docker/Git versions, and guides safe disk-cache cleanup.",
+      "category": "DevOps & Local Tools",
+      "icon": "/icons/mcp/faber-sysinfo.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-sysinfo",
+      "scope": "local"
+    },
+    {
+      "name": "faber-regex",
+      "displayName": "Faber Regex",
+      "description": "Local Live Regex & Log-Pattern MCP server: tests regexes on real local files/samples with capture groups, flags ReDoS risks, and previews safe replacements.",
+      "category": "DevOps & Local Tools",
+      "icon": "/icons/mcp/faber-regex.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-regex",
+      "scope": "local"
+    },
+    {
+      "name": "faber-openapi",
+      "displayName": "Faber OpenAPI",
+      "description": "Local OpenAPI Client & Snippet MCP server: parses local OpenAPI/Swagger JSON specs, lists all routes/methods, and generates typed fetch/curl clients offline.",
+      "category": "DevOps & Local Tools",
+      "icon": "/icons/mcp/faber-openapi.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-openapi",
+      "scope": "local"
+    },
+    {
+      "name": "faber-fonts",
+      "displayName": "Faber Fonts",
+      "description": "Local Typography & Font Asset MCP server: scans local `.woff2`/`.ttf`/`.otf` files, flags bloated unsubsetted fonts (>100 KB), and builds clean `@font-face` rules.",
+      "category": "DevOps & Local Tools",
+      "icon": "/icons/mcp/faber-fonts.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-fonts",
+      "scope": "local"
+    },
+    {
+      "name": "faber-scaffold",
+      "displayName": "Faber Scaffold",
+      "description": "Local Project Hygiene & Blueprint MCP server: audits missing `README`, `LICENSE`, `.gitignore`, `.editorconfig`, `.env.example`, and CI files cleanly.",
+      "category": "DevOps & Local Tools",
+      "icon": "/icons/mcp/faber-scaffold.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-scaffold",
+      "scope": "local"
+    },
+    {
+      "name": "faber-diff",
+      "displayName": "Faber Diff",
+      "description": "Local Config & JSON Diff MCP server: structurally compares two local JSON configs (added, removed, changed keys) while masking secret values automatically.",
+      "category": "DevOps & Local Tools",
+      "icon": "/icons/mcp/faber-diff.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-diff",
+      "scope": "local"
+    },
+    {
+      "name": "faber-cloud",
+      "displayName": "Faber Cloud",
+      "description": "Cloud infrastructure & FinOps: least-privilege IAM, VPC networking, S3/R2 bucket security, CDN caching, serverless limits, Terraform IaC, DR backups, observability, zero-trust, and cost tagging.",
+      "category": "Programming & Engineering",
+      "icon": "/icons/mcp/faber-cloud.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-cloud",
+      "scope": "web"
+    },
+    {
+      "name": "faber-data-eng",
+      "displayName": "Faber Data Eng",
+      "description": "Data engineering & pipelines: ETL/ELT design, dbt modeling, CDC streaming, Parquet/partition tuning, data quality gates, lakehouse setups, Airflow DAGs, semantic layers, lineage, and safe backfills.",
+      "category": "Product & Data",
+      "icon": "/icons/mcp/faber-data-eng.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-data-eng",
+      "scope": "web"
+    },
+    {
+      "name": "faber-rust-go",
+      "displayName": "Faber Rust & Go",
+      "description": "Systems programming in Rust & Go: borrow-checker patterns, Go concurrency, WebAssembly builds, crisp CLI design, gRPC/Protobuf, memory layout, async runtimes, error design, FFI, and tiny binaries.",
+      "category": "Programming & Engineering",
+      "icon": "/icons/mcp/faber-rust-go.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-rust-go",
+      "scope": "web"
+    },
+    {
+      "name": "faber-ux-res",
+      "displayName": "Faber UX Res",
+      "description": "UX research & IA: non-leading user interviews, 5-user usability tests, card sorting, journey maps, sitemaps, JTBD mapping, heuristic evaluations, prototype tests, diary studies, and insight synthesis.",
+      "category": "Product & Data",
+      "icon": "/icons/mcp/faber-ux-res.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-ux-res",
+      "scope": "web"
+    },
+    {
+      "name": "faber-freelance",
+      "displayName": "Faber Freelance",
+      "description": "Solo-studio & consulting ops: monthly retainers, scope-change orders, true hourly/project rate math, crisp SOWs, kickoff docs, client red-flag triage, clean offboarding, capacity planning, subcontractors, and tax reserves.",
+      "category": "Work",
+      "icon": "/icons/mcp/faber-freelance.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-freelance",
+      "scope": "web"
+    },
+    {
+      "name": "faber-3d-art",
+      "displayName": "Faber 3D Art",
+      "description": "3D modeling & Blender craft: clean topology, UV unwrapping, PBR texturing, rigging/weights, normal-map baking, LOD optimization, studio lighting, camera/renders, game exports, and sculpt blockouts.",
+      "category": "Creative & Media",
+      "icon": "/icons/mcp/faber-3d-art.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-3d-art",
+      "scope": "web"
+    },
+    {
+      "name": "faber-swim-tri",
+      "displayName": "Faber Swim & Tri",
+      "description": "Swimming & triathlon prep (non-medical): freestyle form, bilateral breathing, swim drills, open-water safety, sprint triathlon plans, T1/T2 transitions, brick workouts, race fueling, gear, and pool etiquette.",
+      "category": "Everyday",
+      "icon": "/icons/mcp/faber-swim-tri.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-swim-tri",
+      "scope": "web"
+    },
+    {
+      "name": "faber-aquatic",
+      "displayName": "Faber Aquatic",
+      "description": "Planted aquariums & ponds: aquascaping, low-tech vs CO2 plants, algae root-cause fixes, species compatibility, bio-filtration, water chemistry, dwarf shrimp tanks, quarantine, ponds, and safe tank moves.",
+      "category": "Pets",
+      "icon": "/icons/mcp/faber-aquatic.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-aquatic",
+      "scope": "web"
+    },
+    {
+      "name": "faber-plant-in",
+      "displayName": "Faber Plant In",
+      "description": "Indoor houseplant care: real light measurement, fixing overwatering, chunky aroid soil, node propagation, repotting/root rot, indoor pests, orchids, closed terrariums, pet-safe plants, and vacation watering.",
+      "category": "Home & DIY",
+      "icon": "/icons/mcp/faber-plant-in.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-plant-in",
+      "scope": "web"
+    },
+    {
+      "name": "faber-board-rpg",
+      "displayName": "Faber Board & RPG",
+      "description": "Tabletop design, mini-painting & RPG hosting: board-game prototypes, probability/economy math, clear rulebooks, miniature priming/painting/basing, RPG Session Zero, pacing, solo board gaming, and game nights.",
+      "category": "Everyday",
+      "icon": "/icons/mcp/faber-board-rpg.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-board-rpg",
       "scope": "web"
     }
   ]

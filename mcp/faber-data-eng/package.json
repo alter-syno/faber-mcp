@@ -1,0 +1,13 @@
+{
+  "name": "faber-data-eng",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Data Eng — Data engineering & pipelines: ETL/ELT design, dbt modeling, CDC streaming, Parquet/partition tuning, data quality gates, lakehouse setups, Airflow DAGs, semantic layers, lineage, and safe backfills.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

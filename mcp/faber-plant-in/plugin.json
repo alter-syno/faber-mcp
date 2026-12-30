@@ -1,0 +1,11 @@
+{
+  "name": "faber-plant-in",
+  "displayName": "Faber Plant In",
+  "version": "1.0.0",
+  "description": "Indoor houseplant care: real light measurement, fixing overwatering, chunky aroid soil, node propagation, repotting/root rot, indoor pests, orchids, closed terrariums, pet-safe plants, and vacation watering.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

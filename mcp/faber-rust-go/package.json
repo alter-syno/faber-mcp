@@ -1,0 +1,13 @@
+{
+  "name": "faber-rust-go",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Rust & Go — Systems programming in Rust & Go: borrow-checker patterns, Go concurrency, WebAssembly builds, crisp CLI design, gRPC/Protobuf, memory layout, async runtimes, error design, FFI, and tiny binaries.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

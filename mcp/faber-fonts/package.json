@@ -1,0 +1,13 @@
+{
+  "name": "faber-fonts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Fonts — Local Typography & Font Asset MCP server: scans local `.woff2`/`.ttf`/`.otf` files, flags bloated unsubsetted fonts (>100 KB), and builds clean `@font-face` rules.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

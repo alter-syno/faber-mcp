@@ -1,0 +1,11 @@
+{
+  "name": "faber-diff",
+  "displayName": "Faber Diff",
+  "version": "1.0.0",
+  "description": "Local Config & JSON Diff MCP server: structurally compares two local JSON configs (added, removed, changed keys) while masking secret values automatically.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

@@ -34,15 +34,15 @@
 
 ## Remote Web Gateway (Claude / ChatGPT / Gemini)
 
-Browse all **981 skills** and **131 MCP & suite packages** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **955 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
+Browse all **1,097 skills** and **147 MCP & suite packages** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **1,065 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
 
-- **All-in-One Hub (31 live tools: 3 skill routers + 28 `browser_*` tools + 955 MCP prompts):** `https://fabermcp.vercel.app/mcp`
+- **All-in-One Hub (31 live tools: 3 skill routers + 28 `browser_*` tools + 1,065 MCP prompts):** `https://fabermcp.vercel.app/mcp`
 - **Isolated Per-Skill URLs:** `https://fabermcp.vercel.app/mcp/<skill-name>` (e.g. `/mcp/faber-student`, `/mcp/faber-teacher`, `/mcp/faber-work`, `/mcp/faber-learn`, `/mcp/faber-literal`)
 - **Connect Guide (browser page):** `https://fabermcp.vercel.app/connect`
 - **Live Server Health & Usage:** `https://fabermcp.vercel.app/health` *(anonymous aggregate skill/tool counts only — never prompts, outputs, usernames, or IPs)*
 - **Faber Brain (Interactive Knowledge Graph):** [`https://faber-brain.vercel.app`](https://faber-brain.vercel.app) *(source in [`graph/`](./graph/README.md) — maps all `mcp/` and `skills/` markdown files with structure & color presets, zero server needed locally)*
 - **Skills Directory (JSON):** `https://fabermcp.vercel.app/skills`
-- **Local-only skills (26):** `faber-api`, `faber-ast`, `faber-backup`, `faber-bench-db`, `faber-cert`, `faber-cron`, `faber-deps`, `faber-docker`, `faber-env`, `faber-git`, `faber-i18n`, `faber-logs`, `faber-mail`, `faber-media`, `faber-migrate`, `faber-mock`, `faber-nosql`, `faber-perf`, `faber-ports`, `faber-run-dev`, `faber-schema`, `faber-seed`, `faber-sql`, `faber-ssh`, `faber-test`, `secret-injector` (require local PC installer below).
+- **Local-only skills (32):** `faber-api`, `faber-ast`, `faber-backup`, `faber-bench-db`, `faber-cert`, `faber-cron`, `faber-deps`, `faber-diff`, `faber-docker`, `faber-env`, `faber-fonts`, `faber-git`, `faber-i18n`, `faber-logs`, `faber-mail`, `faber-media`, `faber-migrate`, `faber-mock`, `faber-nosql`, `faber-openapi`, `faber-perf`, `faber-ports`, `faber-regex`, `faber-run-dev`, `faber-scaffold`, `faber-schema`, `faber-seed`, `faber-sql`, `faber-ssh`, `faber-sysinfo`, `faber-test`, `secret-injector` (require local PC installer below).
 
 ---
 
@@ -222,11 +222,27 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-cycling/icons/logo.svg" alt="Faber Cycling" width="36" height="36" /> | **[`faber-cycling`](./mcp/faber-cycling/README.md)** | Ready (11 skills) | Bicycle commuting & repair: DIY bike fit, chain lube, roadside flats, brake tuning, derailleur indexing, bike buying, touring & night lights. |
 | <img src="./mcp/faber-chess/icons/logo.svg" alt="Faber Chess" width="36" height="36" /> | **[`faber-chess`](./mcp/faber-chess/README.md)** | Ready (11 skills) | Chess improvement: human-first game reviews, tactics drills, opening plans, practical endgames, blunder checks, clock management & OTB prep. |
 | <img src="./mcp/faber-baking/icons/logo.svg" alt="Faber Baking" width="36" height="36" /> | **[`faber-baking`](./mcp/faber-baking/README.md)** | Ready (11 skills) | Artisan bread & pastry science: baker's percentages, starter care, temp-driven bulk fermentation, crumb reading, lamination, choux & tempering. |
+| <img src="./mcp/faber-sysinfo/icons/logo.svg" alt="Faber SysInfo" width="36" height="36" /> | **[`faber-sysinfo`](./mcp/faber-sysinfo/README.md)** | Ready (Local MCP) | Local system & dev-runtime MCP: OS, CPU/RAM, installed Node/Bun/Python/Go/Rust/Docker/Git versions & cache cleanup. |
+| <img src="./mcp/faber-regex/icons/logo.svg" alt="Faber Regex" width="36" height="36" /> | **[`faber-regex`](./mcp/faber-regex/README.md)** | Ready (Local MCP) | Local regex tester MCP: runs regexes on real local files/samples with capture groups & ReDoS warnings. |
+| <img src="./mcp/faber-openapi/icons/logo.svg" alt="Faber OpenAPI" width="36" height="36" /> | **[`faber-openapi`](./mcp/faber-openapi/README.md)** | Ready (Local MCP) | Local OpenAPI client MCP: parses local OpenAPI/Swagger JSON specs into endpoint lists & typed fetch/curl clients. |
+| <img src="./mcp/faber-fonts/icons/logo.svg" alt="Faber Fonts" width="36" height="36" /> | **[`faber-fonts`](./mcp/faber-fonts/README.md)** | Ready (Local MCP) | Local font auditor MCP: scans `.woff2`/`.ttf`/`.otf` weights, flags unsubsetted bloat (>100 KB) & builds clean `@font-face`. |
+| <img src="./mcp/faber-scaffold/icons/logo.svg" alt="Faber Scaffold" width="36" height="36" /> | **[`faber-scaffold`](./mcp/faber-scaffold/README.md)** | Ready (Local MCP) | Local project hygiene MCP: checks missing `README`, `LICENSE`, `.gitignore`, `.editorconfig`, `.env.example` & CI. |
+| <img src="./mcp/faber-diff/icons/logo.svg" alt="Faber Diff" width="36" height="36" /> | **[`faber-diff`](./mcp/faber-diff/README.md)** | Ready (Local MCP) | Local config diff MCP: compares two local JSON configs structurally (added/removed/changed) with automatic secret masking. |
+| <img src="./mcp/faber-cloud/icons/logo.svg" alt="Faber Cloud" width="36" height="36" /> | **[`faber-cloud`](./mcp/faber-cloud/README.md)** | Ready (11 skills) | Cloud infrastructure & FinOps: IAM OIDC, VPC subnetting, S3/R2 security, CDN caching, serverless, Terraform, DR & zero-trust. |
+| <img src="./mcp/faber-data-eng/icons/logo.svg" alt="Faber Data Eng" width="36" height="36" /> | **[`faber-data-eng`](./mcp/faber-data-eng/README.md)** | Ready (11 skills) | Data engineering: idempotent ETL/ELT, dbt staging/marts, CDC streaming, Parquet tuning, data quality, lakehouse, Airflow & backfills. |
+| <img src="./mcp/faber-rust-go/icons/logo.svg" alt="Faber Rust & Go" width="36" height="36" /> | **[`faber-rust-go`](./mcp/faber-rust-go/README.md)** | Ready (11 skills) | Systems programming: Rust borrow checker, Go concurrency, WebAssembly, crisp CLIs, gRPC/Protobuf, memory layout, Tokio & tiny bins. |
+| <img src="./mcp/faber-ux-res/icons/logo.svg" alt="Faber UX Res" width="36" height="36" /> | **[`faber-ux-res`](./mcp/faber-ux-res/README.md)** | Ready (11 skills) | UX research & IA: Mom-Test interviews, 5-user usability tests, card sorting, journey maps, sitemaps, JTBD, heuristics & synthesis. |
+| <img src="./mcp/faber-freelance/icons/logo.svg" alt="Faber Freelance" width="36" height="36" /> | **[`faber-freelance`](./mcp/faber-freelance/README.md)** | Ready (11 skills) | Solo-studio & consulting ops: monthly retainers, change orders, true rate math, crisp SOWs, kickoff, red flags, handoffs & tax reserves. |
+| <img src="./mcp/faber-3d-art/icons/logo.svg" alt="Faber 3D Art" width="36" height="36" /> | **[`faber-3d-art`](./mcp/faber-3d-art/README.md)** | Ready (11 skills) | 3D art & Blender: quad topology, UV unwrapping, PBR materials, rigging/weights, normal baking, LODs, AgX lighting & glTF/FBX exports. |
+| <img src="./mcp/faber-swim-tri/icons/logo.svg" alt="Faber Swim & Tri" width="36" height="36" /> | **[`faber-swim-tri`](./mcp/faber-swim-tri/README.md)** | Ready (11 skills) | Swimming & triathlon (non-medical): freestyle drag fixes, bilateral breathing, drills, open-water safety, sprint tri, T1/T2 & fueling. |
+| <img src="./mcp/faber-aquatic/icons/logo.svg" alt="Faber Aquatic" width="36" height="36" /> | **[`faber-aquatic`](./mcp/faber-aquatic/README.md)** | Ready (11 skills) | Planted aquariums & ponds: aquascaping, CO2 balance, root-cause algae fixes, fish compatibility, bio-filters, shrimp tanks & tank moves. |
+| <img src="./mcp/faber-plant-in/icons/logo.svg" alt="Faber Plant In" width="36" height="36" /> | **[`faber-plant-in`](./mcp/faber-plant-in/README.md)** | Ready (11 skills) | Indoor houseplants: light assessment, overwatering fixes, chunky aroid soil, node propagation, pests, orchids, terrariums & pet-safe picks. |
+| <img src="./mcp/faber-board-rpg/icons/logo.svg" alt="Faber Board & RPG" width="36" height="36" /> | **[`faber-board-rpg`](./mcp/faber-board-rpg/README.md)** | Ready (11 skills) | Tabletop design & RPGs: fast prototypes, dice/card math, clear rulebooks, miniature priming/painting/basing, Session Zero & pacing. |
 | <img src="./mcp/faber-browser/icons/logo.svg" alt="Faber Browser" width="36" height="36" /> | **[`faber-browser`](./mcp/faber-browser/README.md)** | Ready (`v4.3.0`, MV3 ext + 28 tools) | Dual-mode (local stdio + dedicated **[`faber-browser-server/`](./faber-browser-server/README.md)** relay) browser controller with format-preserving multi-line typing/pasting, paragraph format verification, auto-refresh on stuck loading tabs, auto-hiding cursor, clean screenshots with download, universal `browser_open_site`, split-screen & upfront allow-all + critical-task gate. |
 
 ---
 
-## Skills, Rules & Prompts (981 Skills)
+## Skills, Rules & Prompts (1,097 Skills)
 
 Everything an AI agent (or human developer) needs lives centrally at the repo root and is automatically bundled into the **Antigravity plugin** (`~/.gemini/config/plugins/faber-mcp/skills/`) and synced to **Claude Code** (`~/.claude/skills/`) and **Codex** (`~/.agents/skills/`) by `install.ps1` / `install.sh`:
 

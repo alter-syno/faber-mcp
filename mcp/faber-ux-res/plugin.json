@@ -1,0 +1,11 @@
+{
+  "name": "faber-ux-res",
+  "displayName": "Faber UX Res",
+  "version": "1.0.0",
+  "description": "UX research & IA: non-leading user interviews, 5-user usability tests, card sorting, journey maps, sitemaps, JTBD mapping, heuristic evaluations, prototype tests, diary studies, and insight synthesis.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

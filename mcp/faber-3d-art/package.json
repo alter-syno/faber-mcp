@@ -1,0 +1,13 @@
+{
+  "name": "faber-3d-art",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber 3D Art — 3D modeling & Blender craft: clean topology, UV unwrapping, PBR texturing, rigging/weights, normal-map baking, LOD optimization, studio lighting, camera/renders, game exports, and sculpt blockouts.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

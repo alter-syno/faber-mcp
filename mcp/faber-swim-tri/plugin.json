@@ -1,0 +1,11 @@
+{
+  "name": "faber-swim-tri",
+  "displayName": "Faber Swim & Tri",
+  "version": "1.0.0",
+  "description": "Swimming & triathlon prep (non-medical): freestyle form, bilateral breathing, swim drills, open-water safety, sprint triathlon plans, T1/T2 transitions, brick workouts, race fueling, gear, and pool etiquette.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

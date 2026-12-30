@@ -1,0 +1,13 @@
+{
+  "name": "faber-plant-in",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Plant In — Indoor houseplant care: real light measurement, fixing overwatering, chunky aroid soil, node propagation, repotting/root rot, indoor pests, orchids, closed terrariums, pet-safe plants, and vacation watering.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "faber-board-rpg",
+  "displayName": "Faber Board & RPG",
+  "version": "1.0.0",
+  "description": "Tabletop design, mini-painting & RPG hosting: board-game prototypes, probability/economy math, clear rulebooks, miniature priming/painting/basing, RPG Session Zero, pacing, solo board gaming, and game nights.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

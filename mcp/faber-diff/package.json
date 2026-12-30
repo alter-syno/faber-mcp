@@ -1,0 +1,13 @@
+{
+  "name": "faber-diff",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Diff — Local Config & JSON Diff MCP server: structurally compares two local JSON configs (added, removed, changed keys) while masking secret values automatically.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

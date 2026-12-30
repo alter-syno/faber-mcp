@@ -1,0 +1,11 @@
+{
+  "name": "faber-fonts",
+  "displayName": "Faber Fonts",
+  "version": "1.0.0",
+  "description": "Local Typography & Font Asset MCP server: scans local `.woff2`/`.ttf`/`.otf` files, flags bloated unsubsetted fonts (>100 KB), and builds clean `@font-face` rules.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

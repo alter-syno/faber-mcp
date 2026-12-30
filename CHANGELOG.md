@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.1.0 — 2026-12-30
+
+- **Crossed 1,000+ skills! Added 6 Local-PC Dev MCPs + 10 Web & Local Skill Suites (`116` new skills → `147` MCP & suite packages · `1,097` total skills: `1,065` web / `32` local-only):**
+  - **6 Local-PC MCP Servers (real local stdio tools in `server/src/localSuite.ts`, local-only):** `faber-sysinfo`, `faber-regex`, `faber-openapi`, `faber-fonts`, `faber-scaffold`, and `faber-diff`.
+  - **10 Web + Local Skill Suites (`110` skills, live on `/mcp` AND runnable locally over stdio):** `faber-cloud`, `faber-data-eng`, `faber-rust-go`, `faber-ux-res`, `faber-freelance`, `faber-3d-art`, `faber-swim-tri`, `faber-aquatic`, `faber-plant-in`, and `faber-board-rpg`.
+  - Every new local MCP and specialist skill meets **200+ combined lines** (`SKILL.md` + `references/rules.md`), BOM-free UTF-8, with an interactive Ask-First Q&A Gate (clickable choices + optional free-text `____` input), strict online fact-checking (`[VERIFY]`), and zero AI slop.
+- **Synced entire monorepo:** Updated `install.ps1` / `install.sh` (items `132–147`), `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`, `server/src/skills.ts` (`32` local-only skills), `server/src/localSuite.ts`, `server/src/test/smoke.ts` (`1,065` web skills), `client/src/data/catalog.json`, `client/src/Tests/Catalog.test.ts`, `client/` SEO/OG metadata, `README.md`, `AGENTS.md`, `rules/AGENTS.md`, and rebuilt **Faber Brain** (`graph/index.html`).
+
 ## 6.0.0 — 2026-12-30
 
 - **Added 14 Local-PC Dev/Ops MCP Servers + 20 Web & Local Skill Suites (`234` new skills → `131` MCP & suite packages · `981` total skills: `955` web / `26` local-only):**

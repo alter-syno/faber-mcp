@@ -43,8 +43,8 @@ const logoIcons = [
 ];
 
 const FABER_ABOUT_INSTRUCTIONS = [
-  "Faber MCP (v6.0.0) — Created by alter-syno (https://github.com/alter-syno) | MIT License",
-  "All-in-one bundled MCP suite uniting 131 MCP & suite packages and 981 token-optimized AI agent skills (955 web-accessible here + 26 local-PC-only via installer).",
+  "Faber MCP (v6.1.0) — Created by alter-syno (https://github.com/alter-syno) | MIT License",
+  "All-in-one bundled MCP suite uniting 147 MCP & suite packages and 1,097 token-optimized AI agent skills (1,065 web-accessible here + 32 local-PC-only via installer).",
   "CRITICAL BROWSER TOOL OPT-IN RULE (READ FIRST):",
   "  - NEVER call any `browser_*` tool (including `browser_status`, `browser_list_tabs`, `browser_open_site`, `browser_screenshot`, etc.) and NEVER ask the user for a Faber Browser pairing token UNLESS the user EXPLICITLY asks you to control, open, click, type in, navigate, read, or screenshot a live website/tab in their browser.",
   "  - For normal requests (e.g. making a 3D mockup, designing UI, writing code, generating images/SVGs, drafting text, research, math, or using any non-browser skill), DO NOT call `browser_*` tools and DO NOT ask for a pairing token — fulfill the request directly or use `search_skills` / `get_skill` (which NEVER need a pairing token).",
@@ -55,8 +55,8 @@ const FABER_ABOUT_INSTRUCTIONS = [
   "  - Live Server Health & Usage: https://fabermcp.vercel.app/health",
   "  - Bundled Hub Endpoint: https://fabermcp.vercel.app/mcp",
   "  - Isolated Skill Endpoint Pattern: https://fabermcp.vercel.app/mcp/<skill-name>",
-  "Bundled Web Suites (955 skills available right here — NO pairing token needed):",
-  "  - Arch, Sec-Dev, AI-Eng, Mobile, QA-Auto, Design-Sys, Marketing, Ecom, Sales, Photo, Video, Podcast, Events, Teach-Tech, Fitness, Outdoor, DIY Wood, Cycling, Chess, Baking, Student, Teacher, Work & Gov, Finance, Creator, Legal Plain, Health Info, Accessibility, Translate, Studio, Hardware, Agri, Pets, Auto, Food, Realty, Games, Parent, Nonprofit, Music, Utilities, Productivity, Everyday Life, Product, Data, Career, Writing, Cyber, Home, Comm, DevOps, Debunk, Think, Story, Memory, Spaces, Civic, Vintage, Sky, Craft Bar, Green, Travel, Wedding, Beauty, Baby, Host, Local Biz, Speak, Commute, Non-Tech Guides, and Dev/Web/QA/Design.",
+  "Bundled Web Suites (1,065 skills available right here — NO pairing token needed):",
+  "  - Cloud, Data-Eng, Rust-Go, UX-Res, Freelance, 3D-Art, Swim-Tri, Aquatic, Plant-In, Board-RPG, Arch, Sec-Dev, AI-Eng, Mobile, QA-Auto, Design-Sys, Marketing, Ecom, Sales, Photo, Video, Podcast, Events, Teach-Tech, Fitness, Outdoor, DIY Wood, Cycling, Chess, Baking, Student, Teacher, Work & Gov, Finance, Creator, Legal Plain, Health Info, Accessibility, Translate, Studio, Hardware, Agri, Pets, Auto, Food, Realty, Games, Parent, Nonprofit, Music, Utilities, Productivity, Everyday Life, Product, Data, Career, Writing, Cyber, Home, Comm, DevOps, Debunk, Think, Story, Memory, Spaces, Civic, Vintage, Sky, Craft Bar, Green, Travel, Wedding, Beauty, Baby, Host, Local Biz, Speak, Commute, Non-Tech Guides, and Dev/Web/QA/Design.",
   "Local-PC-Only (12 skills — require local installer):",
   "  - faber-sql, faber-nosql, faber-api, faber-env, faber-seed, faber-migrate, faber-ports, faber-docker, faber-logs, faber-mail, faber-run-dev, secret-injector",
   "  - Windows: irm https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.ps1 | iex",

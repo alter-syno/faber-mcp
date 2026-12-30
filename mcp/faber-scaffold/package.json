@@ -1,0 +1,13 @@
+{
+  "name": "faber-scaffold",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Scaffold — Local Project Hygiene & Blueprint MCP server: audits missing `README`, `LICENSE`, `.gitignore`, `.editorconfig`, `.env.example`, and CI files cleanly.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

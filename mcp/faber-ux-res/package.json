@@ -1,0 +1,13 @@
+{
+  "name": "faber-ux-res",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber UX Res — UX research & IA: non-leading user interviews, 5-user usability tests, card sorting, journey maps, sitemaps, JTBD mapping, heuristic evaluations, prototype tests, diary studies, and insight synthesis.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

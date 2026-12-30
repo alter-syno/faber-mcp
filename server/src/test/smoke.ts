@@ -6,7 +6,17 @@ import { getScopedToolNames, registerHubTools, registerScopedSkillTools } from "
 
 const cfg = loadConfig();
 const skills = loadAllSkills(cfg.skillsDir, { webOnly: true });
-assert.equal(skills.size, 955, `Expected 955 web-accessible skills, got ${skills.size}`);
+assert.equal(skills.size, 1065, `Expected 1065 web-accessible skills, got ${skills.size}`);
+assert.ok(skills.has("faber-cloud"), "Expected faber-cloud skill");
+assert.ok(skills.has("faber-data-eng"), "Expected faber-data-eng skill");
+assert.ok(skills.has("faber-rust-go"), "Expected faber-rust-go skill");
+assert.ok(skills.has("faber-ux-res"), "Expected faber-ux-res skill");
+assert.ok(skills.has("faber-freelance"), "Expected faber-freelance skill");
+assert.ok(skills.has("faber-3d-art"), "Expected faber-3d-art skill");
+assert.ok(skills.has("faber-swim-tri"), "Expected faber-swim-tri skill");
+assert.ok(skills.has("faber-aquatic"), "Expected faber-aquatic skill");
+assert.ok(skills.has("faber-plant-in"), "Expected faber-plant-in skill");
+assert.ok(skills.has("faber-board-rpg"), "Expected faber-board-rpg skill");
 assert.ok(skills.has("faber-arch"), "Expected faber-arch skill");
 assert.ok(skills.has("faber-sec-dev"), "Expected faber-sec-dev skill");
 assert.ok(skills.has("faber-ai-eng"), "Expected faber-ai-eng skill");

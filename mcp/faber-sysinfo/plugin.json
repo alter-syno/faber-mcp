@@ -1,0 +1,11 @@
+{
+  "name": "faber-sysinfo",
+  "displayName": "Faber SysInfo",
+  "version": "1.0.0",
+  "description": "Local System & Dev-Runtime MCP server: reports OS, CPU/RAM, installed Node/Bun/Python/Go/Rust/Docker/Git versions, and guides safe disk-cache cleanup.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

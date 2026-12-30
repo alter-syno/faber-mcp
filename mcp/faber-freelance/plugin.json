@@ -1,0 +1,11 @@
+{
+  "name": "faber-freelance",
+  "displayName": "Faber Freelance",
+  "version": "1.0.0",
+  "description": "Solo-studio & consulting ops: monthly retainers, scope-change orders, true hourly/project rate math, crisp SOWs, kickoff docs, client red-flag triage, clean offboarding, capacity planning, subcontractors, and tax reserves.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

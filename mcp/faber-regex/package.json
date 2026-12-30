@@ -1,0 +1,13 @@
+{
+  "name": "faber-regex",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Regex — Local Live Regex & Log-Pattern MCP server: tests regexes on real local files/samples with capture groups, flags ReDoS risks, and previews safe replacements.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

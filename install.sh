@@ -17,7 +17,7 @@ INSTALL_PLUGIN=false
 DRY_RUN=false
 YES=false
 
-ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student faber-teacher faber-work faber-browser faber-finance faber-creator faber-legal-plain faber-health-info faber-accessibility faber-translate faber-studio faber-hardware faber-agri faber-pets faber-auto faber-food faber-realty faber-games faber-parent faber-nonprofit faber-music faber-files faber-convert faber-pdf faber-clip faber-qr faber-pkm faber-focus faber-automate faber-shop faber-life-admin faber-social faber-mind faber-style faber-elder faber-lang-learn faber-hobby faber-product faber-data faber-career faber-writing faber-cyber faber-home faber-comm faber-devops faber-debunk faber-think faber-story faber-memory faber-spaces faber-civic faber-vintage faber-sky faber-craft-bar faber-green faber-travel faber-wedding faber-beauty faber-baby faber-host faber-biz-local faber-speak faber-commute faber-phone-help faber-pc-help faber-office-easy faber-ai-easy faber-online-life faber-git faber-test faber-deps faber-perf faber-mock faber-media faber-ssh faber-cron faber-ast faber-schema faber-cert faber-bench-db faber-i18n faber-backup faber-arch faber-sec-dev faber-ai-eng faber-mobile faber-qa-auto faber-marketing faber-photo faber-video faber-fitness faber-outdoor faber-design-sys faber-ecom faber-sales faber-podcast faber-events faber-teach-tech faber-diy-wood faber-cycling faber-chess faber-baking)
+ALL_SERVERS=(faber-sql faber-nosql faber-api faber-env faber-seed faber-optimizer faber-anti-slop faber-web faber-utility faber-ports faber-docker faber-mail faber-logs faber-auth faber-assets faber-documentation faber-qa-design faber-phase faber-qa-server faber-qa-database faber-migrate faber-mvc faber-cloudinary faber-clean-code faber-brevo faber-wind faber-run-dev faber-deploy faber-motion faber-student faber-teacher faber-work faber-browser faber-finance faber-creator faber-legal-plain faber-health-info faber-accessibility faber-translate faber-studio faber-hardware faber-agri faber-pets faber-auto faber-food faber-realty faber-games faber-parent faber-nonprofit faber-music faber-files faber-convert faber-pdf faber-clip faber-qr faber-pkm faber-focus faber-automate faber-shop faber-life-admin faber-social faber-mind faber-style faber-elder faber-lang-learn faber-hobby faber-product faber-data faber-career faber-writing faber-cyber faber-home faber-comm faber-devops faber-debunk faber-think faber-story faber-memory faber-spaces faber-civic faber-vintage faber-sky faber-craft-bar faber-green faber-travel faber-wedding faber-beauty faber-baby faber-host faber-biz-local faber-speak faber-commute faber-phone-help faber-pc-help faber-office-easy faber-ai-easy faber-online-life faber-git faber-test faber-deps faber-perf faber-mock faber-media faber-ssh faber-cron faber-ast faber-schema faber-cert faber-bench-db faber-i18n faber-backup faber-arch faber-sec-dev faber-ai-eng faber-mobile faber-qa-auto faber-marketing faber-photo faber-video faber-fitness faber-outdoor faber-design-sys faber-ecom faber-sales faber-podcast faber-events faber-teach-tech faber-diy-wood faber-cycling faber-chess faber-baking faber-sysinfo faber-regex faber-openapi faber-fonts faber-scaffold faber-diff faber-cloud faber-data-eng faber-rust-go faber-ux-res faber-freelance faber-3d-art faber-swim-tri faber-aquatic faber-plant-in faber-board-rpg)
 ALL_AGENTS=(
   antigravity claude-code claude-desktop cursor windsurf
   gemini codex copilot cline roo-code
@@ -244,6 +244,22 @@ server_desc() {
     faber-cycling)       echo "Cycling suite (11 skills): bike fit, chain lube, flats, brakes, indexing, touring & night lights" ;;
     faber-chess)         echo "Chess suite (11 skills): game reviews, tactics, openings, endgames, blunder fix, clocks & OTB prep" ;;
     faber-baking)        echo "Baking suite (11 skills): baker pct, starter, bulk ferm, crumb read, lamination, choux & tempering" ;;
+    faber-sysinfo)       echo "Local SysInfo MCP: OS, CPU/RAM, installed dev runtimes & safe cache-bloat checks (local-only)" ;;
+    faber-regex)         echo "Local Regex Lab MCP: live file/sample regex testing, capture groups & ReDoS checks (local-only)" ;;
+    faber-openapi)       echo "Local OpenAPI MCP: parse local OpenAPI specs into endpoint lists & typed fetch/curl (local-only)" ;;
+    faber-fonts)         echo "Local Fonts Auditor MCP: scan local .woff2/.ttf/.otf weights & catch unsubsetted bloat (local-only)" ;;
+    faber-scaffold)      echo "Local Scaffold Auditor MCP: check missing README, LICENSE, .gitignore, .env.example & CI (local-only)" ;;
+    faber-diff)          echo "Local Config Diff MCP: structural JSON key diff with automatic secret masking (local-only)" ;;
+    faber-cloud)         echo "Cloud suite (11 skills): IAM OIDC, VPC, S3/R2 security, CDN, serverless, Terraform, DR & FinOps" ;;
+    faber-data-eng)      echo "Data Eng suite (11 skills): idempotent ETL, dbt, CDC, Parquet, data quality, Airflow & backfills" ;;
+    faber-rust-go)       echo "Rust & Go suite (11 skills): borrow checker, Go concurrency, WASM, CLIs, gRPC, Tokio & tiny bins" ;;
+    faber-ux-res)        echo "UX Res suite (11 skills): Mom-Test interviews, 5-user usability, card sort, JTBD, heuristics & synth" ;;
+    faber-freelance)     echo "Freelance suite (11 skills): retainers, change orders, true rates, SOWs, red flags, handoff & tax" ;;
+    faber-3d-art)        echo "3D Art suite (11 skills): quad topology, UVs, PBR textures, rigs, baking, LODs, AgX & glTF/FBX" ;;
+    faber-swim-tri)      echo "Swim & Tri suite (11 skills, non-medical): freestyle, breathing, drills, open water, sprint tri & T1/T2" ;;
+    faber-aquatic)       echo "Aquatic suite (11 skills): aquascapes, CO2, algae fixes, fish compat, bio-filters, shrimp & ponds" ;;
+    faber-plant-in)      echo "Plant In suite (11 skills): light meter, overwatering, aroid soil, nodes, pests, orchids & pet-safe" ;;
+    faber-board-rpg)     echo "Board & RPG suite (11 skills): prototypes, dice math, rulebooks, mini painting, Session 0 & pacing" ;;
   esac
 }
 
@@ -388,6 +404,22 @@ resolve_servers() {
       129|cycling|faber-cycling)                out+=(faber-cycling) ;;
       130|chess|faber-chess)                    out+=(faber-chess) ;;
       131|baking|faber-baking)                  out+=(faber-baking) ;;
+      132|sysinfo|faber-sysinfo)                out+=(faber-sysinfo) ;;
+      133|regex|faber-regex)                    out+=(faber-regex) ;;
+      134|openapi|faber-openapi)                out+=(faber-openapi) ;;
+      135|fonts|faber-fonts)                    out+=(faber-fonts) ;;
+      136|scaffold|faber-scaffold)              out+=(faber-scaffold) ;;
+      137|diff|faber-diff)                      out+=(faber-diff) ;;
+      138|cloud|faber-cloud)                    out+=(faber-cloud) ;;
+      139|data-eng|faber-data-eng)              out+=(faber-data-eng) ;;
+      140|rust-go|faber-rust-go)                out+=(faber-rust-go) ;;
+      141|ux-res|faber-ux-res)                  out+=(faber-ux-res) ;;
+      142|freelance|faber-freelance)            out+=(faber-freelance) ;;
+      143|3d-art|faber-3d-art)                  out+=(faber-3d-art) ;;
+      144|swim-tri|faber-swim-tri)              out+=(faber-swim-tri) ;;
+      145|aquatic|faber-aquatic)                out+=(faber-aquatic) ;;
+      146|plant-in|faber-plant-in)              out+=(faber-plant-in) ;;
+      147|board-rpg|faber-board-rpg)            out+=(faber-board-rpg) ;;
       a)
         for s in "${ALL_SERVERS[@]}"; do
           server_ready "$s" && out+=("$s")

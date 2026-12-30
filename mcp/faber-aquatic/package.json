@@ -1,0 +1,13 @@
+{
+  "name": "faber-aquatic",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Aquatic — Planted aquariums & ponds: aquascaping, low-tech vs CO2 plants, algae root-cause fixes, species compatibility, bio-filtration, water chemistry, dwarf shrimp tanks, quarantine, ponds, and safe tank moves.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

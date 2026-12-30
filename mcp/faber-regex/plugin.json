@@ -1,0 +1,11 @@
+{
+  "name": "faber-regex",
+  "displayName": "Faber Regex",
+  "version": "1.0.0",
+  "description": "Local Live Regex & Log-Pattern MCP server: tests regexes on real local files/samples with capture groups, flags ReDoS risks, and previews safe replacements.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

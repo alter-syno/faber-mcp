@@ -1,0 +1,11 @@
+{
+  "name": "faber-cloud",
+  "displayName": "Faber Cloud",
+  "version": "1.0.0",
+  "description": "Cloud infrastructure & FinOps: least-privilege IAM, VPC networking, S3/R2 bucket security, CDN caching, serverless limits, Terraform IaC, DR backups, observability, zero-trust, and cost tagging.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "faber-3d-art",
+  "displayName": "Faber 3D Art",
+  "version": "1.0.0",
+  "description": "3D modeling & Blender craft: clean topology, UV unwrapping, PBR texturing, rigging/weights, normal-map baking, LOD optimization, studio lighting, camera/renders, game exports, and sculpt blockouts.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "faber-freelance",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Freelance — Solo-studio & consulting ops: monthly retainers, scope-change orders, true hourly/project rate math, crisp SOWs, kickoff docs, client red-flag triage, clean offboarding, capacity planning, subcontractors, and tax reserves.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

@@ -429,6 +429,168 @@ function registerLocalDevTools(server: McpServer, suiteName: string): void {
         return jsonText({ cwd: root, fileCount: manifest.length, manifest });
       },
     );
+    return;
+  }
+
+  if (suiteName === "faber-sysinfo") {
+    server.tool(
+      "sysinfo_summary",
+      "Report local OS, CPU count, RAM usage, Node version, and available dev CLI runtimes (read-only).",
+      {},
+      async () => {
+        const probe = (bin: string, arg = "--version") => {
+          try {
+            return execFileSync(bin, [arg], { encoding: "utf8", timeout: 3000 }).trim().split(/\r?\n/)[0];
+          } catch {
+            return null;
+          }
+        };
+        return jsonText({
+          platform: process.platform,
+          arch: process.arch,
+          nodeVersion: process.version,
+          cpus: os.cpus().length,
+          totalMemGB: Number((os.totalmem() / 1073741824).toFixed(2)),
+          freeMemGB: Number((os.freemem() / 1073741824).toFixed(2)),
+          runtimes: {
+            git: probe("git"),
+            bun: probe("bun"),
+            python: probe("python"),
+            go: probe("go", "version"),
+            cargo: probe("cargo"),
+            docker: probe("docker"),
+          },
+        });
+      },
+    );
+    return;
+  }
+
+  if (suiteName === "faber-regex") {
+    server.tool(
+      "regex_test_sample",
+      "Test a regex pattern against sample text or a local file, returning match groups and simple ReDoS warnings.",
+      {
+        pattern: z.string().min(1),
+        flags: z.string().default("g"),
+        text: z.string().optional(),
+        filePath: z.string().optional(),
+      },
+      async ({ pattern, flags, text, filePath }) => {
+        try {
+          const redosHint = /(\([^)]*[+*][^)]*\)[+*])/.test(pattern) ? "Possible nested-quantifier ReDoS risk detected." : null;
+          const src = filePath ? readFileSync(path.resolve(filePath), "utf8").slice(0, 50_000) : (text || "");
+          const re = new RegExp(pattern, flags.includes("g") ? flags : `${flags}g`);
+          const matches: Array<{ match: string; index: number; groups: string[] }> = [];
+          let m: RegExpExecArray | null;
+          while ((m = re.exec(src)) !== null && matches.length < 40) {
+            matches.push({ match: m[0], index: m.index, groups: m.slice(1) });
+            if (m[0] === "") re.lastIndex++;
+          }
+          return jsonText({ pattern, flags, redosHint, matchCount: matches.length, matches });
+        } catch (err) {
+          return jsonText({ error: err instanceof Error ? err.message : String(err) });
+        }
+      },
+    );
+    return;
+  }
+
+  if (suiteName === "faber-openapi") {
+    server.tool(
+      "openapi_list_endpoints",
+      "Parse a local OpenAPI/Swagger JSON spec and list all paths, HTTP methods, and summaries.",
+      { specPath: z.string().min(1) },
+      async ({ specPath }) => {
+        try {
+          const full = path.resolve(specPath);
+          const raw = JSON.parse(readFileSync(full, "utf8")) as { info?: { title?: string; version?: string }; paths?: Record<string, Record<string, { summary?: string }>> };
+          const endpoints: Array<{ method: string; path: string; summary: string }> = [];
+          for (const [p, methods] of Object.entries(raw.paths || {})) {
+            for (const [m, meta] of Object.entries(methods || {})) {
+              if (["get", "post", "put", "patch", "delete", "head", "options"].includes(m.toLowerCase())) {
+                endpoints.push({ method: m.toUpperCase(), path: p, summary: meta?.summary || "" });
+              }
+            }
+          }
+          return jsonText({ specPath: full, title: raw.info?.title || "", version: raw.info?.version || "", count: endpoints.length, endpoints: endpoints.slice(0, 80) });
+        } catch (err) {
+          return jsonText({ error: err instanceof Error ? err.message : String(err) });
+        }
+      },
+    );
+    return;
+  }
+
+  if (suiteName === "faber-fonts") {
+    server.tool(
+      "fonts_scan_assets",
+      "Scan local .woff2/.woff/.ttf/.otf font assets and flag heavy unsubsetted files (>100 KB).",
+      { cwd: z.string().default(".") },
+      async ({ cwd }) => {
+        const root = path.resolve(cwd);
+        const exts = new Set([".woff2", ".woff", ".ttf", ".otf"]);
+        const fonts = walkFiles(root, 500)
+          .filter((f) => exts.has(path.extname(f).toLowerCase()))
+          .map((f) => {
+            const bytes = statSync(f).size;
+            return { file: path.relative(root, f), ext: path.extname(f).toLowerCase(), kb: Number((bytes / 1024).toFixed(1)), heavy: bytes > 100 * 1024 };
+          })
+          .sort((a, b) => b.kb - a.kb);
+        return jsonText({ cwd: root, count: fonts.length, heavyCount: fonts.filter((f) => f.heavy).length, fonts: fonts.slice(0, 40) });
+      },
+    );
+    return;
+  }
+
+  if (suiteName === "faber-scaffold") {
+    server.tool(
+      "scaffold_audit_hygiene",
+      "Check a local project root for standard engineering hygiene files (README, LICENSE, .gitignore, .editorconfig, .env.example, CI).",
+      { cwd: z.string().default(".") },
+      async ({ cwd }) => {
+        const root = path.resolve(cwd);
+        const checks = ["README.md", "LICENSE", ".gitignore", ".editorconfig", ".env.example", ".nvmrc", "CONTRIBUTING.md", ".github/workflows"];
+        const present: string[] = [];
+        const missing: string[] = [];
+        for (const c of checks) {
+          if (existsSync(path.join(root, c))) present.push(c);
+          else missing.push(c);
+        }
+        return jsonText({ cwd: root, present, missing });
+      },
+    );
+    return;
+  }
+
+  if (suiteName === "faber-diff") {
+    server.tool(
+      "diff_json_keys",
+      "Compare two local JSON files structurally (added, removed, changed keys) while masking secret-like values.",
+      { fileA: z.string().min(1), fileB: z.string().min(1) },
+      async ({ fileA, fileB }) => {
+        try {
+          const isSecret = (k: string) => /(secret|token|password|passwd|apikey|api_key|private|auth|cookie)/i.test(k);
+          const flatten = (obj: Record<string, unknown>, prefix = ""): Record<string, unknown> => {
+            const res: Record<string, unknown> = {};
+            for (const [k, v] of Object.entries(obj)) {
+              const key = prefix ? `${prefix}.${k}` : k;
+              if (v && typeof v === "object" && !Array.isArray(v)) Object.assign(res, flatten(v as Record<string, unknown>, key));
+              else res[key] = isSecret(key) ? "***MASKED***" : v;
+            }
+            return res;
+          };
+          const a = flatten(JSON.parse(readFileSync(path.resolve(fileA), "utf8")) as Record<string, unknown>);
+          const b = flatten(JSON.parse(readFileSync(path.resolve(fileB), "utf8")) as Record<string, unknown>);
+          const added = Object.keys(b).filter((k) => !(k in a));
+          const removed = Object.keys(a).filter((k) => !(k in b));
+          const changed = Object.keys(a).filter((k) => k in b && JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+          return jsonText({ fileA: path.resolve(fileA), fileB: path.resolve(fileB), added, removed, changed });
+        } catch (err) {
+          return jsonText({ error: err instanceof Error ? err.message : String(err) });
+        }
+      },
+    );
   }
 }
 

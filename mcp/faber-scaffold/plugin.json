@@ -1,0 +1,11 @@
+{
+  "name": "faber-scaffold",
+  "displayName": "Faber Scaffold",
+  "version": "1.0.0",
+  "description": "Local Project Hygiene & Blueprint MCP server: audits missing `README`, `LICENSE`, `.gitignore`, `.editorconfig`, `.env.example`, and CI files cleanly.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "faber-openapi",
+  "displayName": "Faber OpenAPI",
+  "version": "1.0.0",
+  "description": "Local OpenAPI Client & Snippet MCP server: parses local OpenAPI/Swagger JSON specs, lists all routes/methods, and generates typed fetch/curl clients offline.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

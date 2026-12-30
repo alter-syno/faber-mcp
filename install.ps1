@@ -182,6 +182,22 @@ $ServerCatalog = @(
     @{ Name = 'faber-cycling';       Alias = 'cycling';       Desc = 'Cycling suite (11 skills): bike fit, chain lube, flats, brakes, indexing, touring & night lights' }
     @{ Name = 'faber-chess';         Alias = 'chess';         Desc = 'Chess suite (11 skills): game reviews, tactics, openings, endgames, blunder fix, clocks & OTB prep' }
     @{ Name = 'faber-baking';        Alias = 'baking';        Desc = 'Baking suite (11 skills): baker pct, starter, bulk ferm, crumb read, lamination, choux & tempering' }
+    @{ Name = 'faber-sysinfo';       Alias = 'sysinfo';       Desc = 'Local SysInfo MCP: OS, CPU/RAM, installed dev runtimes & safe cache-bloat checks (local-only)' }
+    @{ Name = 'faber-regex';         Alias = 'regex';         Desc = 'Local Regex Lab MCP: live file/sample regex testing, capture groups & ReDoS checks (local-only)' }
+    @{ Name = 'faber-openapi';       Alias = 'openapi';       Desc = 'Local OpenAPI MCP: parse local OpenAPI specs into endpoint lists & typed fetch/curl (local-only)' }
+    @{ Name = 'faber-fonts';         Alias = 'fonts';         Desc = 'Local Fonts Auditor MCP: scan local .woff2/.ttf/.otf weights & catch unsubsetted bloat (local-only)' }
+    @{ Name = 'faber-scaffold';      Alias = 'scaffold';      Desc = 'Local Scaffold Auditor MCP: check missing README, LICENSE, .gitignore, .env.example & CI (local-only)' }
+    @{ Name = 'faber-diff';          Alias = 'diff';          Desc = 'Local Config Diff MCP: structural JSON key diff with automatic secret masking (local-only)' }
+    @{ Name = 'faber-cloud';         Alias = 'cloud';         Desc = 'Cloud suite (11 skills): IAM OIDC, VPC, S3/R2 security, CDN, serverless, Terraform, DR & FinOps' }
+    @{ Name = 'faber-data-eng';      Alias = 'data-eng';      Desc = 'Data Eng suite (11 skills): idempotent ETL, dbt, CDC, Parquet, data quality, Airflow & backfills' }
+    @{ Name = 'faber-rust-go';       Alias = 'rust-go';       Desc = 'Rust & Go suite (11 skills): borrow checker, Go concurrency, WASM, CLIs, gRPC, Tokio & tiny bins' }
+    @{ Name = 'faber-ux-res';        Alias = 'ux-res';        Desc = 'UX Res suite (11 skills): Mom-Test interviews, 5-user usability, card sort, JTBD, heuristics & synth' }
+    @{ Name = 'faber-freelance';     Alias = 'freelance';     Desc = 'Freelance suite (11 skills): retainers, change orders, true rates, SOWs, red flags, handoff & tax' }
+    @{ Name = 'faber-3d-art';        Alias = '3d-art';        Desc = '3D Art suite (11 skills): quad topology, UVs, PBR textures, rigs, baking, LODs, AgX & glTF/FBX' }
+    @{ Name = 'faber-swim-tri';      Alias = 'swim-tri';      Desc = 'Swim & Tri suite (11 skills, non-medical): freestyle, breathing, drills, open water, sprint tri & T1/T2' }
+    @{ Name = 'faber-aquatic';       Alias = 'aquatic';       Desc = 'Aquatic suite (11 skills): aquascapes, CO2, algae fixes, fish compat, bio-filters, shrimp & ponds' }
+    @{ Name = 'faber-plant-in';      Alias = 'plant-in';      Desc = 'Plant In suite (11 skills): light meter, overwatering, aroid soil, nodes, pests, orchids & pet-safe' }
+    @{ Name = 'faber-board-rpg';     Alias = 'board-rpg';     Desc = 'Board & RPG suite (11 skills): prototypes, dice math, rulebooks, mini painting, Session 0 & pacing' }
 )
 
 $AllAgents = @(

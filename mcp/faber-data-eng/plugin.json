@@ -1,0 +1,11 @@
+{
+  "name": "faber-data-eng",
+  "displayName": "Faber Data Eng",
+  "version": "1.0.0",
+  "description": "Data engineering & pipelines: ETL/ELT design, dbt modeling, CDC streaming, Parquet/partition tuning, data quality gates, lakehouse setups, Airflow DAGs, semantic layers, lineage, and safe backfills.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

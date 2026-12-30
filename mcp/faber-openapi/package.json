@@ -1,0 +1,13 @@
+{
+  "name": "faber-openapi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber OpenAPI — Local OpenAPI Client & Snippet MCP server: parses local OpenAPI/Swagger JSON specs, lists all routes/methods, and generates typed fetch/curl clients offline.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

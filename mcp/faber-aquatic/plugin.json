@@ -1,0 +1,11 @@
+{
+  "name": "faber-aquatic",
+  "displayName": "Faber Aquatic",
+  "version": "1.0.0",
+  "description": "Planted aquariums & ponds: aquascaping, low-tech vs CO2 plants, algae root-cause fixes, species compatibility, bio-filtration, water chemistry, dwarf shrimp tanks, quarantine, ponds, and safe tank moves.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

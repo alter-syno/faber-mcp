@@ -1,0 +1,11 @@
+{
+  "name": "faber-rust-go",
+  "displayName": "Faber Rust & Go",
+  "version": "1.0.0",
+  "description": "Systems programming in Rust & Go: borrow-checker patterns, Go concurrency, WebAssembly builds, crisp CLI design, gRPC/Protobuf, memory layout, async runtimes, error design, FFI, and tiny binaries.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

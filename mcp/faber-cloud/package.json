@@ -1,0 +1,13 @@
+{
+  "name": "faber-cloud",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Cloud — Cloud infrastructure & FinOps: least-privilege IAM, VPC networking, S3/R2 bucket security, CDN caching, serverless limits, Terraform IaC, DR backups, observability, zero-trust, and cost tagging.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}
