@@ -12,7 +12,7 @@ description: "Organizes multi-document legal, HR, audit, or thesis packets with 
 Activate `faber-doc-bates` whenever the user requests **bates numbering, exhibit labeling & packet indexing** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate (STOP ON TURN 1!)
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP IMMEDIATELY and ask FIRST — DO NOT run Python code or generate files on Turn 1 until the user answers!**
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP IMMEDIATELY on Turn 1 and ask FIRST — DO NOT call Nano Banana or generate files until the user answers** (unless they are continuing an already-configured chat like `"Can you make this too?"` / `"And this too"`)!
 - **Use your host's native clickable interactive choice widget + custom text input** whenever available.
 - **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
@@ -55,19 +55,15 @@ Once the user answers (or provides all inputs), deliver a concise, immediately a
    - Exact **local reproducible command/script** (Python Pillow/OpenCV/PyMuPDF, Ghostscript, `qpdf`, or browser Print-to-PDF) so private documents never need to be uploaded to risky third-party sites.
 3. **Verification & Anti-Error Checklist** — 4–5 concrete pass/fail checks (legibility at 200% zoom, zero `[ILLEGIBLE]` misses, `Ctrl+F` redaction test, `100% Actual Size` print check).
 
-## 5. Deterministic Document Digitization Engine (NEVER Use Generative Image AI on Text Docs!)
-> **CRITICAL ANTI-REFUSAL & ANTI-HALLUCINATION RULE:** **NEVER** send photographed contracts, forms, letters, IDs, or signed documents to a generative image-editing model (Imagen / DALL-E / Nano Banana). Generative image models both **hallucinate/garble text** AND trigger **safety refusals** (*"I don't seem to have access to that content"*) on real signed documents!
+## 5. High-Resolution Non-Pixelated Document Scan Prompt (Nano Banana / Native Image Editor)
+> **ONE PAGE PER TURN RULE:** Edit **1 uploaded photo per turn** with Nano Banana / native image editing. If the user uploads 1 photo, generate it directly after preferences are confirmed (or immediately on follow-up turns like `"Can you make this too?"` / `"And this too"`). If the user uploads 2+ pages at once, deduplicate & sort strictly **Page 1 → Page 2 → ...**, generate **Page 1 ONLY** first (1 single edit call), and ask the user to reply `"next"` (or send Page 2) for the next page.
 
-Instead, ALWAYS digitize physical documents using one of these **2 deterministic, 100% reliable methods**:
-1. **Flat 300 DPI Scanner-Grade PNG / PDF (Deterministic Python — NEVER Binary `adaptiveThreshold`!):**
-   When running in Gemini, ChatGPT, or a local agent with Python (`Pillow` / `OpenCV` / `numpy` / `reportlab` / `img2pdf`) AFTER the user answers the Ask-First Q&A Gate:
-   - **Step A — Sort & Deduplicate Pages FIRST:** Visually read page headings/clause numbers (`1.`, `14.`, `Page 1`, `Signature`) to skip duplicate uploads and order strictly **Page 1 -> Page 2 -> ...** (NEVER trust raw upload order!).
-   - **Step B — Clean Dewarp & Inset Border Crop:** Perspective-dewarp to a flat rectangle, then **crop 1.5–2% inset** inside detected paper edges so **zero dark table border lines or corner shadow strips** survive.
-   - **Step C — Smooth Anti-Aliased Background-Division Normalization (BANNED: `cv2.adaptiveThreshold` / 1-bit B&W!):**
-     Never binarize into 1-bit black & white (which breaks thin handwritten pen strokes, creates jagged pixelated letters, and sprays black speckle dust!). Instead, estimate the smooth background illumination (`cv2.GaussianBlur` / large morphological close `ksize=51–101` per channel or L-channel), compute `norm = np.clip((img.astype(np.float32) / np.maximum(bg, 1.0)) * 255.0, 0, 255)`, gently lift bright paper `>= 235` to clean `#FFFFFF`, and smoothly darken ink (`gamma ~1.2`) while keeping full **256-level anti-aliased RGB/grayscale**.
-   - **Step D — Zero-Clip 300 DPI Canvas Framing:** Resize cleanly (`INTER_CUBIC` / `LANCZOS`) and center inside a `300 DPI` white canvas (`A4 2480×3508 px`, `Letter 2550×3300 px`, `Legal 2550×4200 px`) with generous `12–15 mm` clean white margins so **no top or bottom lines ever clip**, then save lossless `PNG` and/or `PDF`.
-2. **Editable Verbatim Digital Copy (Print-Ready HTML/CSS `@page` / `.docx` / Markdown):**
-   - Transcribe every clause, table, heading, date, and signatory block verbatim (marking any unclear word `[ILLEGIBLE]`) into a clean standalone **A4/Letter print-ready HTML file** (Ctrl+P -> Save as crisp vector PDF) or `.docx` / Markdown file.
+```text
+Transform the uploaded photo of this physical document into a flat, straight-on, ultra-crisp, high-resolution, non-pixelated [TARGET_PAPER_SIZE] digital copy (>= 2048 px / 300 DPI).
+CONTENT & INTEGRITY LOCK: Preserve 100% of the exact original printed text, layout, graphics/watermarks, numbers, dates, tables, stamps, and handwritten entries/signatures verbatim and completely unclipped with clean margins. Do NOT alter, rewrite, or invent any letters, digits, or signature strokes.
+CLEANUP: Correct perspective skew and page curvature completely to a flat 90-degree top-down rectangle. Remove desk background, fingers, creases, uneven shadows, and yellow indoor lighting cast, restoring a clean uniform white paper ground (#FFFFFF) while keeping dark/colored ink, stamps, and fine print sharp and anti-aliased.
+ANTI-PIXELATION OUTPUT: Maximum native crisp resolution, sharp clean ink edges, zero blocky JPEG compression artifacts, zero blurry upscaling, zero 3D desk/frame mockup. Flat edge-to-edge saveable document image only.
+```
 
 ## 6. Verified ISO 216 Paper & Native PDF Geometry Table
 | Paper Format | Physical Size | Pixels @ 300 DPI | Native PDF Points (`1/72 in`) | Common Region / Use |
