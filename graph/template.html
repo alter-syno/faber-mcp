@@ -206,17 +206,26 @@
                 class="w-full accent-[#f3f2ee] cursor-pointer h-1.5" />
             </div>
 
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="nodeSpreadInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Node Spread</label>
+                <span id="nodeSpreadLabel" class="font-mono text-[10px] text-[#f3f2ee]">100%</span>
+              </div>
+              <input id="nodeSpreadInput" type="range" min="0.4" max="3.0" step="0.05" value="1"
+                class="w-full accent-[#f3f2ee] cursor-pointer h-1.5" />
+            </div>
+
             <label
               class="cursor-pointer flex items-center gap-1.5 rounded-md border border-[#2d2c28] bg-[#1c1c1a] px-2 py-1.5 text-[10.5px] font-mono text-[#d6d5ce] hover:text-[#f3f2ee]">
               <input id="scatterToggle" type="checkbox" class="accent-[#f3f2ee]" />
               <span>Scatter Nodes &amp; Lines</span>
             </label>
-            <div id="scatterSliderWrap" class="hidden">
+            <div id="scatterSliderWrap">
               <div class="flex items-center justify-between mb-1">
-                <label for="scatterAmountInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Scatter Amount</label>
-                <span id="scatterAmountLabel" class="font-mono text-[10px] text-[#f3f2ee]">100%</span>
+                <label for="scatterAmountInput" class="text-[10px] font-mono uppercase tracking-wider text-[#9e9d97]">Node Scatter</label>
+                <span id="scatterAmountLabel" class="font-mono text-[10px] text-[#f3f2ee]">0%</span>
               </div>
-              <input id="scatterAmountInput" type="range" min="0.2" max="3.0" step="0.05" value="1"
+              <input id="scatterAmountInput" type="range" min="0" max="4.0" step="0.05" value="0"
                 class="w-full accent-[#f3f2ee] cursor-pointer h-1.5" />
             </div>
           </div>
@@ -441,8 +450,9 @@
         randomizeLineOpacity: false,
         randomizeLineSize: false,
         nodeSizeScale: 1.0,
+        nodeSpread: 1.0,
         scatterEnabled: false,
-        scatterAmount: 1.0,
+        scatterAmount: 0,
         sizeMode: 'degree',
         activeGroup: 'all',
         floating: true,
@@ -541,8 +551,9 @@
       const randLineSizeToggle = document.getElementById('randLineSizeToggle');
       const nodeSizeInput = document.getElementById('nodeSizeInput');
       const nodeSizeLabel = document.getElementById('nodeSizeLabel');
+      const nodeSpreadInput = document.getElementById('nodeSpreadInput');
+      const nodeSpreadLabel = document.getElementById('nodeSpreadLabel');
       const scatterToggle = document.getElementById('scatterToggle');
-      const scatterSliderWrap = document.getElementById('scatterSliderWrap');
       const scatterAmountInput = document.getElementById('scatterAmountInput');
       const scatterAmountLabel = document.getElementById('scatterAmountLabel');
       const floatingToggle = document.getElementById('floatingToggle');
@@ -777,11 +788,13 @@
         const nsVal = Number(settings.nodeSizeScale) || 1;
         nodeSizeInput.value = String(nsVal);
         nodeSizeLabel.textContent = `${Math.round(nsVal * 100)}%`;
-        scatterToggle.checked = Boolean(settings.scatterEnabled);
-        const scVal = Number(settings.scatterAmount) || 1;
+        const spVal = Number(settings.nodeSpread) || 1;
+        nodeSpreadInput.value = String(spVal);
+        nodeSpreadLabel.textContent = `${Math.round(spVal * 100)}%`;
+        const scVal = settings.scatterEnabled ? (Number(settings.scatterAmount) || 0) : 0;
+        scatterToggle.checked = Boolean(settings.scatterEnabled) && scVal > 0;
         scatterAmountInput.value = String(scVal);
         scatterAmountLabel.textContent = `${Math.round(scVal * 100)}%`;
-        scatterSliderWrap.classList.toggle('hidden', !settings.scatterEnabled);
         floatingToggle.checked = Boolean(settings.floating);
         starsToggle.checked = Boolean(settings.showStars);
         randomizeToggle.checked = Boolean(settings.randomizeSizes);
@@ -1334,8 +1347,9 @@
         const activeGrp = settings.activeGroup;
         const doFloat = settings.floating && simRunning;
         const pPtrScale = pActive ? 165 / Math.max(0.45, Math.sqrt(view.scale)) : 0;
-        const scatterOn = Boolean(settings.scatterEnabled);
-        const scatterMult = scatterOn ? (Number(settings.scatterAmount) || 1) : 0;
+        const spreadMult = Number(settings.nodeSpread) || 1;
+        const scatterOn = Boolean(settings.scatterEnabled) && Number(settings.scatterAmount) > 0;
+        const scatterMult = scatterOn ? (Number(settings.scatterAmount) || 0) : 0;
 
         const nodeDepth = (n) => {
           if (n.isHub) return 1.0;
@@ -1353,6 +1367,10 @@
           if (!vis) continue;
           let px = n.x;
           let py = n.y;
+          if (!n.isHub && n !== draggingNode && spreadMult !== 1) {
+            px *= spreadMult;
+            py *= spreadMult;
+          }
           if (scatterOn && !n.isHub && n !== draggingNode) {
             const sHash = (((n.id + 1) * 1597334677) >>> 0) % 1000 / 1000;
             const sAng = (((n.id + 7) * 2246822519) >>> 0) % 6283 / 1000;
@@ -2049,16 +2067,31 @@
         render();
       });
 
+      nodeSpreadInput.addEventListener('input', () => {
+        settings.nodeSpread = Number(nodeSpreadInput.value);
+        nodeSpreadLabel.textContent = `${Math.round(settings.nodeSpread * 100)}%`;
+        saveSettings();
+        render();
+      });
+
       scatterToggle.addEventListener('change', () => {
         settings.scatterEnabled = scatterToggle.checked;
-        scatterSliderWrap.classList.toggle('hidden', !settings.scatterEnabled);
+        if (settings.scatterEnabled && !(Number(settings.scatterAmount) > 0)) {
+          settings.scatterAmount = 1.0;
+        }
+        const shown = settings.scatterEnabled ? (Number(settings.scatterAmount) || 1) : 0;
+        scatterAmountInput.value = String(shown);
+        scatterAmountLabel.textContent = `${Math.round(shown * 100)}%`;
         saveSettings();
         render();
       });
 
       scatterAmountInput.addEventListener('input', () => {
-        settings.scatterAmount = Number(scatterAmountInput.value);
-        scatterAmountLabel.textContent = `${Math.round(settings.scatterAmount * 100)}%`;
+        const val = Number(scatterAmountInput.value);
+        settings.scatterAmount = val;
+        settings.scatterEnabled = val > 0;
+        scatterToggle.checked = val > 0;
+        scatterAmountLabel.textContent = `${Math.round(val * 100)}%`;
         saveSettings();
         render();
       });
