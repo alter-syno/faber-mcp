@@ -1,6 +1,6 @@
 # Faber Brain (`graph/`)
 
-Interactive knowledge graph of **Faber MCP** (`v6.2.0` — **154** MCP & suite packages · **1,174** skills), visualizing **all Markdown files** inside **`mcp/`** and **`skills/`** (`4,891` `.md` files · `9,625` links · `432,634` lines) centered around the **`Faber MCP`** hub node.
+Interactive knowledge graph of **Faber MCP** (`v6.3.0` — **156** MCP & suite packages · **1,196** skills), visualizing **all Markdown files** inside **`mcp/`** and **`skills/`** (`4,981` `.md` files · `9,779` links · `441,472` lines) centered around the **`Faber MCP`** hub node.
 
 - **Live URL:** [https://faber-brain.vercel.app](https://faber-brain.vercel.app)
 - **Zero-dependency Python 3 builder** (no `pip install`, no server required locally)

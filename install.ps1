@@ -205,6 +205,8 @@ $ServerCatalog = @(
     @{ Name = 'faber-logo-seal';     Alias = 'logo-seal';     Desc = 'Logo & Seal suite (11 skills): barangay/LGU/school seals, formal crests, wordmarks, esports & flat SVGs' }
     @{ Name = 'faber-merch-design';  Alias = 'merch-design';  Desc = 'Merch Design suite (11 skills): flat jersey/shirt/tarp art, print fonts/colors, patterns & Canva export' }
     @{ Name = 'faber-souvenirs';     Alias = 'souvenirs';     Desc = 'Souvenirs suite (11 skills): wall/desk calendars, planners, fans, umbrellas, pins, plaques & inserts' }
+    @{ Name = 'faber-id-photo';      Alias = 'id-photo';      Desc = 'ID Photo suite (11 skills): 2x2, 1x1, passport/visa, American coat/suit, blazer, colored shirt, Barong, toga & 4R sheets' }
+    @{ Name = 'faber-headshot';      Alias = 'headshot';      Desc = 'Headshot suite (11 skills): LinkedIn/exec portraits, uniform IDs, hair/glasses cleanup, backdrops & phone prep' }
 )
 
 $AllAgents = @(

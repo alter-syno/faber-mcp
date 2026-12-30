@@ -43,8 +43,8 @@ const logoIcons = [
 ];
 
 const FABER_ABOUT_INSTRUCTIONS = [
-  "Faber MCP (v6.2.0) — Created by alter-syno (https://github.com/alter-syno) | MIT License",
-  "All-in-one bundled MCP suite uniting 154 MCP & suite packages and 1,174 token-optimized AI agent skills (1,142 web-accessible here + 32 local-PC-only via installer).",
+  "Faber MCP (v6.3.0) — Created by alter-syno (https://github.com/alter-syno) | MIT License",
+  "All-in-one bundled MCP suite uniting 156 MCP & suite packages and 1,196 token-optimized AI agent skills (1,164 web-accessible here + 32 local-PC-only via installer).",
   "CRITICAL BROWSER TOOL OPT-IN RULE (READ FIRST):",
   "  - NEVER call any `browser_*` tool (including `browser_status`, `browser_list_tabs`, `browser_open_site`, `browser_screenshot`, etc.) and NEVER ask the user for a Faber Browser pairing token UNLESS the user EXPLICITLY asks you to control, open, click, type in, navigate, read, or screenshot a live website/tab in their browser.",
   "  - For normal requests (e.g. making a 3D mockup, designing UI, writing code, generating images/SVGs, drafting text, research, math, or using any non-browser skill), DO NOT call `browser_*` tools and DO NOT ask for a pairing token — fulfill the request directly or use `search_skills` / `get_skill` (which NEVER need a pairing token).",
@@ -55,8 +55,8 @@ const FABER_ABOUT_INSTRUCTIONS = [
   "  - Live Server Health & Usage: https://fabermcp.vercel.app/health",
   "  - Bundled Hub Endpoint: https://fabermcp.vercel.app/mcp",
   "  - Isolated Skill Endpoint Pattern: https://fabermcp.vercel.app/mcp/<skill-name>",
-  "Bundled Web Suites (1,142 skills available right here — NO pairing token needed):",
-  "  - Print Shop, Apparel/Jerseys, ID & Merch, Celebrate, Logo & Official Seals, Merch Design, Souvenirs/Calendars (flat print-ready templates!), Cloud, Data-Eng, Rust-Go, UX-Res, Freelance, 3D-Art, Swim-Tri, Aquatic, Plant-In, Board-RPG, Arch, Sec-Dev, AI-Eng, Mobile, QA-Auto, Design-Sys, Marketing, Ecom, Sales, Photo, Video, Podcast, Events, Teach-Tech, Fitness, Outdoor, DIY Wood, Cycling, Chess, Baking, Student, Teacher, Work & Gov, Finance, Creator, Legal Plain, Health Info, Accessibility, Translate, Studio, Hardware, Agri, Pets, Auto, Food, Realty, Games, Parent, Nonprofit, Music, Utilities, Productivity, Everyday Life, Product, Data, Career, Writing, Cyber, Home, Comm, DevOps, Debunk, Think, Story, Memory, Spaces, Civic, Vintage, Sky, Craft Bar, Green, Travel, Wedding, Beauty, Baby, Host, Local Biz, Speak, Commute, Non-Tech Guides, and Dev/Web/QA/Design.",
+  "Bundled Web Suites (1,164 skills available right here — NO pairing token needed):",
+  "  - ID Photos & Formal Attire (2x2/1x1/Passport/Coat/Blazer/Shirt/Barong/Toga/4R Sheets), Corporate Headshots & Appearance Styling, Print Shop, Apparel/Jerseys, ID & Merch, Celebrate, Logo & Official Seals, Merch Design, Souvenirs/Calendars (flat print-ready templates!), Cloud, Data-Eng, Rust-Go, UX-Res, Freelance, 3D-Art, Swim-Tri, Aquatic, Plant-In, Board-RPG, Arch, Sec-Dev, AI-Eng, Mobile, QA-Auto, Design-Sys, Marketing, Ecom, Sales, Photo, Video, Podcast, Events, Teach-Tech, Fitness, Outdoor, DIY Wood, Cycling, Chess, Baking, Student, Teacher, Work & Gov, Finance, Creator, Legal Plain, Health Info, Accessibility, Translate, Studio, Hardware, Agri, Pets, Auto, Food, Realty, Games, Parent, Nonprofit, Music, Utilities, Productivity, Everyday Life, Product, Data, Career, Writing, Cyber, Home, Comm, DevOps, Debunk, Think, Story, Memory, Spaces, Civic, Vintage, Sky, Craft Bar, Green, Travel, Wedding, Beauty, Baby, Host, Local Biz, Speak, Commute, Non-Tech Guides, and Dev/Web/QA/Design.",
   "Local-PC-Only (32 skills — require local installer):",
   "  - Core Local Infra (12): faber-sql, faber-nosql, faber-api, faber-env, faber-seed, faber-migrate, faber-ports, faber-docker, faber-logs, faber-mail, faber-run-dev, secret-injector",
   "  - Local Dev & Ops MCPs (20): faber-git, faber-test, faber-deps, faber-perf, faber-mock, faber-media, faber-ssh, faber-cron, faber-ast, faber-schema, faber-cert, faber-bench-db, faber-i18n, faber-backup, faber-sysinfo, faber-regex, faber-openapi, faber-fonts, faber-scaffold, faber-diff",
@@ -73,8 +73,8 @@ function createHubMcpInstance(browserToken = ""): McpServer {
     {
       name: "fabermcp",
       title: "Faber MCP (All-in-One Hub)",
-      version: "6.2.0",
-      description: `All-in-one bundled MCP hub by alter-syno (https://github.com/alter-syno/faber-mcp) uniting 154 MCP & suite packages and ${skills.size} web-accessible skills (1,174 total with 32 local-only via installer) in one endpoint, plus isolated /mcp/<skill-name> URLs.`,
+      version: "6.3.0",
+      description: `All-in-one bundled MCP hub by alter-syno (https://github.com/alter-syno/faber-mcp) uniting 156 MCP & suite packages and ${skills.size} web-accessible skills (1,196 total with 32 local-only via installer) in one endpoint, plus isolated /mcp/<skill-name> URLs.`,
       websiteUrl: "https://fabermcp.vercel.app",
       icons: logoIcons,
     },
@@ -90,7 +90,7 @@ function createScopedMcpInstance(skill: SkillMeta, browserToken = ""): McpServer
     {
       name: skill.name,
       title: `Faber MCP — ${skill.name}`,
-      version: "6.2.0",
+      version: "6.3.0",
       description: `Isolated MCP endpoint for ${skill.name} by alter-syno (https://github.com/alter-syno/faber-mcp): ${skill.description}`,
       websiteUrl: "https://fabermcp.vercel.app",
       icons: logoIcons,
@@ -162,7 +162,7 @@ const httpServer = http.createServer(async (req, res) => {
     res.end(JSON.stringify({
       status: "ok",
       name: "fabermcp",
-      version: "6.2.0",
+      version: "6.3.0",
       transport: "streamable-http",
       endpoint: `${config.publicUrl}/mcp`,
       skillsDirectory: `${config.publicUrl}/skills`,

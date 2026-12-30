@@ -5,8 +5,8 @@
 <h1 align="center">Faber MCP</h1>
 
 <p align="center">
-  <strong>Open-Source Suite of 154 MCP &amp; Suite Packages · 1,174 AI Agent Skills</strong><br />
-  One centralized, selectable installer &amp; remote Streamable HTTP gateway uniting local SQL/NoSQL/DevOps/Git/AST MCPs, Printing/Apparel/Official Seals/Logos/Calendars (flat print-ready templates), Cloud, Data-Eng, Non-Tech Guides, and Everyday Life across every MCP-compatible AI agent.
+  <strong>Open-Source Suite of 156 MCP &amp; Suite Packages · 1,196 AI Agent Skills</strong><br />
+  One centralized, selectable installer &amp; remote Streamable HTTP gateway uniting 2×2/Passport ID Photos &amp; Formal Attire, Corporate Headshots, local SQL/NoSQL/DevOps/Git/AST MCPs, Printing/Apparel/Official Seals/Logos/Calendars (flat print-ready templates), Cloud, Data-Eng, Non-Tech Guides, and Everyday Life across every MCP-compatible AI agent.
 </p>
 
 <p align="center">
@@ -34,9 +34,9 @@
 
 ## Remote Web Gateway (Claude / ChatGPT / Gemini)
 
-Browse all **1,174 skills** and **154 MCP & suite packages** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **1,142 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
+Browse all **1,196 skills** and **156 MCP & suite packages** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **1,164 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
 
-- **All-in-One Hub (31 live tools: 3 skill routers + 28 `browser_*` tools + 1,142 MCP prompts):** `https://fabermcp.vercel.app/mcp`
+- **All-in-One Hub (31 live tools: 3 skill routers + 28 `browser_*` tools + 1,164 MCP prompts):** `https://fabermcp.vercel.app/mcp`
 - **Isolated Per-Skill URLs:** `https://fabermcp.vercel.app/mcp/<skill-name>` (e.g. `/mcp/faber-student`, `/mcp/faber-teacher`, `/mcp/faber-work`, `/mcp/faber-learn`, `/mcp/faber-literal`)
 - **Connect Guide (browser page):** `https://fabermcp.vercel.app/connect`
 - **Live Server Health & Usage:** `https://fabermcp.vercel.app/health` *(anonymous aggregate skill/tool counts only — never prompts, outputs, usernames, or IPs)*
@@ -245,11 +245,13 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-logo-seal/icons/logo.svg" alt="Faber Logo & Seal" width="36" height="36" /> | **[`faber-logo-seal`](./mcp/faber-logo-seal/README.md)** | Ready (11 skills) | All logos & official seals (flat 2D vector SVGs): barangay/LGU/school seals, formal crests, wordmarks, esports mascots, stamps & vector packs. |
 | <img src="./mcp/faber-merch-design/icons/logo.svg" alt="Faber Merch Design" width="36" height="36" /> | **[`faber-merch-design`](./mcp/faber-merch-design/README.md)** | Ready (11 skills) | Graphic design for print & apparel (flat art first): jersey graphics, shirt art, roadside tarps, print fonts/colors, patterns & Canva export. |
 | <img src="./mcp/faber-souvenirs/icons/logo.svg" alt="Faber Souvenirs" width="36" height="36" /> | **[`faber-souvenirs`](./mcp/faber-souvenirs/README.md)** | Ready (11 skills) | Calendars & event giveaways (flat templates): wall/desk/pocket calendars, planners, fans, umbrellas, keychains/pins, plaques & backing cards. |
+| <img src="./mcp/faber-id-photo/icons/logo.svg" alt="Faber ID Photo" width="36" height="36" /> | **[`faber-id-photo`](./mcp/faber-id-photo/README.md)** | Ready (11 skills) | 2×2, 1×1, passport/visa & formal attire ID photos (strict real-face identity lock + flat 300 DPI / 4R sheets): American coat/suit, women's blazer, colored collared shirt, Barong Tagalog, Filipiniana, graduation toga & natural retouch. |
+| <img src="./mcp/faber-headshot/icons/logo.svg" alt="Faber Headshot" width="36" height="36" /> | **[`faber-headshot`](./mcp/faber-headshot/README.md)** | Ready (11 skills) | Corporate headshots & appearance styling: LinkedIn/exec portraits, work/school uniform IDs, hair/glasses cleanup, studio backdrops, pose coaching, skin-tone color matching, team specs & DIY phone capture prep. |
 | <img src="./mcp/faber-browser/icons/logo.svg" alt="Faber Browser" width="36" height="36" /> | **[`faber-browser`](./mcp/faber-browser/README.md)** | Ready (`v4.3.0`, MV3 ext + 28 tools) | Dual-mode (local stdio + dedicated **[`faber-browser-server/`](./faber-browser-server/README.md)** relay) browser controller with format-preserving multi-line typing/pasting, paragraph format verification, auto-refresh on stuck loading tabs, auto-hiding cursor, clean screenshots with download, universal `browser_open_site`, split-screen & upfront allow-all + critical-task gate. |
 
 ---
 
-## Skills, Rules & Prompts (1,174 Skills)
+## Skills, Rules & Prompts (1,196 Skills)
 
 Everything an AI agent (or human developer) needs lives centrally at the repo root and is automatically bundled into the **Antigravity plugin** (`~/.gemini/config/plugins/faber-mcp/skills/`) and synced to **Claude Code** (`~/.claude/skills/`) and **Codex** (`~/.agents/skills/`) by `install.ps1` / `install.sh`:
 

@@ -1,0 +1,69 @@
+---
+name: faber-id-photo
+description: "2x2, 1x1, passport, visa & formal attire ID photos: American coat/suit, blazer, colored collared shirt, Barong Tagalog, graduation toga, natural retouch, and 4R print sheets."
+---
+
+# Faber ID Photo (`faber-id-photo`)
+
+> **Suite Router · 11 Skills** (1 router + 10 specialist skills)
+> Strict real-face identity preservation, verified official ID/biometric specs, flat print-ready 300 DPI / 4R output, and interactive ask-first Q&A.
+
+## 1. Purpose & Routing Scope
+Use `faber-id-photo` when the user needs help with **2x2 / 1x1 / passport / visa ID photos, formal attire swaps (American coat/suit, women's blazer, colored collared shirt, Barong Tagalog, Filipiniana, graduation toga), studio headshots, uniform IDs, natural retouching, or print-ready 4R cut sheets**.
+
+Route immediately to the matching specialist skill below — never guess specs or deliver generic advice:
+
+| Skill | Title | Best For |
+| :--- | :--- | :--- |
+| `faber-2x2-photo` | Exact 2x2 Inch ID Photo & Formal Attire Framing | Prepares print-ready 2x2 inch (51x51 mm, 600x600 px @ 300 DPI) ID photos with verified 50-69% head-height framing, studio background, and strict real-face preservation. |
+| `faber-1x1-photo` | Compact 1x1 & 1.5x1.5 Inch ID Photo Framing | Builds sharp 1x1 inch (25.4x25.4 mm) and 1.5x1.5 ID photos with tighter collar framing and high-DPI sharpening so faces stay crisp at small print sizes. |
+| `faber-passport-pic` | ICAO 9303 Biometric Passport & Visa Photo Compliance | Enforces verified ICAO 9303 biometric rules for Schengen/EU (35x45 mm), US (2x2 in), UKVI digital (600x750 px), and Philippine DFA on-site photo requirements. |
+| `faber-coat-suit` | Formal American Coat / Business Suit & Tie Attire Swap | Creates realistic, identity-safe formal American coat (business suit, dress shirt, tie/open-collar) attire swaps with natural neck blending and studio lighting. |
+| `faber-blazer-lady` | Women's Formal Blazer & Corporate Blouse Studio Attire | Swaps casual tops into tailored women's corporate blazers, collared blouses, or smart-formal office attire with natural shoulder drape and clean hair-over-blazer blending. |
+| `faber-collar-shirt` | Colored Collared Shirt, Polo & Smart-Casual Attire Swap | Swaps everyday tops into clean collared polo shirts or button-down shirts in any requested color matched to skin undertone and ID background contrast. |
+| `faber-barong-attire` | Formal Barong Tagalog & Modern Filipiniana Studio Attire | Generates authentic, identity-preserving Barong Tagalog and Modern Filipiniana / Mestiza formal portrait attire for government, academic, oath-taking, and corporate IDs. |
+| `faber-toga-grad` | Graduation Toga, Sablay, Hood & Academic Cap Portrait | Prepares clean, identity-safe graduation portrait specs and attire prompts for academic togas, university hoods/stoles, Sablay sashes, and mortarboard caps. |
+| `faber-id-retouch` | Natural Identity-Safe ID Photo Cleanup & Retouching | Cleans up flyaway hairs, oily forehead shine, uneven shadows, and distracting backgrounds while strictly keeping the person's real face, pores, and identity intact. |
+| `faber-id-sheet` | Print-Ready 4R / 3R Photo-Paper ID Cut Sheet Layout | Arranges exact 2x2, 1x1, and 35x45 mm ID photos onto saveable 4R (4x6 in) or 3R photo-paper templates at 300 DPI with crisp cut guides for any photo shop. |
+
+## 2. Mandatory Interactive Ask-First Gate
+Before generating prompts, edit instructions, or flat print layouts, **STOP and ask** any missing key inputs using interactive choice widgets (or short numbered choices + an optional free-text input line `____` in plain chat), unless the user already provided every detail or explicitly said `"skip"` / `"use defaults"`:
+
+1. **Photo Type & Exact Size** — `2x2 in` / `1x1 in` / `35x45 mm Passport/Visa` / `LinkedIn Headshot` / `4R Print Sheet` (Optional custom size: `____`)
+2. **Attire & Color** — `American coat & tie` / `Women's blazer` / `Colored collared polo or shirt` / `Barong or Filipiniana` / `Graduation toga` / `Uniform` / `Keep original` (Optional color/details: `____`)
+3. **Background Color** — `Pure White (#FFFFFF)` / `Light Blue` / `Royal Blue` / `Neutral Studio Gray` (Optional HEX/notes: `____`)
+4. **Deliverable Mode** — `Flat single digital image (300 DPI)` / `4R print-ready cut sheet` / `Exact AI edit prompt + capture/export spec` (Optional notes: `____`)
+
+## 3. Non-Negotiable Quality & Identity Rules
+1. **Strict Real-Face Identity Preservation:** Never alter the person's facial bone structure, eye shape, nose, mouth, permanent moles/scars, age, or natural skin tone. Every attire or background swap must preserve 100% real human identity (zero plastic AI face).
+2. **Flat Print-Ready Output First:** Always produce or specify a **flat, straight-on, un-mocked, 300 DPI print-ready image or 4R cut sheet** so the user can save and print directly at any photo shop — never wrap an ID photo inside a 3D frame mockup unless explicitly requested.
+3. **Strict Online Fact-Checking:** Verify current embassy, DFA, PRC, UKVI, or university photo rules online when an agency is named. Tag any unverified local requirement `[VERIFY]`. Never fabricate official dimensions or fees.
+4. **Zero AI Slop:** No filler intros, no generic photography clichés, no invented pixel counts. Deliver exact dimensions (mm, inches, px @ 300 DPI), copy-pasteable face-preserving edit prompts, and concrete QA checks.
+
+## 4. Quick Verified Reference Table
+| Standard | Physical Size | Pixels @ 300 DPI | Head Height | Key Compliance Rule |
+| :--- | :--- | :--- | :--- | :--- |
+| **US 2x2 / Standard 2x2** | `2.0 × 2.0 in` (`51×51 mm`) | `600×600` to `1200×1200 px` | `50%–69%` (`25–35 mm`) | Pure white backdrop, neutral face, no glasses (`<= 240 KB` JPEG online) |
+| **Compact 1x1** | `1.0 × 1.0 in` (`25.4×25.4 mm`) | `300×300 px` (`600×600` master) | `55%–68%` | Tight collar framing, crisp eye sharpening |
+| **ICAO 9303 / Schengen** | `35 × 45 mm` | `413 × 531 px` | `70%–80%` (`32–36 mm`) | Plain white/off-white, closed mouth, no glasses, taken within 6 months |
+| **UKVI Digital Visa** | Digital upload | Min `600 × 750 px` | Standard biometric | Light grey or plain cream backdrop, `50 KB–6 MB` JPEG, no glasses |
+| **PH DFA ePassport** | Captured on-site | N/A (live capture) | DFA biometric | No printed photo needed; collared/sleeved attire, no glasses/colored contacts |
+| **4R Print Sheet** | `4.0 × 6.0 in` (`102×152 mm`) | `1200 × 1800 px` | N/A (layout sheet) | Fits `6×` `2x2` OR `4×` `2x2` + `8×` `1x1` OR `8×` `35x45 mm` |
+
+## 5. Universal Studio Attire & Background Contrast Matrix
+| Attire Choice | Best Backgrounds | Avoid | Key Fit & Lighting Note |
+| :--- | :--- | :--- | :--- |
+| **Black / Navy American Coat + White Shirt + Tie** | Pure White (`#FFFFFF`), Light Blue (`#CBE4F9`), Soft Gray (`#E5E7EB`) | Dark Charcoal without rim light | Matte worsted wool texture; centered tie knot; soft shadow under collar |
+| **Charcoal Coat + Sky-Blue Shirt** | Pure White, Soft Neutral Gray | Bright Royal Blue (clashes) | Balanced contrast for warm and neutral skin undertones |
+| **Women's Black / Navy Blazer + White Blouse** | Pure White, Sky Blue, Warm Cream | Busy bokeh on official IDs | Preserve natural hair strands draping over blazer shoulders |
+| **Colored Collared Polo / Button-Down** | Pure White (for dark/mid shirts), Soft Gray or Blue (for white shirts) | White shirt on pure white backdrop | Keep placket centered vertically; avoid micro-stripes (moire risk) |
+| **Barong Tagalog / Modern Filipiniana** | Soft Neutral Gray (`#E5E7EB`), Royal/Light Blue, or White w/ rim light | Cluttered room walls | Clean white undershirt subtly visible; symmetrical pechera embroidery |
+| **Graduation Toga / Sablay** | Pure White, Studio Gray, Classic Blue | Crooked floating cap | Verify exact university hood/tassel/Sablay shoulder rule `[VERIFY]` |
+
+## 6. Studio-to-Print Export & Handoff Protocol
+1. **Color Space:** Always export `24-bit sRGB` (never Adobe RGB or CMYK for photo-lab inkjet/silver-halide printers).
+2. **Resolution:** `300 DPI` minimum for `2x2` (`600x600 px`) and `35x45 mm` (`413x531 px`); `600 DPI` master (`600x600 px`) recommended for `1x1` so eyes stay sharp.
+3. **4R Photo-Lab Sheet (`4x6 in` / `1200x1800 px` @ 300 DPI):** Include a `3 mm` outer safety margin for borderless lab printers and faint `0.5 px` `#CCCCCC` cut lines. Tell the print shop: **"Print Actual Size / 100% — Do NOT Fit to Page."**
+4. **Source Photo Hygiene:** Never start from a compressed Messenger/WhatsApp screenshot (`< 500 px`). Capture with the rear `2x` smartphone lens (`50–85 mm` equiv) facing indirect window light, `1 m` in front of a plain wall, and transfer via USB/Drive/AirDrop/Document mode.
+
+See [`references/rules.md`](./references/rules.md) for full routing rules, identity-lock guardrails, and QA checklists.

@@ -1,7 +1,7 @@
 {
   "name": "faber-mcp-server",
-  "version": "6.2.0",
-  "description": "Remote Streamable HTTP MCP gateway exposing all 1,142 web-accessible Faber skills (1,174 total across 154 packages) and cloud-safe Faber MCP tools over HTTPS (/mcp) for Claude, ChatGPT, Gemini, Cursor, Windsurf, Devin, OpenCode, Copilot, n8n, and any Streamable HTTP MCP client.",
+  "version": "6.3.0",
+  "description": "Remote Streamable HTTP MCP gateway exposing all 1,164 web-accessible Faber skills (1,196 total across 156 packages) and cloud-safe Faber MCP tools over HTTPS (/mcp) for Claude, ChatGPT, Gemini, Cursor, Windsurf, Devin, OpenCode, Copilot, n8n, and any Streamable HTTP MCP client.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {

@@ -1,0 +1,124 @@
+---
+name: faber-team-headshot
+description: "Standardizes crop ratio, eye-line height, lighting direction, backdrop HEX, and dress code across 5-200 employee or org-chart headshots."
+---
+
+# Consistent Company & Organization Team Headshot Spec (`faber-team-headshot`)
+
+> Part of **Faber Headshot** (`faber-headshot`) · Creative & Media Suite
+> Focus: Production style guide for consistent team pages, company directories, and batch staff IDs: locking exact aspect ratio, eye-line percentage, focal length, backdrop color/gradient, dress-code palette, and file-naming conventions (`lastname-firstname-role.jpg`) so remote and in-office staff match seamlessly.
+
+## 1. When to Activate
+Activate `faber-team-headshot` whenever the user requests **consistent company & organization team headshot spec** — whether they need an exact AI image-editing prompt (for Gemini, ChatGPT, Photoshop Generative Fill, or Canva), a step-by-step editing workflow, verified studio dimensions, or a flat print-ready deliverable.
+
+## 2. Step 1 — Interactive Ask-First Q&A Gate
+If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, or this exact numbered prompt with an optional custom input line:
+
+1. **Team Size & Capture Mode**
+   - `A)` 5-25 people (same studio shoot)
+   - `B)` 25-200 people (hybrid / remote self-submitted photos)
+   - `C)` Org chart / Company PVC ID batch
+   - *Optional custom input:* `____`
+2. **Visual Style**
+   - `A)` Clean Bright Corporate (light gray/white backdrop)
+   - `B)` Modern Dark / Charcoal Studio
+   - `C)` Consistent Brand-Tinted Neutral
+   - *Optional custom input:* `____`
+3. **Output Targets**
+   - `A)` Website Team Grid (1:1 or 4:5) + Slack/Teams avatars
+   - `B)` CR80 Employee PVC IDs + Directory
+   - `C)` Both web + print press kit
+   - *Optional custom input:* `____`
+
+*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
+
+## 3. Step 2 — Verified Technical & Visual Specifications
+Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
+
+| Specification | Verified Baseline |
+| :--- | :--- |
+| **Eye-Line Lock** | Place every subject's eyes at exact 38-42% from top of frame for uniform grid alignment |
+| **Head-Size Lock** | Standardize chin-to-crown height to 45-50% of frame across all team members |
+| **Color & WB Lock** | Fixed 5400K white balance and shared backdrop HEX across all exports |
+| **File Naming** | lowercase-kebab: `delacruz-juan-engineering.jpg` (1200x1200 px sRGB, WebP + JPG) |
+| **Remote Submission Rule** | Send 1-page phone capture guide + standardize via backdrop/lighting match |
+
+## 4. Step 3 — Deliverable Structure (Flat & Saveable)
+Once the user answers (or provides all inputs), deliver a concise, immediately usable response in this exact order:
+
+1. **Verified Spec Summary Table** — Exact physical size (`in`/`mm`), pixel dimensions (`px @ 300 DPI`), color space (`sRGB`), background HEX, attire details, and any `[VERIFY]` agency caveats.
+2. **Face-Preserving Studio Edit Prompt (Copy-Paste Ready)** — A tight, zero-slop image-editing prompt engineered to:
+   - Lock **100% of the subject's real face, eyes, nose, lips, skin tone, hair texture, and age** from the uploaded reference photo.
+   - Specify exact attire fabric, cut, color, collar symmetry, and shoulder alignment.
+   - Match studio key/fill lighting (`5200–5600K` neutral daylight), soft natural shadow under the collar, and clean backdrop separation.
+   - Enforce **flat, straight-on, edge-to-edge framing** (NO 3D frame mockup, NO angled card preview, NO watermark).
+3. **Manual Photoshop / Canva / GIMP Precision Steps** *(brief, 4–5 concrete steps)* — Exact canvas setup, crop guides, color-spill cleanup, and export settings so users can also execute or refine locally.
+4. **Print & Save QA Checklist** — 4–5 rapid pass/fail checks before uploading or printing at a photo shop.
+
+## 5. Face-Preserving Prompt Template (Adapt to User's Answers)
+```text
+Edit the uploaded portrait photo into a flat, straight-on, studio-quality [TARGET_SIZE] photo.
+IDENTITY LOCK: Preserve 100% of the person's exact real face, eyes, eyebrows, nose, mouth, jawline, ears, skin tone, natural skin texture, moles, and age from the reference photo. Do NOT beautify, slim, reshape, or alter facial features.
+ATTIRE: Replace only the clothing below the neck with [EXACT_ATTIRE_AND_COLOR], tailored naturally to the person's real shoulder width and posture, with realistic matte fabric texture, symmetrical collar alignment, and soft natural shadow where the collar meets the neck.
+BACKGROUND & LIGHTING: Place on a clean, uniform [BACKGROUND_COLOR_AND_HEX] studio background with even, shadow-free neutral daylight (5400K) matching the face. Remove stray background distractions and harsh oil glare while keeping natural skin pores.
+FRAMING & OUTPUT: Straight-on camera angle at eye level, head height occupying [HEAD_RATIO] of the frame, balanced headroom, sharp focus on the eyes. Flat, edge-to-edge printable image only — no frames, no mockups, no borders, no text.
+```
+
+## 6. Manual Studio & Export Workflow (Photoshop / Canva / GIMP)
+1. **Canvas Setup:** Create an exact `sRGB`, `300 DPI` canvas matching the verified dimensions above (`600×600 px` or `1200×1200 px` for `2x2`, `413×531 px` for `35×45 mm`, `1200×1800 px` for `4R`).
+2. **Alignment Guides:** Place horizontal guides for crown, eye-line, chin, and shoulder level so the head height hits the exact target percentage and both shoulders stay symmetric.
+3. **Clean Edge & Spill Fix:** Feather hair edges softly (`0.5–1 px` micro-feather, never hard jagged cuts) and neutralize any colored room-wall bounce on the neck or jawline.
+4. **Export Settings:** Save a lossless master (`PNG`) plus a portal/print `JPEG` (`92–95%` quality, `24-bit sRGB`, checking `<= 240 KB` if submitting to US State Dept or similar capped portals).
+
+## 7. Verified Color & Contrast Reference Swatches
+| Element | Recommended Studio Swatch | Exact HEX | Notes |
+| :--- | :--- | :--- | :--- |
+| **American Coat / Suit** | True Black / Executive Navy / Charcoal | `#18181B` / `#1E293B` / `#374151` | Matte worsted wool; avoid glossy nylon sheen |
+| **Inner Dress Shirt / Blouse** | Crisp White / Pale Sky Blue / Soft Ivory | `#FAFAFA` / `#DBEAFE` / `#F8F6F0` | Press-crisp collar; centered placket |
+| **Formal Necktie** | Deep Navy / Executive Burgundy / Slate | `#172554` / `#7F1D1D` / `#334155` | Solid or subtle woven texture; zero cartoon patterns |
+| **Collared Polo / Shirt** | Navy / Royal / Burgundy / Forest / Sage | `#1E3A8A` / `#1D4ED8` / `#881337` / `#14532D` / `#4D7C5D` | Avoid white shirt on pure white backdrop |
+| **Studio Backdrops** | Pure White / UKVI Gray / Light ID Blue / Royal Blue | `#FFFFFF` / `#EAECEF` / `#CBE4F9` / `#1D4ED8` | Flat uniform light for IDs; subtle vignette for headshots |
+
+## 8. 4R (`4×6 in` / `1200×1800 px` @ 300 DPI) Print-Sheet Math
+| Sheet Package | Tiles Included | Tile Pixel Size (@ 300 DPI) | Outer Safe Margin | Print Lab Setting |
+| :--- | :--- | :--- | :--- | :--- |
+| **6× Standard 2x2** | 2 cols × 3 rows | `580×580 px` (or `600×600` w/ trim) | `3 mm` (`35 px`) | `100% Actual Size` |
+| **PH Combo (4× 2x2 + 8× 1x1)** | 4 top `2x2` + 8 bottom `1x1` | `580×580` + `290×290 px` | `3 mm` (`35 px`) | `100% Actual Size` |
+| **8× Passport (`35×45 mm`)** | 4 cols × 2 rows (rotated) | `413×531 px` | `3 mm` (`35 px`) | `100% Actual Size` |
+| **24× Compact 1x1** | 4 cols × 6 rows | `290×290 px` | `3 mm` (`35 px`) | `100% Actual Size` |
+
+## 9. Source Photo Triage (Fix vs Quick 30-Second Retake)
+| Source Issue | Can Edit Cleanly? | Action |
+| :--- | :--- | :--- |
+| **Casual T-shirt / messy bedroom background** | Yes | Run face-preserving attire & backdrop swap |
+| **Slight indoor yellow cast or mild oil shine** | Yes | Neutralize WB to `5400K` + light specular reduction |
+| **Compressed Messenger screenshot (`< 450 px`)** | Poor quality | Warn user honestly; ask for original camera file or rear-lens retake |
+| **Extreme wide-angle selfie / head turned >20°** | Risk of distortion | Recommend 30-second rear `2x` lens retake at eye level |
+| **Glasses blocking eyes on Passport/Visa** | Biometric risk | Advise retaking without glasses (US/Schengen/UKVI/DFA reject glasses) |
+
+## 10. Quick Attire & Studio Prompt Modifiers
+| Attire Request | Exact Photographic Prompt Phrase (Zero Slop) |
+| :--- | :--- |
+| **Black American Coat + Tie** | `tailored matte black worsted-wool notch-lapel suit coat, crisp white cotton poplin dress shirt, centered navy silk tie` |
+| **Navy Suit (Open Collar)** | `tailored executive navy wool suit coat over crisp white open-collar dress shirt, clean symmetrical collar points` |
+| **Women's Corporate Blazer** | `structured matte navy or black single-breasted blazer over modest white collared blouse, natural hair resting cleanly over shoulders` |
+| **Colored Collared Polo / Shirt** | `crisp ironed cotton pique collared polo (or oxford button-down) in [EXACT COLOR], centered placket, symmetrical collar` |
+| **Barong Tagalog** | `traditional cream/ecru jusi Barong Tagalog with clean symmetrical vertical pechera embroidery over plain white undershirt` |
+| **Modern Filipiniana** | `structured cream or colored Modern Filipiniana butterfly-sleeve bolero with clean balanced neckline and even shoulder framing` |
+| **Graduation Toga / Sablay** | `matte black academic graduation gown with neatly pressed pleats and [SCHOOL COLOR] hood/stole (or Sablay) over white collar` |
+| **Medical / Corporate Uniform** | `clean ironed white lab coat over neat collared top (or solid corporate polo uniform), blank chest area free of garbled AI text` |
+
+## 11. Lighting & Framing Quick Audit
+| Check | Pass Standard | Fail / Fix |
+| :--- | :--- | :--- |
+| **Eye Level** | Eyes horizontal (`<= 1°` tilt), centered vertically at `56–69%` from bottom | Straighten horizon and re-crop before exporting |
+| **Catchlights** | Soft natural daylight reflection in both eyes | Balance key/fill light; never paint fake glowing irises |
+| **Collar Seam** | Soft ambient shadow under shirt collar matching real neck tone | Blend neck shadow and remove any ghost T-shirt rim |
+| **Hair Edges** | Fine micro-strands cleanly separated from studio backdrop | Re-mask with `0.5–1 px` feather + spill decontamination |
+| **File Export** | `sRGB`, `300 DPI` (`600–1200 px` for `2x2`; `1200×1800 px` for `4R`) | Re-export at `100%` scale without social-app compression |
+
+## 12. Common Failure Modes to Prevent
+- **Avoid:** Mixing tight close-ups with waist-up shots in the same website team grid.
+- **Avoid:** Using inconsistent white balance (half the team warm yellow, half cool blue).
+
+See [`references/rules.md`](./references/rules.md) for strict identity-preservation rules, biometric compliance guardrails, fact-checking protocol, and anti-slop criteria.

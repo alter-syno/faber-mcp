@@ -5,17 +5,17 @@ import { ALL_AGENTS, type CatalogData } from "@/Types/Catalog";
 const data = catalog as CatalogData;
 
 describe("Faber MCP Catalog", () => {
-  it("contains 1174 total skills split into 1142 web and 32 local", () => {
-    expect(data.counts.totalSkills).toBe(1174);
-    expect(data.counts.webSkills).toBe(1142);
+  it("contains 1196 total skills split into 1164 web and 32 local", () => {
+    expect(data.counts.totalSkills).toBe(1196);
+    expect(data.counts.webSkills).toBe(1164);
     expect(data.counts.localSkills).toBe(32);
-    expect(data.skills.filter((s) => s.scope === "web")).toHaveLength(1142);
+    expect(data.skills.filter((s) => s.scope === "web")).toHaveLength(1164);
     expect(data.skills.filter((s) => s.scope === "local")).toHaveLength(32);
   });
 
-  it("contains 154 MCP servers with icon paths", () => {
-    expect(data.counts.mcpServers).toBe(154);
-    expect(data.servers).toHaveLength(154);
+  it("contains 156 MCP servers with icon paths", () => {
+    expect(data.counts.mcpServers).toBe(156);
+    expect(data.servers).toHaveLength(156);
     for (const srv of data.servers) {
       expect(srv.icon.startsWith("/")).toBe(true);
     }

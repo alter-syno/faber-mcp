@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.3.0 — 2026-12-30
+
+- **Added 2 People Appearance, ID Photo & Corporate Headshot suites (`22` new web + local skills → `156` MCP & suite packages · `1,196` total skills: `1,164` web / `32` local-only):**
+  - `faber-id-photo` (11): `faber-2x2-photo`, `faber-1x1-photo`, `faber-passport-pic`, `faber-coat-suit` (American coat/suit & tie), `faber-blazer-lady`, `faber-collar-shirt` (any colored polo/button-down), `faber-barong-attire` (Barong Tagalog & Modern Filipiniana), `faber-toga-grad`, `faber-id-retouch`, and `faber-id-sheet` (print-ready 4R/3R cut sheets).
+  - `faber-headshot` (11): `faber-linkedin-pic`, `faber-exec-portrait`, `faber-uniform-id`, `faber-hair-groom`, `faber-glasses-fix`, `faber-bg-studio`, `faber-pose-angle`, `faber-color-tone`, `faber-team-headshot`, and `faber-photo-prep`.
+  - **Strict Real-Face Identity Lock + Flat Print-Ready Output:** Grounded in verified official specs (`travel.state.gov` 2×2 in / 600–1200 px / 50–69% head height, ICAO 9303 35×45 mm, UKVI digital 600×750 px, PH DFA on-site biometric rules, and 4R 1200×1800 px @ 300 DPI print math), with 200+ combined lines per specialist skill, interactive Ask-First Q&A (`____` custom input), `[VERIFY]` agency checks, and zero AI slop.
+- **Synced entire monorepo:** Updated `install.ps1` / `install.sh` (items `155–156`), all root manifests, `server/` (`1,164` web skills), `client/` (`catalog.json`, `Catalog.test.ts`, SEO/OG metadata), `README.md`, `AGENTS.md`, `rules/AGENTS.md`, `PROMPTS.md`, and rebuilt **Faber Brain** (`graph/index.html`).
+
 ## 6.2.0 — 2026-12-30
 
 - **Added 7 Printing, Custom Apparel, Official Logos/Seals, Merch Design, Celebrations & Souvenirs suites (`77` new web + local skills → `154` MCP & suite packages · `1,174` total skills: `1,142` web / `32` local-only):**

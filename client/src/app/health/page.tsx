@@ -9,7 +9,7 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://fabermcp.vercel.a
 export const metadata: Metadata = {
   title: "Service Status & Usage",
   description:
-    "Check live availability, total anonymous uses, popular skills, and supported AI apps for Faber MCP (154 MCP & suite packages · 1,174 skills by alter-syno).",
+    "Check live availability, total anonymous uses, popular skills, and supported AI apps for Faber MCP (156 MCP & suite packages · 1,196 skills by alter-syno).",
   alternates: { canonical: "/health" },
   openGraph: {
     type: "website",

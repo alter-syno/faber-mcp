@@ -1,0 +1,12 @@
+{
+  "name": "faber-id-photo",
+  "displayName": "Faber ID Photo",
+  "version": "1.0.0",
+  "description": "2x2, 1x1, passport, visa & formal attire ID photos: American coat/suit, blazer, colored collared shirt, Barong Tagalog, graduation toga, natural retouch, and 4R print sheets.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "repository": "https://github.com/alter-syno/faber-mcp"
+}

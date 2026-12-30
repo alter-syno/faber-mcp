@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Faber MCP",
   },
   description:
-    "Browse 1,174 AI agent skills (1,142 web, 32 local) and 154 MCP & suite packages created by alter-syno — covering Printing, Custom Apparel/Jerseys, PVC IDs, ID Laces, Mugs, Official Barangay/School Seals, Logos, Calendars, Souvenirs & Celebrations (flat print-ready templates), Local Dev MCPs, Cloud, Data-Eng, Rust-Go, UX-Res, Freelance, 3D-Art, Non-Tech Guides, Browser, and Dev/Web/QA.",
+    "Browse 1,196 AI agent skills (1,164 web, 32 local) and 156 MCP & suite packages created by alter-syno — covering 2x2/Passport ID Photos & Formal Attire, Corporate Headshots, Printing, Custom Apparel/Jerseys, PVC IDs, ID Laces, Mugs, Official Barangay/School Seals, Logos, Calendars, Souvenirs & Celebrations (flat print-ready templates), Local Dev MCPs, Cloud, Data-Eng, Rust-Go, UX-Res, Freelance, 3D-Art, Non-Tech Guides, Browser, and Dev/Web/QA.",
   keywords: [
     "Faber MCP",
     "MCP server",
@@ -54,13 +54,13 @@ export const metadata: Metadata = {
     siteName: "Faber MCP",
     title: "Faber MCP — AI Skills & MCP Server Library",
     description:
-      "1,174 skills and 154 MCP & suite packages by alter-syno for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
+      "1,196 skills and 156 MCP & suite packages by alter-syno for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Faber MCP — AI Skills & MCP Server Library",
     description:
-      "1,174 skills and 154 MCP & suite packages by alter-syno for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
+      "1,196 skills and 156 MCP & suite packages by alter-syno for local IDEs, CLIs, Claude Web, ChatGPT Web, and Gemini Web.",
   },
 };
 
@@ -72,14 +72,14 @@ const jsonLd = {
       name: "Faber MCP",
       url: SITE_URL,
       description:
-        "Browse 1,174 AI agent skills and 154 MCP & suite packages by alter-syno for local IDEs, CLIs, and web chats.",
+        "Browse 1,196 AI agent skills and 156 MCP & suite packages by alter-syno for local IDEs, CLIs, and web chats.",
     },
     {
       "@type": "SoftwareApplication",
       name: "Faber MCP Library",
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Windows, macOS, Linux, Web",
-      softwareVersion: "6.2.0",
+      softwareVersion: "6.3.0",
       url: SITE_URL,
       codeRepository: "https://github.com/alter-syno/faber-mcp",
       license: "https://opensource.org/licenses/MIT",
@@ -92,7 +92,7 @@ const jsonLd = {
       sameAs: ["https://github.com/alter-syno/faber-mcp"],
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       description:
-        "Open-source suite of 154 MCP & suite packages and 1,174 AI agent skills covering Printing, Custom Apparel/Jerseys, PVC IDs, Lanyards, Mugs, Official Seals & Logos, Calendars, Souvenirs & Celebrations (flat print-ready templates), Local Dev MCPs, Cloud, Data-Eng, Rust-Go, Engineering, Growth & Media, Non-Tech Guides, and Dev/Web/QA.",
+        "Open-source suite of 156 MCP & suite packages and 1,196 AI agent skills covering 2x2/Passport ID Photos & Formal Attire, Corporate Headshots, Printing, Custom Apparel/Jerseys, PVC IDs, Lanyards, Mugs, Official Seals & Logos, Calendars, Souvenirs & Celebrations (flat print-ready templates), Local Dev MCPs, Cloud, Data-Eng, Rust-Go, Engineering, Growth & Media, Non-Tech Guides, and Dev/Web/QA.",
     },
   ],
 };

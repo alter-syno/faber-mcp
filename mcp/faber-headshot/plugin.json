@@ -1,0 +1,12 @@
+{
+  "name": "faber-headshot",
+  "displayName": "Faber Headshot",
+  "version": "1.0.0",
+  "description": "Corporate headshots, LinkedIn portraits, work/school uniform IDs, hair & glasses cleanup, studio backdrops, skin-tone color matching, and DIY phone capture prep.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  },
+  "repository": "https://github.com/alter-syno/faber-mcp"
+}

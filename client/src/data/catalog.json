@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-29T18:59:15.000Z",
+  "generatedAt": "2026-12-30T08:22:10.000Z",
   "hubUrl": "https://fabermcp.vercel.app/mcp",
   "skillsDirectoryUrl": "https://fabermcp.vercel.app/skills",
   "bundleZipUrl": "https://fabermcp.vercel.app/downloads/faber-web-skills.zip",
   "counts": {
-    "totalSkills": 1174,
-    "webSkills": 1142,
+    "totalSkills": 1196,
+    "webSkills": 1164,
     "localSkills": 32,
-    "mcpServers": 154
+    "mcpServers": 156
   },
   "skills": [
     {
@@ -103,6 +103,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-1x1-photo",
+      "description": "Builds sharp 1x1 inch (25.4x25.4 mm) and 1.5x1.5 ID photos with tighter collar framing and high-DPI sharpening so faces stay crisp at small print sizes.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-1x1-photo.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-1x1-photo",
+      "zipUrl": "/api/skill-zip?skill=faber-1x1-photo",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-1x1-photo",
+      "suite": "Faber ID Photo"
+    },
+    {
       "name": "faber-2fa-plan",
       "description": "Upgrades critical accounts off vulnerable SMS codes onto TOTP authenticator apps, passkeys, or hardware security keys. Part of Faber Cyber (Security & Ops).",
       "category": "Security & Ops",
@@ -114,6 +125,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-2x2-photo",
+      "description": "Prepares print-ready 2x2 inch (51x51 mm, 600x600 px @ 300 DPI) ID photos with verified 50-69% head-height framing, studio background, and strict real-face preservation.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-2x2-photo.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-2x2-photo",
+      "zipUrl": "/api/skill-zip?skill=faber-2x2-photo",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-2x2-photo",
+      "suite": "Faber ID Photo"
     },
     {
       "name": "faber-30-60-90",
@@ -1151,6 +1173,17 @@
       "suite": "Faber Celebrate"
     },
     {
+      "name": "faber-barong-attire",
+      "description": "Generates authentic, identity-preserving Barong Tagalog and Modern Filipiniana / Mestiza formal portrait attire for government, academic, oath-taking, and corporate IDs.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-barong-attire.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-barong-attire",
+      "zipUrl": "/api/skill-zip?skill=faber-barong-attire",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-barong-attire",
+      "suite": "Faber ID Photo"
+    },
+    {
       "name": "faber-base-rate",
       "description": "Anchors ambitious plans (timelines, launch revenue, pass rates, budgets) against real historical reference classes to beat planning fallacy. Part of Faber Think (Critical Thinking).",
       "category": "Critical Thinking",
@@ -1258,6 +1291,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-bg-proto",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-bg-proto",
       "suite": "Faber Board & RPG"
+    },
+    {
+      "name": "faber-bg-studio",
+      "description": "Matches exact studio background colors (pure white, light/royal blue, neutral gray, warm cream) to agency rules, hair tone, and attire contrast with clean edge separation.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-bg-studio.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-bg-studio",
+      "zipUrl": "/api/skill-zip?skill=faber-bg-studio",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-bg-studio",
+      "suite": "Faber Headshot"
     },
     {
       "name": "faber-bi-semantic",
@@ -1378,6 +1422,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-blazer-lady",
+      "description": "Swaps casual tops into tailored women's corporate blazers, collared blouses, or smart-formal office attire with natural shoulder drape and clean hair-over-blazer blending.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-blazer-lady.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-blazer-lady",
+      "zipUrl": "/api/skill-zip?skill=faber-blazer-lady",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-blazer-lady",
+      "suite": "Faber ID Photo"
     },
     {
       "name": "faber-blocker-fix",
@@ -2588,6 +2643,17 @@
       "suite": "Faber Print Shop"
     },
     {
+      "name": "faber-coat-suit",
+      "description": "Creates realistic, identity-safe formal American coat (business suit, dress shirt, tie/open-collar) attire swaps with natural neck blending and studio lighting.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-coat-suit.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-coat-suit",
+      "zipUrl": "/api/skill-zip?skill=faber-coat-suit",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-coat-suit",
+      "suite": "Faber ID Photo"
+    },
+    {
       "name": "faber-code-lab",
       "description": "Designs progressive coding exercises with starter files, automated unit-test checks, tiered hints, and clean reference solutions. Part of Faber Teach Tech (Education & Work).",
       "category": "Education & Work",
@@ -2660,6 +2726,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-collar-shirt",
+      "description": "Swaps everyday tops into clean collared polo shirts or button-down shirts in any requested color matched to skin undertone and ID background contrast.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-collar-shirt.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-collar-shirt",
+      "zipUrl": "/api/skill-zip?skill=faber-collar-shirt",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-collar-shirt",
+      "suite": "Faber ID Photo"
+    },
+    {
       "name": "faber-collection-log",
       "description": "Sets up a clean spreadsheet/Markdown catalog tracking purchase price, condition grade, serials, photos, and insurance replacement value. Part of Faber Vintage (Everyday).",
       "category": "Everyday",
@@ -2706,6 +2783,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-color-tone",
+      "description": "Recommends flattering coat, blazer, collared shirt, and tie colors matched to warm, cool, or neutral skin undertones and studio backdrop contrast.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-color-tone.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-color-tone",
+      "zipUrl": "/api/skill-zip?skill=faber-color-tone",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-color-tone",
+      "suite": "Faber Headshot"
     },
     {
       "name": "faber-comm",
@@ -4462,6 +4550,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-exec-portrait",
+      "description": "Designs high-impact executive and keynote speaker portraits with 3/4 shoulder posing, directional studio lighting, and press-ready framing.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-exec-portrait.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-exec-portrait",
+      "zipUrl": "/api/skill-zip?skill=faber-exec-portrait",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-exec-portrait",
+      "suite": "Faber Headshot"
+    },
+    {
       "name": "faber-expected-val",
       "description": "Evaluates uncertain choices using probability-weighted payoffs while explicitly screening out ruin risk. Part of Faber Think (Critical Thinking).",
       "category": "Critical Thinking",
@@ -5451,6 +5550,17 @@
       "suite": "Faber Souvenirs"
     },
     {
+      "name": "faber-glasses-fix",
+      "description": "Eliminates bright white screen reflections, green/purple anti-reflective glare, and dark frame shadows over the eyes while keeping real eyes sharp and natural.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-glasses-fix.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-glasses-fix",
+      "zipUrl": "/api/skill-zip?skill=faber-glasses-fix",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-glasses-fix",
+      "suite": "Faber Headshot"
+    },
+    {
       "name": "faber-glossary",
       "description": "Builds a consistent bilingual term list (term, translation, context, usage note) for teams or projects. Use for glossary, term list, consistent terminology.",
       "category": "Language",
@@ -5799,6 +5909,17 @@
       "suite": "Faber Events"
     },
     {
+      "name": "faber-hair-groom",
+      "description": "Polishes stray flyaway hairs, unruly cowlicks, and uneven beard/stubble edges for formal IDs and headshots without changing the person's real hairstyle or hairline.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-hair-groom.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-hair-groom",
+      "zipUrl": "/api/skill-zip?skill=faber-hair-groom",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-hair-groom",
+      "suite": "Faber Headshot"
+    },
+    {
       "name": "faber-hair-type",
       "description": "Tailors wash frequency, detangling, and heat protection to straight, wavy, curly, coily, fine, or color-treated hair. Part of Faber Beauty (Everyday).",
       "category": "Everyday",
@@ -5871,6 +5992,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-headshot",
+      "description": "Corporate headshots, LinkedIn portraits, work/school uniform IDs, hair & glasses cleanup, studio backdrops, skin-tone color matching, and DIY phone capture prep.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-headshot.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-headshot",
+      "zipUrl": "/api/skill-zip?skill=faber-headshot",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-headshot",
+      "suite": "Faber Headshot"
     },
     {
       "name": "faber-health-info",
@@ -6237,6 +6369,17 @@
       "suite": "Faber ID & Merch"
     },
     {
+      "name": "faber-id-photo",
+      "description": "2x2, 1x1, passport, visa & formal attire ID photos: American coat/suit, blazer, colored collared shirt, Barong Tagalog, graduation toga, natural retouch, and 4R print sheets.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-id-photo.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-id-photo",
+      "zipUrl": "/api/skill-zip?skill=faber-id-photo",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-id-photo",
+      "suite": "Faber ID Photo"
+    },
+    {
       "name": "faber-id-renew",
       "description": "Prepares required documents, appointment steps, photo rules, and verification links for ID renewals without wasted trips. Part of Faber Life Admin (Everyday).",
       "category": "Everyday",
@@ -6248,6 +6391,28 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-id-retouch",
+      "description": "Cleans up flyaway hairs, oily forehead shine, uneven shadows, and distracting backgrounds while strictly keeping the person's real face, pores, and identity intact.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-id-retouch.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-id-retouch",
+      "zipUrl": "/api/skill-zip?skill=faber-id-retouch",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-id-retouch",
+      "suite": "Faber ID Photo"
+    },
+    {
+      "name": "faber-id-sheet",
+      "description": "Arranges exact 2x2, 1x1, and 35x45 mm ID photos onto saveable 4R (4x6 in) or 3R photo-paper templates at 300 DPI with crisp cut guides for any photo shop.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-id-sheet.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-id-sheet",
+      "zipUrl": "/api/skill-zip?skill=faber-id-sheet",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-id-sheet",
+      "suite": "Faber ID Photo"
     },
     {
       "name": "faber-idempotency",
@@ -7008,6 +7173,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-linkedin-pic",
+      "description": "Crafts authentic, approachable LinkedIn and CV headshots (400x400+ px) with natural eye contact, smart-professional attire, and subtle depth-of-field backgrounds.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-linkedin-pic.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-linkedin-pic",
+      "zipUrl": "/api/skill-zip?skill=faber-linkedin-pic",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-linkedin-pic",
+      "suite": "Faber Headshot"
     },
     {
       "name": "faber-linux-diag",
@@ -8622,6 +8798,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-passport-pic",
+      "description": "Enforces verified ICAO 9303 biometric rules for Schengen/EU (35x45 mm), US (2x2 in), UKVI digital (600x750 px), and Philippine DFA on-site photo requirements.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-passport-pic.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-passport-pic",
+      "zipUrl": "/api/skill-zip?skill=faber-passport-pic",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-passport-pic",
+      "suite": "Faber ID Photo"
+    },
+    {
       "name": "faber-pastry-sched",
       "description": "Sequences overnight cold-ferments, make-ahead fillings, oven-temperature blocks, and packaging for weekend cottage-bakery orders. Part of Faber Baking (Everyday).",
       "category": "Everyday",
@@ -9345,6 +9532,17 @@
       "suite": "Faber Merch Design"
     },
     {
+      "name": "faber-photo-prep",
+      "description": "Step-by-step smartphone setup (window lighting, plain wall spacing, rear 2x zoom, resolution settings) to capture a razor-sharp base photo for ID or formal attire editing.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-photo-prep.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-photo-prep",
+      "zipUrl": "/api/skill-zip?skill=faber-photo-prep",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-photo-prep",
+      "suite": "Faber Headshot"
+    },
+    {
       "name": "faber-phrase-pack",
       "description": "Builds 15–25 immediately usable phrases for a specific real-life situation with literal meaning, polite register, and easy pronunciation. Part of Faber Lang Learn (Everyday).",
       "category": "Everyday",
@@ -9635,6 +9833,17 @@
       "zipUrl": null,
       "tools": [],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-pose-angle",
+      "description": "Coaches exact camera height, subtle chin-forward posture, shoulder alignment, and relaxed expression so DIY phone shots look like a pro studio before any editing.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pose-angle.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pose-angle",
+      "zipUrl": "/api/skill-zip?skill=faber-pose-angle",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-pose-angle",
+      "suite": "Faber Headshot"
     },
     {
       "name": "faber-post-event",
@@ -12804,6 +13013,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-team-headshot",
+      "description": "Standardizes crop ratio, eye-line height, lighting direction, backdrop HEX, and dress code across 5-200 employee or org-chart headshots.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-team-headshot.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-team-headshot",
+      "zipUrl": "/api/skill-zip?skill=faber-team-headshot",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-team-headshot",
+      "suite": "Faber Headshot"
+    },
+    {
       "name": "faber-team-order",
       "description": "Organizes player/employee names, jersey numbers, sizes, cuts, and payment status cleanly so zero wrong numbers get printed. Part of Faber Apparel (Creative & Media).",
       "category": "Creative & Media",
@@ -13165,6 +13385,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-toga-grad",
+      "description": "Prepares clean, identity-safe graduation portrait specs and attire prompts for academic togas, university hoods/stoles, Sablay sashes, and mortarboard caps.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-toga-grad.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-toga-grad",
+      "zipUrl": "/api/skill-zip?skill=faber-toga-grad",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-toga-grad",
+      "suite": "Faber ID Photo"
+    },
+    {
       "name": "faber-token-arch",
       "description": "Structures clean CSS variables / JSON design tokens so theming, dark mode, and brand updates take 1 edit instead of 400 hex find-replaces. Part of Faber Design Sys (Programming & Engineering).",
       "category": "Programming & Engineering",
@@ -13440,6 +13671,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-ugc-brief",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-ugc-brief",
       "suite": "Faber Ecom"
+    },
+    {
+      "name": "faber-uniform-id",
+      "description": "Swaps casual clothing into neat, accurate work or school uniforms (scrubs, lab coats, polo uniforms, aviation/hospitality/security attire) with clean collar and badge zones.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-uniform-id.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-uniform-id",
+      "zipUrl": "/api/skill-zip?skill=faber-uniform-id",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-uniform-id",
+      "suite": "Faber Headshot"
     },
     {
       "name": "faber-uniform-prep",
@@ -15840,6 +16082,24 @@
       "category": "Creative & Media",
       "icon": "/icons/mcp/faber-souvenirs.svg",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-souvenirs",
+      "scope": "web"
+    },
+    {
+      "name": "faber-id-photo",
+      "displayName": "Faber ID Photo",
+      "description": "2x2, 1x1, passport, visa & formal attire ID photos: American coat/suit, blazer, colored collared shirt, Barong Tagalog, graduation toga, natural retouch, and 4R print sheets.",
+      "category": "Creative & Media",
+      "icon": "/icons/mcp/faber-id-photo.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-id-photo",
+      "scope": "web"
+    },
+    {
+      "name": "faber-headshot",
+      "displayName": "Faber Headshot",
+      "description": "Corporate headshots, LinkedIn portraits, work/school uniform IDs, hair & glasses cleanup, studio backdrops, skin-tone color matching, and DIY phone capture prep.",
+      "category": "Creative & Media",
+      "icon": "/icons/mcp/faber-headshot.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-headshot",
       "scope": "web"
     }
   ]
