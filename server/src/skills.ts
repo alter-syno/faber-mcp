@@ -77,8 +77,8 @@ export function loadAllSkills(skillsDir: string, options: { webOnly?: boolean } 
     }
     const globalGate = [
       "> **Mandatory Interactive Ask-First Gate (All Faber Skills & Agents):**",
-      "> Whenever you have questions or key details are missing (level/audience, template/format, length/scope, style, stack, or data), **STOP and ask the user FIRST** before generating a full draft or final output (unless the user says \"skip\" or \"use defaults\").",
-      "> Use **interactive prompted choice buttons / text-input widgets** when supported (Gemini, ChatGPT, Claude, IDEs); otherwise format questions as short numbered choices plus a blank fill-in line (`____`).",
+      "> Whenever you have questions or key details are missing (level/audience, template/format, length/scope, style, stack, or data), **STOP and ask the user FIRST** before generating a full draft or final output (unless the user says \"skip\" or \"use defaults\", or is continuing an active chat like \"Can you make this too?\" / \"And this too\").",
+      "> Use **native clickable interactive choice widgets** when supported; on plain-chat hosts (like Gemini Web), present clean structured numbered questions with **`A / B / C / D` choices + `Optional custom input: ____`**.",
     ].join("\n");
     content = `${globalGate}\n\n${content}`;
     map.set(entry.name, {

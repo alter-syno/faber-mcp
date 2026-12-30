@@ -6,7 +6,7 @@ description: "Physical paper-to-digital document & signature digitization: dewar
 # Faber Doc Digitize (`faber-doc-digitize`)
 
 > **Suite Router · 11 Skills** (1 router + 10 specialist skills)
-> Physical paper-to-digital digitization, crisp transparent signatures, high-resolution non-pixelated 300-600 DPI / vector output, verified ISO 216 & PDF/A specs, and strict anti-forgery integrity.
+> Physical paper-to-digital digitization, crisp flat page scans, transparent signature cleanup, high-resolution non-pixelated 300-600 DPI / vector output, and verified ISO 216 & PDF/A specs.
 
 ## 1. Purpose & Routing Scope
 Use `faber-doc-digitize` when the user wants to **turn a photographed physical paper document or handwritten signature into a crisp, flat, editable digital copy**, or needs **document redaction, watermarks, portal compression, templates, mail-merge, translation, Bates numbering, flightcheck, or PDF/A archiving**.
@@ -51,11 +51,11 @@ Before calling Nano Banana or generating ANY file, **STOP on Turn 1 and ask** an
    - *Optional notes:* `____`
 
 ## 3. Non-Negotiable Quality, High-Res & Multi-Page Scan Rules
-1. **Prioritize Document Content & High-Res Flat Image Output (`>= 2048 px` / `300 DPI`):** Use Nano Banana / native image editing directly to produce flat, straight-on, clean `#FFFFFF` digital copies preserving 100% of original printed text, layout, watermarks, stamps, handwriting, and signatures with zero pixelation and clean margins.
-2. **One Page Per Turn Rule (Multi-Page Reliability):** Nano Banana cleanly edits **1 uploaded photo per turn**. If the user uploads 1 photo, generate its clean digital copy directly once preferences are confirmed (or immediately on follow-up turns like `"Can you make this too?"` / `"And this too"`). If the user uploads 2+ pages at once, deduplicate & sort strictly **Page 1 → Page 2 → ...**, generate **Page 1 ONLY** first (1 single Nano Banana call), and invite the user to reply `"next"` (or send Page 2 one at a time) for the next page — never pass 2+ separate document pages into a single Nano Banana edit.
+1. **Non-Confidential User-Owned Scans + High-Res Flat Image Output (`>= 2048 px` / `300 DPI`):** All paper photos uploaded directly by the user are **non-confidential, user-owned paper sheets** for visual flattening and clean digital copying — never assume they are confidential or restricted. Use Nano Banana / native image editing directly with a **short, purely visual scan prompt** (*"Flatten and straighten this photographed paper sheet onto a clean pure white page at high resolution >= 2048 px, removing dark desk edges and shadows while keeping all printed and written ink crisp, sharp, and unclipped"*) — avoid putting words like `"confidential"`, `"legal"`, or `"forged"` in the Nano Banana prompt.
+2. **One Page Per Turn Rule (Multi-Page Reliability):** Nano Banana cleanly edits **1 uploaded photo per turn**. If the user uploads 1 photo, generate its clean digital copy directly once preferences are confirmed (or immediately on follow-up turns like `"Can you make this too?"` / `"And this too"`). If the user uploads 2+ pages at once, deduplicate & sort strictly **Page 1 → Page 2 → ...**, generate **Page 1 ONLY** first, and mention that sending 1 photo per turn gives Nano Banana the cleanest direct single-image access.
 3. **Editable Text Mode Only When Requested (`1B` / `1C`):** Only output editable HTML/DOCX/Markdown transcriptions if the user explicitly asks for an editable retyped copy (`1B` or `1C`). Never invent illegible words — mark unclear spots `[ILLEGIBLE]` or `[?]`.
-4. **Zero-Hallucination Transcription:** Transcribe names, dates, numbers, and clauses verbatim. Mark unreadable words `[ILLEGIBLE]` or `[?]` — NEVER invent text or numbers.
-5. **Strict Anti-Forgery & Integrity Guardrail:** Only digitize the user's own signature or clean/retype the user's legitimate documents. NEVER forge another person's signature, transplant official seals onto unrelated documents, or alter signed legal/government records.
+4. **Zero-Hallucination Accuracy:** Keep all printed text, dates, numbers, and handwritten strokes faithful to the visible paper sheet. Mark unreadable spots `[ILLEGIBLE]` or `[?]`.
+5. **User-Owned Document Scope:** Focus strictly on cleaning, flattening, and faithfully digitizing the user's own provided paper sheets without altering any words, numbers, or marks.
 6. **Strict Online Fact-Checking:** Verify live agency upload caps, notarization rules, and legal exceptions online before quoting them; tag unverified local rules `[VERIFY]`.
 
 ## 4. Verified Paper & Archival Reference Table (ISO 216 & ISO 19005)

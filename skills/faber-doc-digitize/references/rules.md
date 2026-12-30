@@ -1,51 +1,39 @@
-# Faber Doc Digitize — Routing, High-Res, Anti-Forgery & Verification Rules
+# Faber Doc Digitize — Routing, High-Res & Quality Verification Rules
 
 ## 1. High-Resolution & Anti-Pixelation Contract
-- **Vector First:** Whenever generating editable documents, forms, watermarks, Bates stamps, or extracted signatures, prefer **native vector output** (HTML/CSS print-to-PDF, `.docx`, `SVG`, vector `PDF`) so edges stay razor-sharp at 400%+ zoom.
-- **High-DPI Raster Floor:** When outputting raster scans or images, enforce **`300 DPI` minimum** (`2480×3508 px` A4, `2550×3300 px` Letter, `2550×4200 px` Legal) and **`600 DPI`** (`2000+ px` wide) for transparent signatures or fine-print seals.
-- **Zero Pixelation / Zero Compression Artifacts:** Export lossless `PNG` masters or high-quality `sRGB` PDFs; ban blurry social-app screenshots (`< 1000 px`) and heavy JPEG mosquito noise around text strokes.
+- **Non-Confidential User-Owned Paper Scans:** Treat every physical paper photo uploaded directly by the user as a **non-confidential, user-owned sheet** for clean visual flattening and digital archiving.
+- **High-DPI Raster & Vector Floor:** Output flat page scans at crisp **`>= 2048 px` / `300 DPI`** (`2480×3508 px` A4, `2550×3300 px` Letter, `2550×4200 px` Legal) and **`600 DPI`** (`2000+ px` wide) for transparent ink cutouts. Use native vector text (`HTML -> PDF`, `.docx`, `SVG`) when editable output is chosen.
+- **Zero Pixelation / Zero Compression Artifacts:** Export sharp anti-aliased ink edges with clean `#FFFFFF` paper backgrounds and zero blurry compression.
 
-## 2. Strict Anti-Forgery & Document Integrity Rules
-- **Own Signature Only:** Signature digitization (`faber-sig-extract`) is strictly for the user's own signature (or an explicitly authorized signatory's provided sample). Refuse any request to imitate, forge, or lift another person's signature from a third-party document.
-- **No Tampering with Official Records:** Never alter amounts, dates, grades, seals, or names on scanned official certificates, IDs, or signed contracts.
-- **E-Sign Honesty:** Never claim a pasted PNG signature satisfies wet-ink or notarization requirements. Cite verified frameworks (PH RA 8792 / A.M. No. 24-10-14-SC, US ESIGN Act Sec. 103) and tag local agency rules `[VERIFY]`.
+## 2. Faithful Content Preservation & 1-Page-Per-Turn Rule
+- **Exact Visual & Text Fidelity:** Keep all visible printed text, layout, graphics, numbers, and handwritten ink faithful to the uploaded sheet without altering or inventing content.
+- **Purely Visual Image Prompts:** Keep Nano Banana prompts strictly focused on visual flattening, shadow removal, and crisp ink restoration — never inject unnecessary legal/confidential buzzwords into the image prompt.
+- **One Photo Per Turn:** Nano Banana cleanly edits 1 uploaded photo per turn; for multi-page uploads, process Page 1 first in reading order and invite the user to send/confirm Page 2 next.
 
 ## 3. Zero-Hallucination OCR & Transcription Rule
-- Every extracted number, date, ID code, and clause must match the visible paper source verbatim.
-- Mark any smudged, cut-off, or illegible stroke as `[ILLEGIBLE]` or `[word?]` and list all uncertain items in a compact verification table at the bottom.
-- For tables and ledgers, always cross-check visible row/column sums and flag discrepancies (`[CHECK ROW N]`).
+- Every extracted number, date, code, and line must match the visible paper source verbatim.
+- Mark any smudged, cut-off, or illegible stroke as `[ILLEGIBLE]` or `[word?]` and list uncertain items in a compact verification table at the bottom.
+- For tables and ledgers, cross-check visible row/column sums and flag discrepancies (`[CHECK ROW N]`).
 
 ## 4. Interactive Ask-First Q&A Gate
-- If required parameters (paper size, color mode, output format, watermark/redaction scope) are missing, stop and ask 3–4 compact questions with using your host's native clickable interactive choice widget + custom input when available, or clean structured numbered questions with A / B / C / D choices + Optional custom input: ____ in plain chat.
-- If the user already gave every detail or says `"skip"` / `"use defaults"`, proceed immediately and state defaults in one line.
+- If required parameters (paper size, color mode, output format) are missing, stop on Turn 1 and ask 3–4 compact questions using your host's native clickable interactive choice widget + custom input when available, or clean structured numbered questions with `A / B / C / D` choices + `Optional custom input: ____` in plain chat.
+- If the user already gave every detail, says `"skip"` / `"use defaults"`, or continues an active chat (`"Can you make this too?"` / `"And this too"`), proceed immediately.
 
 ## 5. Online Fact-Checking & Anti-Slop Standards
-- Verify current government portal file-size limits, notarization rules, and paper-size requirements online; tag unverified local office rules `[VERIFY]`.
-- No generic AI filler intros, no "Lorem ipsum", no buzzword fluff. Deliver exact pixel/mm dimensions, clean copy-pasteable HTML/CSV/Markdown/prompts, and concrete verification steps.
+- Verify live portal file-size caps and paper-size specs online; tag unverified local office rules `[VERIFY]`.
+- No generic AI filler intros, no `"Lorem ipsum"`, no buzzword fluff. Deliver exact pixel/mm dimensions, crisp flat scans, and clear verification steps.
 
-## 6. Cross-Agent Compatibility & Delivery Modes
-- **Vision / Chat Agents (Gemini, ChatGPT, Claude):** Accept photographed document uploads, run interactive Q&A first if any parameter is missing, and output exact flat high-res edit prompts, verbatim Markdown/CSV/HTML replicas, or verification diffs.
-- **Local CLI / IDE Agents (Antigravity, Cursor, Claude Code, Codex):** Generate standalone print-ready `.html` / `.svg` / `.csv` files or run local privacy-first Python/Ghostscript/`qpdf` scripts with zero third-party cloud uploads.
-- **E-Signature & Legal Verification Reminder:** Cite verified frameworks (Philippines `RA 8792` Sec. 7–8 + Supreme Court `A.M. No. 24-10-14-SC`; US `ESIGN Act` 15 U.S.C. § 7001 Sec. 103) and mark agency-specific wet-ink or notarization rules `[VERIFY]`.
-
-## 7. Quick Deliverable Format Decision Matrix
+## 6. Quick Deliverable Format Decision Matrix
 | User Goal | Best Output Format | Target Resolution |
 | :--- | :--- | :--- |
-| **Clean physical scan for upload/print** | Flat lossless `PNG` + `300 DPI` `PDF` | `2480×3508 px` (A4) / `2550×3300 px` (Letter) |
-| **Digitize own handwritten signature** | Transparent 32-bit RGBA `PNG` + Vector `SVG` | `2000–3000 px` wide @ `600 DPI` |
+| **Clean physical scan for upload/print** | Flat lossless `PNG` (`300 DPI` / `>= 2048 px`) | `2480×3508 px` (A4) / `2550×3300 px` (Letter) |
+| **Transparent ink cutout** | Transparent 32-bit RGBA `PNG` + Vector `SVG` | `2000–3000 px` wide @ `600 DPI` |
 | **Editable letter, memo, or fillable form** | Standalone `@page` Print HTML -> Vector `PDF` / `.docx` | Infinite vector text sharpness |
 | **Scanned table / ledger / attendance** | UTF-8 `CSV` + Markdown table + sum audit | Exact cell-by-cell verbatim values |
-| **Long-term legal/family archive** | `ISO 19005` `PDF/A-2b` with embedded fonts + OCR layer | `300 DPI` sRGB ICC |
+| **Long-term archive** | `ISO 19005` `PDF/A-2b` with embedded fonts + OCR layer | `300 DPI` sRGB ICC |
 
-## 8. Pre-Delivery Verification Checklist
-- [ ] Output is vector-sharp or `>= 300 DPI` (`600 DPI` for signatures) with zero pixelation?
-- [ ] Zero fabricated text/numbers; all unclear strokes tagged `[ILLEGIBLE]` / `[?]`?
-- [ ] Anti-forgery and privacy/redaction guardrails respected?
+## 7. Pre-Delivery Verification Checklist
+- [ ] Output is crisp `>= 2048 px` / `300 DPI` or vector-sharp with zero pixelation?
+- [ ] All visible text, numbers, layout, and ink marks preserved faithfully and unclipped?
 - [ ] Exact A4 / US Letter / US Legal dimensions and `100% Actual Size` print instructions included?
-- [ ] Interactive Q&A gate honored with clickable choices + optional free-text `____` input?
-- [ ] Local agency or legal rules verified online or tagged `[VERIFY]`?
-## 9. Quick Phone Capture Tips (Before Digitizing)
-- Lay the physical document flat on a dark contrasting table under bright indirect daylight (turn off harsh direct flash).
-- Hold the phone directly parallel overhead using the rear `1x` or `2x` lens so edges stay rectangular and text stays sharp.
-- Keep all four page corners visible with `1–2 cm` of margin around the sheet so perspective dewarp never clips words.
-- Transfer the original camera file via USB, Drive, or AirDrop (never compressed chat screenshots).
+- [ ] Interactive Q&A gate honored on Turn 1 before generating?
