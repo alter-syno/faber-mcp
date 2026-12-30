@@ -1,0 +1,13 @@
+{
+  "name": "faber-souvenirs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Souvenirs — Calendars, plaques & event giveaways: wall calendars, desk/pocket calendars, planners/notebooks, hand fans & umbrellas, keychains/magnets/pins, acrylic plaques & trophies, eco-pouches, sticker packs, budget mixes, and packaging inserts.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

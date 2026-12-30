@@ -4,10 +4,10 @@
   "skillsDirectoryUrl": "https://fabermcp.vercel.app/skills",
   "bundleZipUrl": "https://fabermcp.vercel.app/downloads/faber-web-skills.zip",
   "counts": {
-    "totalSkills": 1097,
-    "webSkills": 1065,
+    "totalSkills": 1174,
+    "webSkills": 1142,
     "localSkills": 32,
-    "mcpServers": 147
+    "mcpServers": 154
   },
   "skills": [
     {
@@ -690,6 +690,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-apparel",
+      "description": "Custom clothing & jerseys: full-sublimation jersey specs, DTF vs screen/sublimation/embroidery, size grading, fabric picks, heat-press settings, exact placement, embroidery prep, team rosters, QC, and merch drops.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-apparel.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-apparel",
+      "zipUrl": "/api/skill-zip?skill=faber-apparel",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-apparel",
+      "suite": "Faber Apparel"
+    },
+    {
       "name": "faber-appliance-diag",
       "description": "Walks through safe external checks (power, filters, leveling, seals, error codes) and draws a hard safety line on high-voltage/sealed-system repairs. Part of Faber Home (Home & DIY).",
       "category": "Home & DIY",
@@ -987,6 +998,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-backdrop-des",
+      "description": "Sizes stage tarps and photo walls (`6×8 ft`, `8×10 ft`) with standing-head height clearance so guests don't block the honoree's name in every photo! Part of Faber Celebrate (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-backdrop-des.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-backdrop-des",
+      "zipUrl": "/api/skill-zip?skill=faber-backdrop-des",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-backdrop-des",
+      "suite": "Faber Celebrate"
+    },
+    {
       "name": "faber-backfill-op",
       "description": "Reprocesses months of historical data cleanly in controlled chunks without overwhelming production DBs or blowing warehouse budgets. Part of Faber Data Eng (Product & Data).",
       "category": "Product & Data",
@@ -1033,6 +1055,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-badge-stamp",
+      "description": "Creates charming circular/shield stamps for cafes, bakeries, barbershops, craft makers, and rubber stamps with crisp 1-color vector contrast. Part of Faber Logo & Seal (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-badge-stamp.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-badge-stamp",
+      "zipUrl": "/api/skill-zip?skill=faber-badge-stamp",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-badge-stamp",
+      "suite": "Faber Logo & Seal"
     },
     {
       "name": "faber-bake-maps",
@@ -1107,6 +1140,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-baptism-kit",
+      "description": "Prepares warm Ninong/Ninang (godparent) invitation cards, souvenir tags, candle/towel labels, and reception print checklist. Part of Faber Celebrate (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-baptism-kit.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-baptism-kit",
+      "zipUrl": "/api/skill-zip?skill=faber-baptism-kit",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-baptism-kit",
+      "suite": "Faber Celebrate"
+    },
+    {
       "name": "faber-base-rate",
       "description": "Anchors ambitious plans (timelines, launch revenue, pass rates, budgets) against real historical reference classes to beat planning fallacy. Part of Faber Think (Critical Thinking).",
       "category": "Critical Thinking",
@@ -1118,6 +1162,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-batch-data",
+      "description": "Prepares bulletproof spreadsheets for 50–500 PVC IDs, certificates, race bibs, and jersey rosters for Illustrator/CorelDRAW/Canva Bulk Create. Part of Faber ID & Merch (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-batch-data.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-batch-data",
+      "zipUrl": "/api/skill-zip?skill=faber-batch-data",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-batch-data",
+      "suite": "Faber ID & Merch"
     },
     {
       "name": "faber-bayes-update",
@@ -1288,6 +1343,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-biz-card",
+      "description": "Designs scannable `90×54 mm` / `3.5×2 in` flat print-ready cards with readable minimum font sizes (`≥7–8pt`), clean QR codes, and back-side utility. Part of Faber Print Shop (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-biz-card.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-biz-card",
+      "zipUrl": "/api/skill-zip?skill=faber-biz-card",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-biz-card",
+      "suite": "Faber Print Shop"
+    },
+    {
       "name": "faber-biz-local",
       "description": "Entry point and router for Faber Local Biz (10 specialist skills) — Small-shop & home-business ops: store launch checks, margin/break-even math, simple stock trackers, supplier vetting, honest product listings, customer-service scripts, promo ROI, daily cashbox, PH permits, and review replies.",
       "category": "Work",
@@ -1451,6 +1517,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-box-label",
+      "description": "Sets up accurate folding-box die-lines, bottle/pouch wrap measurements, GS1/EAN barcode quiet zones, and required label panels. Part of Faber Print Shop (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-box-label.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-box-label",
+      "zipUrl": "/api/skill-zip?skill=faber-box-label",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-box-label",
+      "suite": "Faber Print Shop"
     },
     {
       "name": "faber-brain-dump",
@@ -1726,6 +1803,28 @@
       "suite": "Faber Arch"
     },
     {
+      "name": "faber-cal-desk",
+      "description": "Sets up exact tent-stand desk calendars (`A5` landscape / `210×150 mm`) and wallet-sized pocket calendars (`85×54 mm`) with wire-O clearance and crisp mini grids. Part of Faber Souvenirs (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-cal-desk.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-cal-desk",
+      "zipUrl": "/api/skill-zip?skill=faber-cal-desk",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-cal-desk",
+      "suite": "Faber Souvenirs"
+    },
+    {
+      "name": "faber-cal-wall",
+      "description": "Designs crisp 12-page, 6-page, or single-sheet poster wall calendars with accurate date grids, local holidays (`[VERIFY]`), spiral/tin-slide clearance, and sponsor footers. Part of Faber Souvenirs (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-cal-wall.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-cal-wall",
+      "zipUrl": "/api/skill-zip?skill=faber-cal-wall",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-cal-wall",
+      "suite": "Faber Souvenirs"
+    },
+    {
       "name": "faber-calendar-easy",
       "description": "Sets up Google/Apple Calendar cleanly so birthdays, bills, appointments, and shared family events never slip through the cracks. Part of Faber Office Easy (Non-Tech Guides).",
       "category": "Non-Tech Guides",
@@ -1783,6 +1882,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-camp-pack",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-camp-pack",
       "suite": "Faber Outdoor"
+    },
+    {
+      "name": "faber-canva-print",
+      "description": "Gives exact click-by-click export settings (`PDF Print`, `CMYK`, bleed, crop marks, flatten, embed/outline fonts) so files print cleanly at any shop. Part of Faber Merch Design (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-canva-print.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-canva-print",
+      "zipUrl": "/api/skill-zip?skill=faber-canva-print",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-canva-print",
+      "suite": "Faber Merch Design"
     },
     {
       "name": "faber-capstone",
@@ -2050,6 +2160,28 @@
       "suite": "Faber Data Eng"
     },
     {
+      "name": "faber-celeb-budget",
+      "description": "Breaks total celebration print/merch spend into exact per-guest costs with a 10% extra-piece buffer so nothing runs short or blows the budget. Part of Faber Celebrate (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-celeb-budget.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-celeb-budget",
+      "zipUrl": "/api/skill-zip?skill=faber-celeb-budget",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-celeb-budget",
+      "suite": "Faber Celebrate"
+    },
+    {
+      "name": "faber-celebrate",
+      "description": "Celebrations & event printables: invitations, party backdrops, matching loot/topper suites, certificates & awards, 18th debuts, baptisms/christenings, fiesta/reunion merch, memorials, gift wraps, and budgets.",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-celebrate.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-celebrate",
+      "zipUrl": "/api/skill-zip?skill=faber-celebrate",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-celebrate",
+      "suite": "Faber Celebrate"
+    },
+    {
       "name": "faber-cert",
       "description": "Local HTTPS & Dev Cert MCP server: inspects TLS certificate chains, SANs, and expiry countdowns via Node TLS, and guides clean `mkcert` local HTTPS setup.",
       "category": "DevOps & Local Tools",
@@ -2059,6 +2191,17 @@
       "zipUrl": null,
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-cert",
       "suite": "Faber Cert"
+    },
+    {
+      "name": "faber-cert-award",
+      "description": "Builds dignified, balanced landscape `A4`/`Letter` certificates and award plaques with crisp typography, seal placement, and signature lines. Part of Faber Celebrate (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-cert-award.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-cert-award",
+      "zipUrl": "/api/skill-zip?skill=faber-cert-award",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-cert-award",
+      "suite": "Faber Celebrate"
     },
     {
       "name": "faber-cfp-review",
@@ -2432,6 +2575,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-cmyk-prep",
+      "description": "Audits and prepares flat print-ready files (3 mm bleed, 5 mm safe margin, 300 DPI, CMYK, outlined fonts) before sending to any commercial press. Part of Faber Print Shop (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-cmyk-prep.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-cmyk-prep",
+      "zipUrl": "/api/skill-zip?skill=faber-cmyk-prep",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-cmyk-prep",
+      "suite": "Faber Print Shop"
     },
     {
       "name": "faber-code-lab",
@@ -2845,6 +2999,17 @@
       "suite": "Faber Marketing"
     },
     {
+      "name": "faber-corp-swag",
+      "description": "Builds cohesive, budget-tiered employee onboarding and event swag kits (ID + lace + mug/tumbler + shirt/polo + notebook + pen) with exact per-kit math. Part of Faber ID & Merch (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-corp-swag.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-corp-swag",
+      "zipUrl": "/api/skill-zip?skill=faber-corp-swag",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-corp-swag",
+      "suite": "Faber ID & Merch"
+    },
+    {
       "name": "faber-cost-router",
       "description": "Routes simple tasks to fast/cheap models, complex reasoning to frontier models, and enforces hard per-user/daily spend caps. Part of Faber AI Eng (Programming & Engineering).",
       "category": "Programming & Engineering",
@@ -3214,6 +3379,17 @@
         "get_skill"
       ],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-debut-plan",
+      "description": "Organizes the 18 Roses / 18 Candles / 18 Treasures / 18 Blue Bills rosters, program flow, and complete print/souvenir checklist cleanly. Part of Faber Celebrate (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-debut-plan.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-debut-plan",
+      "zipUrl": "/api/skill-zip?skill=faber-debut-plan",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-debut-plan",
+      "suite": "Faber Celebrate"
     },
     {
       "name": "faber-decision-coin",
@@ -3732,6 +3908,17 @@
       "suite": "Faber Design Sys"
     },
     {
+      "name": "faber-dtf-screen",
+      "description": "Matches the exact best printing technique to fabric type, shirt color, design colors, quantity, and wash durability. Part of Faber Apparel (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-dtf-screen.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-dtf-screen",
+      "zipUrl": "/api/skill-zip?skill=faber-dtf-screen",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-dtf-screen",
+      "suite": "Faber Apparel"
+    },
+    {
       "name": "faber-e2e-playwright",
       "description": "Builds fast, flake-free Playwright suites using role/label locators, Page Objects, isolated auth storageState, and CI trace artifacts. Part of Faber QA Auto (Programming & Engineering).",
       "category": "Programming & Engineering",
@@ -3767,6 +3954,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-eco-pouch",
+      "description": "Sizes printable zones on small drawstring pouches (`10×15 cm`), foldable nylon eco-bags, and ballpens with crisp minimal branding. Part of Faber Souvenirs (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-eco-pouch.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-eco-pouch",
+      "zipUrl": "/api/skill-zip?skill=faber-eco-pouch",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-eco-pouch",
+      "suite": "Faber Souvenirs"
     },
     {
       "name": "faber-ecom",
@@ -3926,6 +4124,17 @@
       "suite": "Faber AI Eng"
     },
     {
+      "name": "faber-embroid-prep",
+      "description": "Prepares logos for DST/PES embroidery digitization by enforcing minimum text height, clean stroke widths, and simplified gradients. Part of Faber Apparel (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-embroid-prep.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-embroid-prep",
+      "zipUrl": "/api/skill-zip?skill=faber-embroid-prep",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-embroid-prep",
+      "suite": "Faber Apparel"
+    },
+    {
       "name": "faber-emcee-host",
       "description": "Writes warm, natural event hosting scripts with crisp transitions, speaker intros, housekeeping cues, and emergency ad-libs. Part of Faber Speak (Writing & Comms).",
       "category": "Writing & Comms",
@@ -4059,6 +4268,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-esports-logo",
+      "description": "Designs high-impact team emblems (basketball, volleyball, gaming) with thick outer keylines, bold angled typography, and 2–3 screen/sublimation-ready colors. Part of Faber Logo & Seal (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-esports-logo.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-esports-logo",
+      "zipUrl": "/api/skill-zip?skill=faber-esports-logo",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-esports-logo",
+      "suite": "Faber Logo & Seal"
+    },
+    {
       "name": "faber-espresso-dial",
       "description": "Fixes sour, bitter, watery, or channeling espresso shots by changing ONE variable at a time (dose, yield, grind, time). Part of Faber Craft Bar (Food & Craft).",
       "category": "Food & Craft",
@@ -4179,6 +4399,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-event-shoot",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-event-shoot",
       "suite": "Faber Photo"
+    },
+    {
+      "name": "faber-event-theme",
+      "description": "Creates a complete visual kit (3-color palette, 2 fonts, motif set, and exact flat print list) so invites, backdrops, shirts, mugs, and tags all match effortlessly. Part of Faber Merch Design (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-event-theme.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-event-theme",
+      "zipUrl": "/api/skill-zip?skill=faber-event-theme",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-event-theme",
+      "suite": "Faber Merch Design"
     },
     {
       "name": "faber-events",
@@ -4305,6 +4536,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-fabric-pick",
+      "description": "Picks the right GSM fabric weight and fiber blend for tropical heat, sports, corporate polos, or heavyweight streetwear. Part of Faber Apparel (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-fabric-pick.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-fabric-pick",
+      "zipUrl": "/api/skill-zip?skill=faber-fabric-pick",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-fabric-pick",
+      "suite": "Faber Apparel"
+    },
+    {
       "name": "faber-fake-spot",
       "description": "Audits online product listings, seller profiles, and reviews for counterfeit signals and dropship traps before you pay. Part of Faber Shop (Everyday).",
       "category": "Everyday",
@@ -4355,6 +4597,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-fan-umbrella",
+      "description": "Prepares curved-edge hand-fan die-lines (`17×17 cm` / round) and umbrella triangular panel print zones with bleed and seam safety. Part of Faber Souvenirs (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-fan-umbrella.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-fan-umbrella",
+      "zipUrl": "/api/skill-zip?skill=faber-fan-umbrella",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-fan-umbrella",
+      "suite": "Faber Souvenirs"
     },
     {
       "name": "faber-faq-build",
@@ -4468,6 +4721,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-ffi-bridge",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-ffi-bridge",
       "suite": "Faber Rust & Go"
+    },
+    {
+      "name": "faber-fiesta-merch",
+      "description": "Coordinates group T-shirts (color-coded by clan/team), street streamers, stage tarps, race bibs, and committee ID passes on a tight budget. Part of Faber Celebrate (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-fiesta-merch.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-fiesta-merch",
+      "zipUrl": "/api/skill-zip?skill=faber-fiesta-merch",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-fiesta-merch",
+      "suite": "Faber Celebrate"
     },
     {
       "name": "faber-file-dedupe",
@@ -4860,6 +5124,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-formal-logo",
+      "description": "Crafts dignified shields, monograms, and heritage emblems with refined serif typography and timeless restraint — delivered flat and saveable. Part of Faber Logo & Seal (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-formal-logo.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-formal-logo",
+      "zipUrl": "/api/skill-zip?skill=faber-formal-logo",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-formal-logo",
+      "suite": "Faber Logo & Seal"
+    },
+    {
       "name": "faber-fragrance-pick",
       "description": "Helps pick versatile, non-overpowering scents matched to tropical heat, offices, evenings, and budget without blind-buy regret. Part of Faber Beauty (Everyday).",
       "category": "Everyday",
@@ -5032,6 +5307,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-garment-qc",
+      "description": "Catches crooked prints, peeling edges, spelling typos, heat-press box marks, and missing sizes before handing over an order. Part of Faber Apparel (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-garment-qc.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-garment-qc",
+      "zipUrl": "/api/skill-zip?skill=faber-garment-qc",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-garment-qc",
+      "suite": "Faber Apparel"
+    },
+    {
       "name": "faber-gdd-lite",
       "description": "Distills a game idea into a sharp, buildable one-page GDD with core loop, design pillars, player fantasy, MVP cutline, and scope risks. Part of Faber Games.",
       "category": "Game Dev",
@@ -5119,6 +5405,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-gift-wrap",
+      "description": "Elevates holiday hampers, corporate boxes, and personal gifts with flat printable greeting cards, ribbon/box belly bands, and custom tissue stickers. Part of Faber Celebrate (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-gift-wrap.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-gift-wrap",
+      "zipUrl": "/api/skill-zip?skill=faber-gift-wrap",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-gift-wrap",
+      "suite": "Faber Celebrate"
+    },
+    {
       "name": "faber-gig-prep",
       "description": "Creates a venue-ready one-page stage plot, input list, monitor needs, and energy-paced setlist for solo artists, worship teams, or full bands. Part of Faber Music.",
       "category": "Music",
@@ -5141,6 +5438,17 @@
       "zipUrl": null,
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-git",
       "suite": "Faber Git"
+    },
+    {
+      "name": "faber-giveaway-mix",
+      "description": "Matches practical, high-keep-rate souvenirs (calendars, mugs, totes, fans, keychains, magnets, pens, pouches) to your exact headcount and per-piece budget. Part of Faber Souvenirs (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-giveaway-mix.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-giveaway-mix",
+      "zipUrl": "/api/skill-zip?skill=faber-giveaway-mix",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-giveaway-mix",
+      "suite": "Faber Souvenirs"
     },
     {
       "name": "faber-glossary",
@@ -5591,6 +5899,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-heat-press",
+      "description": "Gives clean starting baselines for DTF, Sublimation, and HTV Vinyl with mandatory pre-press moisture removal and test-press safety (`[VERIFY]`). Part of Faber Apparel (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-heat-press.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-heat-press",
+      "zipUrl": "/api/skill-zip?skill=faber-heat-press",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-heat-press",
+      "suite": "Faber Apparel"
+    },
+    {
       "name": "faber-heirloom-story",
       "description": "Documents the real stories, original owners, and care notes behind family jewelry, tools, furniture, medals, and letters. Part of Faber Memory (Everyday).",
       "category": "Everyday",
@@ -5896,6 +6215,28 @@
       "suite": "Faber Marketing"
     },
     {
+      "name": "faber-id-lace",
+      "description": "Builds exact `20 mm` or `25 mm` × `900 mm` flat repeating lanyard art with seamless orientation, hardware fold-allowance, and safety-breakaway placement. Part of Faber ID & Merch (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-id-lace.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-id-lace",
+      "zipUrl": "/api/skill-zip?skill=faber-id-lace",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-id-lace",
+      "suite": "Faber ID & Merch"
+    },
+    {
+      "name": "faber-id-merch",
+      "description": "IDs, lanyards, mugs & merch: CR80 PVC ID cards, sublimated ID laces, 11oz/15oz mugs, tumblers, totes/caps, corporate swag kits, event souvenir tags, sublimation color, batch CSV merges, and care cards.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-id-merch.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-id-merch",
+      "zipUrl": "/api/skill-zip?skill=faber-id-merch",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-id-merch",
+      "suite": "Faber ID & Merch"
+    },
+    {
       "name": "faber-id-renew",
       "description": "Prepares required documents, appointment steps, photo rules, and verification links for ID renewals without wasted trips. Part of Faber Life Admin (Everyday).",
       "category": "Everyday",
@@ -6124,6 +6465,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-invite-card",
+      "description": "Writes warm, mistake-free invitation wording and builds flat `5×7 in` / `A6` print + mobile-share templates for birthdays, debuts, baptisms, and graduations. Part of Faber Celebrate (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-invite-card.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-invite-card",
+      "zipUrl": "/api/skill-zip?skill=faber-invite-card",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-invite-card",
+      "suite": "Faber Celebrate"
+    },
+    {
       "name": "faber-invoice",
       "description": "Use to draft a freelance or project invoice with exact totals, or a payment follow-up message.",
       "category": "Work",
@@ -6148,6 +6500,28 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-jersey-art",
+      "description": "Designs sharp athletic graphics (geometric shards, tribal motifs, gradients, pinstripes, side panels) as flat 2D front/back/sleeve templates ready to sublimate. Part of Faber Merch Design (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-jersey-art.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-jersey-art",
+      "zipUrl": "/api/skill-zip?skill=faber-jersey-art",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-jersey-art",
+      "suite": "Faber Merch Design"
+    },
+    {
+      "name": "faber-jersey-spec",
+      "description": "Sets up flat 2D front/back/side-panel/shorts sublimation templates with regulation number sizing, player rosters, and seam allowances. Part of Faber Apparel (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-jersey-spec.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-jersey-spec",
+      "zipUrl": "/api/skill-zip?skill=faber-jersey-spec",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-jersey-spec",
+      "suite": "Faber Apparel"
     },
     {
       "name": "faber-jetlag",
@@ -6244,6 +6618,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-keychain-mag",
+      "description": "Sets exact cut-lines, button-pin wrap-around bleed (`+10–12 mm`!), and magnet/keychain safe zones so zero designs get clipped. Part of Faber Souvenirs (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-keychain-mag.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-keychain-mag",
+      "zipUrl": "/api/skill-zip?skill=faber-keychain-mag",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-keychain-mag",
+      "suite": "Faber Souvenirs"
     },
     {
       "name": "faber-kickoff-doc",
@@ -6721,6 +7106,72 @@
       "suite": "Faber 3D Art"
     },
     {
+      "name": "faber-logo-audit",
+      "description": "Evaluates an existing or draft logo across 6 real-world torture tests (16px favicon, 2 cm embroidery, B&W photocopy, dark shirt, inverted, trademark check). Part of Faber Logo & Seal (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-logo-audit.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-logo-audit",
+      "zipUrl": "/api/skill-zip?skill=faber-logo-audit",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-logo-audit",
+      "suite": "Faber Logo & Seal"
+    },
+    {
+      "name": "faber-logo-brief",
+      "description": "Captures exact business context, mandatory symbols, style direction, color likes/vetoes, and print uses BEFORE sketching Draft 1. Part of Faber Logo & Seal (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-logo-brief.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-logo-brief",
+      "zipUrl": "/api/skill-zip?skill=faber-logo-brief",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-logo-brief",
+      "suite": "Faber Logo & Seal"
+    },
+    {
+      "name": "faber-logo-color",
+      "description": "Maps brand colors cleanly across screen (`HEX`/`RGB`) and print (`CMYK` + Pantone ref `[VERIFY]`) with dark-shirt and light-shirt contrast rules. Part of Faber Logo & Seal (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-logo-color.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-logo-color",
+      "zipUrl": "/api/skill-zip?skill=faber-logo-color",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-logo-color",
+      "suite": "Faber Logo & Seal"
+    },
+    {
+      "name": "faber-logo-grid",
+      "description": "Refines rough logo concepts with clean geometric proportions, exact `X`-height clear-space rules, and minimum print/digital sizes. Part of Faber Logo & Seal (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-logo-grid.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-logo-grid",
+      "zipUrl": "/api/skill-zip?skill=faber-logo-grid",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-logo-grid",
+      "suite": "Faber Logo & Seal"
+    },
+    {
+      "name": "faber-logo-seal",
+      "description": "All types of logos & official seals: barangay/LGU/school seals, formal corporate crests, wordmarks/monograms, sports/esports mascots, vintage stamps, logo grids, vector exports, print color sheets, briefs, and audits.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-logo-seal.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-logo-seal",
+      "zipUrl": "/api/skill-zip?skill=faber-logo-seal",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-logo-seal",
+      "suite": "Faber Logo & Seal"
+    },
+    {
+      "name": "faber-logo-vector",
+      "description": "Produces the exact folder of flat master files every print shop, embroiderer, and web developer needs so clients never send blurry screenshots again. Part of Faber Logo & Seal (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-logo-vector.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-logo-vector",
+      "zipUrl": "/api/skill-zip?skill=faber-logo-vector",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-logo-vector",
+      "suite": "Faber Logo & Seal"
+    },
+    {
       "name": "faber-logs",
       "description": "Discover, tail, filter, group repeated errors, and safely truncate local .log and .jsonl files using the faber-logs MCP server.",
       "category": "Local Runtime",
@@ -6969,6 +7420,17 @@
       "suite": "Faber Rust & Go"
     },
     {
+      "name": "faber-memorial-pr",
+      "description": "Creates dignified, calm memorial programs, `4×6` prayer/remembrance cards, photo-collage boards, and tribute tarpaulins with zero clutter. Part of Faber Celebrate (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-memorial-pr.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-memorial-pr",
+      "zipUrl": "/api/skill-zip?skill=faber-memorial-pr",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-memorial-pr",
+      "suite": "Faber Celebrate"
+    },
+    {
       "name": "faber-memory",
       "description": "Entry point and router for Faber Memory (10 specialist skills) — Family history & legacy preservation: grandparent interviews, family trees, photo-album archiving, heirloom stories, family recipe books, life timelines, voice recording, tape digitization, time capsules, and tributes.",
       "category": "Everyday",
@@ -6993,6 +7455,39 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-merch-care",
+      "description": "Creates crisp, saveable `7×10 cm` flat care-card templates so buyers wash shirts/jerseys/mugs properly and stop blaming the print shop for misuse. Part of Faber ID & Merch (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-merch-care.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-merch-care",
+      "zipUrl": "/api/skill-zip?skill=faber-merch-care",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-merch-care",
+      "suite": "Faber ID & Merch"
+    },
+    {
+      "name": "faber-merch-design",
+      "description": "Graphic design for print & apparel: flat jersey artwork, shirt graphics, high-impact tarps, print typography, print color palettes, portrait cutouts, seamless patterns, approval mockups, Canva/AI print export, and event themes.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-merch-design.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-merch-design",
+      "zipUrl": "/api/skill-zip?skill=faber-merch-design",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-merch-design",
+      "suite": "Faber Merch Design"
+    },
+    {
+      "name": "faber-merch-drop",
+      "description": "Plans profitable small-batch shirt drops using pre-order validation, realistic size-curve ratios, and clean packaging without deadstock. Part of Faber Apparel (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-merch-drop.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-merch-drop",
+      "zipUrl": "/api/skill-zip?skill=faber-merch-drop",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-merch-drop",
+      "suite": "Faber Apparel"
     },
     {
       "name": "faber-mic-chain",
@@ -7185,6 +7680,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-mockup-pack",
+      "description": "Shows how to present a realistic preview mockup to win client approval WHILE keeping the clean flat 2D print-ready master file separate and intact. Part of Faber Merch Design (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-mockup-pack.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mockup-pack",
+      "zipUrl": "/api/skill-zip?skill=faber-mockup-pack",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-mockup-pack",
+      "suite": "Faber Merch Design"
+    },
+    {
       "name": "faber-mold-fix",
       "description": "Diagnoses moisture sources (condensation, leaks, poor airflow) and gives safe cleaning steps + strict limits when professional remediation is required. Part of Faber Home (Home & DIY).",
       "category": "Home & DIY",
@@ -7298,6 +7804,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-mug-sub",
+      "description": "Creates exact flat `200×85 mm` (11oz) or `210×98 mm` (15oz) wrap templates with handle safe zones, mirror-print reminders, and press baselines. Part of Faber ID & Merch (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-mug-sub.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mug-sub",
+      "zipUrl": "/api/skill-zip?skill=faber-mug-sub",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-mug-sub",
+      "suite": "Faber ID & Merch"
     },
     {
       "name": "faber-multi-tenant",
@@ -7918,6 +8435,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-pack-insert",
+      "description": "Turns affordable keychains, pins, mugs, magnets, and pouches into boutique-looking gifts with flat printable backing cards and sleeves. Part of Faber Souvenirs (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pack-insert.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pack-insert",
+      "zipUrl": "/api/skill-zip?skill=faber-pack-insert",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-pack-insert",
+      "suite": "Faber Souvenirs"
+    },
+    {
       "name": "faber-pack-list",
       "description": "Builds a tight, zero-bloat packing checklist matched to forecast temperatures, airline carry-on limits, and laundry access. Part of Faber Travel (Everyday).",
       "category": "Everyday",
@@ -7983,6 +8511,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-paper-stock",
+      "description": "Matches exact GSM weights (`80–350 gsm`), C2S/matte/textured stock, lamination, and crease scoring to flyers, calling cards, menus, and brochures. Part of Faber Print Shop (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-paper-stock.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-paper-stock",
+      "zipUrl": "/api/skill-zip?skill=faber-paper-stock",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-paper-stock",
+      "suite": "Faber Print Shop"
+    },
+    {
       "name": "faber-parent",
       "description": "Router for Faber Parent — Homework coaching, screen-time rules, chore charts, bedtime routines, kids parties, child-proofing, allowance lessons, rainy-day games, school prep, and teen chats.",
       "category": "Parenting",
@@ -8046,6 +8585,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-party-print",
+      "description": "Creates a cohesive set of flat print-ready party printables (water-bottle labels, cupcake toppers, loot-bag toppers, table tents, thank-you tags) on A4/A3 sheets. Part of Faber Celebrate (Everyday).",
+      "category": "Everyday",
+      "scope": "web",
+      "icon": "/icons/skills/faber-party-print.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-party-print",
+      "zipUrl": "/api/skill-zip?skill=faber-party-print",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-party-print",
+      "suite": "Faber Celebrate"
+    },
+    {
       "name": "faber-pass-audit",
       "description": "Moves you off reused passwords onto a clean password manager + passkeys + safe offline recovery plan without getting locked out. Part of Faber Cyber (Security & Ops).",
       "category": "Security & Ops",
@@ -8094,6 +8644,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-pattern-tile",
+      "description": "Constructs flat tileable 2D vector patterns (geometric, floral, tribal, monogram, festive) that repeat invisibly across ID laces, jersey sleeves, and packaging. Part of Faber Merch Design (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pattern-tile.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pattern-tile",
+      "zipUrl": "/api/skill-zip?skill=faber-pattern-tile",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-pattern-tile",
+      "suite": "Faber Merch Design"
     },
     {
       "name": "faber-pawn-struct",
@@ -8773,6 +9334,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-photo-cutout",
+      "description": "Turns phone portraits into clean, sharp cutouts for birthday tarps, PVC IDs, graduation banners, and memorial boards with zero jagged halos. Part of Faber Merch Design (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-photo-cutout.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-photo-cutout",
+      "zipUrl": "/api/skill-zip?skill=faber-photo-cutout",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-photo-cutout",
+      "suite": "Faber Merch Design"
+    },
+    {
       "name": "faber-phrase-pack",
       "description": "Builds 15–25 immediately usable phrases for a specific real-life situation with literal meaning, polite register, and easy pronunciation. Part of Faber Lang Learn (Everyday).",
       "category": "Everyday",
@@ -8851,6 +9423,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-planner-nb",
+      "description": "Calculates cover wrap bleed, spine width by page count & GSM, inner lined/dotted/weekly page masters, and binding style (wire-O vs perfect-bound). Part of Faber Souvenirs (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-planner-nb.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-planner-nb",
+      "zipUrl": "/api/skill-zip?skill=faber-planner-nb",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-planner-nb",
+      "suite": "Faber Souvenirs"
+    },
+    {
       "name": "faber-plant-co2",
       "description": "Tunes light intensity, 6–8 hr photoperiod, CO2 drop-checker (`~30 ppm` lime green), and macro/micro ferts without gassing fish. Part of Faber Aquatic (Pets).",
       "category": "Pets",
@@ -8871,6 +9454,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-plant-in",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-plant-in",
       "suite": "Faber Plant In"
+    },
+    {
+      "name": "faber-plaque-troph",
+      "description": "Designs balanced, formal recognition plaques and medals with high-contrast laser/UV engraving zones and error-free citation wording. Part of Faber Souvenirs (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-plaque-troph.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-plaque-troph",
+      "zipUrl": "/api/skill-zip?skill=faber-plaque-troph",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-plaque-troph",
+      "suite": "Faber Souvenirs"
     },
     {
       "name": "faber-plastic-swap",
@@ -9197,6 +9791,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-print-color",
+      "description": "Curates print-tested palettes (vibrant sublimation sports, dark-shirt ink pop, formal ivory/navy/gold, festive events) that print true instead of muddy. Part of Faber Merch Design (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-print-color.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-print-color",
+      "zipUrl": "/api/skill-zip?skill=faber-print-color",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-print-color",
+      "suite": "Faber Merch Design"
+    },
+    {
       "name": "faber-print-prep",
       "description": "Prepares digital photos for crisp wall prints, photobooks, and posters without accidental head-cropping or muddy dark prints. Part of Faber Photo (Creative & Media).",
       "category": "Creative & Media",
@@ -9206,6 +9811,61 @@
       "zipUrl": "/api/skill-zip?skill=faber-print-prep",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-print-prep",
       "suite": "Faber Photo"
+    },
+    {
+      "name": "faber-print-proof",
+      "description": "Generates a structured approval proof sheet locking exact spelling, dates, dimensions, quantities, colors, and sign-off before pressing Print. Part of Faber Print Shop (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-print-proof.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-print-proof",
+      "zipUrl": "/api/skill-zip?skill=faber-print-proof",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-print-proof",
+      "suite": "Faber Print Shop"
+    },
+    {
+      "name": "faber-print-qa",
+      "description": "Diagnoses horizontal banding, dull/muddy CMYK reds, ink smudging, ghosting, and shifted guillotine cuts with fast step-by-step fixes. Part of Faber Print Shop (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-print-qa.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-print-qa",
+      "zipUrl": "/api/skill-zip?skill=faber-print-qa",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-print-qa",
+      "suite": "Faber Print Shop"
+    },
+    {
+      "name": "faber-print-quote",
+      "description": "Computes true per-piece print pricing including paper/vinyl/ink, machine amortization, 8–15% spoilage/reprints, labor, and rush surcharges. Part of Faber Print Shop (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-print-quote.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-print-quote",
+      "zipUrl": "/api/skill-zip?skill=faber-print-quote",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-print-quote",
+      "suite": "Faber Print Shop"
+    },
+    {
+      "name": "faber-print-shop",
+      "description": "Printing shop ops & prepress: CMYK bleed/DPI prep, tarpaulins & signage, die-cut stickers, job costing, GSM paper stocks, business cards, approval proofs, packaging labels, print QA, and rush tickets.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-print-shop.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-print-shop",
+      "zipUrl": "/api/skill-zip?skill=faber-print-shop",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-print-shop",
+      "suite": "Faber Print Shop"
+    },
+    {
+      "name": "faber-print-type",
+      "description": "Matches crisp font pairings and exact minimum point sizes across billboards, flyers, invitations, PVC IDs, and 20 mm ID laces. Part of Faber Merch Design (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-print-type.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-print-type",
+      "zipUrl": "/api/skill-zip?skill=faber-print-type",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-print-type",
+      "suite": "Faber Merch Design"
     },
     {
       "name": "faber-privacy-check",
@@ -9404,6 +10064,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-push-notif",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-push-notif",
       "suite": "Faber Mobile"
+    },
+    {
+      "name": "faber-pvc-id",
+      "description": "Designs crisp vertical or horizontal `85.6×54 mm` PVC IDs (school, company, barangay, event VIP) with clean photo framing, QR/barcode, and punch-slot safety. Part of Faber ID & Merch (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-pvc-id.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-pvc-id",
+      "zipUrl": "/api/skill-zip?skill=faber-pvc-id",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-pvc-id",
+      "suite": "Faber ID & Merch"
     },
     {
       "name": "faber-qa-auto",
@@ -10292,6 +10963,17 @@
       "suite": "Faber Events"
     },
     {
+      "name": "faber-rush-order",
+      "description": "Standardizes daily job tickets (`Job #`, specs, proof status, press stage, balance due) so busy shops never mix up or miss rush orders. Part of Faber Print Shop (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-rush-order.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-rush-order",
+      "zipUrl": "/api/skill-zip?skill=faber-rush-order",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-rush-order",
+      "suite": "Faber Print Shop"
+    },
+    {
       "name": "faber-rust-borrow",
       "description": "Solves borrow-checker fights cleanly using indices, borrowing splits, `Cow`, `Arc`, and clear ownership boundaries instead of blind `.clone()`. Part of Faber Rust & Go (Programming & Engineering).",
       "category": "Programming & Engineering",
@@ -10595,6 +11277,17 @@
       "suite": "Faber 3D Art"
     },
     {
+      "name": "faber-seal-civic",
+      "description": "Designs balanced, authoritative circular seals (outer text ring, laurel/gear/sun/shield/local landmarks, motto ribbon) delivered as a clean flat 2D vector SVG. Part of Faber Logo & Seal (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-seal-civic.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-seal-civic",
+      "zipUrl": "/api/skill-zip?skill=faber-seal-civic",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-seal-civic",
+      "suite": "Faber Logo & Seal"
+    },
+    {
       "name": "faber-seasonal-cal",
       "description": "Works backward from peak sales (BFCM, 11.11, 12.12, Valentine's, Payday) so stock, creatives, emails, and courier cutoffs are locked early. Part of Faber Ecom (Product & Growth).",
       "category": "Product & Growth",
@@ -10787,6 +11480,39 @@
       "zipUrl": "/api/skill-zip?skill=faber-shelf-load",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-shelf-load",
       "suite": "Faber DIY Wood"
+    },
+    {
+      "name": "faber-shirt-art",
+      "description": "Composes balanced flat 2D front/back T-shirt graphics (typography-led, vintage distressed, pocket+back duo, halftone knockouts) ready for DTF or screen print. Part of Faber Merch Design (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-shirt-art.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-shirt-art",
+      "zipUrl": "/api/skill-zip?skill=faber-shirt-art",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-shirt-art",
+      "suite": "Faber Merch Design"
+    },
+    {
+      "name": "faber-shirt-place",
+      "description": "Gives exact centimeter/inch rules for full front, left chest pocket, back, yoke/neck label, and sleeve prints across S–3XL. Part of Faber Apparel (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-shirt-place.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-shirt-place",
+      "zipUrl": "/api/skill-zip?skill=faber-shirt-place",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-shirt-place",
+      "suite": "Faber Apparel"
+    },
+    {
+      "name": "faber-shirt-size",
+      "description": "Standardizes unisex, ladies-cut, and kids width × length measurements (`±1–2 cm` tolerance) so teams stop ordering wrong sizes. Part of Faber Apparel (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-shirt-size.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-shirt-size",
+      "zipUrl": "/api/skill-zip?skill=faber-shirt-size",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-shirt-size",
+      "suite": "Faber Apparel"
     },
     {
       "name": "faber-shoe-care",
@@ -11185,6 +11911,28 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-souvenir-tag",
+      "description": "Designs crisp flat print-ready thank-you tags (`5×8 cm`), ref magnets (`54×86 mm`), and keychain inserts with punch-hole safe zones. Part of Faber ID & Merch (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-souvenir-tag.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-souvenir-tag",
+      "zipUrl": "/api/skill-zip?skill=faber-souvenir-tag",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-souvenir-tag",
+      "suite": "Faber ID & Merch"
+    },
+    {
+      "name": "faber-souvenirs",
+      "description": "Calendars, plaques & event giveaways: wall calendars, desk/pocket calendars, planners/notebooks, hand fans & umbrellas, keychains/magnets/pins, acrylic plaques & trophies, eco-pouches, sticker packs, budget mixes, and packaging inserts.",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-souvenirs.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-souvenirs",
+      "zipUrl": "/api/skill-zip?skill=faber-souvenirs",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-souvenirs",
+      "suite": "Faber Souvenirs"
+    },
+    {
       "name": "faber-sow-draft",
       "description": "Drafts clear deliverables, exclusions, revision caps, client-input deadlines, payment milestones, and IP-transfer triggers (non-legal template). Part of Faber Freelance (Work).",
       "category": "Work",
@@ -11442,6 +12190,28 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-sticker-cut",
+      "description": "Builds crisp vector cut-contour paths, white-ink underbases, bleed extensions, and optimal sheet nesting for vinyl stickers. Part of Faber Print Shop (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-sticker-cut.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-sticker-cut",
+      "zipUrl": "/api/skill-zip?skill=faber-sticker-cut",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-sticker-cut",
+      "suite": "Faber Print Shop"
+    },
+    {
+      "name": "faber-sticker-pack",
+      "description": "Designs cohesive 6–10 sticker kiss-cut sheets (`A6`/`A5`) and waterproof laminated vinyl decals people actually stick on laptops and tumblers. Part of Faber Souvenirs (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-sticker-pack.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-sticker-pack",
+      "zipUrl": "/api/skill-zip?skill=faber-sticker-pack",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-sticker-pack",
+      "suite": "Faber Souvenirs"
+    },
+    {
       "name": "faber-storage-wall",
       "description": "Maximizes vertical storage safely by matching wall type (concrete, drywall, stud) to exact anchor ratings. Part of Faber Spaces (Home & DIY).",
       "category": "Home & DIY",
@@ -11655,6 +12425,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-sub-color",
+      "description": "Fixes dull/faded transfers, brownish blacks, ghosting shadows, and pinholes across Epson/Sawgrass sublimation printers. Part of Faber ID & Merch (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-sub-color.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-sub-color",
+      "zipUrl": "/api/skill-zip?skill=faber-sub-color",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-sub-color",
+      "suite": "Faber ID & Merch"
     },
     {
       "name": "faber-sub-ingred",
@@ -11901,6 +12682,28 @@
       "suite": "Faber Aquatic"
     },
     {
+      "name": "faber-tarp-design",
+      "description": "Builds 3-second roadside-readable tarpaulins (grand openings, promos, birthdays, barangay notices) with crisp hierarchy and zero visual chaos. Part of Faber Merch Design (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-tarp-design.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-tarp-design",
+      "zipUrl": "/api/skill-zip?skill=faber-tarp-design",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-tarp-design",
+      "suite": "Faber Merch Design"
+    },
+    {
+      "name": "faber-tarp-sign",
+      "description": "Calculates exact large-format dimensions, eyelet/grommet safe margins, hem fold-overs, and optimal viewing-distance DPI. Part of Faber Print Shop (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-tarp-sign.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-tarp-sign",
+      "zipUrl": "/api/skill-zip?skill=faber-tarp-sign",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-tarp-sign",
+      "suite": "Faber Print Shop"
+    },
+    {
       "name": "faber-task-triage",
       "description": "Turns an overwhelming 20-item to-do dump into a ruthless 4-bucket action plan (Do Now / Schedule / Delegate / Drop) in minutes. Part of Faber Focus (Productivity).",
       "category": "Productivity",
@@ -11999,6 +12802,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-team-order",
+      "description": "Organizes player/employee names, jersey numbers, sizes, cuts, and payment status cleanly so zero wrong numbers get printed. Part of Faber Apparel (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-team-order.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-team-order",
+      "zipUrl": "/api/skill-zip?skill=faber-team-order",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-team-order",
+      "suite": "Faber Apparel"
     },
     {
       "name": "faber-tech-doc",
@@ -12397,6 +13211,17 @@
       "suite": "Faber 3D Art"
     },
     {
+      "name": "faber-tote-cap",
+      "description": "Sets exact printable areas, pressing-pillow placement, and fabric-safe methods for tote bags, katsa pouches, and trucker/dad caps. Part of Faber ID & Merch (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-tote-cap.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-tote-cap",
+      "zipUrl": "/api/skill-zip?skill=faber-tote-cap",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-tote-cap",
+      "suite": "Faber ID & Merch"
+    },
+    {
       "name": "faber-tour-pack",
       "description": "Packs repair kit, rain layers, nutrition, and weight-balanced panniers/bags for multi-day rides without overloading the rear wheel. Part of Faber Cycling (Everyday).",
       "category": "Everyday",
@@ -12569,6 +13394,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-tumbler-wrap",
+      "description": "Handles straight vs tapered tumbler seam math, ghosting prevention, and high-contrast 1-color vector prep for laser engraving. Part of Faber ID & Merch (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-tumbler-wrap.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-tumbler-wrap",
+      "zipUrl": "/api/skill-zip?skill=faber-tumbler-wrap",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-tumbler-wrap",
+      "suite": "Faber ID & Merch"
     },
     {
       "name": "faber-tv-stream",
@@ -13349,6 +14185,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-wood-species",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-wood-species",
       "suite": "Faber DIY Wood"
+    },
+    {
+      "name": "faber-wordmark",
+      "description": "Creates sharp, distinctive text-led logos and intertwined 2–3 letter monograms with optical kerning and clean negative space. Part of Faber Logo & Seal (Creative & Media).",
+      "category": "Creative & Media",
+      "scope": "web",
+      "icon": "/icons/skills/faber-wordmark.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-wordmark",
+      "zipUrl": "/api/skill-zip?skill=faber-wordmark",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-wordmark",
+      "suite": "Faber Logo & Seal"
     },
     {
       "name": "faber-work",
@@ -14930,6 +15777,69 @@
       "category": "Everyday",
       "icon": "/icons/mcp/faber-board-rpg.svg",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-board-rpg",
+      "scope": "web"
+    },
+    {
+      "name": "faber-print-shop",
+      "displayName": "Faber Print Shop",
+      "description": "Printing shop ops & prepress: CMYK bleed/DPI prep, tarpaulins & signage, die-cut stickers, job costing, GSM paper stocks, business cards, approval proofs, packaging labels, print QA, and rush tickets.",
+      "category": "Creative & Media",
+      "icon": "/icons/mcp/faber-print-shop.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-print-shop",
+      "scope": "web"
+    },
+    {
+      "name": "faber-apparel",
+      "displayName": "Faber Apparel",
+      "description": "Custom clothing & jerseys: full-sublimation jersey specs, DTF vs screen/sublimation/embroidery, size grading, fabric picks, heat-press settings, exact placement, embroidery prep, team rosters, QC, and merch drops.",
+      "category": "Creative & Media",
+      "icon": "/icons/mcp/faber-apparel.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-apparel",
+      "scope": "web"
+    },
+    {
+      "name": "faber-id-merch",
+      "displayName": "Faber ID & Merch",
+      "description": "IDs, lanyards, mugs & merch: CR80 PVC ID cards, sublimated ID laces, 11oz/15oz mugs, tumblers, totes/caps, corporate swag kits, event souvenir tags, sublimation color, batch CSV merges, and care cards.",
+      "category": "Creative & Media",
+      "icon": "/icons/mcp/faber-id-merch.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-id-merch",
+      "scope": "web"
+    },
+    {
+      "name": "faber-celebrate",
+      "displayName": "Faber Celebrate",
+      "description": "Celebrations & event printables: invitations, party backdrops, matching loot/topper suites, certificates & awards, 18th debuts, baptisms/christenings, fiesta/reunion merch, memorials, gift wraps, and budgets.",
+      "category": "Everyday",
+      "icon": "/icons/mcp/faber-celebrate.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-celebrate",
+      "scope": "web"
+    },
+    {
+      "name": "faber-logo-seal",
+      "displayName": "Faber Logo & Seal",
+      "description": "All types of logos & official seals: barangay/LGU/school seals, formal corporate crests, wordmarks/monograms, sports/esports mascots, vintage stamps, logo grids, vector exports, print color sheets, briefs, and audits.",
+      "category": "Creative & Media",
+      "icon": "/icons/mcp/faber-logo-seal.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-logo-seal",
+      "scope": "web"
+    },
+    {
+      "name": "faber-merch-design",
+      "displayName": "Faber Merch Design",
+      "description": "Graphic design for print & apparel: flat jersey artwork, shirt graphics, high-impact tarps, print typography, print color palettes, portrait cutouts, seamless patterns, approval mockups, Canva/AI print export, and event themes.",
+      "category": "Creative & Media",
+      "icon": "/icons/mcp/faber-merch-design.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-merch-design",
+      "scope": "web"
+    },
+    {
+      "name": "faber-souvenirs",
+      "displayName": "Faber Souvenirs",
+      "description": "Calendars, plaques & event giveaways: wall calendars, desk/pocket calendars, planners/notebooks, hand fans & umbrellas, keychains/magnets/pins, acrylic plaques & trophies, eco-pouches, sticker packs, budget mixes, and packaging inserts.",
+      "category": "Creative & Media",
+      "icon": "/icons/mcp/faber-souvenirs.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-souvenirs",
       "scope": "web"
     }
   ]

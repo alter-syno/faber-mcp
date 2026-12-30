@@ -1,0 +1,11 @@
+{
+  "name": "faber-print-shop",
+  "displayName": "Faber Print Shop",
+  "version": "1.0.0",
+  "description": "Printing shop ops & prepress: CMYK bleed/DPI prep, tarpaulins & signage, die-cut stickers, job costing, GSM paper stocks, business cards, approval proofs, packaging labels, print QA, and rush tickets.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

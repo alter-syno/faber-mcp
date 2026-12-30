@@ -289,7 +289,7 @@ const FABER_ABOUT = {
   hubEndpoint: `${PUBLIC_HUB_BASE}/mcp`,
   isolatedEndpointPattern: `${PUBLIC_HUB_BASE}/mcp/<skill-name>`,
   license: "MIT",
-  totals: { mcpServers: 147, totalSkills: 1097, webSkills: 1065, localOnlySkills: 32 },
+  totals: { mcpServers: 154, totalSkills: 1174, webSkills: 1142, localOnlySkills: 32 },
   suites: {
     "Faber Student": { count: STUDENT_SKILLS.size, router: "faber-student", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-student` },
     "Faber Teacher": { count: TEACHER_SKILLS.size, router: "faber-teacher", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-teacher` },
@@ -304,7 +304,7 @@ const FABER_ABOUT = {
     "Dev, Web, QA & Design": { count: 34, note: "Full-stack builders, QA design/server/db, anti-slop, clean-code, docs, brevo, cloudinary, wind, assets, motion, mockup, img-protect, git, CI/CD, SEO, phase, optimizer, auth, faber-literal, faber-browser" },
     "Local-PC-Only": { count: 12, note: "Require local installer (irm .../install.ps1 | iex): sql, nosql, api, env, seed, migrate, ports, docker, logs, mail, run-dev, secret-injector" },
   },
-  description: "All-in-one bundled suite of 147 MCP & suite packages and 1,097 token-optimized AI agent skills (1,065 web-accessible inside this hub + 32 local-PC-only via installer). Skill tools (list_skills, search_skills, get_skill) NEVER require a browser pairing token.",
+  description: "All-in-one bundled suite of 154 MCP & suite packages and 1,174 token-optimized AI agent skills (1,142 web-accessible inside this hub + 32 local-PC-only via installer). Skill tools (list_skills, search_skills, get_skill) NEVER require a browser pairing token.",
 };
 
 export function registerHubTools(server: McpServer, skills: Map<string, SkillMeta>): void {

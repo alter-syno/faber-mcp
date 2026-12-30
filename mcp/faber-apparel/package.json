@@ -1,0 +1,13 @@
+{
+  "name": "faber-apparel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Apparel — Custom clothing & jerseys: full-sublimation jersey specs, DTF vs screen/sublimation/embroidery, size grading, fabric picks, heat-press settings, exact placement, embroidery prep, team rosters, QC, and merch drops.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

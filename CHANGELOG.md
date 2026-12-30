@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.2.0 — 2026-12-30
+
+- **Added 7 Printing, Custom Apparel, Official Logos/Seals, Merch Design, Celebrations & Souvenirs suites (`77` new web + local skills → `154` MCP & suite packages · `1,174` total skills: `1,142` web / `32` local-only):**
+  - `faber-print-shop` (11), `faber-apparel` (11), `faber-id-merch` (11), `faber-celebrate` (11), `faber-logo-seal` (11), `faber-merch-design` (11), and `faber-souvenirs` (11).
+  - **Flat Print-Ready Artwork Mandate:** Every skill explicitly enforces delivering **flat 2D saveable vector SVGs / 1:1 printable templates FIRST** (exact trim, bleed, safe-zone specs, zero 3D perspective/mockup-only output) so users and print shops can save and print directly.
+  - Every specialist skill meets **200+ combined lines** (`SKILL.md` + `references/rules.md`), BOM-free UTF-8, with an interactive Ask-First Q&A Gate (clickable choices + optional free-text `____` input), strict online fact-checking (`[VERIFY]`), and zero AI slop.
+- **Synced entire monorepo:** Updated `install.ps1` / `install.sh` (items `148–154`), `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `gemini-extension.json`, `server/src/index.ts`, `server/src/tools.ts`, `server/src/test/smoke.ts` (`1,142` web skills), `client/src/data/catalog.json`, `client/src/Tests/Catalog.test.ts`, `client/` SEO/OG metadata, `README.md`, `AGENTS.md`, `rules/AGENTS.md`, and rebuilt **Faber Brain** (`graph/index.html`).
+
 ## 6.1.0 — 2026-12-30
 
 - **Crossed 1,000+ skills! Added 6 Local-PC Dev MCPs + 10 Web & Local Skill Suites (`116` new skills → `147` MCP & suite packages · `1,097` total skills: `1,065` web / `32` local-only):**

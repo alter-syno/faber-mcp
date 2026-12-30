@@ -6,7 +6,14 @@ import { getScopedToolNames, registerHubTools, registerScopedSkillTools } from "
 
 const cfg = loadConfig();
 const skills = loadAllSkills(cfg.skillsDir, { webOnly: true });
-assert.equal(skills.size, 1065, `Expected 1065 web-accessible skills, got ${skills.size}`);
+assert.equal(skills.size, 1142, `Expected 1142 web-accessible skills, got ${skills.size}`);
+assert.ok(skills.has("faber-print-shop"), "Expected faber-print-shop skill");
+assert.ok(skills.has("faber-apparel"), "Expected faber-apparel skill");
+assert.ok(skills.has("faber-id-merch"), "Expected faber-id-merch skill");
+assert.ok(skills.has("faber-celebrate"), "Expected faber-celebrate skill");
+assert.ok(skills.has("faber-logo-seal"), "Expected faber-logo-seal skill");
+assert.ok(skills.has("faber-merch-design"), "Expected faber-merch-design skill");
+assert.ok(skills.has("faber-souvenirs"), "Expected faber-souvenirs skill");
 assert.ok(skills.has("faber-cloud"), "Expected faber-cloud skill");
 assert.ok(skills.has("faber-data-eng"), "Expected faber-data-eng skill");
 assert.ok(skills.has("faber-rust-go"), "Expected faber-rust-go skill");

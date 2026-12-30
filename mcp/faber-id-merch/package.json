@@ -1,0 +1,13 @@
+{
+  "name": "faber-id-merch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber ID & Merch — IDs, lanyards, mugs & merch: CR80 PVC ID cards, sublimated ID laces, 11oz/15oz mugs, tumblers, totes/caps, corporate swag kits, event souvenir tags, sublimation color, batch CSV merges, and care cards.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

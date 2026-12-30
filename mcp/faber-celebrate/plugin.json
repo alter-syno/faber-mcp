@@ -1,0 +1,11 @@
+{
+  "name": "faber-celebrate",
+  "displayName": "Faber Celebrate",
+  "version": "1.0.0",
+  "description": "Celebrations & event printables: invitations, party backdrops, matching loot/topper suites, certificates & awards, 18th debuts, baptisms/christenings, fiesta/reunion merch, memorials, gift wraps, and budgets.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

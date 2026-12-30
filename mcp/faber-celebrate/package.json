@@ -1,0 +1,13 @@
+{
+  "name": "faber-celebrate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Celebrate — Celebrations & event printables: invitations, party backdrops, matching loot/topper suites, certificates & awards, 18th debuts, baptisms/christenings, fiesta/reunion merch, memorials, gift wraps, and budgets.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

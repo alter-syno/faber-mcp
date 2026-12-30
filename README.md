@@ -34,9 +34,9 @@
 
 ## Remote Web Gateway (Claude / ChatGPT / Gemini)
 
-Browse all **1,097 skills** and **147 MCP & suite packages** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **1,065 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
+Browse all **1,174 skills** and **154 MCP & suite packages** on **[fabermcp.vercel.app](https://fabermcp.vercel.app)** — download any of the **1,142 web-accessible skills** zipped live from GitHub (for literal `/` skills in Claude Web & Gemini Web), or connect an isolated remote MCP endpoint:
 
-- **All-in-One Hub (31 live tools: 3 skill routers + 28 `browser_*` tools + 1,065 MCP prompts):** `https://fabermcp.vercel.app/mcp`
+- **All-in-One Hub (31 live tools: 3 skill routers + 28 `browser_*` tools + 1,142 MCP prompts):** `https://fabermcp.vercel.app/mcp`
 - **Isolated Per-Skill URLs:** `https://fabermcp.vercel.app/mcp/<skill-name>` (e.g. `/mcp/faber-student`, `/mcp/faber-teacher`, `/mcp/faber-work`, `/mcp/faber-learn`, `/mcp/faber-literal`)
 - **Connect Guide (browser page):** `https://fabermcp.vercel.app/connect`
 - **Live Server Health & Usage:** `https://fabermcp.vercel.app/health` *(anonymous aggregate skill/tool counts only — never prompts, outputs, usernames, or IPs)*
@@ -238,11 +238,18 @@ curl -fsSL https://raw.githubusercontent.com/alter-syno/faber-mcp/main/install.s
 | <img src="./mcp/faber-aquatic/icons/logo.svg" alt="Faber Aquatic" width="36" height="36" /> | **[`faber-aquatic`](./mcp/faber-aquatic/README.md)** | Ready (11 skills) | Planted aquariums & ponds: aquascaping, CO2 balance, root-cause algae fixes, fish compatibility, bio-filters, shrimp tanks & tank moves. |
 | <img src="./mcp/faber-plant-in/icons/logo.svg" alt="Faber Plant In" width="36" height="36" /> | **[`faber-plant-in`](./mcp/faber-plant-in/README.md)** | Ready (11 skills) | Indoor houseplants: light assessment, overwatering fixes, chunky aroid soil, node propagation, pests, orchids, terrariums & pet-safe picks. |
 | <img src="./mcp/faber-board-rpg/icons/logo.svg" alt="Faber Board & RPG" width="36" height="36" /> | **[`faber-board-rpg`](./mcp/faber-board-rpg/README.md)** | Ready (11 skills) | Tabletop design & RPGs: fast prototypes, dice/card math, clear rulebooks, miniature priming/painting/basing, Session Zero & pacing. |
+| <img src="./mcp/faber-print-shop/icons/logo.svg" alt="Faber Print Shop" width="36" height="36" /> | **[`faber-print-shop`](./mcp/faber-print-shop/README.md)** | Ready (11 skills) | Printing shop ops & prepress (flat print-ready templates): CMYK/bleed/DPI, tarps, die-cut stickers, costing, GSM stocks, biz cards & proofs. |
+| <img src="./mcp/faber-apparel/icons/logo.svg" alt="Faber Apparel" width="36" height="36" /> | **[`faber-apparel`](./mcp/faber-apparel/README.md)** | Ready (11 skills) | Custom clothing & jerseys (flat panels): full-sublimation jerseys, DTF vs screen/embroidery, size grading, fabrics, heat press & placement. |
+| <img src="./mcp/faber-id-merch/icons/logo.svg" alt="Faber ID & Merch" width="36" height="36" /> | **[`faber-id-merch`](./mcp/faber-id-merch/README.md)** | Ready (11 skills) | IDs, lanyards & merch (flat wraps/strips): CR80 PVC IDs, sublimated ID laces, 11oz/15oz mugs, tumblers, totes/caps, corporate swag & CSV merge. |
+| <img src="./mcp/faber-celebrate/icons/logo.svg" alt="Faber Celebrate" width="36" height="36" /> | **[`faber-celebrate`](./mcp/faber-celebrate/README.md)** | Ready (11 skills) | Celebrations & event printables (flat templates): invites, backdrops, toppers/labels, certificates, debuts, baptisms, fiestas & memorials. |
+| <img src="./mcp/faber-logo-seal/icons/logo.svg" alt="Faber Logo & Seal" width="36" height="36" /> | **[`faber-logo-seal`](./mcp/faber-logo-seal/README.md)** | Ready (11 skills) | All logos & official seals (flat 2D vector SVGs): barangay/LGU/school seals, formal crests, wordmarks, esports mascots, stamps & vector packs. |
+| <img src="./mcp/faber-merch-design/icons/logo.svg" alt="Faber Merch Design" width="36" height="36" /> | **[`faber-merch-design`](./mcp/faber-merch-design/README.md)** | Ready (11 skills) | Graphic design for print & apparel (flat art first): jersey graphics, shirt art, roadside tarps, print fonts/colors, patterns & Canva export. |
+| <img src="./mcp/faber-souvenirs/icons/logo.svg" alt="Faber Souvenirs" width="36" height="36" /> | **[`faber-souvenirs`](./mcp/faber-souvenirs/README.md)** | Ready (11 skills) | Calendars & event giveaways (flat templates): wall/desk/pocket calendars, planners, fans, umbrellas, keychains/pins, plaques & backing cards. |
 | <img src="./mcp/faber-browser/icons/logo.svg" alt="Faber Browser" width="36" height="36" /> | **[`faber-browser`](./mcp/faber-browser/README.md)** | Ready (`v4.3.0`, MV3 ext + 28 tools) | Dual-mode (local stdio + dedicated **[`faber-browser-server/`](./faber-browser-server/README.md)** relay) browser controller with format-preserving multi-line typing/pasting, paragraph format verification, auto-refresh on stuck loading tabs, auto-hiding cursor, clean screenshots with download, universal `browser_open_site`, split-screen & upfront allow-all + critical-task gate. |
 
 ---
 
-## Skills, Rules & Prompts (1,097 Skills)
+## Skills, Rules & Prompts (1,174 Skills)
 
 Everything an AI agent (or human developer) needs lives centrally at the repo root and is automatically bundled into the **Antigravity plugin** (`~/.gemini/config/plugins/faber-mcp/skills/`) and synced to **Claude Code** (`~/.claude/skills/`) and **Codex** (`~/.agents/skills/`) by `install.ps1` / `install.sh`:
 

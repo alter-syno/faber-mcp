@@ -198,6 +198,13 @@ $ServerCatalog = @(
     @{ Name = 'faber-aquatic';       Alias = 'aquatic';       Desc = 'Aquatic suite (11 skills): aquascapes, CO2, algae fixes, fish compat, bio-filters, shrimp & ponds' }
     @{ Name = 'faber-plant-in';      Alias = 'plant-in';      Desc = 'Plant In suite (11 skills): light meter, overwatering, aroid soil, nodes, pests, orchids & pet-safe' }
     @{ Name = 'faber-board-rpg';     Alias = 'board-rpg';     Desc = 'Board & RPG suite (11 skills): prototypes, dice math, rulebooks, mini painting, Session 0 & pacing' }
+    @{ Name = 'faber-print-shop';    Alias = 'print-shop';    Desc = 'Print Shop suite (11 skills): CMYK bleed/DPI, tarps, die-cut stickers, costing, GSM, biz cards & proofs' }
+    @{ Name = 'faber-apparel';       Alias = 'apparel';       Desc = 'Apparel suite (11 skills): sublimation jerseys, DTF/screen/embroidery, size grading, press & placement' }
+    @{ Name = 'faber-id-merch';      Alias = 'id-merch';      Desc = 'ID & Merch suite (11 skills): CR80 PVC IDs, ID laces/lanyards, 11oz/15oz mugs, tumblers, totes & swag' }
+    @{ Name = 'faber-celebrate';     Alias = 'celebrate';     Desc = 'Celebrate suite (11 skills): invites, backdrops, party printables, certs, debuts, baptisms & fiestas' }
+    @{ Name = 'faber-logo-seal';     Alias = 'logo-seal';     Desc = 'Logo & Seal suite (11 skills): barangay/LGU/school seals, formal crests, wordmarks, esports & flat SVGs' }
+    @{ Name = 'faber-merch-design';  Alias = 'merch-design';  Desc = 'Merch Design suite (11 skills): flat jersey/shirt/tarp art, print fonts/colors, patterns & Canva export' }
+    @{ Name = 'faber-souvenirs';     Alias = 'souvenirs';     Desc = 'Souvenirs suite (11 skills): wall/desk calendars, planners, fans, umbrellas, pins, plaques & inserts' }
 )
 
 $AllAgents = @(

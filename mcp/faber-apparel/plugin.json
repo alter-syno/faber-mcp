@@ -1,0 +1,11 @@
+{
+  "name": "faber-apparel",
+  "displayName": "Faber Apparel",
+  "version": "1.0.0",
+  "description": "Custom clothing & jerseys: full-sublimation jersey specs, DTF vs screen/sublimation/embroidery, size grading, fabric picks, heat-press settings, exact placement, embroidery prep, team rosters, QC, and merch drops.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

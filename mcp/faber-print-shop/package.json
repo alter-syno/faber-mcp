@@ -1,0 +1,13 @@
+{
+  "name": "faber-print-shop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Print Shop — Printing shop ops & prepress: CMYK bleed/DPI prep, tarpaulins & signage, die-cut stickers, job costing, GSM paper stocks, business cards, approval proofs, packaging labels, print QA, and rush tickets.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

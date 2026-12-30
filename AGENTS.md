@@ -1,6 +1,6 @@
 # AGENTS.md — Faber MCP Guide for AI Coding Agents
 
-This file tells AI coding agents how the **Faber MCP** monorepo (**147 MCP & suite packages**, **1,097 skills** — **1,065 web-accessible**, **32 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
+This file tells AI coding agents how the **Faber MCP** monorepo (**154 MCP & suite packages**, **1,174 skills** — **1,142 web-accessible**, **32 local-only**) is organized, how to make changes safely, and how to use the suite correctly.
 
 ---
 
@@ -17,7 +17,7 @@ faber-mcp/
 ├── gemini-extension.json   # Gemini CLI extension manifest
 ├── rules/
 │   └── AGENTS.md           # Runtime safety, confirm-first & skill-routing rules
-├── skills/                 # 1,097 bundled skills (1,065 web-accessible, 32 local-only)
+├── skills/                 # 1,174 bundled skills (1,142 web-accessible, 32 local-only)
 ├── server/                 # Remote Streamable HTTP gateway (/mcp, /mcp/<skill>, /skills)
 ├── faber-browser-server/            # Dedicated Rust/Axum WebSocket relay for Faber Browser
 ├── client/                 # Next.js + Bun + TS web library (https://fabermcp.vercel.app)
@@ -27,7 +27,7 @@ faber-mcp/
 ├── icons/
 │   ├── logo.svg            # Faber MCP master logo (+ logo.png 256×256)
 │   └── agents/             # Supported AI agent badges
-└── mcp/                    # 147 self-contained MCP & suite packages
+└── mcp/                    # 154 self-contained MCP & suite packages
 ```
 
 ---
@@ -55,6 +55,7 @@ faber-mcp/
 | **Engineering, Cloud, Data & UX Suites (11)** | `faber-arch` (11), `faber-sec-dev` (11), `faber-ai-eng` (11), `faber-mobile` (11), `faber-qa-auto` (11), `faber-design-sys` (11), `faber-cloud` (11), `faber-data-eng` (11), `faber-rust-go` (11), `faber-ux-res` (11), `faber-freelance` (11) |
 | **Growth, Media & Education Suites (8)** | `faber-marketing` (11), `faber-ecom` (11), `faber-sales` (11), `faber-photo` (11), `faber-video` (11), `faber-podcast` (11), `faber-events` (11), `faber-teach-tech` (11) |
 | **Fitness, Nature, 3D & Craft Suites (11)** | `faber-fitness` (11), `faber-outdoor` (11), `faber-diy-wood` (11), `faber-cycling` (11), `faber-chess` (11), `faber-baking` (11), `faber-3d-art` (11), `faber-swim-tri` (11), `faber-aquatic` (11), `faber-plant-in` (11), `faber-board-rpg` (11) |
+| **Printing, Apparel, Logos & Souvenirs Suites (7)** | `faber-print-shop` (11), `faber-apparel` (11), `faber-id-merch` (11), `faber-celebrate` (11), `faber-logo-seal` (11), `faber-merch-design` (11), `faber-souvenirs` (11) |
 
 ---
 

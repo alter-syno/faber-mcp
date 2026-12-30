@@ -1,0 +1,11 @@
+{
+  "name": "faber-merch-design",
+  "displayName": "Faber Merch Design",
+  "version": "1.0.0",
+  "description": "Graphic design for print & apparel: flat jersey artwork, shirt graphics, high-impact tarps, print typography, print color palettes, portrait cutouts, seamless patterns, approval mockups, Canva/AI print export, and event themes.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

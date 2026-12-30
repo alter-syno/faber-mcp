@@ -1,0 +1,13 @@
+{
+  "name": "faber-logo-seal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Logo & Seal — All types of logos & official seals: barangay/LGU/school seals, formal corporate crests, wordmarks/monograms, sports/esports mascots, vintage stamps, logo grids, vector exports, print color sheets, briefs, and audits.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

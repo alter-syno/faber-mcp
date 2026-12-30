@@ -1,0 +1,11 @@
+{
+  "name": "faber-souvenirs",
+  "displayName": "Faber Souvenirs",
+  "version": "1.0.0",
+  "description": "Calendars, plaques & event giveaways: wall calendars, desk/pocket calendars, planners/notebooks, hand fans & umbrellas, keychains/magnets/pins, acrylic plaques & trophies, eco-pouches, sticker packs, budget mixes, and packaging inserts.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

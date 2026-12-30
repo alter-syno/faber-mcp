@@ -1,0 +1,13 @@
+{
+  "name": "faber-merch-design",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Merch Design — Graphic design for print & apparel: flat jersey artwork, shirt graphics, high-impact tarps, print typography, print color palettes, portrait cutouts, seamless patterns, approval mockups, Canva/AI print export, and event themes.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

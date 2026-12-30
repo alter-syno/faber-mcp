@@ -1,0 +1,11 @@
+{
+  "name": "faber-logo-seal",
+  "displayName": "Faber Logo & Seal",
+  "version": "1.0.0",
+  "description": "All types of logos & official seals: barangay/LGU/school seals, formal corporate crests, wordmarks/monograms, sports/esports mascots, vintage stamps, logo grids, vector exports, print color sheets, briefs, and audits.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}

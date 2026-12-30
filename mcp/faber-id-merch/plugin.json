@@ -1,0 +1,11 @@
+{
+  "name": "faber-id-merch",
+  "displayName": "Faber ID & Merch",
+  "version": "1.0.0",
+  "description": "IDs, lanyards, mugs & merch: CR80 PVC ID cards, sublimated ID laces, 11oz/15oz mugs, tumblers, totes/caps, corporate swag kits, event souvenir tags, sublimation color, batch CSV merges, and care cards.",
+  "logo": "icons/logo.svg",
+  "author": {
+    "name": "alter-syno",
+    "url": "https://github.com/alter-syno"
+  }
+}
