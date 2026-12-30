@@ -12,20 +12,28 @@ description: "Adds crisp diagonal or footer watermarks (`CONFIDENTIAL`, `DRAFT`,
 Activate `faber-doc-watermark` whenever the user requests **clean security watermark & copy-control overlay** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Watermark Purpose**
-   - ID / KYC Copy Protection (`COPY FOR [AGENCY] ONLY — [DATE]`)
-   - Confidentiality / Internal (`CONFIDENTIAL — DO NOT DISTRIBUTE`)
-   - Status Stamp (`DRAFT`, `SAMPLE`, `FOR REVIEW ONLY`, `VOID`)
-   - Custom text (type exact wording below)
+   - `A)` ID / KYC Copy Protection (`COPY FOR [AGENCY] ONLY — [DATE]`)
+   - `B)` Confidentiality / Internal (`CONFIDENTIAL — DO NOT DISTRIBUTE`)
+   - `C)` Status Stamp (`DRAFT`, `SAMPLE`, `FOR REVIEW ONLY`, `VOID`)
+   - `D)` Custom text (type exact wording below)
+   - *Optional custom input:* `____`
 2. **Placement Style**
-   - Single diagonal center band (35-45 deg, 12-16% opacity)
-   - Light tiled repeating pattern (hardest to crop out)
-   - Crisp header/footer control strip only
+   - `A)` Single diagonal center band (35-45 deg, 12-16% opacity)
+   - `B)` Light tiled repeating pattern (hardest to crop out)
+   - `C)` Crisp header/footer control strip only
+   - *Optional custom input:* `____`
 3. **Document Type**
-   - Digital PDF / Word / HTML
-   - Scanned ID or Photo Document
+   - `A)` Digital PDF / Word / HTML
+   - `B)` Scanned ID or Photo Document
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 

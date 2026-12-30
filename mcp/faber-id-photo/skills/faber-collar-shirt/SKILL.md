@@ -11,34 +11,38 @@ description: "Swaps everyday tops into clean collared polo shirts or button-down
 ## 1. When to Activate
 Activate `faber-collar-shirt` whenever the user requests **colored collared shirt, polo & smart-casual attire swap** — whether they need an exact AI image-editing prompt (for Gemini, ChatGPT, Photoshop Generative Fill, or Canva), a step-by-step editing workflow, verified studio dimensions, or a flat print-ready deliverable.
 
-## 2. Step 1 — Native Interactive Q&A Gate (NEVER Make Users Type "1A, 2B"!)
-If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**:
-- **USE NATIVE INTERACTIVE UI WIDGETS FIRST:** Always invoke your host's native clickable question/choice widget (e.g., `ask_question`, clickable option buttons/chips, interactive form with an optional free-text input field).
-- **STRICTLY BANNED:** NEVER print letter-coded multiple-choice quizzes that force the user to type `"1A, 2A, 3C"` manually!
-- **Plain-Chat Fallback (only if your host lacks clickable widgets):** Ask in 1–2 short, natural conversational sentences with quick examples (e.g., *"What coat/shirt color and background would you like — for example, black coat + white background?"*) so the user can reply naturally in plain words.
-
-Collect these missing details cleanly:
+## 2. Step 1 — Interactive Ask-First Q&A Gate
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Shirt Style**
-   - Classic Collared Polo Shirt (2-button placket)
-   - Crisp Button-Down Dress Shirt (full collar)
-   - Chinese / Mandarin Collar Formal Shirt
-   - Short-sleeve Corporate Uniform Polo
+   - `A)` Classic Collared Polo Shirt (2-button placket)
+   - `B)` Crisp Button-Down Dress Shirt (full collar)
+   - `C)` Chinese / Mandarin Collar Formal Shirt
+   - `D)` Short-sleeve Corporate Uniform Polo
+   - *Optional custom input:* `____`
 2. **Shirt Color**
-   - Crisp White
-   - Navy Blue or Royal Blue
-   - Sky Blue / Light Blue
-   - Black / Charcoal
-   - Custom color (e.g. burgundy, sage, maroon, beige — type below)
+   - `A)` Crisp White
+   - `B)` Navy Blue or Royal Blue
+   - `C)` Sky Blue / Light Blue
+   - `D)` Black / Charcoal
+   - `E)` Custom color (e.g. burgundy, sage, maroon, beige — type below)
+   - *Optional custom input:* `____`
 3. **Background Color**
-   - Pure White (#FFFFFF — avoid white shirt without dark collar contrast)
-   - Light / Sky Blue
-   - Royal Blue
-   - Soft Neutral Gray
+   - `A)` Pure White (#FFFFFF — avoid white shirt without dark collar contrast)
+   - `B)` Light / Sky Blue
+   - `C)` Royal Blue
+   - `D)` Soft Neutral Gray
+   - *Optional custom input:* `____`
 4. **Target Format**
-   - 2x2 inch ID photo
-   - 1x1 inch ID photo
-   - LinkedIn / Casual Corporate Portrait
+   - `A)` 2x2 inch ID photo
+   - `B)` 1x1 inch ID photo
+   - `C)` LinkedIn / Casual Corporate Portrait
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

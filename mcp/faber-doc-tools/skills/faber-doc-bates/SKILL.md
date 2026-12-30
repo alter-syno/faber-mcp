@@ -12,21 +12,29 @@ description: "Organizes multi-document legal, HR, audit, or thesis packets with 
 Activate `faber-doc-bates` whenever the user requests **bates numbering, exhibit labeling & packet indexing** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Packet Type**
-   - Legal / Dispute / Claim Exhibit Packet
-   - HR / Audit / Compliance Dossier
-   - Visa / Scholarship / Government Application Packet
-   - Thesis / Project Appendix Bundle
+   - `A)` Legal / Dispute / Claim Exhibit Packet
+   - `B)` HR / Audit / Compliance Dossier
+   - `C)` Visa / Scholarship / Government Application Packet
+   - `D)` Thesis / Project Appendix Bundle
+   - *Optional custom input:* `____`
 2. **Numbering Style**
-   - Bates Sequential (`PREFIX-0001`, e.g., `EXH-0001`)
-   - Exhibit + Page (`Exhibit A — Page 1 of 4`)
-   - Simple Continuous Page Footer (`Page X of Y`)
+   - `A)` Bates Sequential (`PREFIX-0001`, e.g., `EXH-0001`)
+   - `B)` Exhibit + Page (`Exhibit A — Page 1 of 4`)
+   - `C)` Simple Continuous Page Footer (`Page X of Y`)
+   - *Optional custom input:* `____`
 3. **Stamp Position**
-   - Bottom-right footer margin (standard)
-   - Bottom-center footer margin
-   - Top-right corner (if bottom is crowded)
+   - `A)` Bottom-right footer margin (standard)
+   - `B)` Bottom-center footer margin
+   - `C)` Top-right corner (if bottom is crowded)
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 

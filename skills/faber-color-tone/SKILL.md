@@ -11,28 +11,31 @@ description: "Recommends flattering coat, blazer, collared shirt, and tie colors
 ## 1. When to Activate
 Activate `faber-color-tone` whenever the user requests **attire, tie & backdrop color matcher by skin undertone** — whether they need an exact AI image-editing prompt (for Gemini, ChatGPT, Photoshop Generative Fill, or Canva), a step-by-step editing workflow, verified studio dimensions, or a flat print-ready deliverable.
 
-## 2. Step 1 — Native Interactive Q&A Gate (NEVER Make Users Type "1A, 2B"!)
-If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**:
-- **USE NATIVE INTERACTIVE UI WIDGETS FIRST:** Always invoke your host's native clickable question/choice widget (e.g., `ask_question`, clickable option buttons/chips, interactive form with an optional free-text input field).
-- **STRICTLY BANNED:** NEVER print letter-coded multiple-choice quizzes that force the user to type `"1A, 2A, 3C"` manually!
-- **Plain-Chat Fallback (only if your host lacks clickable widgets):** Ask in 1–2 short, natural conversational sentences with quick examples (e.g., *"What coat/shirt color and background would you like — for example, black coat + white background?"*) so the user can reply naturally in plain words.
-
-Collect these missing details cleanly:
+## 2. Step 1 — Interactive Ask-First Q&A Gate
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Skin Undertone (or best guess)**
-   - Warm (golden/yellow/peachy undertone)
-   - Cool (pink/rosy/bluish undertone)
-   - Neutral / Olive
-   - Not sure (give safe universal recommendations)
+   - `A)` Warm (golden/yellow/peachy undertone)
+   - `B)` Cool (pink/rosy/bluish undertone)
+   - `C)` Neutral / Olive
+   - `D)` Not sure (give safe universal recommendations)
+   - *Optional custom input:* `____`
 2. **Attire Type**
-   - American Coat / Suit + Tie
-   - Women's Blazer + Blouse
-   - Collared Polo / Button-Down Shirt only
-   - Barong / Filipiniana
+   - `A)` American Coat / Suit + Tie
+   - `B)` Women's Blazer + Blouse
+   - `C)` Collared Polo / Button-Down Shirt only
+   - `D)` Barong / Filipiniana
+   - *Optional custom input:* `____`
 3. **Required Background Color**
-   - Pure White
-   - Light / Royal Blue
-   - Neutral Gray / Studio Dark
+   - `A)` Pure White
+   - `B)` Light / Royal Blue
+   - `C)` Neutral Gray / Studio Dark
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

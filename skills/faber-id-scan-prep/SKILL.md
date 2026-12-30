@@ -12,18 +12,26 @@ description: "Aligns, dewarps, and combines front-and-back photos of a physical 
 Activate `faber-id-scan-prep` whenever the user requests **front & back physical id scan sheet & safety watermark** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Page Layout**
-   - Front + Back stacked vertically on A4/Letter (with 3 specimen signature lines below)
-   - Front + Back side-by-side at exact 1:1 CR80 scale (85.6 x 54 mm)
-   - Enlarged 150% for clear photocopy readability (common for bank/HR KYC)
+   - `A)` Front + Back stacked vertically on A4/Letter (with 3 specimen signature lines below)
+   - `B)` Front + Back side-by-side at exact 1:1 CR80 scale (85.6 x 54 mm)
+   - `C)` Enlarged 150% for clear photocopy readability (common for bank/HR KYC)
+   - *Optional custom input:* `____`
 2. **Security Watermark**
-   - Add light diagonal watermark: `COPY FOR [PURPOSE] ONLY — [DATE]` (recommended)
-   - No watermark (agency requires plain unobstructed copy)
+   - `A)` Add light diagonal watermark: `COPY FOR [PURPOSE] ONLY — [DATE]` (recommended)
+   - `B)` No watermark (agency requires plain unobstructed copy)
+   - *Optional custom input:* `____`
 3. **Output Format**
-   - High-res 300 DPI PDF ready to print or upload
-   - Lossless 300 DPI PNG + PDF
+   - `A)` High-res 300 DPI PDF ready to print or upload
+   - `B)` Lossless 300 DPI PNG + PDF
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 

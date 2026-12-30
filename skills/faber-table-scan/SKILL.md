@@ -12,19 +12,27 @@ description: "Extracts photographed printed or handwritten tables, ledgers, atte
 Activate `faber-table-scan` whenever the user requests **photographed paper tables & ledgers to clean csv / excel** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Table Source**
-   - Printed paper table / invoice / statement
-   - Handwritten ledger / logbook / attendance sheet
-   - Spreadsheet printout or grade sheet
+   - `A)` Printed paper table / invoice / statement
+   - `B)` Handwritten ledger / logbook / attendance sheet
+   - `C)` Spreadsheet printout or grade sheet
+   - *Optional custom input:* `____`
 2. **Export Format**
-   - Clean CSV (comma-separated, Excel/Sheets ready)
-   - Markdown table + CSV block
-   - JSON array of row objects
+   - `A)` Clean CSV (comma-separated, Excel/Sheets ready)
+   - `B)` Markdown table + CSV block
+   - `C)` JSON array of row objects
+   - *Optional custom input:* `____`
 3. **Math Audit**
-   - Cross-check visible subtotals/totals and flag any discrepancy
-   - Transcribe raw cells only (no math formulas)
+   - `A)` Cross-check visible subtotals/totals and flag any discrepancy
+   - `B)` Transcribe raw cells only (no math formulas)
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 

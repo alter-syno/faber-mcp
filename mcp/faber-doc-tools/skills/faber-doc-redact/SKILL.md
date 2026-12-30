@@ -12,20 +12,28 @@ description: "Permanently removes sensitive PII (ID numbers, bank accounts, addr
 Activate `faber-doc-redact` whenever the user requests **true permanent pii redaction & sensitive-data scrubbing** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Document Format**
-   - Digital PDF (has selectable text layer)
-   - Scanned PDF / Photo (raster image)
-   - Word (`.docx`) / Spreadsheet / Email export
+   - `A)` Digital PDF (has selectable text layer)
+   - `B)` Scanned PDF / Photo (raster image)
+   - `C)` Word (`.docx`) / Spreadsheet / Email export
+   - *Optional custom input:* `____`
 2. **What Must Be Redacted?**
-   - ID / Government / Account numbers & financial figures
-   - Personal addresses, phone numbers, emails & signatures
-   - Third-party names / client identifiers
-   - Custom fields (specify below)
+   - `A)` ID / Government / Account numbers & financial figures
+   - `B)` Personal addresses, phone numbers, emails & signatures
+   - `C)` Third-party names / client identifiers
+   - `D)` Custom fields (specify below)
+   - *Optional custom input:* `____`
 3. **Metadata Scrub**
-   - Also strip author name, edit history, comments & hidden EXIF metadata (recommended)
-   - Redaction boxes only
+   - `A)` Also strip author name, edit history, comments & hidden EXIF metadata (recommended)
+   - `B)` Redaction boxes only
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 

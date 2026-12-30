@@ -12,16 +12,23 @@ description: "Prepares durable, searchable PDF/A-2b archival documents with embe
 Activate `faber-doc-archive` whenever the user requests **iso 19005 pdf/a long-term archival & naming standard** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Archive Scope**
-   - Personal / Family Vital Records (IDs, titles, deeds, certs)
-   - Business / Tax / Accounting / Receipts Archive
-   - Academic / Institutional / Legal Records
+   - `A)` Personal / Family Vital Records (IDs, titles, deeds, certs)
+   - `B)` Business / Tax / Accounting / Receipts Archive
+   - `C)` Academic / Institutional / Legal Records
+   - *Optional custom input:* `____`
 2. **Source Condition**
-   - Born-digital PDFs / Word docs (keep vector text)
-   - Physical paper scans (need 300 DPI + OCR text layer)
-   - Mixed digital + scanned files
+   - `A)` Born-digital PDFs / Word docs (keep vector text)
+   - `B)` Physical paper scans (need 300 DPI + OCR text layer)
+   - `C)` Mixed digital + scanned files
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 

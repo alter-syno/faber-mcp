@@ -11,31 +11,35 @@ description: "Swaps casual clothing into neat, accurate work or school uniforms 
 ## 1. When to Activate
 Activate `faber-uniform-id` whenever the user requests **work, medical, hospitality & school uniform id swap** — whether they need an exact AI image-editing prompt (for Gemini, ChatGPT, Photoshop Generative Fill, or Canva), a step-by-step editing workflow, verified studio dimensions, or a flat print-ready deliverable.
 
-## 2. Step 1 — Native Interactive Q&A Gate (NEVER Make Users Type "1A, 2B"!)
-If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**:
-- **USE NATIVE INTERACTIVE UI WIDGETS FIRST:** Always invoke your host's native clickable question/choice widget (e.g., `ask_question`, clickable option buttons/chips, interactive form with an optional free-text input field).
-- **STRICTLY BANNED:** NEVER print letter-coded multiple-choice quizzes that force the user to type `"1A, 2A, 3C"` manually!
-- **Plain-Chat Fallback (only if your host lacks clickable widgets):** Ask in 1–2 short, natural conversational sentences with quick examples (e.g., *"What coat/shirt color and background would you like — for example, black coat + white background?"*) so the user can reply naturally in plain words.
-
-Collect these missing details cleanly:
+## 2. Step 1 — Interactive Ask-First Q&A Gate
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Uniform Category**
-   - Medical (Scrubs / White Lab Coat over collared top)
-   - Corporate / Retail / Tech Polo Uniform
-   - School / College / OJT Student Uniform
-   - Hospitality / Aviation / Security Formal Uniform
+   - `A)` Medical (Scrubs / White Lab Coat over collared top)
+   - `B)` Corporate / Retail / Tech Polo Uniform
+   - `C)` School / College / OJT Student Uniform
+   - `D)` Hospitality / Aviation / Security Formal Uniform
+   - *Optional custom input:* `____`
 2. **Primary Uniform Color**
-   - White
-   - Navy Blue / Royal Blue
-   - Teal / Surgical Blue / Maroon
-   - Custom school/company color (specify below)
+   - `A)` White
+   - `B)` Navy Blue / Royal Blue
+   - `C)` Teal / Surgical Blue / Maroon
+   - `D)` Custom school/company color (specify below)
+   - *Optional custom input:* `____`
 3. **Logo / Patch Handling**
-   - Leave clean blank chest area so real vector logo can be placed accurately
-   - Match simple solid-color piping/collar trim only (no garbled AI text)
+   - `A)` Leave clean blank chest area so real vector logo can be placed accurately
+   - `B)` Match simple solid-color piping/collar trim only (no garbled AI text)
+   - *Optional custom input:* `____`
 4. **Output Size**
-   - 2x2 inch ID Photo
-   - 1x1 inch ID Photo
-   - Vertical CR80 ID Portrait (3:4)
+   - `A)` 2x2 inch ID Photo
+   - `B)` 1x1 inch ID Photo
+   - `C)` Vertical CR80 ID Portrait (3:4)
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

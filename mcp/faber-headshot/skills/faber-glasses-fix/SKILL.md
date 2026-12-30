@@ -11,25 +11,28 @@ description: "Eliminates bright white screen reflections, green/purple anti-refl
 ## 1. When to Activate
 Activate `faber-glasses-fix` whenever the user requests **eyeglass glare, reflection & frame-shadow removal** — whether they need an exact AI image-editing prompt (for Gemini, ChatGPT, Photoshop Generative Fill, or Canva), a step-by-step editing workflow, verified studio dimensions, or a flat print-ready deliverable.
 
-## 2. Step 1 — Native Interactive Q&A Gate (NEVER Make Users Type "1A, 2B"!)
-If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**:
-- **USE NATIVE INTERACTIVE UI WIDGETS FIRST:** Always invoke your host's native clickable question/choice widget (e.g., `ask_question`, clickable option buttons/chips, interactive form with an optional free-text input field).
-- **STRICTLY BANNED:** NEVER print letter-coded multiple-choice quizzes that force the user to type `"1A, 2A, 3C"` manually!
-- **Plain-Chat Fallback (only if your host lacks clickable widgets):** Ask in 1–2 short, natural conversational sentences with quick examples (e.g., *"What coat/shirt color and background would you like — for example, black coat + white background?"*) so the user can reply naturally in plain words.
-
-Collect these missing details cleanly:
+## 2. Step 1 — Interactive Ask-First Q&A Gate
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Target Photo Type**
-   - Corporate / LinkedIn / Resume Headshot (glasses allowed)
-   - School / Company ID (glasses usually allowed if eyes are clear)
-   - Passport / Visa / DFA / US / Schengen (glasses BANNED — advise retake without glasses)
+   - `A)` Corporate / LinkedIn / Resume Headshot (glasses allowed)
+   - `B)` School / Company ID (glasses usually allowed if eyes are clear)
+   - `C)` Passport / Visa / DFA / US / Schengen (glasses BANNED — advise retake without glasses)
+   - *Optional custom input:* `____`
 2. **Glare Issue**
-   - Bright white window or ring-light glare blocking iris
-   - Green / purple anti-reflective lens tint reflection
-   - Heavy dark shadow cast by thick frames under eyes
+   - `A)` Bright white window or ring-light glare blocking iris
+   - `B)` Green / purple anti-reflective lens tint reflection
+   - `C)` Heavy dark shadow cast by thick frames under eyes
+   - *Optional custom input:* `____`
 3. **Action Preference**
-   - Remove glare only (keep glasses frames & real eyes)
-   - Remove glasses completely (only if photo is for non-biometric use and eyes are unobstructed)
+   - `A)` Remove glare only (keep glasses frames & real eyes)
+   - `B)` Remove glasses completely (only if photo is for non-biometric use and eyes are unobstructed)
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

@@ -11,26 +11,29 @@ description: "Standardizes crop ratio, eye-line height, lighting direction, back
 ## 1. When to Activate
 Activate `faber-team-headshot` whenever the user requests **consistent company & organization team headshot spec** — whether they need an exact AI image-editing prompt (for Gemini, ChatGPT, Photoshop Generative Fill, or Canva), a step-by-step editing workflow, verified studio dimensions, or a flat print-ready deliverable.
 
-## 2. Step 1 — Native Interactive Q&A Gate (NEVER Make Users Type "1A, 2B"!)
-If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**:
-- **USE NATIVE INTERACTIVE UI WIDGETS FIRST:** Always invoke your host's native clickable question/choice widget (e.g., `ask_question`, clickable option buttons/chips, interactive form with an optional free-text input field).
-- **STRICTLY BANNED:** NEVER print letter-coded multiple-choice quizzes that force the user to type `"1A, 2A, 3C"` manually!
-- **Plain-Chat Fallback (only if your host lacks clickable widgets):** Ask in 1–2 short, natural conversational sentences with quick examples (e.g., *"What coat/shirt color and background would you like — for example, black coat + white background?"*) so the user can reply naturally in plain words.
-
-Collect these missing details cleanly:
+## 2. Step 1 — Interactive Ask-First Q&A Gate
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Team Size & Capture Mode**
-   - 5-25 people (same studio shoot)
-   - 25-200 people (hybrid / remote self-submitted photos)
-   - Org chart / Company PVC ID batch
+   - `A)` 5-25 people (same studio shoot)
+   - `B)` 25-200 people (hybrid / remote self-submitted photos)
+   - `C)` Org chart / Company PVC ID batch
+   - *Optional custom input:* `____`
 2. **Visual Style**
-   - Clean Bright Corporate (light gray/white backdrop)
-   - Modern Dark / Charcoal Studio
-   - Consistent Brand-Tinted Neutral
+   - `A)` Clean Bright Corporate (light gray/white backdrop)
+   - `B)` Modern Dark / Charcoal Studio
+   - `C)` Consistent Brand-Tinted Neutral
+   - *Optional custom input:* `____`
 3. **Output Targets**
-   - Website Team Grid (1:1 or 4:5) + Slack/Teams avatars
-   - CR80 Employee PVC IDs + Directory
-   - Both web + print press kit
+   - `A)` Website Team Grid (1:1 or 4:5) + Slack/Teams avatars
+   - `B)` CR80 Employee PVC IDs + Directory
+   - `C)` Both web + print press kit
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

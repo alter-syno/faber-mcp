@@ -12,18 +12,26 @@ description: "Flattens curved book spines, removes dark center gutter shadows, a
 Activate `faber-book-deskew` whenever the user requests **curved book page, gutter shadow & spread cleanup** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Capture Layout**
-   - Two-page open book spread (split into Left + Right single pages)
-   - Single curved page near the binding spine
-   - Multi-page study packet / reference chapter
+   - `A)` Two-page open book spread (split into Left + Right single pages)
+   - `B)` Single curved page near the binding spine
+   - `C)` Multi-page study packet / reference chapter
+   - *Optional custom input:* `____`
 2. **Content Type**
-   - Mostly black text (keep crisp, high readability)
-   - Text + color diagrams / charts / photos (preserve full sRGB color)
+   - `A)` Mostly black text (keep crisp, high readability)
+   - `B)` Text + color diagrams / charts / photos (preserve full sRGB color)
+   - *Optional custom input:* `____`
 3. **Output Format**
-   - Clean single-page PDF sequence (300 DPI, searchable OCR ready)
-   - High-res lossless PNG pages
+   - `A)` Clean single-page PDF sequence (300 DPI, searchable OCR ready)
+   - `B)` High-res lossless PNG pages
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 

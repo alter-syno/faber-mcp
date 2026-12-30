@@ -12,21 +12,29 @@ description: "Turns angled phone photos of physical paper documents into flat, s
 Activate `faber-paper-flatten` whenever the user requests **physical document dewarp, shadow removal & flat 300 dpi scan** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Paper Size Target**
-   - A4 (210x297 mm / 2480x3508 px @ 300 DPI)
-   - US Letter (8.5x11 in / 2550x3300 px @ 300 DPI)
-   - US Legal / Long Bond (8.5x14 in / 2550x4200 px @ 300 DPI)
-   - Custom / Receipt / Half-sheet (specify below)
+   - `A)` A4 (210x297 mm / 2480x3508 px @ 300 DPI)
+   - `B)` US Letter (8.5x11 in / 2550x3300 px @ 300 DPI)
+   - `C)` US Legal / Long Bond (8.5x14 in / 2550x4200 px @ 300 DPI)
+   - `D)` Custom / Receipt / Half-sheet (specify below)
+   - *Optional custom input:* `____`
 2. **Color Mode**
-   - Crisp Color Scan (keeps blue-ink signatures, red stamps & logos intact)
-   - Clean Grayscale (sharp text, smaller file size)
-   - High-Contrast Black & White (pure text documents only — never use on stamps/photos)
+   - `A)` Crisp Color Scan (keeps blue-ink signatures, red stamps & logos intact)
+   - `B)` Clean Grayscale (sharp text, smaller file size)
+   - `C)` High-Contrast Black & White (pure text documents only — never use on stamps/photos)
+   - *Optional custom input:* `____`
 3. **Output Format**
-   - Lossless high-res PNG / PDF (300 DPI, zero pixelation)
-   - Multi-page searchable PDF ready for portal upload
-   - Both high-res PNG master + compressed PDF
+   - `A)` Lossless high-res PNG / PDF (300 DPI, zero pixelation)
+   - `B)` Multi-page searchable PDF ready for portal upload
+   - `C)` Both high-res PNG master + compressed PDF
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 

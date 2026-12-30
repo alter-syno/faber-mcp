@@ -12,20 +12,28 @@ description: "Turns a photographed blank or sample paper form into a clean, prin
 Activate `faber-form-digitize` whenever the user requests **paper form to clean fillable digital html / pdf form** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Target Fillable Output**
-   - Standalone Fillable HTML Form (open in browser, type, Print → Save as PDF)
-   - PDF AcroForm field blueprint + exact layout spec
-   - Editable Word / Google Docs table-form template
+   - `A)` Standalone Fillable HTML Form (open in browser, type, Print → Save as PDF)
+   - `B)` PDF AcroForm field blueprint + exact layout spec
+   - `C)` Editable Word / Google Docs table-form template
+   - *Optional custom input:* `____`
 2. **Paper Size**
-   - A4 (210x297 mm)
-   - US Letter (8.5x11 in)
-   - US Legal / Long Bond (8.5x14 in)
+   - `A)` A4 (210x297 mm)
+   - `B)` US Letter (8.5x11 in)
+   - `C)` US Legal / Long Bond (8.5x14 in)
+   - *Optional custom input:* `____`
 3. **Signature Field Mode**
-   - Blank print-and-sign box + date line
-   - Interactive digital signature upload/canvas box (for user's own signature)
-   - Both options
+   - `A)` Blank print-and-sign box + date line
+   - `B)` Interactive digital signature upload/canvas box (for user's own signature)
+   - `C)` Both options
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 

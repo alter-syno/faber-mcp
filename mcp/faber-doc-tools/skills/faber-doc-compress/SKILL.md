@@ -12,20 +12,28 @@ description: "Shrinks oversized scanned PDFs and document photos to strict gover
 Activate `faber-doc-compress` whenever the user requests **crisp portal-ready pdf & document image compression** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Target File Size Cap**
-   - <= 240 KB (strict photo/visa portals)
-   - <= 1 MB or <= 2 MB (government / job / school portals)
-   - <= 5 MB or <= 10 MB (email / multi-page packet)
-   - Custom limit (specify exact MB/KB below)
+   - `A)` <= 240 KB (strict photo/visa portals)
+   - `B)` <= 1 MB or <= 2 MB (government / job / school portals)
+   - `C)` <= 5 MB or <= 10 MB (email / multi-page packet)
+   - `D)` Custom limit (specify exact MB/KB below)
+   - *Optional custom input:* `____`
 2. **Document Content**
-   - Text-only printed document (compresses smallest cleanly)
-   - Mixed text + signatures / stamps / color charts
-   - Multi-page scanned packet (specify page count below)
+   - `A)` Text-only printed document (compresses smallest cleanly)
+   - `B)` Mixed text + signatures / stamps / color charts
+   - `C)` Multi-page scanned packet (specify page count below)
+   - *Optional custom input:* `____`
 3. **Tools Available**
-   - Ghostscript / qpdf / Python CLI (local, private, zero cloud upload)
-   - Browser / macOS Preview / Acrobat / Office Export
+   - `A)` Ghostscript / qpdf / Python CLI (local, private, zero cloud upload)
+   - `B)` Browser / macOS Preview / Acrobat / Office Export
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 

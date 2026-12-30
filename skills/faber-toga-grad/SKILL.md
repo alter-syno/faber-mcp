@@ -11,32 +11,36 @@ description: "Prepares clean, identity-safe graduation portrait specs and attire
 ## 1. When to Activate
 Activate `faber-toga-grad` whenever the user requests **graduation toga, sablay, hood & academic cap portrait** — whether they need an exact AI image-editing prompt (for Gemini, ChatGPT, Photoshop Generative Fill, or Canva), a step-by-step editing workflow, verified studio dimensions, or a flat print-ready deliverable.
 
-## 2. Step 1 — Native Interactive Q&A Gate (NEVER Make Users Type "1A, 2B"!)
-If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**:
-- **USE NATIVE INTERACTIVE UI WIDGETS FIRST:** Always invoke your host's native clickable question/choice widget (e.g., `ask_question`, clickable option buttons/chips, interactive form with an optional free-text input field).
-- **STRICTLY BANNED:** NEVER print letter-coded multiple-choice quizzes that force the user to type `"1A, 2A, 3C"` manually!
-- **Plain-Chat Fallback (only if your host lacks clickable widgets):** Ask in 1–2 short, natural conversational sentences with quick examples (e.g., *"What coat/shirt color and background would you like — for example, black coat + white background?"*) so the user can reply naturally in plain words.
-
-Collect these missing details cleanly:
+## 2. Step 1 — Interactive Ask-First Q&A Gate
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Academic Regalia Type**
-   - Classic Graduation Toga + Academic Hood / Stole
-   - Philippine University Sablay over Barong / Filipiniana
-   - Toga + Mortarboard Cap (tassel placement specified)
-   - High School / Senior High Toga & Medal Ribbon
+   - `A)` Classic Graduation Toga + Academic Hood / Stole
+   - `B)` Philippine University Sablay over Barong / Filipiniana
+   - `C)` Toga + Mortarboard Cap (tassel placement specified)
+   - `D)` High School / Senior High Toga & Medal Ribbon
+   - *Optional custom input:* `____`
 2. **School / Degree Colors**
-   - Black Gown + Gold/Yellow Hood or Trim
-   - Black Gown + Royal Blue / Maroon / Green Hood (specify exact colors below)
-   - White Gown + School Accent
-   - Custom school regalia reference (describe below)
+   - `A)` Black Gown + Gold/Yellow Hood or Trim
+   - `B)` Black Gown + Royal Blue / Maroon / Green Hood (specify exact colors below)
+   - `C)` White Gown + School Accent
+   - `D)` Custom school regalia reference (describe below)
+   - *Optional custom input:* `____`
 3. **Inner Attire**
-   - White collared shirt + tie (under toga)
-   - White blouse / Filipiniana (under toga or Sablay)
-   - Keep existing neat inner collar
+   - `A)` White collared shirt + tie (under toga)
+   - `B)` White blouse / Filipiniana (under toga or Sablay)
+   - `C)` Keep existing neat inner collar
+   - *Optional custom input:* `____`
 4. **Output Size**
-   - 2x2 inch Graduation / Diploma ID
-   - 5R / 8R Portrait Aspect Ratio (4:5 or 5:7)
-   - Both 2x2 + 4R print sheet
+   - `A)` 2x2 inch Graduation / Diploma ID
+   - `B)` 5R / 8R Portrait Aspect Ratio (4:5 or 5:7)
+   - `C)` Both 2x2 + 4R print sheet
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

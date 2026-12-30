@@ -11,33 +11,37 @@ description: "Prepares print-ready 2x2 inch (51x51 mm, 600x600 px @ 300 DPI) ID 
 ## 1. When to Activate
 Activate `faber-2x2-photo` whenever the user requests **exact 2x2 inch id photo & formal attire framing** — whether they need an exact AI image-editing prompt (for Gemini, ChatGPT, Photoshop Generative Fill, or Canva), a step-by-step editing workflow, verified studio dimensions, or a flat print-ready deliverable.
 
-## 2. Step 1 — Native Interactive Q&A Gate (NEVER Make Users Type "1A, 2B"!)
-If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**:
-- **USE NATIVE INTERACTIVE UI WIDGETS FIRST:** Always invoke your host's native clickable question/choice widget (e.g., `ask_question`, clickable option buttons/chips, interactive form with an optional free-text input field).
-- **STRICTLY BANNED:** NEVER print letter-coded multiple-choice quizzes that force the user to type `"1A, 2A, 3C"` manually!
-- **Plain-Chat Fallback (only if your host lacks clickable widgets):** Ask in 1–2 short, natural conversational sentences with quick examples (e.g., *"What coat/shirt color and background would you like — for example, black coat + white background?"*) so the user can reply naturally in plain words.
-
-Collect these missing details cleanly:
+## 2. Step 1 — Interactive Ask-First Q&A Gate
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Purpose / Agency**
-   - Government ID / Civil Service / PRC / NBI
-   - Job application / Resume / Corporate ID
-   - US Visa / Passport (strict white background, neutral face)
-   - School / Licensure / Board exam
+   - `A)` Government ID / Civil Service / PRC / NBI
+   - `B)` Job application / Resume / Corporate ID
+   - `C)` US Visa / Passport (strict white background, neutral face)
+   - `D)` School / Licensure / Board exam
+   - *Optional custom input:* `____`
 2. **Formal Attire Style**
-   - American coat / black or navy suit + white shirt + tie
-   - Women's formal blazer + collared inner blouse
-   - Solid collared polo / button-down shirt (specify color below)
-   - Barong Tagalog / Modern Filipiniana or keep original attire
+   - `A)` American coat / black or navy suit + white shirt + tie
+   - `B)` Women's formal blazer + collared inner blouse
+   - `C)` Solid collared polo / button-down shirt (specify color below)
+   - `D)` Barong Tagalog / Modern Filipiniana or keep original attire
+   - *Optional custom input:* `____`
 3. **Background Color**
-   - Pure Studio White (#FFFFFF)
-   - Light / Sky Blue (#CBE4F9)
-   - Royal / ID Blue (#1D4ED8)
-   - Neutral Studio Gray (#E5E7EB)
+   - `A)` Pure Studio White (#FFFFFF)
+   - `B)` Light / Sky Blue (#CBE4F9)
+   - `C)` Royal / ID Blue (#1D4ED8)
+   - `D)` Neutral Studio Gray (#E5E7EB)
+   - *Optional custom input:* `____`
 4. **Output Format**
-   - Single flat 2x2 file (600x600 or 1200x1200 px @ 300 DPI)
-   - 4R (4x6 in) print-ready cut sheet with multiple 2x2 copies
-   - Both single digital file + 4R print sheet
+   - `A)` Single flat 2x2 file (600x600 or 1200x1200 px @ 300 DPI)
+   - `B)` 4R (4x6 in) print-ready cut sheet with multiple 2x2 copies
+   - `C)` Both single digital file + 4R print sheet
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

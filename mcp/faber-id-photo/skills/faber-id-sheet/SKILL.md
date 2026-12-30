@@ -11,28 +11,31 @@ description: "Arranges exact 2x2, 1x1, and 35x45 mm ID photos onto saveable 4R (
 ## 1. When to Activate
 Activate `faber-id-sheet` whenever the user requests **print-ready 4r / 3r photo-paper id cut sheet layout** — whether they need an exact AI image-editing prompt (for Gemini, ChatGPT, Photoshop Generative Fill, or Canva), a step-by-step editing workflow, verified studio dimensions, or a flat print-ready deliverable.
 
-## 2. Step 1 — Native Interactive Q&A Gate (NEVER Make Users Type "1A, 2B"!)
-If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**:
-- **USE NATIVE INTERACTIVE UI WIDGETS FIRST:** Always invoke your host's native clickable question/choice widget (e.g., `ask_question`, clickable option buttons/chips, interactive form with an optional free-text input field).
-- **STRICTLY BANNED:** NEVER print letter-coded multiple-choice quizzes that force the user to type `"1A, 2A, 3C"` manually!
-- **Plain-Chat Fallback (only if your host lacks clickable widgets):** Ask in 1–2 short, natural conversational sentences with quick examples (e.g., *"What coat/shirt color and background would you like — for example, black coat + white background?"*) so the user can reply naturally in plain words.
-
-Collect these missing details cleanly:
+## 2. Step 1 — Interactive Ask-First Q&A Gate
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Photo Paper Size**
-   - 4R Standard (4 x 6 in / 1200 x 1800 px @ 300 DPI — most common)
-   - 3R (3.5 x 5 in / 1050 x 1500 px @ 300 DPI)
-   - A4 Photo Sheet (8.27 x 11.69 in / 2480 x 3508 px @ 300 DPI)
+   - `A)` 4R Standard (4 x 6 in / 1200 x 1800 px @ 300 DPI — most common)
+   - `B)` 3R (3.5 x 5 in / 1050 x 1500 px @ 300 DPI)
+   - `C)` A4 Photo Sheet (8.27 x 11.69 in / 2480 x 3508 px @ 300 DPI)
+   - *Optional custom input:* `____`
 2. **Package Combo Layout (on 4R)**
-   - 6 pcs 2x2 inch
-   - 4 pcs 2x2 + 8 pcs 1x1 inch (Popular PH ID Package)
-   - 8 pcs 35x45 mm Passport/Visa
-   - 24 pcs 1x1 inch
-   - Custom mix (specify below)
+   - `A)` 6 pcs 2x2 inch
+   - `B)` 4 pcs 2x2 + 8 pcs 1x1 inch (Popular PH ID Package)
+   - `C)` 8 pcs 35x45 mm Passport/Visa
+   - `D)` 24 pcs 1x1 inch
+   - `E)` Custom mix (specify below)
+   - *Optional custom input:* `____`
 3. **Cut Guides**
-   - Faint 0.5px light-gray border lines around each photo (easiest scissors cut)
-   - Corner crop ticks only
-   - No lines (borderless cutter)
+   - `A)` Faint 0.5px light-gray border lines around each photo (easiest scissors cut)
+   - `B)` Corner crop ticks only
+   - `C)` No lines (borderless cutter)
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

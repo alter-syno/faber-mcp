@@ -11,31 +11,35 @@ description: "Builds sharp 1x1 inch (25.4x25.4 mm) and 1.5x1.5 ID photos with ti
 ## 1. When to Activate
 Activate `faber-1x1-photo` whenever the user requests **compact 1x1 & 1.5x1.5 inch id photo framing** — whether they need an exact AI image-editing prompt (for Gemini, ChatGPT, Photoshop Generative Fill, or Canva), a step-by-step editing workflow, verified studio dimensions, or a flat print-ready deliverable.
 
-## 2. Step 1 — Native Interactive Q&A Gate (NEVER Make Users Type "1A, 2B"!)
-If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**:
-- **USE NATIVE INTERACTIVE UI WIDGETS FIRST:** Always invoke your host's native clickable question/choice widget (e.g., `ask_question`, clickable option buttons/chips, interactive form with an optional free-text input field).
-- **STRICTLY BANNED:** NEVER print letter-coded multiple-choice quizzes that force the user to type `"1A, 2A, 3C"` manually!
-- **Plain-Chat Fallback (only if your host lacks clickable widgets):** Ask in 1–2 short, natural conversational sentences with quick examples (e.g., *"What coat/shirt color and background would you like — for example, black coat + white background?"*) so the user can reply naturally in plain words.
-
-Collect these missing details cleanly:
+## 2. Step 1 — Interactive Ask-First Q&A Gate
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Exact Size Needed**
-   - 1x1 inch (25.4 x 25.4 mm)
-   - 1.5 x 1.5 inch (38.1 x 38.1 mm)
-   - Combo with 2x2 on one 4R print sheet
+   - `A)` 1x1 inch (25.4 x 25.4 mm)
+   - `B)` 1.5 x 1.5 inch (38.1 x 38.1 mm)
+   - `C)` Combo with 2x2 on one 4R print sheet
+   - *Optional custom input:* `____`
 2. **Attire Preference**
-   - Collared white or colored polo / button-down
-   - American coat / business suit + tie
-   - Women's formal blazer + neat blouse
-   - Keep current clean attire
+   - `A)` Collared white or colored polo / button-down
+   - `B)` American coat / business suit + tie
+   - `C)` Women's formal blazer + neat blouse
+   - `D)` Keep current clean attire
+   - *Optional custom input:* `____`
 3. **Background Color**
-   - Pure White (#FFFFFF)
-   - Sky Blue / Light Blue
-   - Plain Red (check form requirement)
-   - Neutral Light Gray
+   - `A)` Pure White (#FFFFFF)
+   - `B)` Sky Blue / Light Blue
+   - `C)` Plain Red (check form requirement)
+   - `D)` Neutral Light Gray
+   - *Optional custom input:* `____`
 4. **Output Format**
-   - Single flat square image (600x600 px master for crisp 1x1 print)
-   - 4R (4x6 in) sheet packed with 1x1 copies + trim marks
+   - `A)` Single flat square image (600x600 px master for crisp 1x1 print)
+   - `B)` 4R (4x6 in) sheet packed with 1x1 copies + trim marks
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

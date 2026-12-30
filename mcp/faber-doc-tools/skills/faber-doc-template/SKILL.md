@@ -12,22 +12,30 @@ description: "Builds clean, reusable official templates (authorization letters, 
 Activate `faber-doc-template` whenever the user requests **print-ready official a4 / letter document template builder** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Template Type**
-   - Authorization Letter / Special Power / Consent Letter
-   - Official Memo / Notice / Transmittal Slip
-   - Certificate of Completion / Appreciation / Employment
-   - Receipt / Acknowledgment / Handover Form
-   - Custom template (describe below)
+   - `A)` Authorization Letter / Special Power / Consent Letter
+   - `B)` Official Memo / Notice / Transmittal Slip
+   - `C)` Certificate of Completion / Appreciation / Employment
+   - `D)` Receipt / Acknowledgment / Handover Form
+   - `E)` Custom template (describe below)
+   - *Optional custom input:* `____`
 2. **Paper Size**
-   - A4 (210x297 mm)
-   - US Letter (8.5x11 in)
-   - US Legal / Long Bond (8.5x14 in)
+   - `A)` A4 (210x297 mm)
+   - `B)` US Letter (8.5x11 in)
+   - `C)` US Legal / Long Bond (8.5x14 in)
+   - *Optional custom input:* `____`
 3. **Deliverable Format**
-   - Standalone Print-Ready HTML/CSS (open in browser -> Save as crisp vector PDF)
-   - Clean Word / Google Docs structured template
-   - Both
+   - `A)` Standalone Print-Ready HTML/CSS (open in browser -> Save as crisp vector PDF)
+   - `B)` Clean Word / Google Docs structured template
+   - `C)` Both
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 

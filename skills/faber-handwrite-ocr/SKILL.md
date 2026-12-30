@@ -12,20 +12,28 @@ description: "Transcribes messy handwritten notebooks, meeting whiteboards, and 
 Activate `faber-handwrite-ocr` whenever the user requests **handwritten notes, whiteboards & paper forms transcription** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Source Type**
-   - Handwritten notebook / journal / class notes
-   - Filled paper form / application / intake sheet
-   - Meeting whiteboard / sticky notes / diagram
-   - Old handwritten letter / family record
+   - `A)` Handwritten notebook / journal / class notes
+   - `B)` Filled paper form / application / intake sheet
+   - `C)` Meeting whiteboard / sticky notes / diagram
+   - `D)` Old handwritten letter / family record
+   - *Optional custom input:* `____`
 2. **Output Structure**
-   - Exact verbatim transcription (line-by-line)
-   - Clean structured Markdown (headings, bullets, action items)
-   - Key-Value JSON / CSV table for form fields
+   - `A)` Exact verbatim transcription (line-by-line)
+   - `B)` Clean structured Markdown (headings, bullets, action items)
+   - `C)` Key-Value JSON / CSV table for form fields
+   - *Optional custom input:* `____`
 3. **Uncertain Words Handling**
-   - Inline `[word?]` + summary verification list at the end
-   - Strict `[ILLEGIBLE]` placeholder with approximate line location
+   - `A)` Inline `[word?]` + summary verification list at the end
+   - `B)` Strict `[ILLEGIBLE]` placeholder with approximate line location
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 

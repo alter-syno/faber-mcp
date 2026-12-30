@@ -12,20 +12,28 @@ description: "Prepares clean CSV/Excel datasets and templates to batch-generate 
 Activate `faber-mail-merge` whenever the user requests **zero-error batch mail merge (letters, certificates & notices)** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Document Being Merged**
-   - Certificates / Awards / Diplomas
-   - Official Letters / Memos / Notices
-   - Payslips / Statements / Invoices
-   - Name Tags / Seat Cards / Event Passes
+   - `A)` Certificates / Awards / Diplomas
+   - `B)` Official Letters / Memos / Notices
+   - `C)` Payslips / Statements / Invoices
+   - `D)` Name Tags / Seat Cards / Event Passes
+   - *Optional custom input:* `____`
 2. **Batch Size & Workflow**
-   - 10-50 items (Word / Google Docs Mail Merge)
-   - 50-500+ items (Automated Python/Node HTML-to-PDF script)
-   - Data cleanup & CSV prep only
+   - `A)` 10-50 items (Word / Google Docs Mail Merge)
+   - `B)` 50-500+ items (Automated Python/Node HTML-to-PDF script)
+   - `C)` Data cleanup & CSV prep only
+   - *Optional custom input:* `____`
 3. **Output Mode**
-   - One combined multi-page print PDF
-   - Individual named PDFs (`Certificate_DelaCruz_Juan.pdf`)
+   - `A)` One combined multi-page print PDF
+   - `B)` Individual named PDFs (`Certificate_DelaCruz_Juan.pdf`)
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 

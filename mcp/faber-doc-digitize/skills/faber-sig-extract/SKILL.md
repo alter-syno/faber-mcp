@@ -12,19 +12,27 @@ description: "Extracts the user's own handwritten pen signature from white or li
 Activate `faber-sig-extract` whenever the user requests **handwritten signature to transparent png & vector svg** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Signature Ownership Confirmation**
-   - My own personal signature (digitizing for my own documents)
-   - Authorized company signatory's own provided sample (with explicit consent)
+   - `A)` My own personal signature (digitizing for my own documents)
+   - `B)` Authorized company signatory's own provided sample (with explicit consent)
+   - *Optional custom input:* `____`
 2. **Ink Color Output**
-   - Keep original blue/black ballpoint or sign-pen color
-   - Clean Solid Ink Black (#111111)
-   - Classic Official Blue Ink (#1E3A8A)
+   - `A)` Keep original blue/black ballpoint or sign-pen color
+   - `B)` Clean Solid Ink Black (#111111)
+   - `C)` Classic Official Blue Ink (#1E3A8A)
+   - *Optional custom input:* `____`
 3. **Export Format**
-   - Transparent High-Res PNG (2000+ px wide @ 600 DPI, zero white box)
-   - Scalable Vector SVG (infinite crisp zoom, zero pixelation)
-   - Both Transparent PNG + Vector SVG
+   - `A)` Transparent High-Res PNG (2000+ px wide @ 600 DPI, zero white box)
+   - `B)` Scalable Vector SVG (infinite crisp zoom, zero pixelation)
+   - `C)` Both Transparent PNG + Vector SVG
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 

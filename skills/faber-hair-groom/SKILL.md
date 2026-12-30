@@ -11,25 +11,28 @@ description: "Polishes stray flyaway hairs, unruly cowlicks, and uneven beard/st
 ## 1. When to Activate
 Activate `faber-hair-groom` whenever the user requests **neat hair, flyaway & facial-hair grooming cleanup** — whether they need an exact AI image-editing prompt (for Gemini, ChatGPT, Photoshop Generative Fill, or Canva), a step-by-step editing workflow, verified studio dimensions, or a flat print-ready deliverable.
 
-## 2. Step 1 — Native Interactive Q&A Gate (NEVER Make Users Type "1A, 2B"!)
-If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**:
-- **USE NATIVE INTERACTIVE UI WIDGETS FIRST:** Always invoke your host's native clickable question/choice widget (e.g., `ask_question`, clickable option buttons/chips, interactive form with an optional free-text input field).
-- **STRICTLY BANNED:** NEVER print letter-coded multiple-choice quizzes that force the user to type `"1A, 2A, 3C"` manually!
-- **Plain-Chat Fallback (only if your host lacks clickable widgets):** Ask in 1–2 short, natural conversational sentences with quick examples (e.g., *"What coat/shirt color and background would you like — for example, black coat + white background?"*) so the user can reply naturally in plain words.
-
-Collect these missing details cleanly:
+## 2. Step 1 — Interactive Ask-First Q&A Gate
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **What Needs Tidying?**
-   - Stray flyaway hairs / frizz halo against the background
-   - Loose hair strands covering eyes or forehead
-   - Neck-line stubble / uneven beard edge cleanup
-   - All of the above (light, natural polish)
+   - `A)` Stray flyaway hairs / frizz halo against the background
+   - `B)` Loose hair strands covering eyes or forehead
+   - `C)` Neck-line stubble / uneven beard edge cleanup
+   - `D)` All of the above (light, natural polish)
+   - *Optional custom input:* `____`
 2. **Hair Texture Preservation**
-   - Keep natural curl / wave / straight texture intact
-   - Slightly neater formal comb/slick finish (same hairstyle)
+   - `A)` Keep natural curl / wave / straight texture intact
+   - `B)` Slightly neater formal comb/slick finish (same hairstyle)
+   - *Optional custom input:* `____`
 3. **Photo Compliance Level**
-   - Biometric-safe (ears & forehead clear, zero hairline shift)
-   - Corporate headshot (natural editorial polish)
+   - `A)` Biometric-safe (ears & forehead clear, zero hairline shift)
+   - `B)` Corporate headshot (natural editorial polish)
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

@@ -11,28 +11,31 @@ description: "Enforces verified ICAO 9303 biometric rules for Schengen/EU (35x45
 ## 1. When to Activate
 Activate `faber-passport-pic` whenever the user requests **icao 9303 biometric passport & visa photo compliance** — whether they need an exact AI image-editing prompt (for Gemini, ChatGPT, Photoshop Generative Fill, or Canva), a step-by-step editing workflow, verified studio dimensions, or a flat print-ready deliverable.
 
-## 2. Step 1 — Native Interactive Q&A Gate (NEVER Make Users Type "1A, 2B"!)
-If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**:
-- **USE NATIVE INTERACTIVE UI WIDGETS FIRST:** Always invoke your host's native clickable question/choice widget (e.g., `ask_question`, clickable option buttons/chips, interactive form with an optional free-text input field).
-- **STRICTLY BANNED:** NEVER print letter-coded multiple-choice quizzes that force the user to type `"1A, 2A, 3C"` manually!
-- **Plain-Chat Fallback (only if your host lacks clickable widgets):** Ask in 1–2 short, natural conversational sentences with quick examples (e.g., *"What coat/shirt color and background would you like — for example, black coat + white background?"*) so the user can reply naturally in plain words.
-
-Collect these missing details cleanly:
+## 2. Step 1 — Interactive Ask-First Q&A Gate
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**.
+- **Use your host's native clickable interactive choice widget + custom text input** whenever available.
+- **Otherwise (plain chat like Gemini Web),** present the structured **A / B / C / D + Optional custom input** choices below so the user can pick cleanly or reply in plain words:
 
 1. **Target Country / Document**
-   - Schengen / EU Visa (35x45 mm print)
-   - US Passport / US Visa (2x2 in / 600x600 px)
-   - UK Visa UKVI (digital 600x750 px+ light grey/cream)
-   - Philippine DFA ePassport (on-site capture prep checklist)
-   - Other country visa (specify below)
+   - `A)` Schengen / EU Visa (35x45 mm print)
+   - `B)` US Passport / US Visa (2x2 in / 600x600 px)
+   - `C)` UK Visa UKVI (digital 600x750 px+ light grey/cream)
+   - `D)` Philippine DFA ePassport (on-site capture prep checklist)
+   - `E)` Other country visa (specify below)
+   - *Optional custom input:* `____`
 2. **Submission Mode**
-   - Physical printed copies for VFS / Embassy
-   - Online portal digital JPEG upload
-   - On-site biometric appointment dress & appearance prep
+   - `A)` Physical printed copies for VFS / Embassy
+   - `B)` Online portal digital JPEG upload
+   - `C)` On-site biometric appointment dress & appearance prep
+   - *Optional custom input:* `____`
 3. **Eyeglasses / Headwear**
-   - No glasses, no headwear
-   - Wears prescription glasses (note: most embassies ban them)
-   - Religious head covering (face fully visible chin to hairline)
+   - `A)` No glasses, no headwear
+   - `B)` Wears prescription glasses (note: most embassies ban them)
+   - `C)` Religious head covering (face fully visible chin to hairline)
+   - *Optional custom input:* `____`
+
+*Optional extra notes:* `____`
+
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 
