@@ -24,20 +24,14 @@ Collect these missing details cleanly:
    - Tech / Startup / Creative (smart-casual collared shirt or blazer, soft bokeh)
    - Healthcare / Education / Nonprofit (approachable, bright clean lighting)
    - Executive / Founder (editorial contrast, tailored look)
-   - *Optional custom input:* `____`
 2. **Attire Preference**
    - Tailored suit / blazer + crisp shirt
    - Smart-casual collared shirt / knit top
    - Keep my current outfit, just upgrade lighting & backdrop
-   - *Optional custom input:* `____`
 3. **Backdrop Style**
    - Soft Neutral Studio Gray / Warm Off-White
    - Subtle Blurred Modern Office (natural bokeh)
    - Clean Soft-Focus Outdoor Daylight
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

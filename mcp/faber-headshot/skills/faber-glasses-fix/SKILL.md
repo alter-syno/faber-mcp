@@ -23,19 +23,13 @@ Collect these missing details cleanly:
    - Corporate / LinkedIn / Resume Headshot (glasses allowed)
    - School / Company ID (glasses usually allowed if eyes are clear)
    - Passport / Visa / DFA / US / Schengen (glasses BANNED — advise retake without glasses)
-   - *Optional custom input:* `____`
 2. **Glare Issue**
    - Bright white window or ring-light glare blocking iris
    - Green / purple anti-reflective lens tint reflection
    - Heavy dark shadow cast by thick frames under eyes
-   - *Optional custom input:* `____`
 3. **Action Preference**
    - Remove glare only (keep glasses frames & real eyes)
    - Remove glasses completely (only if photo is for non-biometric use and eyes are unobstructed)
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

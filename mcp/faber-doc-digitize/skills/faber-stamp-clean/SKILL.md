@@ -12,22 +12,17 @@ description: "Cleanly preserves and sharpens legitimate letterheads, dry seals, 
 Activate `faber-stamp-clean` whenever the user requests **letterhead, dry seal & rubber stamp scan preservation** — whether turning a phone photo of a physical document/signature into a crisp digital file, building a fillable/printable copy, or running a strict document verification, redaction, compression, or archival workflow.
 
 ## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, or this exact numbered prompt with an optional custom input line:
+If the user has NOT already supplied the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.
 
 1. **Marking Type on Your Document**
-   - `A)` Wet rubber stamp (red, blue, or purple ink)
-   - `B)` Embossed / raised dry seal
-   - `C)` Printed color letterhead / institution logo
-   - `D)` Combination of stamp + handwritten signature
-   - *Optional custom input:* `____`
+   - Wet rubber stamp (red, blue, or purple ink)
+   - Embossed / raised dry seal
+   - Printed color letterhead / institution logo
+   - Combination of stamp + handwritten signature
 2. **Goal**
-   - `A)` Clean full-page scan while keeping stamp & signature crisp
-   - `B)` Sharpen faded stamp/letterhead legibility for archival reading
-   - `C)` Verify digital copy rules before submitting to an agency
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact portal MB cap, agency name, watermark wording, or custom paper size):* `____`
-
+   - Clean full-page scan while keeping stamp & signature crisp
+   - Sharpen faded stamp/letterhead legibility for archival reading
+   - Verify digital copy rules before submitting to an agency
 ## 3. Step 2 — Verified Technical Specifications
 Apply these verified baselines (and fact-check any named agency/portal rule online before finalizing; tag unverified local rules `[VERIFY]`):
 
@@ -48,14 +43,15 @@ Once the user answers (or provides all inputs), deliver a concise, immediately a
    - Exact **local reproducible command/script** (Python Pillow/OpenCV/PyMuPDF, Ghostscript, `qpdf`, or browser Print-to-PDF) so private documents never need to be uploaded to risky third-party sites.
 3. **Verification & Anti-Error Checklist** — 4–5 concrete pass/fail checks (legibility at 200% zoom, zero `[ILLEGIBLE]` misses, `Ctrl+F` redaction test, `100% Actual Size` print check).
 
-## 5. High-Resolution Non-Pixelated Image/Scan Cleanup Prompt Template
-When the user wants AI image editing to flatten, clean, or digitize their photographed physical document or signature:
-```text
-Transform the uploaded photo of this physical document into a flat, straight-on, ultra-crisp, high-resolution, non-pixelated digital scan at [TARGET_SIZE_AND_300_OR_600_DPI].
-INTEGRITY LOCK: Preserve 100% of the exact original text, numbers, dates, tables, stamps, and handwritten signatures verbatim. Do NOT alter, rewrite, hallucinate, or redesign any letters, digits, seals, or signature strokes.
-CLEANUP: Correct perspective skew and page curvature completely to a flat 90-degree top-down rectangle. Remove desk background, fingers, creases, uneven shadows, and yellow indoor lighting cast, restoring a clean neutral white paper ground (#FFFFFF) while keeping blue/black ink signatures, colored stamps, and fine print sharp and anti-aliased.
-ANTI-PIXELATION OUTPUT: Maximum native crisp resolution, sharp clean ink edges, zero blocky JPEG compression artifacts, zero blurry upscaling, zero 3D desk/frame mockup. Flat edge-to-edge saveable document only.
-```
+## 5. Deterministic Document Digitization Engine (NEVER Use Generative Image AI on Text Docs!)
+> **CRITICAL ANTI-REFUSAL & ANTI-HALLUCINATION RULE:** **NEVER** send photographed contracts, forms, letters, IDs, or signed documents to a generative image-editing model (Imagen / DALL-E / Nano Banana). Generative image models both **hallucinate/garble text** AND trigger **safety refusals** (*"I don't seem to have access to that content"*) on real signed documents!
+
+Instead, ALWAYS digitize physical documents using one of these **2 deterministic, 100% reliable methods**:
+1. **Flat 300 DPI Scanner-Grade PNG / PDF (Deterministic Python Code Execution):**
+   When running in Gemini, ChatGPT, or a local agent with Python (`Pillow` / `OpenCV` / `numpy` / `reportlab` / `img2pdf`):
+   - Detect the 4 page corners (or crop desk margins), apply deterministic perspective dewarp, divide by a smoothed background illumination map to remove shadows & yellow cast while **preserving 100% of real ink, text, stamps, and handwritten signatures pixel-for-pixel**, and save as crisp `300 DPI` `PNG` (`2480×3508 px` A4) and/or multi-page `PDF`.
+2. **Editable Verbatim Digital Copy (Print-Ready HTML/CSS `@page` / `.docx` / Markdown):**
+   - Transcribe every clause, table, heading, date, and signatory block verbatim (marking any unclear word `[ILLEGIBLE]`) into a clean standalone **A4/Letter print-ready HTML file** (Ctrl+P -> Save as crisp vector PDF) or `.docx` / Markdown file.
 
 ## 6. Verified ISO 216 Paper & Native PDF Geometry Table
 | Paper Format | Physical Size | Pixels @ 300 DPI | Native PDF Points (`1/72 in`) | Common Region / Use |

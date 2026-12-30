@@ -24,28 +24,21 @@ Collect these missing details cleanly:
    - Crisp Button-Down Dress Shirt (full collar)
    - Chinese / Mandarin Collar Formal Shirt
    - Short-sleeve Corporate Uniform Polo
-   - *Optional custom input:* `____`
 2. **Shirt Color**
    - Crisp White
    - Navy Blue or Royal Blue
    - Sky Blue / Light Blue
    - Black / Charcoal
    - Custom color (e.g. burgundy, sage, maroon, beige — type below)
-   - *Optional custom input:* `____`
 3. **Background Color**
    - Pure White (#FFFFFF — avoid white shirt without dark collar contrast)
    - Light / Sky Blue
    - Royal Blue
    - Soft Neutral Gray
-   - *Optional custom input:* `____`
 4. **Target Format**
    - 2x2 inch ID photo
    - 1x1 inch ID photo
    - LinkedIn / Casual Corporate Portrait
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

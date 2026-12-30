@@ -24,20 +24,14 @@ Collect these missing details cleanly:
    - Flyaway hair & lint cleanup + color balance
    - Strict biometric-safe (lighting & backdrop ONLY, zero skin edits)
    - Custom fix (describe exact distraction below)
-   - *Optional custom input:* `____`
 2. **Skin & Blemish Policy**
    - Keep natural texture & permanent moles/scars (remove temporary glare only)
    - Lightly soften harsh under-eye shadows (still natural)
    - Zero skin retouching (biometric passport compliance)
-   - *Optional custom input:* `____`
 3. **Background Fix**
    - Replace with clean solid Pure White (#FFFFFF)
    - Keep original backdrop, just remove uneven shadow
    - Replace with Studio Blue or Soft Gray
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

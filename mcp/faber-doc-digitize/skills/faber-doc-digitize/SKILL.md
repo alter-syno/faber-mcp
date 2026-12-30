@@ -27,7 +27,7 @@ Route immediately to the matching specialist skill below — never guess specs o
 | `faber-doc-compare` | Physical Printed/Signed Document vs Digital Draft Diff | Compares a photographed physical printed or signed copy against a digital draft to catch missing paragraphs, altered figures, or handwritten margin edits. |
 
 ## 2. Mandatory Interactive Ask-First Gate
-Before generating layouts, extraction scripts, or document replicas, **STOP and ask** any missing key inputs using interactive choice buttons/widgets (or numbered choices + an optional free-text input line `____` in plain chat), unless the user already supplied all details or explicitly wrote `"skip"` / `"use defaults"`:
+Before generating layouts, extraction scripts, or document replicas, **STOP and ask** any missing key inputs (NEVER print letter-coded `1A, 2B, 3C` quizzes or blank `____` forms that force users to type manual codes. Use your host's native clickable interactive choice widget when supported, OR ask in 1–2 short, natural conversational sentences.), unless the user already supplied all details or explicitly wrote `"skip"` / `"use defaults"`:
 
 1. **Source Document & Goal** — `Flatten phone scan` / `Extract my own signature` / `Retype to editable copy` / `Extract table to CSV` / `Redact / Compress / Watermark` (Optional custom goal: `____`)
 2. **Target Paper Size** — `A4 (210×297 mm)` / `US Letter (8.5×11 in)` / `US Legal (8.5×14 in)` / `CR80 ID / Custom` (Optional size: `____`)

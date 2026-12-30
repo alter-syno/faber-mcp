@@ -23,22 +23,16 @@ Collect these missing details cleanly:
    - Official ID / Passport / Visa (strict flat uniform color)
    - Corporate / LinkedIn Headshot (soft studio gradient allowed)
    - School / Company Batch IDs (consistent brand backdrop)
-   - *Optional custom input:* `____`
 2. **Preferred Backdrop Color**
    - Pure White (#FFFFFF)
    - Soft Neutral Gray (#E5E7EB or #D1D5DB)
    - Sky / Light ID Blue (#CBE4F9)
    - Royal / Classic ID Blue (#1D4ED8)
    - Charcoal / Dark Slate (#27272A — headshots only)
-   - *Optional custom input:* `____`
 3. **Subject's Attire & Hair**
    - Dark coat/shirt + dark hair
    - White shirt/Barong + dark hair
    - Light/blonde/gray hair + light top
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

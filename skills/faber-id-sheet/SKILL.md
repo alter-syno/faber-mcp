@@ -23,22 +23,16 @@ Collect these missing details cleanly:
    - 4R Standard (4 x 6 in / 1200 x 1800 px @ 300 DPI — most common)
    - 3R (3.5 x 5 in / 1050 x 1500 px @ 300 DPI)
    - A4 Photo Sheet (8.27 x 11.69 in / 2480 x 3508 px @ 300 DPI)
-   - *Optional custom input:* `____`
 2. **Package Combo Layout (on 4R)**
    - 6 pcs 2x2 inch
    - 4 pcs 2x2 + 8 pcs 1x1 inch (Popular PH ID Package)
    - 8 pcs 35x45 mm Passport/Visa
    - 24 pcs 1x1 inch
    - Custom mix (specify below)
-   - *Optional custom input:* `____`
 3. **Cut Guides**
    - Faint 0.5px light-gray border lines around each photo (easiest scissors cut)
    - Corner crop ticks only
    - No lines (borderless cutter)
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

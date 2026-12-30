@@ -25,20 +25,14 @@ Collect these missing details cleanly:
    - UK Visa UKVI (digital 600x750 px+ light grey/cream)
    - Philippine DFA ePassport (on-site capture prep checklist)
    - Other country visa (specify below)
-   - *Optional custom input:* `____`
 2. **Submission Mode**
    - Physical printed copies for VFS / Embassy
    - Online portal digital JPEG upload
    - On-site biometric appointment dress & appearance prep
-   - *Optional custom input:* `____`
 3. **Eyeglasses / Headwear**
    - No glasses, no headwear
    - Wears prescription glasses (note: most embassies ban them)
    - Religious head covering (face fully visible chin to hairline)
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

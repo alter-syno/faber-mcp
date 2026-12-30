@@ -24,26 +24,19 @@ Collect these missing details cleanly:
    - Modern Filipiniana / Butterfly-Sleeve Bolero (Women's formal)
    - Executive Short-Sleeve Polo Barong
    - Custom regional / academic barong accent (specify below)
-   - *Optional custom input:* `____`
 2. **Fabric Tone & Embroidery**
    - Classic Cream / Ecru with tone-on-tone embroidery
    - Crisp White with subtle white pechera embroidery
    - Modern Ivory / Beige with minimal geometric embroidery
    - Colored Filipiniana bolero (navy, emerald, maroon — specify below)
-   - *Optional custom input:* `____`
 3. **Photo Usage & Size**
    - 2x2 inch Official / Government / Oath-Taking ID
    - 35x45 mm / Portrait Frame
    - Corporate / Academic Profile Headshot
-   - *Optional custom input:* `____`
 4. **Background Color**
    - Pure Studio White (#FFFFFF)
    - Soft Neutral Gray (best contrast for white/ecru barong)
    - Formal Royal / Navy Blue
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

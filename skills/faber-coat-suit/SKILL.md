@@ -24,28 +24,21 @@ Collect these missing details cleanly:
    - Executive Navy Blue Suit
    - Charcoal Gray Suit
    - Custom suit color (specify below)
-   - *Optional custom input:* `____`
 2. **Inner Dress Shirt Color**
    - Crisp White Dress Shirt
    - Light Sky Blue Dress Shirt
    - Soft Gray / Ivory Shirt
    - Custom shirt color (specify below)
-   - *Optional custom input:* `____`
 3. **Necktie Preference**
    - Solid Navy / Black Formal Tie
    - Burgundy / Deep Red Executive Tie
    - Subtle Diagonal-Stripe Formal Tie
    - No tie (clean open-collar business look)
-   - *Optional custom input:* `____`
 4. **Target Photo Size & Background**
    - 2x2 in on Pure White
    - 2x2 in on Studio Blue
    - 1x1 in on Pure White
    - 35x45 mm / Portrait headshot
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

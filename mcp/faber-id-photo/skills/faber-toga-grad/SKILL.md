@@ -24,26 +24,19 @@ Collect these missing details cleanly:
    - Philippine University Sablay over Barong / Filipiniana
    - Toga + Mortarboard Cap (tassel placement specified)
    - High School / Senior High Toga & Medal Ribbon
-   - *Optional custom input:* `____`
 2. **School / Degree Colors**
    - Black Gown + Gold/Yellow Hood or Trim
    - Black Gown + Royal Blue / Maroon / Green Hood (specify exact colors below)
    - White Gown + School Accent
    - Custom school regalia reference (describe below)
-   - *Optional custom input:* `____`
 3. **Inner Attire**
    - White collared shirt + tie (under toga)
    - White blouse / Filipiniana (under toga or Sablay)
    - Keep existing neat inner collar
-   - *Optional custom input:* `____`
 4. **Output Size**
    - 2x2 inch Graduation / Diploma ID
    - 5R / 8R Portrait Aspect Ratio (4:5 or 5:7)
    - Both 2x2 + 4R print sheet
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

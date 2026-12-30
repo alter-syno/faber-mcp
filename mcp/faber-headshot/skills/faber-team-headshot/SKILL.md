@@ -23,20 +23,14 @@ Collect these missing details cleanly:
    - 5-25 people (same studio shoot)
    - 25-200 people (hybrid / remote self-submitted photos)
    - Org chart / Company PVC ID batch
-   - *Optional custom input:* `____`
 2. **Visual Style**
    - Clean Bright Corporate (light gray/white backdrop)
    - Modern Dark / Charcoal Studio
    - Consistent Brand-Tinted Neutral
-   - *Optional custom input:* `____`
 3. **Output Targets**
    - Website Team Grid (1:1 or 4:5) + Slack/Teams avatars
    - CR80 Employee PVC IDs + Directory
    - Both web + print press kit
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

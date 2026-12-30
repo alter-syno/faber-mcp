@@ -24,25 +24,18 @@ Collect these missing details cleanly:
    - Corporate / Retail / Tech Polo Uniform
    - School / College / OJT Student Uniform
    - Hospitality / Aviation / Security Formal Uniform
-   - *Optional custom input:* `____`
 2. **Primary Uniform Color**
    - White
    - Navy Blue / Royal Blue
    - Teal / Surgical Blue / Maroon
    - Custom school/company color (specify below)
-   - *Optional custom input:* `____`
 3. **Logo / Patch Handling**
    - Leave clean blank chest area so real vector logo can be placed accurately
    - Match simple solid-color piping/collar trim only (no garbled AI text)
-   - *Optional custom input:* `____`
 4. **Output Size**
    - 2x2 inch ID Photo
    - 1x1 inch ID Photo
    - Vertical CR80 ID Portrait (3:4)
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

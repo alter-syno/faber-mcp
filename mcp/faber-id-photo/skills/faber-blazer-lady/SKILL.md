@@ -24,27 +24,20 @@ Collect these missing details cleanly:
    - Corporate Navy Blue Blazer
    - Warm Cream / Beige Blazer
    - Charcoal or Burgundy Blazer (specify below)
-   - *Optional custom input:* `____`
 2. **Inner Top / Blouse**
    - Crisp White Collared Blouse
    - Modest White V-Neck / Crew Shell Top
    - Soft Light-Blue or Ivory Blouse
    - Corporate Scarf / Ribbon Collar (specify below)
-   - *Optional custom input:* `____`
 3. **Hair Overlap Handling**
    - Keep hair naturally resting over blazer shoulders
    - Keep hair tucked cleanly behind shoulders
    - Keep exact current hair placement
-   - *Optional custom input:* `____`
 4. **Photo Size & Background**
    - 2x2 in on Pure White
    - 2x2 in on Light / Royal Blue
    - 1x1 in on Pure White
    - Corporate Portrait / Resume Headshot
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

@@ -24,21 +24,15 @@ Collect these missing details cleanly:
    - Cool (pink/rosy/bluish undertone)
    - Neutral / Olive
    - Not sure (give safe universal recommendations)
-   - *Optional custom input:* `____`
 2. **Attire Type**
    - American Coat / Suit + Tie
    - Women's Blazer + Blouse
    - Collared Polo / Button-Down Shirt only
    - Barong / Filipiniana
-   - *Optional custom input:* `____`
 3. **Required Background Color**
    - Pure White
    - Light / Royal Blue
    - Neutral Gray / Studio Dark
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

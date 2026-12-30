@@ -23,20 +23,14 @@ Collect these missing details cleanly:
    - Company Leadership / About Us page
    - Conference Keynote / Podcast / Media Press Kit
    - Book Author / Consulting Website Hero
-   - *Optional custom input:* `____`
 2. **Lighting & Mood**
    - Modern Bright & Approachable (soft gray/warm cream)
    - Classic Executive (rich charcoal backdrop, subtle rim light)
    - Editorial Environmental (blurred architectural office)
-   - *Optional custom input:* `____`
 3. **Aspect Ratio Needed**
    - 4:5 Vertical Portrait
    - 1:1 Square Profile
    - 16:9 Wide Banner with text-safe side space
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

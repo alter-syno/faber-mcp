@@ -24,27 +24,20 @@ Collect these missing details cleanly:
    - Job application / Resume / Corporate ID
    - US Visa / Passport (strict white background, neutral face)
    - School / Licensure / Board exam
-   - *Optional custom input:* `____`
 2. **Formal Attire Style**
    - American coat / black or navy suit + white shirt + tie
    - Women's formal blazer + collared inner blouse
    - Solid collared polo / button-down shirt (specify color below)
    - Barong Tagalog / Modern Filipiniana or keep original attire
-   - *Optional custom input:* `____`
 3. **Background Color**
    - Pure Studio White (#FFFFFF)
    - Light / Sky Blue (#CBE4F9)
    - Royal / ID Blue (#1D4ED8)
    - Neutral Studio Gray (#E5E7EB)
-   - *Optional custom input:* `____`
 4. **Output Format**
    - Single flat 2x2 file (600x600 or 1200x1200 px @ 300 DPI)
    - 4R (4x6 in) print-ready cut sheet with multiple 2x2 copies
    - Both single digital file + 4R print sheet
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

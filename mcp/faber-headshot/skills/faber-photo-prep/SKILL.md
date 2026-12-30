@@ -23,20 +23,14 @@ Collect these missing details cleanly:
    - Smartphone + helper (best)
    - Smartphone + tripod/stack of books + timer
    - DSLR / Mirrorless camera
-   - *Optional custom input:* `____`
 2. **Lighting Available**
    - Daytime window light (best free studio light)
    - Indoor room ceiling lights / desk lamp
    - Ring light or LED panel
-   - *Optional custom input:* `____`
 3. **Final Photo Goal**
    - 2x2 / 1x1 / Passport ID photo
    - LinkedIn / Corporate Headshot
    - Formal attire swap base photo
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

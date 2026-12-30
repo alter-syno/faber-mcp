@@ -23,26 +23,19 @@ Collect these missing details cleanly:
    - 1x1 inch (25.4 x 25.4 mm)
    - 1.5 x 1.5 inch (38.1 x 38.1 mm)
    - Combo with 2x2 on one 4R print sheet
-   - *Optional custom input:* `____`
 2. **Attire Preference**
    - Collared white or colored polo / button-down
    - American coat / business suit + tie
    - Women's formal blazer + neat blouse
    - Keep current clean attire
-   - *Optional custom input:* `____`
 3. **Background Color**
    - Pure White (#FFFFFF)
    - Sky Blue / Light Blue
    - Plain Red (check form requirement)
    - Neutral Light Gray
-   - *Optional custom input:* `____`
 4. **Output Format**
    - Single flat square image (600x600 px master for crisp 1x1 print)
    - 4R (4x6 in) sheet packed with 1x1 copies + trim marks
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

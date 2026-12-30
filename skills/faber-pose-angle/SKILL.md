@@ -23,16 +23,11 @@ Collect these missing details cleanly:
    - Strict 2x2 / Passport / Visa ID (straight-on, square shoulders)
    - Corporate / LinkedIn Headshot (flattering slight angle)
    - Graduation / Formal Portrait
-   - *Optional custom input:* `____`
 2. **Common Worry to Fix**
    - Double chin or stiff neck posture
    - Awkward forced smile or blinking
    - Uneven shoulders or head tilt
    - Wide-angle lens distortion (big nose / small ears)
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 

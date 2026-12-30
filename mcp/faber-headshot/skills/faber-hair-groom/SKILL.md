@@ -24,18 +24,12 @@ Collect these missing details cleanly:
    - Loose hair strands covering eyes or forehead
    - Neck-line stubble / uneven beard edge cleanup
    - All of the above (light, natural polish)
-   - *Optional custom input:* `____`
 2. **Hair Texture Preservation**
    - Keep natural curl / wave / straight texture intact
    - Slightly neater formal comb/slick finish (same hairstyle)
-   - *Optional custom input:* `____`
 3. **Photo Compliance Level**
    - Biometric-safe (ears & forehead clear, zero hairline shift)
    - Corporate headshot (natural editorial polish)
-   - *Optional custom input:* `____`
-
-*Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
-
 ## 3. Step 2 — Verified Technical & Visual Specifications
 Apply these verified baselines (and fact-check any named embassy, school, or agency online before finalizing; tag unverified local rules `[VERIFY]`):
 
