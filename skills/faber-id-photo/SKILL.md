@@ -35,7 +35,7 @@ Before generating prompts, edit instructions, or flat print layouts, **STOP and 
 4. **Deliverable Mode** — `Flat single digital image (300 DPI)` / `4R print-ready cut sheet` / `Exact AI edit prompt + capture/export spec` (Optional notes: `____`)
 
 ## 3. Non-Negotiable Quality & Identity Rules
-1. **Strict Real-Face Identity Preservation:** Never alter the person's facial bone structure, eye shape, nose, mouth, permanent moles/scars, age, or natural skin tone. Every attire or background swap must preserve 100% real human identity (zero plastic AI face).
+1. **Strict No-AI-Face / Pixel-Locked Real-Face Rule:** NEVER regenerate, redraw, re-light, smooth, beautify, or replace the user's real face from their uploaded photo/selfie. Treat the real face, head, eyes, skin pores, expression, and camera grain as **100% frozen and untouched** — inpaint ONLY the clothing below the neck and the background behind the head, matching the new coat/shirt's lighting and grain TO the real face (never trigger AI-slop face regeneration).
 2. **Flat Print-Ready Output First:** Always produce or specify a **flat, straight-on, un-mocked, 300 DPI print-ready image or 4R cut sheet** so the user can save and print directly at any photo shop — never wrap an ID photo inside a 3D frame mockup unless explicitly requested.
 3. **Strict Online Fact-Checking:** Verify current embassy, DFA, PRC, UKVI, or university photo rules online when an agency is named. Tag any unverified local requirement `[VERIFY]`. Never fabricate official dimensions or fees.
 4. **Zero AI Slop:** No filler intros, no generic photography clichés, no invented pixel counts. Deliver exact dimensions (mm, inches, px @ 300 DPI), copy-pasteable face-preserving edit prompts, and concrete QA checks.

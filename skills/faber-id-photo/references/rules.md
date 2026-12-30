@@ -1,10 +1,10 @@
 # Faber ID Photo — Routing, Identity-Lock & Verification Rules
 
-## 1. Strict Identity-Preservation Contract
+## 1. Strict No-AI-Face / Pixel-Locked Real-Face Contract
 Every skill in `faber-id-photo` operates under a hard **Real-Face Identity Lock**:
 - Keep the subject's exact eyes, eyebrows, nose bridge, nostrils, lips, jawline, ears, skin tone, hair texture, and age untouched.
 - Never apply unsolicited "beautification", face slimming, skin whitening, eye enlargement, or porcelain/wax AI smoothing.
-- Match studio lighting direction, color temperature (`5200–5600K` neutral daylight), and neck/collar shadow falloff to the subject's actual face so the swapped attire looks physically photographed, never pasted.
+- STRICTLY DO NOT regenerate, redraw, re-light, smooth, or beautify the user's real face/head pixels. Match the swapped coat/shirt's brightness, color temperature, shadow direction, and subtle camera grain TO the untouched real face (never re-light the face, which causes AI-slop face regeneration).
 - Never let an image generator hallucinate garbled text, distorted emblems, or mismatched extra buttons on coats, ties, uniforms, or Barong embroidery.
 
 ## 2. Biometric & Agency Honesty Rule

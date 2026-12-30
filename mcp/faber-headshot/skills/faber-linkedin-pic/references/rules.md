@@ -1,10 +1,10 @@
 # LinkedIn, Resume & Portfolio Professional Headshot (`faber-linkedin-pic`) — Strict Rules, Fact-Checking & QA Guardrails
 
-## 1. Non-Negotiable Identity Preservation Rules
-1. **Zero Facial Morphing:** Never change eye spacing, iris color, nose shape, lip fullness, cheek structure, jawline, or apparent age. The edited photo must be unmistakably the exact same human being.
-2. **Real Skin Texture:** Keep natural skin pores and permanent identifying marks (moles, freckles, scars). Ban porcelain/wax "AI beauty" smoothing.
-3. **Natural Anatomical Fit:** Swapped collars, coats, blazers, ties, Barong, togas, or uniforms must follow the subject's real neck width, collarbone angle, and shoulder slope — never paste oversized or shrunken shoulders.
-4. **Matched Lighting & Color Temperature:** The swapped clothing and background must match the direction, softness, and `5200–5600K` neutral daylight tone of the face. Remove colored wall spill from jawlines and hair edges.
+## 1. Strict No-AI-Face / Pixel-Locked Real-Face Rules
+1. **STRICTLY DO NOT GENERATE OR REDRAW THE FACE:** When a user uploads a real photo/selfie of a person, NEVER let the AI regenerate, redraw, re-light, smooth, beautify, or "studio-enhance" the face, eyes, nose, lips, skin, or expression. Treat the entire head/face region as a **frozen, untouched pixel lock** — edit ONLY the clothing below the neck and the background behind the head.
+2. **Match Attire TO the Real Face (Never Re-Light the Face):** Match the new coat/shirt/blouse's brightness, color temperature, shadow direction, and subtle camera grain TO the user's real unedited face. Never put `"studio-quality face"`, `"remove face glare"`, `"even 5400K lighting on face"`, or `"sharp focus on eyes"` in prompts — those trigger diffusion models to replace the real person with an AI-slop lookalike.
+3. **Keep 100% Natural Skin, Pores & Imperfections:** Preserve natural skin texture, slight shadows, moles, pores, and camera grain untouched so the photo looks genuinely photographed, never plastic or AI-generated.
+4. **Natural Anatomical Fit & Layer-Mask Fallback:** Fit swapped collars, coats, blazers, ties, Barong, togas, or uniforms to the subject's real neck width and shoulder slope. If any AI editor still shifts facial pixels, recommend the 10-second **original-face-on-top layer mask** over the AI coat + white background.
 
 ## 2. Flat Print-Ready Output Mandate
 1. **Always Deliver Flat Artwork:** Produce or specify a flat, straight-on, aspect-locked `300 DPI` `sRGB` image ready for immediate saving, portal upload, or photo-lab printing.
