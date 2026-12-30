@@ -115,3 +115,8 @@ When delivering a retyped document, fillable form, official template, or ID scan
 - **Avoid:** Stretching the ID card aspect ratio instead of preserving exact `1.586:1` CR80 proportions.
 
 See [`references/rules.md`](./references/rules.md) for strict high-resolution anti-pixelation rules, anti-forgery guardrails, legal e-signature verification, and QA criteria.
+
+## Strict No-AI-Face & Real-Body Preservation Mandate (Real User Photos)
+- **NEVER Regenerate Real People (Face OR Whole Body):** Whenever a user supplies a real photo, selfie, or full-body photo of a person, **STRICTLY DO NOT regenerate, redraw, reshape, slim/alter body proportions, re-light, smooth, beautify, or replace their face, head, hair, neck, hands, posture, body shape, skin tone, or natural appearance**.
+- **Inpaint Only Outside the Real Person:** Edit ONLY the explicitly requested garment/attire region or background behind the person, and match the new garment/background's brightness, color temperature, shadows, and subtle camera grain **TO the untouched real person** (never re-light or "studio-beautify" the person, which triggers AI-slop regeneration).
+- **100% Zero-AI-Person Composite Backup:** If any AI image editor still shifts facial or body pixels, keep the generated attire/backdrop on the bottom layer and mask the **original untouched photo's face, head, hands, and body on top** so zero AI pixels alter the real person.

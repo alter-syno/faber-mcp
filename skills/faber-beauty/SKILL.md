@@ -71,3 +71,8 @@ If the user's request clearly matches one specialist skill above, route directly
 - `/faber-beauty` — *"Help me choose the right Faber Beauty skill. Ask me quick interactive questions first."*
 - `/faber-skin-routine` — *"Run simple 3-step skincare routine by skin type & budget with real verified baselines."*
 - `/faber-travel-toiletries` — *"Walk me through leak-proof 100 ml carry-on toiletry kit step by step."*
+
+## Strict No-AI-Face & Real-Body Preservation Mandate (Real User Photos)
+- **NEVER Regenerate Real People (Face OR Whole Body):** Whenever a user supplies a real photo, selfie, or full-body photo of a person, **STRICTLY DO NOT regenerate, redraw, reshape, slim/alter body proportions, re-light, smooth, beautify, or replace their face, head, hair, neck, hands, posture, body shape, skin tone, or natural appearance**.
+- **Inpaint Only Outside the Real Person:** Edit ONLY the explicitly requested garment/attire region or background behind the person, and match the new garment/background's brightness, color temperature, shadows, and subtle camera grain **TO the untouched real person** (never re-light or "studio-beautify" the person, which triggers AI-slop regeneration).
+- **100% Zero-AI-Person Composite Backup:** If any AI image editor still shifts facial or body pixels, keep the generated attire/backdrop on the bottom layer and mask the **original untouched photo's face, head, hands, and body on top** so zero AI pixels alter the real person.

@@ -66,9 +66,9 @@ Once the user answers (or provides all inputs), deliver a concise, immediately u
 > **CRITICAL ANTI-SLOP FACE RULE:** Never tell an image model to "studio-relight", "beautify", "smooth", "remove glare on face", or "sharpen eyes" — those words trigger diffusion models to **re-generate the person's face into AI slop**. Lock the uploaded face/head pixels 100% untouched and match the NEW coat & background TO the real face.
 
 ```text
-STRICT INPAINTING-ONLY EDIT — DO NOT GENERATE OR REDRAW THE PERSON'S FACE:
-Keep the person's ENTIRE real face, head, hair, ears, neck skin, expression, natural lighting, shadows, skin pores, blemishes, and original camera grain 100% UNCHANGED, pixel-faithful, and UNTOUCHED from the uploaded photo.
-STRICTLY FORBIDDEN ON THE FACE OR HEAD: Do NOT regenerate, redraw, re-light, smooth, beautify, whiten, reshape, sharpen, or apply "studio lighting" to the face, eyes, nose, lips, or skin. The face MUST remain 100% natural and identical to the user's real camera photo — zero AI-generated face look.
+STRICT INPAINTING-ONLY EDIT — DO NOT GENERATE OR REDRAW THE PERSON'S FACE OR BODY:
+Keep the person's ENTIRE real face, head, hair, ears, neck, hands, body proportions, posture, expression, natural lighting, shadows, skin pores, blemishes, and original camera grain 100% UNCHANGED, pixel-faithful, and UNTOUCHED from the uploaded photo.
+STRICTLY FORBIDDEN ON THE FACE, HEAD, OR BODY: Do NOT regenerate, redraw, reshape, slim/alter body proportions, re-light, smooth, beautify, whiten, sharpen, or apply "studio lighting" to the face, eyes, nose, lips, skin, hands, or body. The entire person MUST remain 100% natural and identical to the user's real camera photo — zero AI-generated face or body look.
 ONLY EDIT BELOW THE NECK AND BEHIND THE HEAD:
 1. CLOTHING ONLY: Replace ONLY the clothing below the neck with [EXACT_ATTIRE_AND_COLOR], tailored to the person's real shoulder width and natural posture, with realistic matte fabric texture and a soft natural collar shadow on the neck. Match the new clothing's brightness, color temperature, shadow direction, and subtle camera grain TO the untouched original face (NEVER change the face to match the coat).
 2. BACKGROUND ONLY: Replace ONLY the background behind the person with a clean, flat, uniform [BACKGROUND_COLOR_AND_HEX] background while keeping original natural hair strands intact.
