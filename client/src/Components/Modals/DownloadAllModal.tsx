@@ -78,7 +78,7 @@ export function DownloadAllModal({
               align="left"
               side="top"
               label="Why terminal install is recommended"
-              text="Automatically installs all 44 skills and selected MCP servers, safely merges configs without overwriting other servers, and supports one-command updates."
+              text={`Automatically installs all ${totalCount.toLocaleString()} skills and selected MCP servers, safely merges configs without overwriting other servers, and supports one-command updates.`}
             />
           </div>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">

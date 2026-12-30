@@ -1,6 +1,6 @@
 # Faber MCP — Prompt Library
 
-Copy and paste these prompts into any MCP-compatible AI agent (Antigravity, Cursor, Claude Code, Codex, Gemini CLI, Windsurf, Copilot, Devin, OpenCode, etc.) to use all **32 Faber MCP servers** safely.
+Copy and paste these prompts into any MCP-compatible AI agent (Antigravity, Cursor, Claude Code, Codex, Gemini CLI, Windsurf, Copilot, Devin, OpenCode, Claude Web, ChatGPT Web, Gemini Web, etc.) to use all **154 MCP & suite packages** and **1,174 skills** (`1,142` web-accessible, `32` local-only) safely.
 
 ---
 

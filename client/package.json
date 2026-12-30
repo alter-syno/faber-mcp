@@ -1,6 +1,7 @@
 {
   "name": "client",
-  "version": "0.1.0",
+  "version": "6.2.0",
+  "description": "Faber MCP web library (https://fabermcp.vercel.app) showcasing 154 MCP & suite packages and 1,174 AI agent skills (1,142 web-accessible, 32 local-only).",
   "private": true,
   "scripts": {
     "dev": "next dev",

@@ -5,8 +5,8 @@
 <h1 align="center">Faber MCP</h1>
 
 <p align="center">
-  <strong>Open-Source Suite of Zero-Config Local MCP Servers</strong><br />
-  One centralized, selectable installer for local SQL databases, NoSQL stores, HTTP APIs, <code>.env</code> secrets, and seed/snapshot tools across every MCP-compatible AI coding agent.
+  <strong>Open-Source Suite of 154 MCP &amp; Suite Packages · 1,174 AI Agent Skills</strong><br />
+  One centralized, selectable installer &amp; remote Streamable HTTP gateway uniting local SQL/NoSQL/DevOps/Git/AST MCPs, Printing/Apparel/Official Seals/Logos/Calendars (flat print-ready templates), Cloud, Data-Eng, Non-Tech Guides, and Everyday Life across every MCP-compatible AI agent.
 </p>
 
 <p align="center">

@@ -32,7 +32,7 @@ faber-mcp/
 
 ---
 
-## 2. MCP Server Packages (32)
+## 2. MCP & Suite Packages (154)
 
 | Group | Packages |
 | :--- | :--- |
@@ -65,7 +65,7 @@ faber-mcp/
 - **Strict TypeScript ESM**: Source in `mcp/<server>/src/`, compiled output in `mcp/<server>/dist/`, smoke test in `src/test/smoke.ts`.
 - **Safe by default**: Confirm-first flags on risky/destructive actions; secret masking in `.env`, auth, and connection tools; strict path confinement and read-only source access in `faber-student` / `faber-teacher` / `faber-work`.
 - **Consistent branding**: Every package keeps `mcp/<server>/icons/logo.svg` (`#111113` rounded square, `#27272A` border, `#F4F4F5` strokes, colored diamond spark).
-- **Web vs Local separation**: The 12 local-only skills (`faber-api`, `faber-docker`, `faber-env`, `faber-logs`, `faber-mail`, `faber-migrate`, `faber-nosql`, `faber-ports`, `faber-run-dev`, `faber-seed`, `faber-sql`, `secret-injector`) are never exposed on the remote web gateway (`server/`).
+- **Web vs Local separation**: The 32 local-only skills (12 core local infra: `faber-api`, `faber-docker`, `faber-env`, `faber-logs`, `faber-mail`, `faber-migrate`, `faber-nosql`, `faber-ports`, `faber-run-dev`, `faber-seed`, `faber-sql`, `secret-injector` + 20 local Dev & Ops MCPs: `faber-git`, `faber-test`, `faber-deps`, `faber-perf`, `faber-mock`, `faber-media`, `faber-ssh`, `faber-cron`, `faber-ast`, `faber-schema`, `faber-cert`, `faber-bench-db`, `faber-i18n`, `faber-backup`, `faber-sysinfo`, `faber-regex`, `faber-openapi`, `faber-fonts`, `faber-scaffold`, `faber-diff`) are never exposed on the remote web gateway (`server/`).
 
 ---
 
