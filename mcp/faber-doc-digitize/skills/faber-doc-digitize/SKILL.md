@@ -30,9 +30,9 @@ Route immediately to the matching specialist skill below — never guess specs o
 Before running ANY Python code or generating ANY file, **STOP on Turn 1 and ask** any missing preferences using your host's native clickable interactive choice widget + custom input when available, or clean structured numbered questions with **`A / B / C / D` choices + `Optional custom input: ____`** in plain chat — **DO NOT execute code or generate outputs until the user answers** (unless they already gave all details or explicitly wrote `"skip"` / `"use defaults"`):
 
 1. **Digitization Type**
-   - `A)` **Flat Scanner-Grade Copy** — Dewarp, remove shadows & table background into a smooth anti-aliased 300 DPI scan (preserves real handwriting & signatures)
+   - `A)` **Flat Scanner-Grade Image Copy (Recommended)** — Dewarp, remove shadows & table background into crisp, high-res 300 DPI PNG images (prioritizes 100% readable document content, handwriting & signatures)
    - `B)` **Editable Retyped Replica** — Faithful verbatim editable Word (`.docx`) / printable Vector PDF / HTML copy
-   - `C)` **Both** — Flattened scan + editable document
+   - `C)` **Both** — Flattened 300 DPI PNG images + editable document
    - *Optional custom goal:* `____`
 2. **Target Paper Size**
    - `A)` A4 (`210 × 297 mm`)
@@ -40,9 +40,9 @@ Before running ANY Python code or generating ANY file, **STOP on Turn 1 and ask*
    - `C)` US Legal / Long Bond (`8.5 × 14 in`)
    - *Optional size:* `____`
 3. **Output Format**
-   - `A)` PDF (`.pdf`)
-   - `B)` Editable Word Document (`.docx`)
-   - `C)` High-Res PNG Images (`300 DPI` `.png`)
+   - `A)` **High-Res PNG Images (`300 DPI` `.png` — Default)**
+   - `B)` PDF (`.pdf`)
+   - `C)` Editable Word Document (`.docx`)
    - *Optional format:* `____`
 4. **Special Handling (Optional)**
    - `A)` Keep original ink color (blue/black pen & colored stamps)
@@ -51,11 +51,12 @@ Before running ANY Python code or generating ANY file, **STOP on Turn 1 and ask*
    - *Optional notes:* `____`
 
 ## 3. Non-Negotiable Quality, High-Res & Anti-Speckle Scan Rules
-1. **Scanner-Grade Smooth Normalization (NEVER Binary `adaptiveThreshold`!):** When flattening physical document photos with Python, **NEVER use `cv2.adaptiveThreshold` / 1-bit binary B&W** (which breaks thin handwriting strokes, adds jagged pixelation, and creates black speckle dust). Always: (a) read headings/clause numbers to **deduplicate and sort strictly Page 1 → Page 2 → ...**; (b) perspective-dewarp + **inset-crop 1.5–2%** inside detected paper corners so zero dark table-border strips remain; (c) divide by a smooth background illumination map (`img / smooth_bg * 255`), gently push paper `>= 235` to `#FFFFFF`, and smoothly darken ink (`gamma ~1.2`) keeping full smooth anti-aliased RGB/grayscale; (d) center cleanly onto a `300 DPI` A4/Letter/Legal canvas with generous white margins so zero text clips!
-2. **NEVER Use Generative Image AI on Text Documents:** Never send photographed contracts, forms, letters, or IDs to generative image models (they hallucinate text and trigger safety refusals). Use deterministic Python processing or verbatim HTML/DOCX/PDF transcription.
-3. **Zero-Hallucination Transcription:** Transcribe names, dates, numbers, and clauses verbatim. Mark unreadable words `[ILLEGIBLE]` or `[?]` — NEVER invent text or numbers.
-4. **Strict Anti-Forgery & Integrity Guardrail:** Only digitize the user's own signature or clean/retype the user's legitimate documents. NEVER forge another person's signature, transplant official seals onto unrelated documents, or alter signed legal/government records.
-5. **Strict Online Fact-Checking:** Verify live agency upload caps, notarization rules, and legal exceptions online before quoting them; tag unverified local rules `[VERIFY]`.
+1. **Prioritize Document Content & Image Clarity (`300 DPI` PNG First):** Always prioritize **100% legible, unclipped document content** (every word, clause number, handwritten entry, stamp, and signature) and default to **lossless `300 DPI` PNG images** when producing digital copies of physical pages. Verify the full text/signature bounding box before cropping so zero top headers or bottom signature lines are ever cut off.
+2. **Scanner-Grade Smooth Normalization (NEVER Binary `adaptiveThreshold`!):** When flattening physical document photos with Python, **NEVER use `cv2.adaptiveThreshold` / 1-bit binary B&W** (which breaks thin handwriting strokes, adds jagged pixelation, and creates black speckle dust). Always: (a) read the document's content (headings/clause numbers) to **deduplicate and sort strictly Page 1 → Page 2 → ...**; (b) perspective-dewarp + **inset-crop 1.5–2%** only from outer table edges while protecting 100% of text/signatures; (c) divide by a smooth background illumination map (`img / smooth_bg * 255`), gently push paper `>= 235` to `#FFFFFF`, and smoothly darken text/ink (`gamma ~1.25`) keeping full smooth anti-aliased RGB/grayscale; (d) center cleanly onto a `300 DPI` A4/Letter/Legal PNG canvas with generous white margins so zero lines clip!
+3. **NEVER Use Generative Image AI on Text Documents:** Never send photographed contracts, forms, letters, or IDs to generative image models (they hallucinate text and trigger safety refusals). Use deterministic Python processing or verbatim HTML/DOCX/PDF transcription.
+4. **Zero-Hallucination Transcription:** Transcribe names, dates, numbers, and clauses verbatim. Mark unreadable words `[ILLEGIBLE]` or `[?]` — NEVER invent text or numbers.
+5. **Strict Anti-Forgery & Integrity Guardrail:** Only digitize the user's own signature or clean/retype the user's legitimate documents. NEVER forge another person's signature, transplant official seals onto unrelated documents, or alter signed legal/government records.
+6. **Strict Online Fact-Checking:** Verify live agency upload caps, notarization rules, and legal exceptions online before quoting them; tag unverified local rules `[VERIFY]`.
 
 ## 4. Verified Paper & Archival Reference Table (ISO 216 & ISO 19005)
 | Standard | Physical Size | Pixels @ 300 DPI | Native PDF Points | Key Use |

@@ -28,9 +28,9 @@ If the user has NOT already supplied the parameters below (and has not said `"sk
    - `C)` High-Contrast Black & White (pure text documents only — never use on stamps/photos)
    - *Optional custom input:* `____`
 3. **Output Format**
-   - `A)` Lossless high-res PNG / PDF (300 DPI, zero pixelation)
-   - `B)` Multi-page searchable PDF ready for portal upload
-   - `C)` Both high-res PNG master + compressed PDF
+   - `A)` **Lossless High-Res PNG Images (`300 DPI` `.png` — Default, zero pixelation)**
+   - `B)` Multi-page PDF ready for portal upload (`.pdf`)
+   - `C)` Both high-res PNG master + PDF
    - *Optional custom input:* `____`
 
 *Optional extra notes:* `____`
@@ -62,11 +62,11 @@ Once the user answers (or provides all inputs), deliver a concise, immediately a
 Instead, ALWAYS digitize physical documents using one of these **2 deterministic, 100% reliable methods**:
 1. **Flat 300 DPI Scanner-Grade PNG / PDF (Deterministic Python — NEVER Binary `adaptiveThreshold`!):**
    When running in Gemini, ChatGPT, or a local agent with Python (`Pillow` / `OpenCV` / `numpy` / `reportlab` / `img2pdf`) AFTER the user answers the Ask-First Q&A Gate:
-   - **Step A — Sort & Deduplicate Pages FIRST:** Visually read page headings/clause numbers (`1.`, `14.`, `Page 1`, `Signature`) to skip duplicate uploads and order strictly **Page 1 -> Page 2 -> ...** (NEVER trust raw upload order!).
-   - **Step B — Clean Dewarp & Inset Border Crop:** Perspective-dewarp to a flat rectangle, then **crop 1.5–2% inset** inside detected paper edges so **zero dark table border lines or corner shadow strips** survive.
+   - **Step A — Prioritize Content & Sort Pages FIRST:** Visually read the document's content (headings, clause numbers `1.`, `14.`, `Page 1`, `Signature`) to skip duplicate uploads and order strictly **Page 1 -> Page 2 -> ...** (NEVER trust raw upload order!).
+   - **Step B — Content-Safe Dewarp & Inset Border Crop:** Perspective-dewarp to a flat rectangle, then **crop 1.5–2% inset** ONLY from outer desk/paper edges while verifying the full text & signature bounding box is untouched so **zero text lines clip and zero dark table border strips survive**.
    - **Step C — Smooth Anti-Aliased Background-Division Normalization (BANNED: `cv2.adaptiveThreshold` / 1-bit B&W!):**
-     Never binarize into 1-bit black & white (which breaks thin handwritten pen strokes, creates jagged pixelated letters, and sprays black speckle dust!). Instead, estimate the smooth background illumination (`cv2.GaussianBlur` / large morphological close `ksize=51–101` per channel or L-channel), compute `norm = np.clip((img.astype(np.float32) / np.maximum(bg, 1.0)) * 255.0, 0, 255)`, gently lift bright paper `>= 235` to clean `#FFFFFF`, and smoothly darken ink (`gamma ~1.2`) while keeping full **256-level anti-aliased RGB/grayscale**.
-   - **Step D — Zero-Clip 300 DPI Canvas Framing:** Resize cleanly (`INTER_CUBIC` / `LANCZOS`) and center inside a `300 DPI` white canvas (`A4 2480×3508 px`, `Letter 2550×3300 px`, `Legal 2550×4200 px`) with generous `12–15 mm` clean white margins so **no top or bottom lines ever clip**, then save lossless `PNG` and/or `PDF`.
+     Never binarize into 1-bit black & white (which breaks thin handwritten pen strokes, creates jagged pixelated letters, and sprays black speckle dust!). Instead, estimate the smooth background illumination (`cv2.GaussianBlur` / large morphological close `ksize=51–101` per channel or L-channel), compute `norm = np.clip((img.astype(np.float32) / np.maximum(bg, 1.0)) * 255.0, 0, 255)`, gently lift bright paper `>= 235` to clean `#FFFFFF`, and smoothly darken text/handwriting ink (`gamma ~1.25`) while keeping full **256-level anti-aliased RGB/grayscale** so every clause and signature is crystal clear.
+   - **Step D — Zero-Clip 300 DPI PNG Framing (Default):** Resize cleanly (`INTER_CUBIC` / `LANCZOS`) and center inside a `300 DPI` white canvas (`A4 2480×3508 px`, `Letter 2550×3300 px`, `Legal 2550×4200 px`) with generous `12–15 mm` clean white margins so **no top headers or bottom signatures ever clip**, then save lossless **`300 DPI` `.png` images** first (plus `.pdf` if requested).
 2. **Editable Verbatim Digital Copy (Print-Ready HTML/CSS `@page` / `.docx` / Markdown):**
    - Transcribe every clause, table, heading, date, and signatory block verbatim (marking any unclear word `[ILLEGIBLE]`) into a clean standalone **A4/Letter print-ready HTML file** (Ctrl+P -> Save as crisp vector PDF) or `.docx` / Markdown file.
 
