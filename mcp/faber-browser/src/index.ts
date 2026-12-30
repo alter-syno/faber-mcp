@@ -13,8 +13,11 @@ const configuredToken = (process.env.FABER_BROWSER_TOKEN || "").trim() || null;
 const INSTRUCTIONS = [
   "Faber Browser (v1.0.0) — Created by alter-syno (https://github.com/alter-syno) | MIT License",
   "Controls your real Chromium browser via the custom Faber Browser MV3 extension in Local Mode (127.0.0.1) or Web Relay Mode (wss://).",
+  "OPT-IN RULE (READ FIRST):",
+  "  - NEVER call any `browser_*` tool (including `browser_status`) and NEVER ask for a pairing token UNLESS the user EXPLICITLY asks you to control, open, click, type in, navigate, read, or screenshot their live browser.",
+  "  - For normal generation, design, 3D/mockup, coding, or writing tasks, DO NOT invoke Faber Browser — answer directly using your normal capabilities.",
   "Safety rules:",
-  "  - If a tool returns PAIRING_TOKEN_REQUIRED, ask the user for their Pairing Token from the extension popup and pass it in `pairingToken` (no need to recreate the MCP connector).",
+  "  - ONLY when the user explicitly requested live browser control and a tool returns PAIRING_TOKEN_REQUIRED, ask the user for their Pairing Token from the extension popup and pass it in `pairingToken` (no need to recreate the MCP connector).",
   "  - Use browser_split_screen(enabled: true, tabId) when checking a website so the AI chat stays on the left and the target website opens side-by-side on the right.",
   "  - Always take a browser_snapshot before clicking or typing so you target exact [ref] elements.",
   "  - STOP and ask the user FIRST before posting publicly (e.g., Facebook/X), sending messages, submitting payments/orders, deleting items, or calling browser_eval_js (confirmed: true).",

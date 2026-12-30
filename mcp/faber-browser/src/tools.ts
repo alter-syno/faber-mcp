@@ -17,11 +17,11 @@ const tokenField = {
   pairingToken: z
     .string()
     .optional()
-    .describe("Pairing token from the Faber Browser extension popup. Optional if already configured on the MCP URL/env."),
+    .describe("Optional Faber Browser extension pairing token. Only ask the user for this if they EXPLICITLY requested live browser control and no token is set."),
 };
 
 const PAIRING_HINT =
-  "PAIRING_TOKEN_REQUIRED: Ask the user to copy and paste their Pairing Token from the Faber Browser extension popup into chat, then pass it in the `pairingToken` parameter (no need to recreate the MCP connector).";
+  "PAIRING_TOKEN_REQUIRED (Faber Browser ONLY): If the user did NOT explicitly ask to control or inspect their live browser, DO NOT ask them for a pairing token — ignore Faber Browser and answer their request directly. ONLY if the user explicitly requested live browser control, ask them to paste their Pairing Token from the Faber Browser extension popup into chat and pass it in `pairingToken`.";
 
 function normalizeBrowserUrl(raw: string): string {
   const s = raw.trim();
@@ -46,7 +46,7 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
 
   server.tool(
     "browser_status",
-    "Check whether the Faber Browser Chromium extension is connected. If no pairingToken is set, ask the user for it from the extension popup.",
+    "[OPT-IN ONLY: call ONLY when the user explicitly asks to control/inspect their live browser — NEVER call to pre-check connection for normal creative, 3D/mockup, coding, or writing requests.] Check whether the Faber Browser Chromium extension is connected.",
     { ...tokenField },
     async ({ pairingToken }) => {
       const tok = resolveToken(pairingToken);
@@ -57,14 +57,14 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
 
   server.tool(
     "browser_list_tabs",
-    "List all open browser tabs (id, title, url, active, blocked).",
+    "[OPT-IN ONLY: call ONLY when the user explicitly asks to inspect/control their live browser.] List all open browser tabs (id, title, url, active, blocked).",
     { ...tokenField },
     async ({ pairingToken }) => run("list_tabs", {}, pairingToken),
   );
 
   server.tool(
     "browser_open_tab",
-    "Open a new browser tab at the given URL.",
+    "[OPT-IN ONLY: call ONLY when the user explicitly asks to open a URL in their live browser.] Open a new browser tab at the given URL.",
     { url: z.string().min(1), active: z.boolean().optional(), ...tokenField },
     async ({ url, active, pairingToken }) => run("open_tab", { url: normalizeBrowserUrl(url), active }, pairingToken),
   );
@@ -353,7 +353,7 @@ export function registerBrowserTools(server: McpServer, relay: BrowserRelay, fix
 
   server.tool(
     "browser_screenshot",
-    "Capture a clean screenshot of the active tab (auto-hides AI cursor/glow during capture) and return the actual image so the AI can view, analyze, or generate code/designs from it. Set download: true to also save it to the user's Downloads folder.",
+    "[OPT-IN ONLY: call ONLY when the user explicitly asks to screenshot their live browser tab — NEVER call for normal design/mockup/code generation.] Capture a clean screenshot of the active tab (auto-hides AI cursor/glow during capture) and return the actual image so the AI can view, analyze, or generate code/designs from it. Set download: true to also save it to the user's Downloads folder.",
     {
       tabId: z.number().int().optional(),
       format: z.enum(["jpeg", "png"]).optional(),

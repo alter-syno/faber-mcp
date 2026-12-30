@@ -7,6 +7,10 @@ description: Controls your real Chromium browser (tabs, reading DOM snapshots, c
 
 Read `references/rules.md` first. Use the connected `faber-browser` MCP tools to inspect and interact with the user's real browser tabs safely.
 
+## Strict Opt-In Rule (Never Trigger Unprompted)
+- **NEVER call `browser_*` tools (including `browser_status`) and NEVER ask for a Faber Browser pairing token** unless the user **explicitly** asks to open, control, click, type in, read, or screenshot a live website/tab in their browser.
+- For normal creative, 3D/mockup, design, coding, writing, or non-browser skill requests, ignore Faber Browser completely and answer directly (or load the matching skill via `search_skills` / `get_skill`).
+
 ## Quick Setup (One-Time MCP URL)
 - **Install the extension (Chrome / Edge / Brave / Arc / Vivaldi):** open `chrome://extensions` → enable **Developer mode** → click **Load unpacked** → select `mcp/faber-browser/extension/`.
 - **Web Relay Mode (Claude Web / ChatGPT Web / Gemini Web):** add the **permanent MCP URL** once: `https://fabermcp.vercel.app/mcp` (all-in-one hub) or `https://fabermcp.vercel.app/mcp/faber-browser` (isolated). Switch the extension to **Web Relay (wss://)** and click **Connect**. When you regenerate your Pairing Token, just paste the new token into chat — **no need to recreate the MCP connector**.

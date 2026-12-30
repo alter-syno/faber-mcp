@@ -289,7 +289,7 @@ const FABER_ABOUT = {
   hubEndpoint: `${PUBLIC_HUB_BASE}/mcp`,
   isolatedEndpointPattern: `${PUBLIC_HUB_BASE}/mcp/<skill-name>`,
   license: "MIT",
-  totals: { mcpServers: 40, totalSkills: 145, webSkills: 133, localOnlySkills: 12 },
+  totals: { mcpServers: 97, totalSkills: 747, webSkills: 735, localOnlySkills: 12 },
   suites: {
     "Faber Student": { count: STUDENT_SKILLS.size, router: "faber-student", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-student` },
     "Faber Teacher": { count: TEACHER_SKILLS.size, router: "faber-teacher", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-teacher` },
@@ -304,7 +304,7 @@ const FABER_ABOUT = {
     "Dev, Web, QA & Design": { count: 34, note: "Full-stack builders, QA design/server/db, anti-slop, clean-code, docs, brevo, cloudinary, wind, assets, motion, mockup, img-protect, git, CI/CD, SEO, phase, optimizer, auth, faber-literal, faber-browser" },
     "Local-PC-Only": { count: 12, note: "Require local installer (irm .../install.ps1 | iex): sql, nosql, api, env, seed, migrate, ports, docker, logs, mail, run-dev, secret-injector" },
   },
-  description: "All-in-one bundled suite of 40 MCP & suite packages and 145 token-optimized AI agent skills (133 web-accessible inside this hub + 12 local-PC-only via installer). Use this single hub or connect any isolated /mcp/<skill-name> endpoint.",
+  description: "All-in-one bundled suite of 97 MCP & suite packages and 747 token-optimized AI agent skills (735 web-accessible inside this hub + 12 local-PC-only via installer). Skill tools (list_skills, search_skills, get_skill) NEVER require a browser pairing token.",
 };
 
 export function registerHubTools(server: McpServer, skills: Map<string, SkillMeta>): void {
@@ -330,7 +330,7 @@ export function registerHubTools(server: McpServer, skills: Map<string, SkillMet
 
   server.tool(
     "search_skills",
-    `Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp). Search all ${skills.size} bundled web skills by keyword.`,
+    `Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp). Search all ${skills.size} bundled web skills by keyword (NO pairing token needed — use this for design, mockup, coding, writing, and domain tasks instead of browser_* tools).`,
     { query: z.string().min(1) },
     async ({ query }) => {
       recordUsage({ endpoint: "/mcp", tool: "search_skills" });
@@ -353,7 +353,7 @@ export function registerHubTools(server: McpServer, skills: Map<string, SkillMet
 
   server.tool(
     "get_skill",
-    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp). Load the full SKILL.md instructions for any bundled skill (e.g. faber-student, faber-learn, faber-teacher, faber-work, faber-gov, faber-qa-design, faber-brevo, faber-wind).",
+    "Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp). Load the full SKILL.md instructions for any bundled skill (NO pairing token needed — e.g. faber-mockup, faber-graphics, faber-studio, faber-student, faber-work, faber-qa-design).",
     { name: z.string() },
     async ({ name }) => {
       const skillName = name.trim();

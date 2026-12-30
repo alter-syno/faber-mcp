@@ -129,7 +129,7 @@ export class RemoteBrowserRelay {
     const clean = token.trim();
     if (!clean || clean.length < 16) {
       throw new Error(
-        "PAIRING_TOKEN_REQUIRED: Ask the user to copy and paste their Pairing Token from the Faber Browser extension popup into chat, then pass it in the `pairingToken` parameter (no need to recreate the MCP connector).",
+        "PAIRING_TOKEN_REQUIRED (Faber Browser ONLY): If the user did NOT explicitly ask to control or inspect their live browser, DO NOT ask them for a pairing token — ignore Faber Browser and answer their request directly (or use search_skills/get_skill). ONLY if the user explicitly asked for live browser control, ask them to paste their Pairing Token from the Faber Browser extension popup into chat and pass it in `pairingToken`.",
       );
     }
 
@@ -223,11 +223,11 @@ const tokenField = {
   pairingToken: z
     .string()
     .optional()
-    .describe("Pairing token from the Faber Browser extension popup. Ask the user for it in chat if not set on the MCP URL (no need to recreate the MCP connector)."),
+    .describe("Optional Faber Browser extension pairing token. Only ask the user for this if they EXPLICITLY requested live browser control and no token is set."),
 };
 
 const PAIRING_HINT =
-  "PAIRING_TOKEN_REQUIRED: Ask the user to copy and paste their Pairing Token from the Faber Browser extension popup into chat, then pass it in `pairingToken` on your browser_* tool calls.";
+  "PAIRING_TOKEN_REQUIRED (Faber Browser ONLY): If the user did NOT explicitly ask to control or inspect their live browser, DO NOT ask them for a pairing token — ignore Faber Browser and fulfill their request directly (or use search_skills/get_skill). ONLY if the user explicitly asked for live browser control, ask them to paste their Pairing Token from the Faber Browser extension popup into chat and pass it in `pairingToken`.";
 
 function buildUniversalUrl(hostRaw: string, pathRaw = "", protocol = "https"): string {
   // Strip any accidental markdown link, angle brackets, quotes, or scheme
@@ -280,7 +280,7 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
 
   server.tool(
     "browser_status",
-    "Check whether your Faber Browser extension is connected. If no pairingToken is configured, ask the user to paste it from the extension popup.",
+    "[OPT-IN ONLY: call ONLY when the user explicitly asks to control/inspect their live browser — NEVER call to pre-check connection for normal creative, 3D/mockup, coding, writing, or skill requests.] Check whether the Faber Browser extension is connected.",
     { ...tokenField },
     async ({ pairingToken }) => {
       const tok = resolveToken(pairingToken);
@@ -288,9 +288,9 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
       return jsonText({ connected: await relay.checkConnected(tok) });
     },
   );
-  server.tool("browser_list_tabs", "List all open browser tabs.", { ...tokenField }, async ({ pairingToken }) => run("list_tabs", {}, pairingToken));
-  server.tool("browser_open_tab", "Open a new browser tab. For AI clients that block full URLs or wrap them in markdown, prefer browser_open_site with bare `host` + optional `path`.", { url: z.string().min(1), active: z.boolean().optional(), ...tokenField }, async ({ pairingToken, url, ...p }) => run("open_tab", { ...p, url: normalizeBrowserUrl(url) }, pairingToken));
-  server.tool("browser_open_site", "Universal site opener/navigator for ANY website using bare `host` + optional `path` (NO full URL required — avoids AI clients blocking markdown links). Works for every domain on the web.", {
+  server.tool("browser_list_tabs", "[OPT-IN ONLY: call ONLY when the user explicitly asks to inspect/control their live browser.] List all open browser tabs.", { ...tokenField }, async ({ pairingToken }) => run("list_tabs", {}, pairingToken));
+  server.tool("browser_open_tab", "[OPT-IN ONLY: call ONLY when the user explicitly asks to open a site in their live browser.] Open a new browser tab. For AI clients that block full URLs or wrap them in markdown, prefer browser_open_site with bare `host` + optional `path`.", { url: z.string().min(1), active: z.boolean().optional(), ...tokenField }, async ({ pairingToken, url, ...p }) => run("open_tab", { ...p, url: normalizeBrowserUrl(url) }, pairingToken));
+  server.tool("browser_open_site", "[OPT-IN ONLY: call ONLY when the user explicitly asks to open/visit a site in their live browser — NEVER call for normal generation, design, 3D mockup, or coding requests.] Universal site opener/navigator for ANY website using bare `host` + optional `path`.", {
     host: z.string().min(1).describe("Bare domain name only (e.g. 'mail.google.com', 'claude.ai', 'github.com', 'example.com'). No scheme or markdown links needed."),
     path: z.string().optional().describe("Optional path, query, or hash (e.g. '/mail/u/0/#inbox?compose=new', '/new', '/search?q=hello')."),
     protocol: z.enum(["https", "http"]).optional().describe("Defaults to 'https'."),
@@ -312,7 +312,7 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
   server.tool("browser_reload", "Reload a tab.", { tabId: z.number().int().optional(), bypassCache: z.boolean().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("reload", p, pairingToken));
   server.tool("browser_go_back", "Go back in history.", { tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("go_back", p, pairingToken));
   server.tool("browser_go_forward", "Go forward in history.", { tabId: z.number().int().optional(), ...tokenField }, async ({ pairingToken, ...p }) => run("go_forward", p, pairingToken));
-  server.tool("browser_snapshot", "Read a compact DOM/interactive snapshot with [ref] IDs.", {
+  server.tool("browser_snapshot", "[OPT-IN ONLY: call ONLY when the user explicitly asks to inspect/control their live browser.] Read a compact DOM/interactive snapshot with [ref] IDs.", {
     tabId: z.number().int().optional(),
     maxElements: z.number().int().min(20).max(200).optional(),
     maxTextChars: z.number().int().min(500).max(12000).optional(),
@@ -392,7 +392,7 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     maxImages: z.number().int().min(5).max(80).optional(),
     ...tokenField,
   }, async ({ pairingToken, ...p }) => run("list_images", p, pairingToken));
-  server.tool("browser_read_image", "Read and visually SEE any image on the page (PNG, JPEG, WebP, GIF, AVIF, BMP, ICO, inline SVG, canvas, CSS background-image, or direct URL).", {
+  server.tool("browser_read_image", "[OPT-IN ONLY: call ONLY when the user explicitly asks to inspect an image in their live browser tab.] Read and visually SEE any image on the page (PNG, JPEG, WebP, GIF, AVIF, BMP, ICO, inline SVG, canvas, CSS background-image, or direct URL).", {
     tabId: z.number().int().optional(),
     ref: z.string().optional(),
     selector: z.string().optional(),
@@ -434,7 +434,7 @@ export function registerRemoteBrowserTools(server: McpServer, relay: RemoteBrows
     maxChars: z.number().int().min(200).max(20000).optional(),
     ...tokenField,
   }, async ({ pairingToken, ...p }) => run("extract_text", p, pairingToken));
-  server.tool("browser_screenshot", "Capture a clean screenshot of the active tab (auto-hides AI cursor/glow during capture) and return the actual image so the AI can view, analyze, or generate code/designs from it. Set download: true to also save it to the user's Downloads folder.", {
+  server.tool("browser_screenshot", "[OPT-IN ONLY: call ONLY when the user explicitly asks to screenshot their live browser tab — NEVER call for normal design/mockup/code generation.] Capture a clean screenshot of the active tab (auto-hides AI cursor/glow during capture) and return the actual image so the AI can view, analyze, or generate code/designs from it. Set download: true to also save it to the user's Downloads folder.", {
     tabId: z.number().int().optional(),
     format: z.enum(["jpeg", "png"]).optional(),
     quality: z.number().int().min(40).max(100).optional(),
