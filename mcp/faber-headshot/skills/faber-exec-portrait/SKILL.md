@@ -123,3 +123,8 @@ FRAMING & OUTPUT: Straight-on camera angle at eye level, head height occupying [
 - **Avoid:** Forgetting negative space when the portrait is meant for a website banner or event poster.
 
 See [`references/rules.md`](./references/rules.md) for strict identity-preservation rules, biometric compliance guardrails, fact-checking protocol, and anti-slop criteria.
+
+## High-Resolution & Anti-Pixelation Mandate
+- **Always High Quality, Never Pixelated:** Every generated image, artwork, photo edit, logo, or print template MUST be produced at **maximum native crisp resolution** (`>= 2048 px` long edge or **`300 DPI`** print master; **`600 DPI`** for 1x1 IDs, line-art, logos, and signatures) — or as **lossless infinite-scale vector `SVG` / `PDF`** whenever vector output fits.
+- **Sharp Edges & Zero Compression Artifacts:** Enforce clean anti-aliased edges, crisp micro-detail, zero blocky JPEG compression artifacts, zero blurry low-res upscaling, and zero pixelated stair-stepping on typography, hair, or curved shapes.
+- **Lossless Saveable Export:** Deliver or specify **lossless `PNG` / `SVG` / `PDF`** (`sRGB` for web/photo labs, `CMYK` for commercial offset presses) so the user can save and print directly without quality loss.

@@ -1,0 +1,13 @@
+{
+  "name": "faber-doc-digitize",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Doc Digitize \u2014 Physical paper-to-digital document & signature digitization: dewarp/flatten phone scans, transparent signature extraction, faithful Word/PDF retyping, handwriting OCR, table scanning, fillable forms, stamps & ID scan sheets.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

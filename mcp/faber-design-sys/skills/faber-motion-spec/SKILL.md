@@ -108,3 +108,8 @@ Skip asking ONLY if the user already gave every required input or explicitly wro
 - `/faber-motion-spec` — *"Help me with purposeful ui micro-interaction & motion guidelines. Ask me the quick interactive questions first."*
 - `/faber-motion-spec` — *"Audit what I shared below using real standards, catch traps, and return a clean action table."*
 - `/faber-motion-spec` — *"Fact-check these details online first and mark anything uncertain with [VERIFY]."*
+
+## High-Resolution & Anti-Pixelation Mandate
+- **Always High Quality, Never Pixelated:** Every generated image, artwork, photo edit, logo, or print template MUST be produced at **maximum native crisp resolution** (`>= 2048 px` long edge or **`300 DPI`** print master; **`600 DPI`** for 1x1 IDs, line-art, logos, and signatures) — or as **lossless infinite-scale vector `SVG` / `PDF`** whenever vector output fits.
+- **Sharp Edges & Zero Compression Artifacts:** Enforce clean anti-aliased edges, crisp micro-detail, zero blocky JPEG compression artifacts, zero blurry low-res upscaling, and zero pixelated stair-stepping on typography, hair, or curved shapes.
+- **Lossless Saveable Export:** Deliver or specify **lossless `PNG` / `SVG` / `PDF`** (`sRGB` for web/photo labs, `CMYK` for commercial offset presses) so the user can save and print directly without quality loss.

@@ -207,6 +207,8 @@ $ServerCatalog = @(
     @{ Name = 'faber-souvenirs';     Alias = 'souvenirs';     Desc = 'Souvenirs suite (11 skills): wall/desk calendars, planners, fans, umbrellas, pins, plaques & inserts' }
     @{ Name = 'faber-id-photo';      Alias = 'id-photo';      Desc = 'ID Photo suite (11 skills): 2x2, 1x1, passport/visa, American coat/suit, blazer, colored shirt, Barong, toga & 4R sheets' }
     @{ Name = 'faber-headshot';      Alias = 'headshot';      Desc = 'Headshot suite (11 skills): LinkedIn/exec portraits, uniform IDs, hair/glasses cleanup, backdrops & phone prep' }
+    @{ Name = 'faber-doc-digitize';  Alias = 'doc-digitize';  Desc = 'Doc Digitize suite (11 skills): paper scan flatten, transparent signature extraction, faithful retype, OCR, tables & forms' }
+    @{ Name = 'faber-doc-tools';     Alias = 'doc-tools';     Desc = 'Doc Tools suite (11 skills): true PII redaction, watermarks, PDF compress, templates, mail-merge, Bates & PDF/A' }
 )
 
 $AllAgents = @(

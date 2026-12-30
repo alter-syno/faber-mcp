@@ -22,3 +22,8 @@ Lyrics needed?: [ Yes — write original / No — instrumental / User provides ]
 3. **Avoid / Exclude Tags:** e.g., *generic stock clap, shrill autotune, overly busy hi-hat rolls, sudden genre switch*.
 4. **Structure Tags:** `[Intro]`, `[Verse 1]`, `[Chorus]`, `[Bridge]`, `[Outro]` with 1-line arrangement notes per section.
 5. **If writing lyrics:** concrete everyday imagery only — zero banned clichés ("neon lights", "chasing dreams", "shadows fall"). Read syllables aloud mentally to match the BPM.
+
+## High-Resolution & Anti-Pixelation Mandate
+- **Always High Quality, Never Pixelated:** Every generated image, artwork, photo edit, logo, or print template MUST be produced at **maximum native crisp resolution** (`>= 2048 px` long edge or **`300 DPI`** print master; **`600 DPI`** for 1x1 IDs, line-art, logos, and signatures) — or as **lossless infinite-scale vector `SVG` / `PDF`** whenever vector output fits.
+- **Sharp Edges & Zero Compression Artifacts:** Enforce clean anti-aliased edges, crisp micro-detail, zero blocky JPEG compression artifacts, zero blurry low-res upscaling, and zero pixelated stair-stepping on typography, hair, or curved shapes.
+- **Lossless Saveable Export:** Deliver or specify **lossless `PNG` / `SVG` / `PDF`** (`sRGB` for web/photo labs, `CMYK` for commercial offset presses) so the user can save and print directly without quality loss.

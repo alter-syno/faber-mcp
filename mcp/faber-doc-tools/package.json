@@ -1,0 +1,13 @@
+{
+  "name": "faber-doc-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "faberSharedRunner": true,
+  "description": "Faber Doc Tools \u2014 Document redaction, security watermarks, crisp PDF/image compression, official A4/Letter templates, mail-merge, layout-preserving translation, Bates numbering, flightcheck & PDF/A archiving.",
+  "scripts": {
+    "build": "node -e \"console.log('ready')\"",
+    "start": "node dist/index.js"
+  }
+}

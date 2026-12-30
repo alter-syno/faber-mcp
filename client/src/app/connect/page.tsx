@@ -12,7 +12,7 @@ const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://fabermcp.vercel.a
 export const metadata: Metadata = {
   title: "Connect Faber MCP — Endpoint Guide",
   description:
-    "Connect Faber MCP's all-in-one endpoint (1,164 web skills across 156 MCP & suite packages) or install all 1,196 skills locally for Claude, ChatGPT, Gemini, Cursor, Zed, and Antigravity.",
+    "Connect Faber MCP's all-in-one endpoint (1,186 web skills across 158 MCP & suite packages) or install all 1,218 skills locally for Claude, ChatGPT, Gemini, Cursor, Zed, and Antigravity.",
   alternates: { canonical: "/connect" },
   openGraph: {
     type: "website",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     siteName: "Faber MCP",
     title: "Connect Faber MCP — Endpoint Guide",
     description:
-      "Paste the Faber MCP URL into Claude Web, ChatGPT Web, Gemini Web, Cursor, Zed, or Antigravity to load all 1,164 web-accessible skills.",
+      "Paste the Faber MCP URL into Claude Web, ChatGPT Web, Gemini Web, Cursor, Zed, or Antigravity to load all 1,186 web-accessible skills.",
   },
   twitter: {
     card: "summary_large_image",

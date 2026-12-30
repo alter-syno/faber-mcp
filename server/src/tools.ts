@@ -252,7 +252,7 @@ function registerHelperTool(server: McpServer, toolName: string, skillName: stri
 }
 
 /**
- * Clean Hub (/mcp): exposes ONLY 3 strict skill-router tools + all web-accessible MCP prompts (1,164).
+ * Clean Hub (/mcp): exposes ONLY 3 strict skill-router tools + all web-accessible MCP prompts (1,186).
  * Prevents the AI from calling unrelated helper tools when the user didn't ask for them.
  */
 const PUBLIC_HUB_BASE = "https://fabermcp.vercel.app";
@@ -289,7 +289,7 @@ const FABER_ABOUT = {
   hubEndpoint: `${PUBLIC_HUB_BASE}/mcp`,
   isolatedEndpointPattern: `${PUBLIC_HUB_BASE}/mcp/<skill-name>`,
   license: "MIT",
-  totals: { mcpServers: 156, totalSkills: 1196, webSkills: 1164, localOnlySkills: 32 },
+  totals: { mcpServers: 158, totalSkills: 1218, webSkills: 1186, localOnlySkills: 32 },
   suites: {
     "Faber Student": { count: STUDENT_SKILLS.size, router: "faber-student", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-student` },
     "Faber Teacher": { count: TEACHER_SKILLS.size, router: "faber-teacher", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-teacher` },
@@ -301,19 +301,20 @@ const FABER_ABOUT = {
     "Faber Accessibility": { count: 10, router: "faber-accessibility", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-accessibility` },
     "Faber Translate": { count: 10, router: "faber-translate", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-translate` },
     "Faber Studio": { count: 11, router: "faber-studio", endpoint: `${PUBLIC_HUB_BASE}/mcp/faber-studio` },
+    "Document Digitization & Tools": { count: 22, note: "2 suites (faber-doc-digitize, faber-doc-tools): physical paper flatten, transparent signature PNG/SVG extraction, faithful retype, handwriting OCR, tables, fillable forms, true PII redaction, watermarks, PDF compress, templates, mail-merge, Bates & PDF/A" },
     "ID Photos & Formal Headshots": { count: 22, note: "2 suites (faber-id-photo, faber-headshot): 2x2/1x1/passport/visa, American coat/suit, women's blazer, colored collared shirt, Barong/Filipiniana, graduation toga, LinkedIn/exec headshots, uniform IDs & 4R print sheets with strict real-face identity lock" },
     "Printing, Apparel, Logos & Souvenirs": { count: 77, note: "7 suites (faber-print-shop, faber-apparel, faber-id-merch, faber-celebrate, faber-logo-seal, faber-merch-design, faber-souvenirs) with flat print-ready template specs" },
     "Engineering, Cloud, Data, Growth & Everyday Suites": { count: 963, note: "90+ domain suites covering Cloud, Data-Eng, Rust-Go, Arch, Sec-Dev, AI-Eng, Mobile, QA-Auto, Design-Sys, UX-Res, Freelance, Marketing, Ecom, Sales, Photo/Video/Podcast, Events, 3D-Art, Fitness, Outdoor, Non-Tech Guides, and Everyday Life" },
     "Dev, Web, QA & Design": { count: 34, note: "Full-stack builders, QA design/server/db, anti-slop, clean-code, docs, brevo, cloudinary, wind, assets, motion, mockup, img-protect, git, CI/CD, SEO, phase, optimizer, auth, faber-literal, faber-browser" },
     "Local-PC-Only": { count: 32, note: "Require local installer (irm .../install.ps1 | iex): 12 core infra (sql, nosql, api, env, seed, migrate, ports, docker, logs, mail, run-dev, secret-injector) + 20 local Dev & Ops MCPs (git, test, deps, perf, mock, media, ssh, cron, ast, schema, cert, bench-db, i18n, backup, sysinfo, regex, openapi, fonts, scaffold, diff)" },
   },
-  description: "All-in-one bundled suite of 156 MCP & suite packages and 1,196 token-optimized AI agent skills (1,164 web-accessible inside this hub + 32 local-PC-only via installer). Skill tools (list_skills, search_skills, get_skill) NEVER require a browser pairing token.",
+  description: "All-in-one bundled suite of 158 MCP & suite packages and 1,218 token-optimized AI agent skills (1,186 web-accessible inside this hub + 32 local-PC-only via installer). Skill tools (list_skills, search_skills, get_skill) NEVER require a browser pairing token.",
 };
 
 export function registerHubTools(server: McpServer, skills: Map<string, SkillMeta>): void {
   server.tool(
     "list_skills",
-    `Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp, MIT). Lists all ${skills.size} web-accessible skills across 156 MCP & suite packages — covering ID Photos & Formal Attire (2x2/1x1/Passport/Coat/Blazer/Shirt/Barong/Toga/4R), Corporate Headshots, Printing/Apparel/IDs/Official Seals/Logos/Calendars/Souvenirs (flat print-ready templates), Cloud, Data-Eng, Rust-Go, Arch, Sec-Dev, AI-Eng, Mobile, QA-Auto, Design-Sys, UX-Res, Freelance, Growth & Media, 3D-Art, Student, Teacher, Work & Gov, Finance, Legal, Health, Non-Tech Guides, Everyday Life, Browser, and Dev/Web/QA/Design. Live health: https://fabermcp.vercel.app/health. Call when the user asks to browse skills/suites, server health, or who created Faber MCP.`,
+    `Faber MCP by alter-syno (https://github.com/alter-syno/faber-mcp, MIT). Lists all ${skills.size} web-accessible skills across 158 MCP & suite packages — covering Physical Document & Signature Digitization, Document Tools (redaction, watermarks, compression, templates, mail-merge, PDF/A), ID Photos & Formal Attire (2x2/1x1/Passport/Coat/Blazer/Shirt/Barong/Toga/4R), Corporate Headshots, Printing/Apparel/IDs/Official Seals/Logos/Calendars/Souvenirs (flat print-ready templates), Cloud, Data-Eng, Rust-Go, Arch, Sec-Dev, AI-Eng, Mobile, QA-Auto, Design-Sys, UX-Res, Freelance, Growth & Media, 3D-Art, Student, Teacher, Work & Gov, Finance, Legal, Health, Non-Tech Guides, Everyday Life, Browser, and Dev/Web/QA/Design. Live health: https://fabermcp.vercel.app/health. Call when the user asks to browse skills/suites, server health, or who created Faber MCP.`,
     {},
     async () => {
       recordUsage({ endpoint: "/mcp", tool: "list_skills" });

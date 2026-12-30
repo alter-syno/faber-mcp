@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-30T08:22:10.000Z",
+  "generatedAt": "2026-12-30T08:44:04.000Z",
   "hubUrl": "https://fabermcp.vercel.app/mcp",
   "skillsDirectoryUrl": "https://fabermcp.vercel.app/skills",
   "bundleZipUrl": "https://fabermcp.vercel.app/downloads/faber-web-skills.zip",
   "counts": {
-    "totalSkills": 1196,
-    "webSkills": 1164,
+    "totalSkills": 1218,
+    "webSkills": 1186,
     "localSkills": 32,
-    "mcpServers": 156
+    "mcpServers": 158
   },
   "skills": [
     {
@@ -1507,6 +1507,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-book-deskew",
+      "description": "Flattens curved book spines, removes dark center gutter shadows, and splits double-page phone photos into crisp, non-pixelated single pages.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-book-deskew.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-book-deskew",
+      "zipUrl": "/api/skill-zip?skill=faber-book-deskew",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-book-deskew",
+      "suite": "Faber Doc Digitize"
     },
     {
       "name": "faber-book-edition",
@@ -3861,6 +3872,138 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-doc-archive",
+      "description": "Prepares durable, searchable PDF/A-2b archival documents with embedded fonts, sRGB ICC profiles, OCR text layers, and clean `YYYY-MM-DD_Type_Name.pdf` naming.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-doc-archive.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-doc-archive",
+      "zipUrl": "/api/skill-zip?skill=faber-doc-archive",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-doc-archive",
+      "suite": "Faber Doc Tools"
+    },
+    {
+      "name": "faber-doc-auth-guide",
+      "description": "Plain-language guide to when digital/e-signatures are legally valid (RA 8792, US ESIGN Act) versus when wet-ink signatures or notarization are required [VERIFY].",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-doc-auth-guide.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-doc-auth-guide",
+      "zipUrl": "/api/skill-zip?skill=faber-doc-auth-guide",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-doc-auth-guide",
+      "suite": "Faber Doc Tools"
+    },
+    {
+      "name": "faber-doc-bates",
+      "description": "Organizes multi-document legal, HR, audit, or thesis packets with sequential Bates stamps (`DOC-0001`), exhibit tabs (`Exhibit A-1`), and a clean Master Index.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-doc-bates.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-doc-bates",
+      "zipUrl": "/api/skill-zip?skill=faber-doc-bates",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-doc-bates",
+      "suite": "Faber Doc Tools"
+    },
+    {
+      "name": "faber-doc-compare",
+      "description": "Compares a photographed physical printed or signed copy against a digital draft to catch missing paragraphs, altered figures, or handwritten margin edits.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-doc-compare.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-doc-compare",
+      "zipUrl": "/api/skill-zip?skill=faber-doc-compare",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-doc-compare",
+      "suite": "Faber Doc Digitize"
+    },
+    {
+      "name": "faber-doc-compress",
+      "description": "Shrinks oversized scanned PDFs and document photos to strict government, school, or email upload caps (<= 2 MB, <= 5 MB, <= 240 KB) without making text pixelated.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-doc-compress.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-doc-compress",
+      "zipUrl": "/api/skill-zip?skill=faber-doc-compress",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-doc-compress",
+      "suite": "Faber Doc Tools"
+    },
+    {
+      "name": "faber-doc-digitize",
+      "description": "Physical paper-to-digital document & signature digitization: dewarp/flatten phone scans, transparent signature extraction, faithful Word/PDF retyping, handwriting OCR, table scanning, fillable forms, stamps & ID scan sheets.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-doc-digitize.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-doc-digitize",
+      "zipUrl": "/api/skill-zip?skill=faber-doc-digitize",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-doc-digitize",
+      "suite": "Faber Doc Digitize"
+    },
+    {
+      "name": "faber-doc-proof",
+      "description": "Audits final documents before printing or portal submission to catch orphan headings, cut-off tables, missing signature/date lines, and A4 vs US Letter margin clipping.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-doc-proof.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-doc-proof",
+      "zipUrl": "/api/skill-zip?skill=faber-doc-proof",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-doc-proof",
+      "suite": "Faber Doc Tools"
+    },
+    {
+      "name": "faber-doc-redact",
+      "description": "Permanently removes sensitive PII (ID numbers, bank accounts, addresses, phone numbers, signatures) from documents and prevents fake black-box copy-paste leaks.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-doc-redact.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-doc-redact",
+      "zipUrl": "/api/skill-zip?skill=faber-doc-redact",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-doc-redact",
+      "suite": "Faber Doc Tools"
+    },
+    {
+      "name": "faber-doc-retype",
+      "description": "Converts photographed physical letters, certificates, memos, or forms into clean, editable Word (.docx), Markdown, HTML, or PDF replicas preserving exact layout and wording.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-doc-retype.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-doc-retype",
+      "zipUrl": "/api/skill-zip?skill=faber-doc-retype",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-doc-retype",
+      "suite": "Faber Doc Digitize"
+    },
+    {
+      "name": "faber-doc-template",
+      "description": "Builds clean, reusable official templates (authorization letters, certificates, memos, acknowledgments, transmittals) with exact A4/Letter margins and signatory blocks.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-doc-template.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-doc-template",
+      "zipUrl": "/api/skill-zip?skill=faber-doc-template",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-doc-template",
+      "suite": "Faber Doc Tools"
+    },
+    {
+      "name": "faber-doc-tools",
+      "description": "Document redaction, security watermarks, crisp PDF/image compression, official A4/Letter templates, mail-merge, layout-preserving translation, Bates numbering, flightcheck & PDF/A archiving.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-doc-tools.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-doc-tools",
+      "zipUrl": "/api/skill-zip?skill=faber-doc-tools",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-doc-tools",
+      "suite": "Faber Doc Tools"
+    },
+    {
+      "name": "faber-doc-translate",
+      "description": "Translates photographed or digital documents while preserving original table structure, headings, dates, seals, and proper names/IDs intact.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-doc-translate.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-doc-translate",
+      "zipUrl": "/api/skill-zip?skill=faber-doc-translate",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-doc-translate",
+      "suite": "Faber Doc Tools"
+    },
+    {
       "name": "faber-doc-vault",
       "description": "Designs a simple, fire/flood-aware physical + encrypted digital folder structure for birth certificates, titles, IDs, and records. Part of Faber Life Admin (Everyday).",
       "category": "Everyday",
@@ -3872,6 +4015,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-doc-watermark",
+      "description": "Adds crisp diagonal or footer watermarks (`CONFIDENTIAL`, `DRAFT`, `COPY FOR [AGENCY] ONLY — [DATE]`) at 12-18% opacity so text stays readable while deterring misuse.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-doc-watermark.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-doc-watermark",
+      "zipUrl": "/api/skill-zip?skill=faber-doc-watermark",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-doc-watermark",
+      "suite": "Faber Doc Tools"
     },
     {
       "name": "faber-docker",
@@ -5210,6 +5364,17 @@
       "suite": "Faber Fitness"
     },
     {
+      "name": "faber-form-digitize",
+      "description": "Turns a photographed blank or sample paper form into a clean, print-ready fillable digital HTML/PDF/Word form preserving every field, checkbox, and signature block.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-form-digitize.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-form-digitize",
+      "zipUrl": "/api/skill-zip?skill=faber-form-digitize",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-form-digitize",
+      "suite": "Faber Doc Digitize"
+    },
+    {
       "name": "faber-form-pipe",
       "description": "Connects web/Google/Tally/Typeform submissions to spreadsheets/DBs, Slack/Discord alerts, and clean confirmation emails without duplicates or spam. Part of Faber Automate (Productivity).",
       "category": "Productivity",
@@ -5955,6 +6120,17 @@
       "suite": "Faber Design Sys"
     },
     {
+      "name": "faber-handwrite-ocr",
+      "description": "Transcribes messy handwritten notebooks, meeting whiteboards, and filled paper forms into clean, structured digital text with explicit uncertainty markers.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-handwrite-ocr.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-handwrite-ocr",
+      "zipUrl": "/api/skill-zip?skill=faber-handwrite-ocr",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-handwrite-ocr",
+      "suite": "Faber Doc Digitize"
+    },
+    {
       "name": "faber-hard-talk",
       "description": "Prepares an opening line, key facts, listening prompts, and calm exit lines for tough work or personal talks. Part of Faber Comm (Writing & Comms).",
       "category": "Writing & Comms",
@@ -6402,6 +6578,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-id-retouch",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-id-retouch",
       "suite": "Faber ID Photo"
+    },
+    {
+      "name": "faber-id-scan-prep",
+      "description": "Aligns, dewarps, and combines front-and-back photos of a physical ID onto one crisp printable A4/Letter sheet with optional purpose/date security watermark.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-id-scan-prep.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-id-scan-prep",
+      "zipUrl": "/api/skill-zip?skill=faber-id-scan-prep",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-id-scan-prep",
+      "suite": "Faber Doc Digitize"
     },
     {
       "name": "faber-id-sheet",
@@ -7431,6 +7618,17 @@
       "zipUrl": null,
       "tools": [],
       "hasMcpServer": true
+    },
+    {
+      "name": "faber-mail-merge",
+      "description": "Prepares clean CSV/Excel datasets and templates to batch-generate 10-500 personalized letters, certificates, payslips, or notices with zero broken placeholders.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-mail-merge.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-mail-merge",
+      "zipUrl": "/api/skill-zip?skill=faber-mail-merge",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-mail-merge",
+      "suite": "Faber Doc Tools"
     },
     {
       "name": "faber-maint-sched",
@@ -8685,6 +8883,17 @@
         "get_skill"
       ],
       "hasMcpServer": false
+    },
+    {
+      "name": "faber-paper-flatten",
+      "description": "Turns angled phone photos of physical paper documents into flat, shadow-free, non-pixelated 300 DPI A4/Letter scanner-grade digital copies.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-paper-flatten.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-paper-flatten",
+      "zipUrl": "/api/skill-zip?skill=faber-paper-flatten",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-paper-flatten",
+      "suite": "Faber Doc Digitize"
     },
     {
       "name": "faber-paper-stock",
@@ -11829,6 +12038,17 @@
       "suite": "Faber Aquatic"
     },
     {
+      "name": "faber-sig-extract",
+      "description": "Extracts the user's own handwritten pen signature from white or lined paper into a razor-sharp, non-pixelated transparent PNG (600 DPI) and clean vector SVG.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-sig-extract.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-sig-extract",
+      "zipUrl": "/api/skill-zip?skill=faber-sig-extract",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-sig-extract",
+      "suite": "Faber Doc Digitize"
+    },
+    {
       "name": "faber-simplify",
       "description": "Rewrites dense technical, academic, or bureaucratic text into plain, easy-to-read sentences. Use for explain simply, plain language, too technical.",
       "category": "Language",
@@ -12351,6 +12571,17 @@
       "hasMcpServer": false
     },
     {
+      "name": "faber-stamp-clean",
+      "description": "Cleanly preserves and sharpens legitimate letterheads, dry seals, and wet rubber stamps on your own scanned documents without smearing or erasing underlying text.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-stamp-clean.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-stamp-clean",
+      "zipUrl": "/api/skill-zip?skill=faber-stamp-clean",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-stamp-clean",
+      "suite": "Faber Doc Digitize"
+    },
+    {
       "name": "faber-starter-care",
       "description": "Builds, feeds, revives sluggish/acidic starters, and manages low-waste fridge storage cleanly. Part of Faber Baking (Everyday).",
       "category": "Everyday",
@@ -12828,6 +13059,17 @@
       "zipUrl": "/api/skill-zip?skill=faber-t1-t2-trans",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-t1-t2-trans",
       "suite": "Faber Swim & Tri"
+    },
+    {
+      "name": "faber-table-scan",
+      "description": "Extracts photographed printed or handwritten tables, ledgers, attendance sheets, and gradebooks into verified CSV, Excel-ready, and Markdown tables with math cross-checks.",
+      "category": "Utilities",
+      "scope": "web",
+      "icon": "/icons/skills/faber-table-scan.svg",
+      "mcpUrl": "https://fabermcp.vercel.app/mcp/faber-table-scan",
+      "zipUrl": "/api/skill-zip?skill=faber-table-scan",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/skills/faber-table-scan",
+      "suite": "Faber Doc Digitize"
     },
     {
       "name": "faber-table-set",
@@ -16100,6 +16342,24 @@
       "category": "Creative & Media",
       "icon": "/icons/mcp/faber-headshot.svg",
       "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-headshot",
+      "scope": "web"
+    },
+    {
+      "name": "faber-doc-digitize",
+      "displayName": "Faber Doc Digitize",
+      "description": "Physical paper-to-digital document & signature digitization: dewarp/flatten phone scans, transparent signature extraction, faithful Word/PDF retyping, handwriting OCR, table scanning, fillable forms, stamps & ID scan sheets.",
+      "category": "Utilities",
+      "icon": "/icons/mcp/faber-doc-digitize.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-doc-digitize",
+      "scope": "web"
+    },
+    {
+      "name": "faber-doc-tools",
+      "displayName": "Faber Doc Tools",
+      "description": "Document redaction, security watermarks, crisp PDF/image compression, official A4/Letter templates, mail-merge, layout-preserving translation, Bates numbering, flightcheck & PDF/A archiving.",
+      "category": "Utilities",
+      "icon": "/icons/mcp/faber-doc-tools.svg",
+      "githubUrl": "https://github.com/alter-syno/faber-mcp/tree/main/mcp/faber-doc-tools",
       "scope": "web"
     }
   ]

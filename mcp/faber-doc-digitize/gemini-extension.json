@@ -1,0 +1,6 @@
+{
+  "name": "faber-doc-digitize",
+  "version": "1.0.0",
+  "description": "Physical paper-to-digital document & signature digitization: dewarp/flatten phone scans, transparent signature extraction, faithful Word/PDF retyping, handwriting OCR, table scanning, fillable forms, stamps & ID scan sheets.",
+  "contextFileName": "README.md"
+}

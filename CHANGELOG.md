@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.4.0 — 2026-12-30
+
+- **Added 2 Physical Document Digitization & Document Tools suites (`22` new web + local skills → `158` MCP & suite packages · `1,218` total skills: `1,186` web / `32` local-only):**
+  - `faber-doc-digitize` (11): `faber-paper-flatten`, `faber-sig-extract` (transparent PNG + vector SVG of user's own signature), `faber-doc-retype`, `faber-handwrite-ocr`, `faber-table-scan`, `faber-form-digitize`, `faber-stamp-clean`, `faber-id-scan-prep`, `faber-book-deskew`, and `faber-doc-compare`.
+  - `faber-doc-tools` (11): `faber-doc-redact` (true permanent PII scrubbing), `faber-doc-watermark`, `faber-doc-compress`, `faber-doc-template`, `faber-mail-merge`, `faber-doc-translate`, `faber-doc-bates`, `faber-doc-proof`, `faber-doc-archive` (ISO 19005 PDF/A-2b), and `faber-doc-auth-guide` (PH RA 8792 / A.M. No. 24-10-14-SC & US ESIGN Act Sec. 103 `[VERIFY]`).
+  - Grounded in verified ISO 216 (`A4 2480×3508 px`, `Letter 2550×3300 px`, `Legal 2550×4200 px` @ 300 DPI) & ISO 19005 PDF/A standards, with 200+ combined lines per specialist skill, interactive Ask-First Q&A (`____` custom input), strict anti-forgery & zero-hallucination `[ILLEGIBLE]`/`[?]` rules, and zero AI slop.
+- **Global High-Resolution & Anti-Pixelation Upgrade:** Added the **High-Resolution & Anti-Pixelation Mandate** (`>= 2048 px` / `300–600 DPI` or lossless vector `SVG`/`PDF`, sharp anti-aliased edges, zero pixelation/compression blocks) across **148 image, photo, print, logo, apparel, souvenir & design skills** (`293` `SKILL.md` files), `rules/AGENTS.md` (Golden Rule #10), and `server/src/index.ts`.
+- **Synced entire monorepo:** Updated `install.ps1` / `install.sh` (items `157–158`), all root manifests, `server/` (`1,186` web skills), `client/` (`catalog.json`, `Catalog.test.ts`, SEO/OG metadata), `README.md`, `AGENTS.md`, `rules/AGENTS.md`, `PROMPTS.md`, and rebuilt **Faber Brain** (`graph/index.html`).
+
 ## 6.3.0 — 2026-12-30
 
 - **Added 2 People Appearance, ID Photo & Corporate Headshot suites (`22` new web + local skills → `156` MCP & suite packages · `1,196` total skills: `1,164` web / `32` local-only):**

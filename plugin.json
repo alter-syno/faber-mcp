@@ -1,8 +1,8 @@
 {
   "name": "faber-mcp",
   "displayName": "Faber MCP",
-  "version": "6.3.0",
-  "description": "All-in-one suite of 156 MCP & suite packages and 1,196 token-optimized AI agent skills (1,164 web-accessible, 32 local-only) covering 2x2/Passport ID Photos & Formal Attire, Corporate Headshots, Printing/Apparel/IDs/Logos/Official Seals/Calendars/Souvenirs/Celebrations (flat print-ready templates), Local Dev/Ops MCPs, Cloud/Data/Rust-Go/Arch/Sec-Dev/AI-Eng/Mobile/QA/Design/UX/Freelance, Growth & Media, 3D Art, Non-Tech Guides, and Everyday Life.",
+  "version": "6.4.0",
+  "description": "All-in-one suite of 158 MCP & suite packages and 1,218 token-optimized AI agent skills (1,186 web-accessible, 32 local-only) covering Physical Document & Signature Digitization, Document Tools, 2x2/Passport ID Photos & Formal Attire, Corporate Headshots, Printing/Apparel/IDs/Logos/Official Seals/Calendars/Souvenirs/Celebrations (high-res non-pixelated flat templates), Local Dev/Ops MCPs, Cloud/Data/Rust-Go/Arch/Sec-Dev/AI-Eng/Mobile/QA/Design/UX/Freelance, Growth & Media, 3D Art, Non-Tech Guides, and Everyday Life.",
   "logo": "icons/logo.svg",
   "author": {
     "name": "alter-syno",
