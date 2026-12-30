@@ -11,30 +11,35 @@ description: "Generates authentic, identity-preserving Barong Tagalog and Modern
 ## 1. When to Activate
 Activate `faber-barong-attire` whenever the user requests **formal barong tagalog & modern filipiniana studio attire** — whether they need an exact AI image-editing prompt (for Gemini, ChatGPT, Photoshop Generative Fill, or Canva), a step-by-step editing workflow, verified studio dimensions, or a flat print-ready deliverable.
 
-## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, or this exact numbered prompt with an optional custom input line:
+## 2. Step 1 — Native Interactive Q&A Gate (NEVER Make Users Type "1A, 2B"!)
+If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**:
+- **USE NATIVE INTERACTIVE UI WIDGETS FIRST:** Always invoke your host's native clickable question/choice widget (e.g., `ask_question`, clickable option buttons/chips, interactive form with an optional free-text input field).
+- **STRICTLY BANNED:** NEVER print letter-coded multiple-choice quizzes that force the user to type `"1A, 2A, 3C"` manually!
+- **Plain-Chat Fallback (only if your host lacks clickable widgets):** Ask in 1–2 short, natural conversational sentences with quick examples (e.g., *"What coat/shirt color and background would you like — for example, black coat + white background?"*) so the user can reply naturally in plain words.
+
+Collect these missing details cleanly:
 
 1. **Attire Type**
-   - `A)` Traditional Barong Tagalog (Men's formal)
-   - `B)` Modern Filipiniana / Butterfly-Sleeve Bolero (Women's formal)
-   - `C)` Executive Short-Sleeve Polo Barong
-   - `D)` Custom regional / academic barong accent (specify below)
+   - Traditional Barong Tagalog (Men's formal)
+   - Modern Filipiniana / Butterfly-Sleeve Bolero (Women's formal)
+   - Executive Short-Sleeve Polo Barong
+   - Custom regional / academic barong accent (specify below)
    - *Optional custom input:* `____`
 2. **Fabric Tone & Embroidery**
-   - `A)` Classic Cream / Ecru with tone-on-tone embroidery
-   - `B)` Crisp White with subtle white pechera embroidery
-   - `C)` Modern Ivory / Beige with minimal geometric embroidery
-   - `D)` Colored Filipiniana bolero (navy, emerald, maroon — specify below)
+   - Classic Cream / Ecru with tone-on-tone embroidery
+   - Crisp White with subtle white pechera embroidery
+   - Modern Ivory / Beige with minimal geometric embroidery
+   - Colored Filipiniana bolero (navy, emerald, maroon — specify below)
    - *Optional custom input:* `____`
 3. **Photo Usage & Size**
-   - `A)` 2x2 inch Official / Government / Oath-Taking ID
-   - `B)` 35x45 mm / Portrait Frame
-   - `C)` Corporate / Academic Profile Headshot
+   - 2x2 inch Official / Government / Oath-Taking ID
+   - 35x45 mm / Portrait Frame
+   - Corporate / Academic Profile Headshot
    - *Optional custom input:* `____`
 4. **Background Color**
-   - `A)` Pure Studio White (#FFFFFF)
-   - `B)` Soft Neutral Gray (best contrast for white/ecru barong)
-   - `C)` Formal Royal / Navy Blue
+   - Pure Studio White (#FFFFFF)
+   - Soft Neutral Gray (best contrast for white/ecru barong)
+   - Formal Royal / Navy Blue
    - *Optional custom input:* `____`
 
 *Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
@@ -68,9 +73,9 @@ Once the user answers (or provides all inputs), deliver a concise, immediately u
 ```text
 STRICT INPAINTING-ONLY EDIT — DO NOT GENERATE OR REDRAW THE PERSON'S FACE OR BODY:
 Keep the person's ENTIRE real face, head, hair, ears, neck, hands, body proportions, posture, expression, natural lighting, shadows, skin pores, blemishes, and original camera grain 100% UNCHANGED, pixel-faithful, and UNTOUCHED from the uploaded photo.
-STRICTLY FORBIDDEN ON THE FACE, HEAD, OR BODY: Do NOT regenerate, redraw, reshape, slim/alter body proportions, re-light, smooth, beautify, whiten, sharpen, or apply "studio lighting" to the face, eyes, nose, lips, skin, hands, or body. The entire person MUST remain 100% natural and identical to the user's real camera photo — preserve exact natural facial asymmetry, exact glasses frame shape, exact eye/nose/lip proportions, and natural camera softness (NO hyper-sharpened AI pores, NO symmetrical AI-clone face, NO studio-beautification).
+STRICTLY FORBIDDEN ON THE FACE, HEAD, OR BODY: Do NOT regenerate, redraw, reshape, slim/alter body proportions, re-light, smooth, beautify, whiten, sharpen, or apply "studio lighting" to the face, eyes, nose, lips, skin, hands, or body. The entire person MUST look 100% normal, ordinary, and un-enhanced — like a real everyday photo-shop / DSLR camera photo, NOT an enhanced AI image. Keep natural normal lighting, exact natural facial asymmetry, exact glasses frame shape, exact eye/nose/lip proportions, and natural everyday camera softness (NO HDR enhancement, NO beauty filter, NO artificial skin clarity/sharpening, NO hyper-bright studio flash look, NO symmetrical AI-clone face).
 ONLY EDIT BELOW THE NECK AND BEHIND THE HEAD:
-1. CLOTHING ONLY: Replace ONLY the clothing below the neck with [EXACT_ATTIRE_AND_COLOR], tailored to the person's real shoulder width and natural posture, with realistic matte fabric texture and a soft natural collar shadow on the neck. Match the new clothing's brightness, color temperature, shadow direction, and subtle camera grain TO the untouched original face (NEVER change the face to match the coat).
+1. CLOTHING & REALISTIC PROPORTIONS: Replace ONLY the clothing below the neck with [EXACT_ATTIRE_AND_COLOR]. Keep NATURAL human head-to-shoulder proportions (full realistic adult shoulder width ~2.0x–2.4x head width, natural neck length, visible chest/lapels in the lower 35–42% of the frame — NEVER an oversized bobblehead on narrow/tiny coat shoulders!). Match the new clothing's ordinary everyday lighting, brightness, color temperature, and natural camera softness TO the untouched original face.
 2. BACKGROUND ONLY: Replace ONLY the background behind the person with a clean, flat, uniform [BACKGROUND_COLOR_AND_HEX] background while keeping original natural hair strands intact.
 3. FRAMING & OUTPUT: Flat, straight-on [TARGET_SIZE] crop with head height occupying [HEAD_RATIO] of the frame, maximum native crisp high resolution (>= 2048 px / 300 DPI), zero pixelation, no frames, no mockups, no borders, no text.
 ```

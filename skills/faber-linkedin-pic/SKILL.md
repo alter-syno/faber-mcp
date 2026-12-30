@@ -11,24 +11,29 @@ description: "Crafts authentic, approachable LinkedIn and CV headshots (400x400+
 ## 1. When to Activate
 Activate `faber-linkedin-pic` whenever the user requests **linkedin, resume & portfolio professional headshot** — whether they need an exact AI image-editing prompt (for Gemini, ChatGPT, Photoshop Generative Fill, or Canva), a step-by-step editing workflow, verified studio dimensions, or a flat print-ready deliverable.
 
-## 2. Step 1 — Interactive Ask-First Q&A Gate
-If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST** using interactive choice buttons/widgets when supported, or this exact numbered prompt with an optional custom input line:
+## 2. Step 1 — Native Interactive Q&A Gate (NEVER Make Users Type "1A, 2B"!)
+If the user has NOT already specified the parameters below (and has not said `"skip"` or `"use defaults"`), **STOP and ask FIRST**:
+- **USE NATIVE INTERACTIVE UI WIDGETS FIRST:** Always invoke your host's native clickable question/choice widget (e.g., `ask_question`, clickable option buttons/chips, interactive form with an optional free-text input field).
+- **STRICTLY BANNED:** NEVER print letter-coded multiple-choice quizzes that force the user to type `"1A, 2A, 3C"` manually!
+- **Plain-Chat Fallback (only if your host lacks clickable widgets):** Ask in 1–2 short, natural conversational sentences with quick examples (e.g., *"What coat/shirt color and background would you like — for example, black coat + white background?"*) so the user can reply naturally in plain words.
+
+Collect these missing details cleanly:
 
 1. **Industry / Vibe**
-   - `A)` Corporate / Finance / Law (suit or blazer, clean neutral backdrop)
-   - `B)` Tech / Startup / Creative (smart-casual collared shirt or blazer, soft bokeh)
-   - `C)` Healthcare / Education / Nonprofit (approachable, bright clean lighting)
-   - `D)` Executive / Founder (editorial contrast, tailored look)
+   - Corporate / Finance / Law (suit or blazer, clean neutral backdrop)
+   - Tech / Startup / Creative (smart-casual collared shirt or blazer, soft bokeh)
+   - Healthcare / Education / Nonprofit (approachable, bright clean lighting)
+   - Executive / Founder (editorial contrast, tailored look)
    - *Optional custom input:* `____`
 2. **Attire Preference**
-   - `A)` Tailored suit / blazer + crisp shirt
-   - `B)` Smart-casual collared shirt / knit top
-   - `C)` Keep my current outfit, just upgrade lighting & backdrop
+   - Tailored suit / blazer + crisp shirt
+   - Smart-casual collared shirt / knit top
+   - Keep my current outfit, just upgrade lighting & backdrop
    - *Optional custom input:* `____`
 3. **Backdrop Style**
-   - `A)` Soft Neutral Studio Gray / Warm Off-White
-   - `B)` Subtle Blurred Modern Office (natural bokeh)
-   - `C)` Clean Soft-Focus Outdoor Daylight
+   - Soft Neutral Studio Gray / Warm Off-White
+   - Subtle Blurred Modern Office (natural bokeh)
+   - Clean Soft-Focus Outdoor Daylight
    - *Optional custom input:* `____`
 
 *Optional extra notes (e.g., exact tie color, glasses, hair preference, or agency name):* `____`
@@ -62,9 +67,9 @@ Once the user answers (or provides all inputs), deliver a concise, immediately u
 ```text
 STRICT INPAINTING-ONLY EDIT — DO NOT GENERATE OR REDRAW THE PERSON'S FACE OR BODY:
 Keep the person's ENTIRE real face, head, hair, ears, neck, hands, body proportions, posture, expression, natural lighting, shadows, skin pores, blemishes, and original camera grain 100% UNCHANGED, pixel-faithful, and UNTOUCHED from the uploaded photo.
-STRICTLY FORBIDDEN ON THE FACE, HEAD, OR BODY: Do NOT regenerate, redraw, reshape, slim/alter body proportions, re-light, smooth, beautify, whiten, sharpen, or apply "studio lighting" to the face, eyes, nose, lips, skin, hands, or body. The entire person MUST remain 100% natural and identical to the user's real camera photo — preserve exact natural facial asymmetry, exact glasses frame shape, exact eye/nose/lip proportions, and natural camera softness (NO hyper-sharpened AI pores, NO symmetrical AI-clone face, NO studio-beautification).
+STRICTLY FORBIDDEN ON THE FACE, HEAD, OR BODY: Do NOT regenerate, redraw, reshape, slim/alter body proportions, re-light, smooth, beautify, whiten, sharpen, or apply "studio lighting" to the face, eyes, nose, lips, skin, hands, or body. The entire person MUST look 100% normal, ordinary, and un-enhanced — like a real everyday photo-shop / DSLR camera photo, NOT an enhanced AI image. Keep natural normal lighting, exact natural facial asymmetry, exact glasses frame shape, exact eye/nose/lip proportions, and natural everyday camera softness (NO HDR enhancement, NO beauty filter, NO artificial skin clarity/sharpening, NO hyper-bright studio flash look, NO symmetrical AI-clone face).
 ONLY EDIT BELOW THE NECK AND BEHIND THE HEAD:
-1. CLOTHING ONLY: Replace ONLY the clothing below the neck with [EXACT_ATTIRE_AND_COLOR], tailored to the person's real shoulder width and natural posture, with realistic matte fabric texture and a soft natural collar shadow on the neck. Match the new clothing's brightness, color temperature, shadow direction, and subtle camera grain TO the untouched original face (NEVER change the face to match the coat).
+1. CLOTHING & REALISTIC PROPORTIONS: Replace ONLY the clothing below the neck with [EXACT_ATTIRE_AND_COLOR]. Keep NATURAL human head-to-shoulder proportions (full realistic adult shoulder width ~2.0x–2.4x head width, natural neck length, visible chest/lapels in the lower 35–42% of the frame — NEVER an oversized bobblehead on narrow/tiny coat shoulders!). Match the new clothing's ordinary everyday lighting, brightness, color temperature, and natural camera softness TO the untouched original face.
 2. BACKGROUND ONLY: Replace ONLY the background behind the person with a clean, flat, uniform [BACKGROUND_COLOR_AND_HEX] background while keeping original natural hair strands intact.
 3. FRAMING & OUTPUT: Flat, straight-on [TARGET_SIZE] crop with head height occupying [HEAD_RATIO] of the frame, maximum native crisp high resolution (>= 2048 px / 300 DPI), zero pixelation, no frames, no mockups, no borders, no text.
 ```

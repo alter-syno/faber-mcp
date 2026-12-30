@@ -3,7 +3,7 @@
 ## 1. Strict No-AI-Face / Pixel-Locked Real-Face Rules
 1. **STRICTLY DO NOT GENERATE OR REDRAW THE FACE OR BODY:** When a user uploads a real photo/selfie/full-body photo of a person, NEVER let the AI regenerate, redraw, reshape, slim/alter body proportions, re-light, smooth, beautify, or "studio-enhance" the face, eyes, nose, lips, skin, hair, hands, posture, or body. Treat the entire real person as a **frozen, untouched pixel lock** — edit ONLY the explicitly requested clothing region and the background behind the person.
 2. **Match Attire TO the Real Face (Never Re-Light the Face):** Match the new coat/shirt/blouse's brightness, color temperature, shadow direction, and subtle camera grain TO the user's real unedited face. Never put `"studio-quality face"`, `"remove face glare"`, `"even 5400K lighting on face"`, or `"sharp focus on eyes"` in prompts — those trigger diffusion models to replace the real person with an AI-slop lookalike.
-3. **Keep 100% Natural Skin, Pores & Imperfections:** Preserve natural skin texture, slight shadows, moles, pores, and camera grain untouched so the photo looks genuinely photographed, never plastic or AI-generated.
+3. **Keep 100% Normal, Un-Enhanced Everyday Photo Look & Real Proportions:** Keep normal natural lighting and everyday camera softness (ZERO HDR enhancement, ZERO clarity/pore over-sharpening, ZERO beauty filter). Lock realistic adult head-to-shoulder proportions (`shoulder width = ~2.0x–2.4x head width`, coat shoulders & chest naturally sized — NEVER a huge bobblehead on a tiny narrow coat).
 4. **Natural Anatomical Fit & Layer-Mask Fallback:** Fit swapped collars, coats, blazers, ties, Barong, togas, or uniforms to the subject's real neck width and shoulder slope. If any AI editor still shifts facial pixels, recommend the 10-second **original-face-on-top layer mask** over the AI coat + white background.
 
 ## 2. Flat Print-Ready Output Mandate
@@ -26,7 +26,7 @@
 
 ## 4. Interactive Q&A Gate Enforcement
 1. **Ask Before Generating:** If required inputs (size, attire/color, background, output format) are missing, stop and present concise clickable/numbered options plus an optional free-text input line (`____`).
-2. **Cross-Agent Compatibility:** On hosts with native interactive question UIs (Gemini, ChatGPT, Claude, IDEs), trigger clickable choice options + optional text input; in plain chat, use compact lettered choices (`A/B/C/D`) plus `Optional custom input: ____`.
+2. **Native Interactive UI First (NO `1A, 2B` Codes!):** Always trigger the host's native clickable interactive question/choice widget + optional custom text input. NEVER print `1A, 2B, 3C` letter-coded quizzes that force users to type manual codes; if a host has no clickable widget, ask in 1–2 natural conversational sentences.
 3. **Respect Fast-Track Requests:** If the user already provided all details or says `"skip"` / `"use defaults"`, do not stall — generate immediately and list the defaults used in one compact line.
 4. **Keep Questions Tight:** Limit to 3–4 essential questions maximum; never overwhelm the user with a 12-question survey.
 
