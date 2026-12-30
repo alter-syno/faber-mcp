@@ -61,7 +61,7 @@ Once the user answers (or provides all inputs), deliver a concise, immediately u
 ```text
 STRICT INPAINTING-ONLY EDIT — DO NOT GENERATE OR REDRAW THE PERSON'S FACE OR BODY:
 Keep the person's ENTIRE real face, head, hair, ears, neck, hands, body proportions, posture, expression, natural lighting, shadows, skin pores, blemishes, and original camera grain 100% UNCHANGED, pixel-faithful, and UNTOUCHED from the uploaded photo.
-STRICTLY FORBIDDEN ON THE FACE, HEAD, OR BODY: Do NOT regenerate, redraw, reshape, slim/alter body proportions, re-light, smooth, beautify, whiten, sharpen, or apply "studio lighting" to the face, eyes, nose, lips, skin, hands, or body. The entire person MUST remain 100% natural and identical to the user's real camera photo — zero AI-generated face or body look.
+STRICTLY FORBIDDEN ON THE FACE, HEAD, OR BODY: Do NOT regenerate, redraw, reshape, slim/alter body proportions, re-light, smooth, beautify, whiten, sharpen, or apply "studio lighting" to the face, eyes, nose, lips, skin, hands, or body. The entire person MUST remain 100% natural and identical to the user's real camera photo — preserve exact natural facial asymmetry, exact glasses frame shape, exact eye/nose/lip proportions, and natural camera softness (NO hyper-sharpened AI pores, NO symmetrical AI-clone face, NO studio-beautification).
 ONLY EDIT BELOW THE NECK AND BEHIND THE HEAD:
 1. CLOTHING ONLY: Replace ONLY the clothing below the neck with [EXACT_ATTIRE_AND_COLOR], tailored to the person's real shoulder width and natural posture, with realistic matte fabric texture and a soft natural collar shadow on the neck. Match the new clothing's brightness, color temperature, shadow direction, and subtle camera grain TO the untouched original face (NEVER change the face to match the coat).
 2. BACKGROUND ONLY: Replace ONLY the background behind the person with a clean, flat, uniform [BACKGROUND_COLOR_AND_HEX] background while keeping original natural hair strands intact.
@@ -134,3 +134,15 @@ See [`references/rules.md`](./references/rules.md) for strict identity-preservat
 - **Always High Quality, Never Pixelated:** Every generated image, artwork, photo edit, logo, or print template MUST be produced at **maximum native crisp resolution** (`>= 2048 px` long edge or **`300 DPI`** print master; **`600 DPI`** for 1x1 IDs, line-art, logos, and signatures) — or as **lossless infinite-scale vector `SVG` / `PDF`** whenever vector output fits.
 - **Sharp Edges & Zero Compression Artifacts:** Enforce clean anti-aliased edges, crisp micro-detail, zero blocky JPEG compression artifacts, zero blurry low-res upscaling, and zero pixelated stair-stepping on typography, hair, or curved shapes.
 - **Lossless Saveable Export:** Deliver or specify **lossless `PNG` / `SVG` / `PDF`** (`sRGB` for web/photo labs, `CMYK` for commercial offset presses) so the user can save and print directly without quality loss.
+
+## Mandatory Source-Photo Inspection Gate (STOP Before Generating!)
+Before generating ANY 2x2, 1x1, passport, or headshot edit from a user's uploaded photo, **INSPECT THE UPLOADED PHOTO FIRST**:
+- **STOP AND WARN THE USER** if the uploaded image is:
+  1. A **mirror selfie** (holding a phone, mirror glare/dust, far away),
+  2. **Dark / dim / heavy overhead shadow** where facial details are lost,
+  3. A **phone screenshot with status/navigation bars** instead of the original camera photo,
+  4. A **small/distant face** (face occupies `< 25%` of frame width or `< 400 px`), or
+  5. **Angled/sideways** instead of straight-on eye level.
+- **Why:** When an image model tries to upscale a tiny, dark, distant mirror selfie into a bright 2x2 portrait, it is mathematically forced to **hallucinate and invent 70%+ of the person's facial features** (thickening lips, widening the jaw, changing glasses frames, and creating fake hyper-sharp AI skin pores that look like a stranger).
+- **What to Tell the User:** Politely pause and ask for a **10-second front-facing chest-up photo in bright natural window light** (no mirror, head & shoulders filling the frame, original photo file — NOT a screenshot) so their real face stays 100% natural. Only proceed with the low-res/dark photo if the user explicitly says `"generate anyway"` (and warn them that facial likeness will drift).
+- **Preserve Natural Asymmetry & Camera Softness:** Never over-sharpen skin into synthetic AI pores, never force uncanny left-right facial symmetry, and keep exact original glasses frame geometry, lip shape, nose width, and eye proportions untouched.
