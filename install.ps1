@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Faber MCP - Centralized, selectable installer, updater, and uninstaller for Windows (PowerShell 5.1+ / 7+).
 .DESCRIPTION
@@ -17,7 +17,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('install', 'update', 'uninstall', '')]
+    [ValidateSet('install', 'update', 'uninstall', 'fix', '')]
     [string]$Action = '',
 
     [string[]]$Servers = @(),
@@ -751,6 +751,178 @@ function Sync-AgentSkills {
     }
 }
 
+function Invoke-FaberRamFix {
+    Write-Host ""
+    Write-Host "  Faber MCP - Fix High RAM / Antigravity Crash" -ForegroundColor Cyan
+    Write-Host "  --------------------------------------------"
+    Write-Host "  Running dozens of faber-* MCP servers spawns a separate Node.js process"
+    Write-Host "  per server (~55 MB each, doubled when both Antigravity & Antigravity IDE run)."
+    Write-Host "  All 1,218 Faber skills use 0 MB RAM (pure Markdown) and stay 100% intact." -ForegroundColor DarkGray
+    Write-Host ""
+
+    $pluginCfg = Join-Path $HOME '.gemini\config\plugins\faber-mcp\mcp_config.json'
+    $agMainCfg = Join-Path $HOME '.gemini\config\mcp_config.json'
+    $agIdeCfg  = Join-Path $HOME '.gemini\antigravity\mcp_config.json'
+    $otherCfgs = @()
+    foreach ($a in $AllAgents) {
+        if ($a -eq 'antigravity') { continue }
+        try {
+            $info = Get-AgentConfigInfo -Name $a
+            if ($info.Path -and $info.Format -ne 'toml' -and (Test-Path $info.Path)) { $otherCfgs += $info.Path }
+            if ($info.ContainsKey('ExtraPaths') -and $info.ExtraPaths) {
+                foreach ($ep in $info.ExtraPaths) { if (Test-Path $ep) { $otherCfgs += $ep } }
+            }
+        } catch {}
+    }
+
+    $scanPaths = @($pluginCfg, $agMainCfg, $agIdeCfg) + ($otherCfgs | Select-Object -Unique)
+    $totalBefore = 0
+    $perFileCounts = @()
+
+    foreach ($fp in $scanPaths) {
+        if (-not (Test-Path $fp)) { continue }
+        try {
+            $raw = Get-Content $fp -Raw -ErrorAction SilentlyContinue
+            if ([string]::IsNullOrWhiteSpace($raw)) { continue }
+            $doc = $raw | ConvertFrom-Json
+            $cnt = 0
+            foreach ($propName in @('mcpServers', 'servers', 'mcp')) {
+                $bag = $doc.$propName
+                if ($bag) {
+                    foreach ($p in $bag.PSObject.Properties) {
+                        if ($p.Name -like 'faber-*') { $cnt++ }
+                    }
+                }
+            }
+            if ($cnt -gt 0) {
+                $totalBefore += $cnt
+                $perFileCounts += [PSCustomObject]@{ Path = $fp; Count = $cnt }
+            }
+        } catch {}
+    }
+
+    $runningProcs = @()
+    try {
+        $runningProcs = @(Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" -ErrorAction SilentlyContinue | Where-Object {
+            $_.CommandLine -and ($_.CommandLine -match 'faber-[a-z0-9-]+[/\\]dist[/\\]index\.js' -or $_.CommandLine -match 'localSuite\.js')
+        })
+    } catch {}
+
+    if ($perFileCounts.Count -eq 0 -and $runningProcs.Count -eq 0) {
+        Write-Host "  No excessive faber-* MCP server entries or running processes were detected." -ForegroundColor Green
+        Write-Host "  (Your Antigravity & agent configs are already clean!)" -ForegroundColor DarkGray
+        Write-Host ""
+        return
+    }
+
+    Write-Host "  Detected faber-* MCP server registrations:" -ForegroundColor Yellow
+    foreach ($item in $perFileCounts) {
+        Write-Host ("    - {0} ({1} faber-* server(s), ~{2} MB RAM)" -f $item.Path, $item.Count, ($item.Count * 55))
+    }
+    if ($runningProcs.Count -gt 0) {
+        Write-Host ("    - Live faber-* node.exe processes currently running: {0}" -f $runningProcs.Count) -ForegroundColor Yellow
+    }
+
+    $coreKeep = @('faber-sql', 'faber-nosql', 'faber-env', 'faber-api', 'faber-ports')
+    $keepSet = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::OrdinalIgnoreCase)
+
+    if ($Yes) {
+        foreach ($k in $coreKeep) { [void]$keepSet.Add($k) }
+    } else {
+        Write-Host ""
+        Write-Host "  Choose how to fix your faber-* MCP servers:" -ForegroundColor Cyan
+        Write-Host "    1) Keep Core Local Dev ONLY (5 servers: sql, nosql, env, api, ports · ~250 MB) [Recommended]"
+        Write-Host "    2) Ultra-Light Skills-Only Mode (0 local faber-* MCP processes · 0 MB RAM; all 1,218 skills stay active)"
+        Write-Host "    3) Custom - type the exact faber-* server name(s) to keep (e.g. faber-sql,faber-env)"
+        Write-Host "    0) Cancel"
+        $mode = Read-Choice "  Fix mode [1]" "1"
+        if (Test-IsExitChoice $mode) { Write-Host "  Cancelled." -ForegroundColor Yellow; return }
+        switch ($mode.Trim()) {
+            '2' { }
+            '3' {
+                $rawKeep = Read-Choice "  Servers to keep (comma-separated, e.g. faber-sql,faber-env)" "faber-sql,faber-env"
+                foreach ($k in (Resolve-ServerSelection -Raw $rawKeep)) { [void]$keepSet.Add($k) }
+            }
+            default {
+                foreach ($k in $coreKeep) { [void]$keepSet.Add($k) }
+            }
+        }
+    }
+
+    $totalAfter = 0
+    foreach ($item in $perFileCounts) {
+        $fp = $item.Path
+        $isDuplicateAgConfig = ($fp -eq $agMainCfg -or $fp -eq $agIdeCfg)
+        if ($DryRun) {
+            if ($isDuplicateAgConfig) {
+                Write-Host "  [dry-run] Remove all duplicate faber-* entries from $fp"
+            } else {
+                $totalAfter += [Math]::Min($item.Count, $keepSet.Count)
+                Write-Host "  [dry-run] Trim faber-* entries in $fp to [$((@($keepSet)) -join ', ')]"
+            }
+            continue
+        }
+        try {
+            $raw = Get-Content $fp -Raw
+            $doc = $raw | ConvertFrom-Json
+            foreach ($propName in @('mcpServers', 'servers', 'mcp')) {
+                $bag = $doc.$propName
+                if (-not $bag) { continue }
+                $toDrop = @()
+                foreach ($p in $bag.PSObject.Properties) {
+                    if ($p.Name -like 'faber-*') {
+                        if ($isDuplicateAgConfig -or (-not $keepSet.Contains($p.Name))) {
+                            $toDrop += $p.Name
+                        } else {
+                            $totalAfter++
+                        }
+                    }
+                }
+                foreach ($d in $toDrop) {
+                    $bag.PSObject.Properties.Remove($d)
+                }
+            }
+            $outJson = $doc | ConvertTo-Json -Depth 12
+            [System.IO.File]::WriteAllText($fp, $outJson + "`n", (New-Object System.Text.UTF8Encoding($false)))
+            if ($isDuplicateAgConfig) {
+                Write-Host "  Cleaned duplicate faber-* entries from $fp" -ForegroundColor Green
+            } else {
+                Write-Host "  Trimmed $fp (kept $($keepSet.Count) core server(s))" -ForegroundColor Green
+            }
+        } catch {
+            Write-Warning "  Could not update ${fp}: $($_.Exception.Message)"
+        }
+    }
+
+    $stoppedCount = 0
+    if ($runningProcs.Count -gt 0) {
+        if ($DryRun) {
+            Write-Host "  [dry-run] Stop $($runningProcs.Count) running faber-* node.exe process(es)"
+        } else {
+            foreach ($proc in $runningProcs) {
+                try {
+                    Stop-Process -Id $proc.ProcessId -Force -ErrorAction SilentlyContinue
+                    $stoppedCount++
+                } catch {}
+            }
+            if ($stoppedCount -gt 0) {
+                Write-Host "  Stopped $stoppedCount stale faber-* node.exe process(es) to free RAM immediately." -ForegroundColor Green
+            }
+        }
+    }
+
+    $removedCount = [Math]::Max(0, $totalBefore - $totalAfter)
+    $estSavedMb = $removedCount * 55
+    Write-Host ""
+    Write-Host "  Fix Complete!" -ForegroundColor Green
+    Write-Host ("  - Registered faber-* MCP servers: {0} -> {1} (estimated ~{2} MB RAM freed per Antigravity window)" -f $totalBefore, $totalAfter, $estSavedMb)
+    Write-Host "  - All 1,218 Faber skills & rules remain 100% intact (0 MB RAM)."
+    Write-Host ""
+    Write-Host "  Sorry for the inconvenience and crashes caused by loading too many faber-* MCP servers!" -ForegroundColor Yellow
+    Write-Host "  Please restart Antigravity / Antigravity IDE so the clean, lightweight config takes effect." -ForegroundColor Cyan
+    Write-Host ""
+}
+
 # --- 1. Action ---
 if (-not $Action) {
     if ($Yes) {
@@ -763,6 +935,7 @@ if (-not $Action) {
         Write-Host "  2) Update repository & rebuild selected server(s)"
         Write-Host "  3) Update ALL currently installed MCP servers & skills"
         Write-Host "  4) Uninstall selected MCP server(s)"
+        Write-Host "  5) Fix High RAM / Antigravity Crash (trim excessive faber-* MCP servers & duplicates)"
         Write-Host "  0) Exit"
         $c = Read-Choice "  Select action [1]" "1"
         if (Test-IsExitChoice $c) { Write-Host "  Cancelled." -ForegroundColor Yellow; exit 0 }
@@ -772,9 +945,16 @@ if (-not $Action) {
             '3'         { $Action = 'update'; $Servers = @('installed'); $Agent = @('installed') }
             '4'         { $Action = 'uninstall' }
             'uninstall' { $Action = 'uninstall' }
+            '5'         { $Action = 'fix' }
+            'fix'       { $Action = 'fix' }
             default     { $Action = 'install' }
         }
     }
+}
+
+if ($Action -eq 'fix') {
+    Invoke-FaberRamFix
+    exit 0
 }
 
 $remove = ($Action -eq 'uninstall')

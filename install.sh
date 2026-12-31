@@ -36,6 +36,7 @@ Options:
   --install              Install & register selected server(s) (default)
   --update               Update repo & rebuild selected server(s)
   --uninstall            Remove selected server(s) from agent config(s)
+  --fix                  Fix High RAM / Antigravity crash (trim excessive faber-* MCP servers)
   --servers <list>       Comma-separated servers: faber-sql, faber-nosql,
                          faber-api, faber-env, faber-seed, or all
                          (short aliases: sql, nosql, api, env, seed)
@@ -63,6 +64,7 @@ while [[ $# -gt 0 ]]; do
     --install)   ACTION="install"; shift ;;
     --update)    ACTION="update"; shift ;;
     --uninstall) ACTION="uninstall"; shift ;;
+    --fix)       ACTION="fix"; shift ;;
     --servers)   SERVERS="${2:-}"; shift 2 ;;
     --agent)     AGENT="${2:-}"; shift 2 ;;
     --dir)       INSTALL_DIR="${2:-}"; shift 2 ;;
@@ -784,6 +786,175 @@ sync_agent_skills() {
   fi
 }
 
+run_ram_fix() {
+  echo ""
+  echo "  Faber MCP — Fix High RAM / Antigravity Crash"
+  echo "  --------------------------------------------"
+  echo "  Running dozens of faber-* MCP servers spawns a separate Node.js process"
+  echo "  per server (~55 MB each, doubled when both Antigravity & Antigravity IDE run)."
+  echo "  All 1,218 Faber skills use 0 MB RAM (pure Markdown) and stay 100% intact."
+  echo ""
+
+  local plugin_cfg="$HOME/.gemini/config/plugins/faber-mcp/mcp_config.json"
+  local ag_main_cfg="$HOME/.gemini/config/mcp_config.json"
+  local ag_ide_cfg="$HOME/.gemini/antigravity/mcp_config.json"
+  local scan_paths=("$plugin_cfg" "$ag_main_cfg" "$ag_ide_cfg")
+  local a info cfg fmt
+  for a in "${ALL_AGENTS[@]}"; do
+    [[ "$a" == "antigravity" ]] && continue
+    info="$(agent_config_info "$a")"
+    cfg="${info%%|*}"
+    fmt="${info##*|}"
+    [[ -n "$cfg" && "$fmt" != "toml" && -f "$cfg" ]] && scan_paths+=("$cfg")
+  done
+
+  local paths_csv=""
+  local p
+  for p in "${scan_paths[@]}"; do
+    [[ -f "$p" ]] && paths_csv="${paths_csv:+$paths_csv,}$p"
+  done
+
+  local summary
+  summary="$(node - "$paths_csv" <<'NODE'
+const fs = require('fs');
+const paths = [...new Set((process.argv[2] || '').split(',').filter(Boolean))];
+let total = 0;
+const rows = [];
+for (const fp of paths) {
+  try {
+    const doc = JSON.parse(fs.readFileSync(fp, 'utf8'));
+    let cnt = 0;
+    for (const key of ['mcpServers', 'servers', 'mcp']) {
+      if (doc && doc[key] && typeof doc[key] === 'object') {
+        for (const k of Object.keys(doc[key])) {
+          if (k.startsWith('faber-')) cnt++;
+        }
+      }
+    }
+    if (cnt > 0) {
+      total += cnt;
+      rows.push(`${fp}|${cnt}`);
+    }
+  } catch {}
+}
+console.log(total);
+for (const r of rows) console.log(r);
+NODE
+)"
+
+  local total_before
+  total_before="$(printf '%s\n' "$summary" | head -n 1)"
+  total_before="${total_before:-0}"
+  local live_pids
+  live_pids="$(ps -eo pid=,args= 2>/dev/null | awk '/node/ && (/faber-[a-z0-9-]+\/dist\/index\.js/ || /localSuite\.js/) { print $1 }' || true)"
+  local live_count=0
+  if [[ -n "$live_pids" ]]; then
+    live_count="$(printf '%s\n' "$live_pids" | wc -l | tr -d ' ')"
+  fi
+
+  if [[ "$total_before" -eq 0 && "$live_count" -eq 0 ]]; then
+    echo "  No excessive faber-* MCP server entries or running processes were detected."
+    echo "  (Your Antigravity & agent configs are already clean!)"
+    echo ""
+    return 0
+  fi
+
+  echo "  Detected faber-* MCP server registrations:"
+  printf '%s\n' "$summary" | tail -n +2 | while IFS='|' read -r fp cnt; do
+    [[ -n "$fp" ]] && echo "    - $fp ($cnt faber-* server(s), ~$((cnt * 55)) MB RAM)"
+  done
+  [[ "$live_count" -gt 0 ]] && echo "    - Live faber-* node processes currently running: $live_count"
+
+  local keep_csv="faber-sql,faber-nosql,faber-env,faber-api,faber-ports"
+  if [[ "$YES" != true ]]; then
+    echo ""
+    echo "  Choose how to fix your faber-* MCP servers:"
+    echo "    1) Keep Core Local Dev ONLY (5 servers: sql, nosql, env, api, ports · ~250 MB) [Recommended]"
+    echo "    2) Ultra-Light Skills-Only Mode (0 local faber-* MCP processes · 0 MB RAM; all 1,218 skills stay active)"
+    echo "    3) Custom — type the exact faber-* server name(s) to keep (e.g. faber-sql,faber-env)"
+    echo "    0) Cancel"
+    local mode
+    mode="$(prompt_read "  Fix mode [1]: " "1")"
+    case "$(echo "$mode" | tr '[:upper:]' '[:lower:]')" in
+      0|q|quit|exit) echo "  Cancelled."; return 0 ;;
+      2) keep_csv="" ;;
+      3)
+        local raw_keep
+        raw_keep="$(prompt_read "  Servers to keep (comma-separated, e.g. faber-sql,faber-env): " "faber-sql,faber-env")"
+        keep_csv="$(resolve_servers "$raw_keep" | paste -sd ',' -)"
+        ;;
+      *) keep_csv="faber-sql,faber-nosql,faber-env,faber-api,faber-ports" ;;
+    esac
+  fi
+
+  local total_after
+  total_after="$(node - "$paths_csv" "$keep_csv" "$ag_main_cfg" "$ag_ide_cfg" "$DRY_RUN" <<'NODE'
+const fs = require('fs');
+const paths = [...new Set((process.argv[2] || '').split(',').filter(Boolean))];
+const keep = new Set((process.argv[3] || '').split(',').map((s) => s.trim()).filter(Boolean));
+const agDupes = new Set([process.argv[4], process.argv[5]]);
+const dryRun = process.argv[6] === 'true';
+let after = 0;
+
+for (const fp of paths) {
+  try {
+    const doc = JSON.parse(fs.readFileSync(fp, 'utf8'));
+    const isDupe = agDupes.has(fp);
+    let touched = false;
+    for (const key of ['mcpServers', 'servers', 'mcp']) {
+      if (!doc || !doc[key] || typeof doc[key] !== 'object') continue;
+      for (const name of Object.keys(doc[key])) {
+        if (!name.startsWith('faber-')) continue;
+        if (isDupe || !keep.has(name)) {
+          delete doc[key][name];
+          touched = true;
+        } else {
+          after++;
+        }
+      }
+    }
+    if (touched) {
+      if (dryRun) {
+        console.error(isDupe ? `  [dry-run] Remove duplicate faber-* entries from ${fp}` : `  [dry-run] Trim faber-* entries in ${fp}`);
+      } else {
+        fs.writeFileSync(fp, JSON.stringify(doc, null, 2) + '\n', 'utf8');
+        console.error(isDupe ? `  Cleaned duplicate faber-* entries from ${fp}` : `  Trimmed ${fp} (kept ${keep.size} core server(s))`);
+      }
+    }
+  } catch {}
+}
+console.log(after);
+NODE
+)"
+  total_after="${total_after:-0}"
+
+  if [[ "$live_count" -gt 0 ]]; then
+    if [[ "$DRY_RUN" == true ]]; then
+      echo "  [dry-run] Stop $live_count running faber-* node process(es)"
+    else
+      local pid stopped=0
+      for pid in $live_pids; do
+        if kill -TERM "$pid" 2>/dev/null; then
+          stopped=$((stopped + 1))
+        fi
+      done
+      [[ "$stopped" -gt 0 ]] && echo "  Stopped $stopped stale faber-* node process(es) to free RAM immediately."
+    fi
+  fi
+
+  local removed=$((total_before - total_after))
+  [[ "$removed" -lt 0 ]] && removed=0
+  local est_saved=$((removed * 55))
+  echo ""
+  echo "  Fix Complete!"
+  echo "  - Registered faber-* MCP servers: $total_before -> $total_after (estimated ~${est_saved} MB RAM freed per Antigravity window)"
+  echo "  - All 1,218 Faber skills & rules remain 100% intact (0 MB RAM)."
+  echo ""
+  echo "  Sorry for the inconvenience and crashes caused by loading too many faber-* MCP servers!"
+  echo "  Please restart Antigravity / Antigravity IDE so the clean, lightweight config takes effect."
+  echo ""
+}
+
 if [[ -z "$ACTION" ]]; then
   if [[ "$YES" == true ]]; then
     ACTION="install"
@@ -795,6 +966,7 @@ if [[ -z "$ACTION" ]]; then
     echo "  2) Update repository & rebuild selected server(s)"
     echo "  3) Update ALL currently installed MCP servers & skills"
     echo "  4) Uninstall selected MCP server(s)"
+    echo "  5) Fix High RAM / Antigravity Crash (trim excessive faber-* MCP servers & duplicates)"
     echo "  0) Exit"
     c="$(prompt_read "  Select action [1]: " "1")"
     case "$c" in
@@ -802,9 +974,15 @@ if [[ -z "$ACTION" ]]; then
       2|update)      ACTION="update" ;;
       3)             ACTION="update"; SERVERS="installed"; AGENT="installed" ;;
       4|uninstall)   ACTION="uninstall" ;;
+      5|fix)         ACTION="fix" ;;
       *)             ACTION="install" ;;
     esac
   fi
+fi
+
+if [[ "$ACTION" == "fix" ]]; then
+  run_ram_fix
+  exit 0
 fi
 
 REMOVE=false
