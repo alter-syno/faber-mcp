@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
   Faber MCP - Centralized, selectable installer, updater, and uninstaller for Windows (PowerShell 5.1+ / 7+).
 .DESCRIPTION
@@ -831,8 +831,8 @@ function Invoke-FaberRamFix {
     } else {
         Write-Host ""
         Write-Host "  Choose how to fix your faber-* MCP servers:" -ForegroundColor Cyan
-        Write-Host "    1) Keep Core Local Dev ONLY (5 servers: sql, nosql, env, api, ports · ~250 MB) [Recommended]"
-        Write-Host "    2) Ultra-Light Skills-Only Mode (0 local faber-* MCP processes · 0 MB RAM; all 1,218 skills stay active)"
+        Write-Host "    1) Keep Core Local Dev ONLY (5 servers: sql, nosql, env, api, ports - ~250 MB) [Recommended]"
+        Write-Host "    2) Ultra-Light Skills-Only Mode (0 local faber-* MCP processes - 0 MB RAM; all 1,218 skills stay active)"
         Write-Host "    3) Custom - type the exact faber-* server name(s) to keep (e.g. faber-sql,faber-env)"
         Write-Host "    0) Cancel"
         $mode = Read-Choice "  Fix mode [1]" "1"
