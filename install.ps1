@@ -938,7 +938,7 @@ if (-not $Action) {
         Write-Host "  5) Fix High RAM / Antigravity Crash (trim excessive faber-* MCP servers & duplicates)"
         Write-Host "  0) Exit"
         $c = Read-Choice "  Select action [1]" "1"
-        if (Test-IsExitChoice $c) { Write-Host "  Cancelled." -ForegroundColor Yellow; exit 0 }
+        if (Test-IsExitChoice $c) { Write-Host "  Cancelled." -ForegroundColor Yellow; return }
         switch ($c) {
             '2'         { $Action = 'update' }
             'update'    { $Action = 'update' }
@@ -954,7 +954,7 @@ if (-not $Action) {
 
 if ($Action -eq 'fix') {
     Invoke-FaberRamFix
-    exit 0
+    return
 }
 
 $remove = ($Action -eq 'uninstall')
@@ -1016,7 +1016,7 @@ if (-not $Servers -or $Servers.Count -eq 0) {
         }
         Write-Host "    0) Exit"
         $sc = Read-Choice "  Choice [1]" "1"
-        if (Test-IsExitChoice $sc) { Write-Host "  Cancelled." -ForegroundColor Yellow; exit 0 }
+        if (Test-IsExitChoice $sc) { Write-Host "  Cancelled." -ForegroundColor Yellow; return }
         $scLow = $sc.Trim().ToLower()
         if ($scLow -eq 'a') {
             $selectedServers = @($ServerCatalog | Where-Object { Test-ServerReady $_.Name } | ForEach-Object { $_.Name })
@@ -1052,7 +1052,7 @@ if (-not $remove) {
     if ($readyServers.Count -eq 0) {
         Write-Host ""
         Write-Host "  None of the selected servers are implemented yet." -ForegroundColor Yellow
-        exit 0
+        return
     }
     $selectedServers = $readyServers
 }
@@ -1111,7 +1111,7 @@ if (-not $Agent -or $Agent.Count -eq 0) {
         Write-Host "    I) Auto-update ALL agents that already have Faber MCP/skills installed"
         Write-Host "    0) Exit"
         $ac = Read-Choice "  Choice [1]" "1"
-        if (Test-IsExitChoice $ac) { Write-Host "  Cancelled." -ForegroundColor Yellow; exit 0 }
+        if (Test-IsExitChoice $ac) { Write-Host "  Cancelled." -ForegroundColor Yellow; return }
         $acLow = $ac.Trim().ToLower()
         if ($acLow -eq 'i' -or $acLow -eq 'installed') {
             $targets = @($installedAgents)
